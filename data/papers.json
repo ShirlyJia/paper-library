@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "结构化数据论文库",
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-11-30",
   "description": "围绕表格基础模型与结构化决策，按研究领域、子方向和具体议题整理模型、方法及应用证据。",
   "categories": [
     {
@@ -14827,6 +14827,173 @@
         "https://github.com/hanhanhanhanhanhanhanhanhanhanhan/PhysicsGate"
       ],
       "addedAt": "2026-11-27"
+    },
+    {
+      "id": "arxiv-2606.29241",
+      "title": "Towards Evaluating Data Priors for Tabular Foundation Models",
+      "date": "2026-06-28",
+      "updated": "2026-06-28",
+      "url": "https://arxiv.org/abs/2606.29241",
+      "status": "preprint",
+      "venue": "预印本",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "general-benchmarks",
+      "related": [
+        5
+      ],
+      "summary": "作者用同一种小型表格模型和相同的任务数，比较 11 种预训练数据生成方式。在 16 个 TabArena 分类任务上，用同一批真实表训练时，从合适的列中轮换预测目标，比始终预测原标签的平均 ROC-AUC 更高。数据统计特征的相似程度只能解释部分表现差异。",
+      "pdf": "https://arxiv.org/pdf/2606.29241",
+      "code": "https://github.com/automl/TFM-Playground/tree/prior-dev",
+      "aliases": [],
+      "keywords": [
+        "预训练数据",
+        "数据先验",
+        "目标列",
+        "TabArena",
+        "nanoTabPFN"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2606.29241",
+        "https://arxiv.org/html/2606.29241v1",
+        "https://github.com/automl/TFM-Playground/tree/prior-dev"
+      ],
+      "addedAt": "2026-11-30"
+    },
+    {
+      "id": "arxiv-2609.01292",
+      "title": "Relational Task Generation Language: A Declarative Specification Framework for Relational Deep Learning",
+      "date": "2026-09-01",
+      "updated": "2026-11-20",
+      "url": "https://arxiv.org/abs/2609.01292",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "semantic-relational-benchmarks",
+      "related": [
+        4
+      ],
+      "status": "workshop",
+      "venue": "Workshop on Mining and Learning with Graphs (MLG 2026)",
+      "summary": "RTGL 让研究者声明要预测哪个实体、用哪些历史记录、在多长时间内观察结果，再自动生成训练表。作者重建 RelBench 的赛车和问答社区任务时，发现部分原始任务会用未来参赛记录选车手，或给尚未注册的用户生成样本。复杂聚合仍需额外的 SQL。",
+      "pdf": "https://arxiv.org/pdf/2609.01292",
+      "code": "https://github.com/kolesole/RTGL",
+      "aliases": [
+        "RTGL",
+        "Relational Task Generation Language"
+      ],
+      "keywords": [
+        "关系数据库",
+        "预测任务定义",
+        "时间泄漏",
+        "RelBench"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2609.01292",
+        "https://arxiv.org/pdf/2609.01292v2",
+        "https://mlg-europe.github.io/2026/",
+        "https://github.com/kolesole/RTGL",
+        "https://github.com/kolesole/rtgl-tasks"
+      ],
+      "addedAt": "2026-11-30"
+    },
+    {
+      "id": "arxiv-2611.01851",
+      "title": "Missingness-Aware Prior-Data Fitted Network for Irregular Clinical Time-Series",
+      "date": "2026-11-01",
+      "updated": "2026-11-01",
+      "url": "https://arxiv.org/abs/2611.01851",
+      "status": "preprint",
+      "venue": "预印本",
+      "category": 2,
+      "section": "prediction-quality",
+      "topicId": "missing-noisy-data",
+      "related": [
+        1
+      ],
+      "summary": "MA-PFN 同时学习一项化验什么时候会做、结果会是多少，用生成的轨迹训练同一个模型做缺值补全和预测。用 MIMIC-III 训练后直接在 eICU 测试，联合学习数值和观测时机比把两者分开学习更利于补全。研究覆盖 13 项数值化验。",
+      "pdf": "https://arxiv.org/pdf/2611.01851",
+      "code": null,
+      "aliases": [
+        "MA-PFN"
+      ],
+      "keywords": [
+        "不规则时间序列",
+        "缺失机制",
+        "先验数据拟合网络",
+        "补全",
+        "跨院验证"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2611.01851",
+        "https://arxiv.org/html/2611.01851v1"
+      ],
+      "addedAt": "2026-11-30"
+    },
+    {
+      "id": "arxiv-2608.19463",
+      "title": "LLM as Detector: An In-context Learning Approach for Tabular Anomaly Detection",
+      "date": "2026-08-19",
+      "updated": "2026-11-27",
+      "url": "https://arxiv.org/abs/2608.19463",
+      "category": 2,
+      "section": "prediction-quality",
+      "topicId": "anomaly-detection",
+      "related": [
+        5
+      ],
+      "status": "published",
+      "venue": "ICONIP 2026",
+      "summary": "LLM-Detector 把正常样本的逐列统计、列间依赖和代表样本交给语言模型，由它写出可以对新行重复使用的异常评分程序。12 个混合类型数据集上，三种信息合用的平均 ROC-AUC 为 0.741，只提供逐列统计时为 0.711。实验以训练集中的正常样本已知为前提。",
+      "pdf": "https://arxiv.org/pdf/2608.19463",
+      "code": null,
+      "aliases": [
+        "LLM-Detector"
+      ],
+      "keywords": [
+        "异常检测",
+        "混合类型数据",
+        "代表样本",
+        "代码生成"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2608.19463",
+        "https://arxiv.org/html/2608.19463v1",
+        "https://doi.org/10.1007/978-981-92-8131-2_9"
+      ],
+      "addedAt": "2026-11-30"
+    },
+    {
+      "id": "doi-10.18860-cauchy.v11i2.45897",
+      "title": "Comparing Cost-Sensitive LightGBM and TabPFN for Imbalanced Coronary Heart Disease Risk Prediction",
+      "date": "2026-11-30",
+      "updated": "2026-11-30",
+      "url": "https://doi.org/10.18860/cauchy.v11i2.45897",
+      "category": 1,
+      "section": "industry-applications",
+      "topicId": "biomedical-applications",
+      "related": [
+        2
+      ],
+      "status": "published",
+      "venue": "CAUCHY",
+      "summary": "作者在 Framingham 队列比较不调参的 TabPFN 和经代价加权、调参的 LightGBM，预测十年冠心病风险。在同一留出集、同样使用十个特征时，TabPFN 的 ROC-AUC 为 0.713，LightGBM 为 0.677。结果仅来自同一队列的内部验证，加权模型也未做事后概率校准。",
+      "pdf": "https://ejournal.uin-malang.ac.id/index.php/Math/article/download/45897/pdf",
+      "code": null,
+      "aliases": [],
+      "keywords": [
+        "冠心病风险",
+        "类别不平衡",
+        "代价加权",
+        "概率校准",
+        "LightGBM",
+        "TabPFN"
+      ],
+      "sources": [
+        "https://doi.org/10.18860/cauchy.v11i2.45897",
+        "https://ejournal.uin-malang.ac.id/index.php/Math/article/view/45897",
+        "https://ejournal.uin-malang.ac.id/index.php/Math/article/download/45897/pdf"
+      ],
+      "addedAt": "2026-11-30"
     }
   ],
   "collectionUpdates": [
@@ -15677,6 +15844,17 @@
       "updated": [
         "arxiv-2610.14998"
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "added": [
+        "arxiv-2606.29241",
+        "arxiv-2608.19463",
+        "arxiv-2609.01292",
+        "arxiv-2611.01851",
+        "doi-10.18860-cauchy.v11i2.45897"
+      ],
+      "updated": []
     }
   ]
 }

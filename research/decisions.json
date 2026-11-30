@@ -16639,5 +16639,189 @@
     "decision": "deferred",
     "reviewedAt": "2026-11-27",
     "reason": "使用轻量统计量加速转换搜索，待核对剪枝速度与错过正确转换的代价。"
+  },
+  {
+    "id": "arxiv-2606.29241",
+    "title": "Towards Evaluating Data Priors for Tabular Foundation Models",
+    "url": "https://arxiv.org/abs/2606.29241",
+    "sourceUpdated": "2026-06-28",
+    "decision": "included",
+    "reviewedAt": "2026-11-30",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "固定网络与训练预算后，构造预训练任务的方式仍会影响新表上的分类表现。",
+      "contribution": "用统一接口比较 11 种先验，另在同一批真实表上对照固定原标签和轮换目标列。",
+      "evidence": "每种方式各生成 25 万个任务，使用 nanoTabPFN，在 16 个 TabArena v0.1 分类任务上比较。表 1 中原标签和随机目标的平均 ROC-AUC 为 0.781 和 0.844。TICL 和 TabICL 的混合先验在平均 AUC 与平均排名上各有优势。",
+      "limitations": "评估限于一个小型架构和筛选过的分类任务。这里没有检验更大模型、回归任务或单独为每种先验调参后的效果。",
+      "value": "为预训练数据选择提供控制变量的方法，可区分任务构造的收益和架构或算力变化。",
+      "reproducibility": "论文列出训练配置、数据清单及代码分支。本次核对原文，未独立复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2606.29241",
+        "https://arxiv.org/html/2606.29241v1"
+      ],
+      "readScope": "第 3–5 节，表 1、图 2 和附录的任务列表。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 Mind the Gap? 和 Structural Coverage 比较真实与合成分布。本文在固定骨干、运算预算和评测任务后，直接改变先验或真实表的目标列。",
+      "reason": "可在训练语料不变时测量轮换目标列的增益，并对照由生成表的统计性质得到的判断。"
+    }
+  },
+  {
+    "id": "arxiv-2609.01292",
+    "title": "Relational Task Generation Language: A Declarative Specification Framework for Relational Deep Learning",
+    "url": "https://arxiv.org/abs/2609.01292",
+    "sourceUpdated": "2026-11-20",
+    "decision": "included",
+    "reviewedAt": "2026-11-30",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "声明预测实体并写清历史与未来窗口，可以重建多表任务，也能发现样本构造中的时间错误。",
+      "contribution": "语言把实体、预测目标和时间范围分开表达，根据键关系选择表路径并生成训练表。",
+      "evidence": "第 6.1–6.2 节逐行核对 rel-f1、rel-stack 的重建表。driver-dnf 按未来的活动筛车手，另两项任务有预测时尚未注册的用户；第 6.3–6.4 节在另一个数据库构造任务并训练模型。",
+      "limitations": "比较针对论文核对的任务定义和版本，未量化修正后各模型在整个排行榜的名次变化。原生子句支持的聚合有限。",
+      "value": "适合复核多表基准在预测日能选中谁、能取用哪些记录，尤其是样本名单的形成过程。",
+      "reproducibility": "论文提供可安装的实现、任务和实验仓库。以作者对照结果为据，本次未重跑。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2609.01292",
+        "https://arxiv.org/pdf/2609.01292v2",
+        "https://mlg-europe.github.io/2026/"
+      ],
+      "readScope": "第二版第 4–7 节、图 4–6、表 2 与 Workshop 论文清单。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "RelBench 提供任务和参照表，本工作提供可执行的预测任务声明，并用重建表检查既有任务在时间上的一致性。",
+      "reason": "直接给出了样本纳入条件泄露未来信息的具体实例，适合核查关系表评测协议。"
+    }
+  },
+  {
+    "id": "arxiv-2611.01851",
+    "title": "Missingness-Aware Prior-Data Fitted Network for Irregular Clinical Time-Series",
+    "url": "https://arxiv.org/abs/2611.01851",
+    "sourceUpdated": "2026-11-01",
+    "decision": "included",
+    "reviewedAt": "2026-11-30",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "同一缺失感知模型可以补全和预测不规则化验记录，联合建模化验值与观测掩码有助于外部补全。",
+      "contribution": "先在 MIMIC-III 上学习数值与采样掩码的联合扩散先验，再用合成轨迹训练按上下文预测的网络。",
+      "evidence": "表 2 中，外部 eICU 补全的总体 nRMSD 由拆开学习的 0.242 降至联合学习的 0.204。表 1 的外部未来一周预测为 0.297，与 APN 的 0.299 接近。",
+      "limitations": "只测试 13 项数值化验和一个外部数据库。补全的真值来自人为遮掉的已观测值，不能核实自然缺失的真实结果。",
+      "value": "可为缺失机制建模设计有意义的消融，并分别报告插补与向前预测。",
+      "reproducibility": "附录公开算法与实验条件，本文数字取自论文表 1、2，本次未复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.01851",
+        "https://arxiv.org/html/2611.01851v1"
+      ],
+      "readScope": "第 4 节、第 5.1–5.3 节、表 1–2 与第 6 节。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 NANO 联合考虑缺失与输入不确定性。MA-PFN 在纵向化验数据上专门比较数值和观测掩码联合或分开建模，并给出另一个数据库的结果。",
+      "reason": "为有缺失时序的外部验证提供了独立于网络结构的对照。"
+    }
+  },
+  {
+    "id": "arxiv-2608.19463",
+    "title": "LLM as Detector: An In-context Learning Approach for Tabular Anomaly Detection",
+    "url": "https://arxiv.org/abs/2608.19463",
+    "sourceUpdated": "2026-11-27",
+    "decision": "included",
+    "reviewedAt": "2026-11-30",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "正常数据的统计、列依赖和代表行可供语言模型生成可复用的逐行异常评分程序。",
+      "contribution": "每个数据集从正常样本提取摘要，让模型一次写好评分程序，新样本直接运行程序评分。",
+      "evidence": "第 4 节含 12 个混合类型和 12 个全连续数据集。混合类型消融中，逐列统计平均 ROC-AUC 为 0.7112，加入估计依赖结构为 0.7245，再加代表样本为 0.7407。",
+      "limitations": "实验从已知正常样本建立参照。推断的列依赖未经因果验证，论文结果不能直接代表训练数据已被异常污染时的表现。",
+      "value": "给异常评分提供可复用对照，可分别测量边际分布、列间关系和代表样本的贡献。",
+      "reproducibility": "论文提供生成提示与逐数据集结果，本次未复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2608.19463",
+        "https://arxiv.org/html/2608.19463v1",
+        "https://doi.org/10.1007/978-981-92-8131-2_9"
+      ],
+      "readScope": "预印本第 3–4 节、表 2、图 5 与附录提示，并核对 Springer 会议页面。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内的 PFN 异常检测研究从模型表示估计异常，此文从正常表编出固定评分程序，提供了信息来源的逐项消融。",
+      "reason": "评估混合类型表时可以直接比较是否值得加入列间依赖和代表样本。"
+    }
+  },
+  {
+    "id": "doi-10.18860-cauchy.v11i2.45897",
+    "title": "Comparing Cost-Sensitive LightGBM and TabPFN for Imbalanced Coronary Heart Disease Risk Prediction",
+    "url": "https://doi.org/10.18860/cauchy.v11i2.45897",
+    "sourceUpdated": "2026-11-30",
+    "decision": "included",
+    "reviewedAt": "2026-11-30",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在单一 Framingham 队列内，免调参 TabPFN 在同一留出集上的排序及概率误差优于本研究调参后的加权 LightGBM。",
+      "contribution": "在同一拆分中对照特征集、类别权重和决策阈值，另报告概率误差与多次划分的排序结果。",
+      "evidence": "原始队列 4,240 条记录。在主划分十特征模型中，TabPFN 和最终版 LightGBM 的 ROC-AUC 为 0.713 和 0.677，Brier 分数为 0.120 和 0.199。五个随机划分沿用主实验选定的特征与参数。",
+      "limitations": "单队列内部验证。LightGBM 的类别权重改变概率尺度，未对两边进行事后重校准。重复划分不等于多个外部队列。",
+      "value": "可在比较免调参和按代价训练的模型时分别评估排序、阈值与概率可靠性。",
+      "reproducibility": "原文提供消融、重抽样设定与各方法结果，本次未独立复算。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://doi.org/10.18860/cauchy.v11i2.45897",
+        "https://ejournal.uin-malang.ac.id/index.php/Math/article/view/45897",
+        "https://ejournal.uin-malang.ac.id/index.php/Math/article/download/45897/pdf"
+      ],
+      "readScope": "论文第 2–4 节，八种设置、留出集结果、可靠性图、多次划分与局限。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "已有 UCI 心脏病泄漏审计关注重复记录和跨院划分，本研究在 Framingham 的相同特征上对照成本加权树模型和 TabPFN，并另查概率偏差。",
+      "reason": "展示类别加权对排序和概率质量两项业务上不同的指标的影响，同时说明需要对照事后校准。"
+    }
+  },
+  {
+    "id": "doi-10.1007-978-981-92-8131-2_14",
+    "title": "Online Test-Time Adaptation for Tabular Data via Reliable Sample Selection",
+    "url": "https://doi.org/10.1007/978-981-92-8131-2_14",
+    "sourceUpdated": "2026-11-27",
+    "decision": "deferred",
+    "reviewedAt": "2026-11-30",
+    "reason": "会议页面可读摘要，缺少实验正文，尚不能核实样本筛选在类别比例同时变化时的对照和效果。取得作者全文后再审。"
+  },
+  {
+    "id": "doi-10.1021-acs.est.6c11322",
+    "title": "Reconstructing Two Decades of Traffic Emissions with a Tabular Foundation Model: Declining Burdens but Persistent Inequality in Hong Kong",
+    "url": "https://doi.org/10.1021/acs.est.6c11322",
+    "sourceUpdated": "2026-11-28",
+    "decision": "deferred",
+    "reviewedAt": "2026-11-30",
+    "reason": "已找到论文和用 TabPFN 重建路段排放的概述，尚未读到用于检验跨期外推的正文和对照。取得方法及验证表后再审。"
+  },
+  {
+    "id": "doi-10.1007-s10844-026-01098-9",
+    "title": "Overlooked and underutilized: prototypes are the missing piece in tabular XAI",
+    "url": "https://doi.org/10.1007/s10844-026-01098-9",
+    "sourceUpdated": "2026-11-27",
+    "decision": "deferred",
+    "reviewedAt": "2026-11-30",
+    "reason": "已读开放综述的分类和展望。提出用代表样本或特征子集解释表格预测，本篇没有直接比较它们对团队目标任务的解释质量，后续若出现可复查的任务对照再收。"
+  },
+  {
+    "id": "doi-10.5281-zenodo.24579963",
+    "title": "Replication package: Is Training Defect Predictors Still Necessary? TabPFN Versus Tuned Classical Learners Within and Across Projects",
+    "url": "https://doi.org/10.5281/zenodo.24579963",
+    "sourceUpdated": "2026-11-27",
+    "decision": "excluded",
+    "reviewedAt": "2026-11-30",
+    "reason": "Zenodo 将该对象标为软件，仅发布复现代码、结果和分析脚本。留作关联资料，找到可核实的独立论文正文后另审。"
   }
 ]

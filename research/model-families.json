@@ -1660,6 +1660,15 @@
         "https://doi.org/10.1088/3050-287X/aebee8",
         "https://github.com/hanhanhanhanhanhanhanhanhanhanhan/PhysicsGate"
       ]
+    },
+    {
+      "name": "MA-PFN",
+      "paperIds": [
+        "arxiv-2611.01851"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2611.01851"
+      ]
     }
   ]
 }
