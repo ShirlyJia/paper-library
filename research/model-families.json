@@ -1669,6 +1669,15 @@
       "sources": [
         "https://arxiv.org/abs/2611.01851"
       ]
+    },
+    {
+      "name": "QCRP",
+      "paperIds": [
+        "arxiv-2611.33645"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2611.33645"
+      ]
     }
   ]
 }

@@ -16823,5 +16823,236 @@
     "decision": "excluded",
     "reviewedAt": "2026-11-30",
     "reason": "Zenodo 将该对象标为软件，仅发布复现代码、结果和分析脚本。留作关联资料，找到可核实的独立论文正文后另审。"
+  },
+  {
+    "id": "arxiv-2611.37302",
+    "title": "TabDivER: A Diversity-Enhanced Retrieval Framework for Tabular Foundation Models",
+    "url": "https://arxiv.org/abs/2611.37302",
+    "sourceUpdated": "2026-11-27",
+    "decision": "included",
+    "reviewedAt": "2026-12-01",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "claim": "从相似记录中再选有差异的样本，可以改善部分表格基础模型的上下文。",
+      "contribution": "统一数值与类别特征，逐条查询近邻，按相关性和已选样本的冗余度选满上下文。四种现成模型共用同一套检索流程。",
+      "evidence": "表 1 的 LimiX-16M 在 OpenML-CC18 上 AUC 由 0.927 升至 0.939。表 2 在相同检索空间做多样性消融，表 5 的 LimiX 在 TabReD 时间切分上 AUC 由 0.922 降至 0.916。",
+      "limitations": "不同基准使用不同数据，分差不能单独归因于时间切分。TabReD 排除了两张超过模型特征上限的表，检索还要额外计算相似度。",
+      "value": "为 LimiX 的选样实验提供同一检索空间下的对照，也给出效果反转的数据条件。",
+      "reproducibility": "正文和附录列明候选检索、上下文大小及指标，核对作者结果，未独立复现。",
+      "readScope": "第 3 节方法、第 4 节设置、第 5.1–5.4 节与表 1、2、5。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.37302",
+        "https://arxiv.org/html/2611.37302v1"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 Localized TabICLv2 关注按近邻取上下文，LUCoS 学习选样。本文直接在 LimiX 等模型上对照检索后的多样性选择，并另测时间切分。",
+      "reason": "同一个插件在两个评测设置下对 LimiX 有相反结果，可据此设计静态表和时间留出表的对照。"
+    }
+  },
+  {
+    "id": "arxiv-2611.36830",
+    "title": "Scaling Context Down for On-Device Tabular Foundation Models",
+    "url": "https://arxiv.org/abs/2611.36830",
+    "sourceUpdated": "2026-11-27",
+    "decision": "included",
+    "reviewedAt": "2026-12-01",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "claim": "推理时给表格模型的历史行数可以显著减少，但同样的上限在不同任务上会付出不同的精度代价。",
+      "contribution": "选样和任务固定，按 16 到 512 行的预算比较三种模型，分开报告分类精度以及同一笔记本上的运行时间和进程内存。",
+      "evidence": "附录表 3 的 128 行条件下，58/96 个组合的 AUC 降幅不超过 5 个百分点，最大降幅 25.79 点。表 1 只对完整输入也能跑完的组合计时，TabICL v2 在 24 项任务上的配对时间比的中位数为 14.4%，进程内存比为 32.1%。",
+      "limitations": "只测 32 个可抽出 512 行的分类任务和三款模型。笔记本上 TabICL 使用 CPU，两款 TabPFN 使用 MPS。计时只含上下文拟合和预测，未含加载和离线选样。",
+      "value": "给端侧部署提供分任务测样本上限、精度、超时和内存的对照，保留跑不完的组合。",
+      "reproducibility": "使用 TabArena 固定划分，交代硬件、后端、查询上限和重复次数。核对全文与附录，未独立复现。",
+      "readScope": "第 2–4 节、表 1、附录表 3 与设备测量和失败任务说明。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.36830",
+        "https://arxiv.org/html/2611.36830v1"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 End-to-End Compression 和 TuneTables 优化上下文本身。本文在三款既有模型上固定真实行的选法，同时报告端侧开销、未完成任务和精度分布。",
+      "reason": "可以用相同的行数与任务对照区分推理提速、峰值内存和分类精度，识别固定行数伤害最大的任务。"
+    }
+  },
+  {
+    "id": "arxiv-2611.33645",
+    "title": "Pretraining for Forecasting in Relational Databases",
+    "url": "https://arxiv.org/abs/2611.33645",
+    "sourceUpdated": "2026-11-25",
+    "decision": "included",
+    "reviewedAt": "2026-12-01",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "claim": "在同一个关系数据库里，按多种未来查询预训练的图编码器可以复用于新的预测目标。",
+      "contribution": "用实体、截止时间、未来窗口和目标的定义生成训练信号，多个查询共用一次历史邻域编码。标准任务还比较按实体分别训练和每个数据库共用一个编码器。",
+      "evidence": "Rel-Amazon 和 Rel-HM 的六项标准任务按时间评测。表 9 对留出定义的 14 项 Amazon 二分类任务分别训练小预测头，冻结 QCRP、冻结 TVE 与全模型从头训练的平均 AUC 分别为 0.817、0.792 和 0.816。无下游拟合的直接查询为 0.689。",
+      "limitations": "14 个新任务来自同一数据库和相同 91 天窗口，只用一个随机种子。标准任务的优势也随实体和目标而变，未检验把一个库的权重直接移到另一个库。",
+      "value": "可作多表预测复用实验的基线，分别测同库换目标、冻结后再训练小网络和直接按查询预测。",
+      "reproducibility": "RelBench 数据及时间划分公开，论文清单说明此次投稿未附训练代码、权重与复现脚本。未独立复现。",
+      "readScope": "第 2–4 节、主文表 1–2、附录 B.2、表 9、15 和开放性说明。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.33645",
+        "https://arxiv.org/html/2611.33645v1"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 RelBench 给出数据库任务，RTGL 从数据库构造任务，RT-J 探索大规模关系预训练。QCRP 在单库内用同一套查询预训练并留出新目标检验复用。",
+      "reason": "提供冻结编码器、逐任务训练和零样本解码的真实对照，可以区分同库复用与换库泛化。"
+    }
+  },
+  {
+    "id": "arxiv-2611.37203",
+    "title": "Can Semiconductor Virtual Metrology Work with an Off-the-Shelf Model? Evaluating In-Context Learning with TabPFN-3.5",
+    "url": "https://arxiv.org/abs/2611.37203",
+    "sourceUpdated": "2026-11-27",
+    "decision": "included",
+    "reviewedAt": "2026-12-01",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "claim": "同一套冻结的表格模型，用各工况的有标签参考晶圆即可预测质量，不需逐工况调权重。",
+      "contribution": "在三种工艺的六个条件下比较完整传感器读数和人工汇总特征，并分开测量参考缓存建立、传输和单样本推理。",
+      "evidence": "3,622 个配对样本，按生产批次五折分组。六项任务的平均绝对误差均低于八个基线；例如刻蚀任务为 13.36，同折上 XGBoost 为 13.39。表 III–IV 显示单样本推理最慢。",
+      "limitations": "单一组生产数据，未按未来生产批次外推。对照模型用同一批折选超参数。单样本各阶段耗时不可混为一项。",
+      "value": "为工业宽表预测提供完整传感器行、工况内参考样本、按批次拆分及延迟一起报告的评估设计。",
+      "reproducibility": "原文交代各工况、样本数、批次划分和硬件；核对原文对照，未独立复现生产数据。",
+      "readScope": "第 3–5 节，表 I–IV、完整轨迹与特征对照、图 1。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.37203",
+        "https://arxiv.org/html/2611.37203v1"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 State Estimation as In-context Tabular Prediction 等工业研究基于其他设备和任务。这篇比较真实晶圆生产批次下的完整轨迹、八种基线和缓存各阶段耗时。",
+      "reason": "可据同一批次划分同时评估现成模型的误差收益和逐片延迟，并指出后续批次外推仍需另测。"
+    }
+  },
+  {
+    "id": "arxiv-2611.37669",
+    "title": "BRACE: Calibrated Multi-View Tabular Ensembles for Interbank Credit Rating and Graph Anomaly Detection",
+    "url": "https://arxiv.org/abs/2611.37669",
+    "sourceUpdated": "2026-11-27",
+    "decision": "included",
+    "reviewedAt": "2026-12-01",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "claim": "跨季度的信用评级会随分档界线变化，少量本季标签可用于校准基于历史评级和财务指标的预测。",
+      "contribution": "把历史模型和多种表格模型的输出组合、校准，再按宏平均 F1 调整分类决策；分别测试重建的银行关系与直接观测的异常检测图。",
+      "evidence": "AI4Risk 银行面板的 2023 年留出，表 4 的 120 个对照方案包括匹配同样第二阶段校准的版本。九组按季度平均的种子组合均领先，每组与最强对照比较，平均差 0.40 个宏 F1 百分点。表 5、6 分别给出其他银行面板和异常检测结果。",
+      "limitations": "主要评级由原始等级插补并按季度重排，银行之间的边由数据重建。美国外部面板的标签是财务指标四分位，不能当作实际信用损失或正式授信结果。",
+      "value": "能区分校准本身、历史样本及图结构各自对跨季度评级的贡献，避免把代理评级迁移收益算成真实信贷收益。",
+      "reproducibility": "作者提供 BRACE 仓库、评估记录、数据来源和阶段消融，已核对论文与作者仓库，未独立复现。",
+      "readScope": "第 2–3 节，表 1–6、第 5.3–5.6 节及作者代码说明。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.37669",
+        "https://arxiv.org/html/2611.37669v1",
+        "https://github.com/AI4DataSynth/BRACE"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 TFM4GAD 评估图异常，JevRisk 等金融工作评估风险分数。本文把历史评级校准、重建关系图和观察到的图分开比较，并有时间留出和同校准对照。",
+      "reason": "为按季度重设等级的信用任务提供一个可核验的跨期对照，且明确区分代理标签与实测财务结果。"
+    }
+  },
+  {
+    "id": "arxiv-2611.36063",
+    "title": "pyconformal: Exact and Fast Conformal Prediction for Tabular Data and Time Series",
+    "url": "https://arxiv.org/abs/2611.36063",
+    "sourceUpdated": "2026-11-26",
+    "decision": "included",
+    "reviewedAt": "2026-12-01",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "claim": "小校准集下，区间的标称覆盖率取决于是否使用正确的有限样本分位点；样本实在太少时，有保证的区间可能无界。",
+      "contribution": "给出表格和序列场景的共形方法实现，把多种软件的阈值与精确次序统计量逐项比较，再在模拟和真实序列上测覆盖率。",
+      "evidence": "表 6 检验 1,240 组校准样本数和误差水平，其中 184 组没有有效有限阈值；表 2、7 在 4,000 条独立序列中，两个特定版本的预测工具默认用两个误差，90% 区间覆盖约 63%–65%。",
+      "limitations": "有限样本保证以校准样本和测试样本可交换为前提。多数覆盖实验是模拟，真实序列只有少数示例。实测数字对应论文所审版本与默认设置。",
+      "value": "为预测区间的小样本验收提供具体边界，用目标覆盖率、校准量和区间宽度共同检验。",
+      "reproducibility": "作者提供实现和验证脚本，正文列出版本、精确阈值与模拟设置。本次核对原文和仓库，未独立复现。",
+      "readScope": "第 3–8 节、第 9 节限制，表 2、6、7 与实现仓库。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.36063",
+        "https://arxiv.org/html/2611.36063v1",
+        "https://github.com/valeman/pyconformal"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 Conformalized Quantile Regression 解释如何构造区间。本文把库实现逐项对照理论阈值，并报告极小校准集下的实测覆盖。",
+      "reason": "补出可执行的统计验收基准，说明何时不能对产品中返回的有限区间作覆盖承诺。"
+    }
+  },
+  {
+    "id": "arxiv-2512.15798",
+    "title": "Bridging Business Intent and Data: A Benchmark for Automatic Relational Data Product Generation",
+    "url": "https://arxiv.org/abs/2512.15798",
+    "sourceUpdated": "2026-11-25",
+    "decision": "included",
+    "reviewedAt": "2026-12-01",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "claim": "从业务需求整理关系数据库的质量，既能按选列和派生列表达式评估，也能用后续 SQL 问答检验。",
+      "contribution": "对齐 BIRD 与 ELT-Bench，保留可追溯到源表的派生列，人工核对业务请求和参考方案，分别考察字段召回、派生列和下游执行正确率。",
+      "evidence": "表 1 在 30 个复杂数据库、900 道题上，以同一 Llama 4 Maverick 生成 SQL，完整库与人工参考方案的执行正确率为 45.6% 和 49.8%，平均输入为 8,432 和 2,192 个 token。自动抽取方案可能因漏列影响执行。",
+      "limitations": "需求从已有任务构造并由人校订，给定参考方案未必唯一。SQL 实测使用一个下游生成器；只涵盖静态表结构和 SQL。",
+      "value": "能检验为业务问题缩减数据库字段后，节省输入的同时是否保住下游回答所需信息。",
+      "reproducibility": "IBM Research 发布数据集。已核对原文的构造、困难子集和下游对照，未独立复现。",
+      "readScope": "第 4–8 节，表 1、附录 B 的列选择表和局限性一节。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2512.15798",
+        "https://arxiv.org/html/2512.15798v3",
+        "https://huggingface.co/datasets/ibm-research/dp-bench"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 MaDI-Bench 关注多步集成，Data.Readme 关注表关系文档。DP-Bench 把业务请求、派生列来源和同一 SQL 问答器的下游结果连起来。",
+      "reason": "提供人工参考选列、自动选列和完整库之间可复查的上下文长度与任务质量对照，首发属于补录。"
+    }
+  },
+  {
+    "id": "arxiv-2609.23574",
+    "title": "PACE: Plug-and-Play Contextual Embedding for Feature Screening with Pretrained Tabular Foundation Models",
+    "url": "https://arxiv.org/abs/2609.23574",
+    "sourceUpdated": "2026-11-26",
+    "decision": "existing",
+    "reviewedAt": "2026-12-01",
+    "reason": "11 月 26 日 v2 新增 SelectArena 的 71 个数据集和五档选列预算，补入公开卡片与原文依据。11 月修订不改变 9 月首发和 10 月收录日期。",
+    "qualityReview": {
+      "claim": "在固定的特征评分规则和下游预测设置下，用冻结列编码器表示特征，在部分选择预算下进一步减少分类错误。",
+      "contribution": "在原有模拟、加噪 TALENT 和自然高维表之外，第二版增加 SelectArena 及与既有选择器的对照。",
+      "evidence": "第二版第 4.4 节在 71 个真实数据集上评估，表 2 单列 61 张分类表的五档预算。相对随机选列的平均降错幅度从 Raw-DC 的 21.00% 到 PACE-DC 的 24.15%。HSIC 对应 22.87% 与 24.62%。",
+      "limitations": "百分比以随机选列为基准，不是准确率的百分点提升。不同保留预算和评分函数的收益不同，距离或核统计可能随行数平方增长。",
+      "value": "可在相同选列预算下隔离列编码的收益，并区分在人工加噪表与真实数据集上的表现。",
+      "reproducibility": "对照原文 v1 与 v2，核对新增第 4.4 节、图 4、表 2 的分母及样本范围，未独立复现。",
+      "readScope": "两版方法与实验概览，第二版新增第 4.4 节、图 4、表 2 与计算开销。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2609.23574",
+        "https://arxiv.org/html/2609.23574v2",
+        "https://arxiv.org/html/2609.23574v1"
+      ]
+    }
   }
 ]

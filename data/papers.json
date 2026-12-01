@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "结构化数据论文库",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "description": "围绕表格基础模型与结构化决策，按研究领域、子方向和具体议题整理模型、方法及应用证据。",
   "categories": [
     {
@@ -3192,7 +3192,7 @@
       "id": "arxiv-2609.23574",
       "title": "PACE: Plug-and-Play Contextual Embedding for Feature Screening with Pretrained Tabular Foundation Models",
       "date": "2026-09-20",
-      "updated": "2026-09-20",
+      "updated": "2026-11-26",
       "category": 4,
       "section": "semantic-features",
       "topicId": "feature-search",
@@ -3203,7 +3203,7 @@
       "topic": "任务反馈与特征搜索",
       "status": "preprint",
       "venue": "预印本",
-      "summary": "PACE 将冻结列编码器作为特征筛选的表示适配器，再交给已有相关性或依赖评分函数。控制原始／嵌入表示的比较预算，在合成支持恢复、加噪 TALENT 与自然高维表上评估下游效果。列内注意力使样本表示产生依赖，尚无一般 sure-screening 保证；核或距离评分仍可能具有样本二次成本。",
+      "summary": "PACE 先用冻结的表格模型编码每一列，再按相关性或依赖程度筛特征。第二版在 SelectArena 的 61 个分类数据集上补测。五档选列预算下，与随机选列相比，直接按距离相关性筛选，分类错误平均减少 21.00%，先编码再筛则减少 24.15%。距离和核评分的开销仍可能随行数平方增长。",
       "url": "https://arxiv.org/abs/2609.23574",
       "pdf": "https://arxiv.org/pdf/2609.23574",
       "code": null,
@@ -3216,7 +3216,8 @@
         "PACE-DC"
       ],
       "sources": [
-        "https://arxiv.org/abs/2609.23574"
+        "https://arxiv.org/abs/2609.23574",
+        "https://arxiv.org/html/2609.23574v2"
       ],
       "addedAt": "2026-10-12"
     },
@@ -14994,6 +14995,242 @@
         "https://ejournal.uin-malang.ac.id/index.php/Math/article/download/45897/pdf"
       ],
       "addedAt": "2026-11-30"
+    },
+    {
+      "id": "arxiv-2611.37302",
+      "title": "TabDivER: A Diversity-Enhanced Retrieval Framework for Tabular Foundation Models",
+      "date": "2026-11-27",
+      "updated": "2026-11-27",
+      "category": 5,
+      "section": "context-selection",
+      "topicId": "retrieval-shots",
+      "related": [
+        1
+      ],
+      "status": "published",
+      "venue": "KDD 2027 Research Track，作者注明已录用",
+      "summary": "TabDivER 为每条待预测记录检索近邻，再从中挑出一组彼此差异较大的参考样本。接入 LimiX-16M 后，OpenML-CC18 分类的平均 AUC 从 0.927 升到 0.939。在按时间切分的 TabReD 分类任务上，平均 AUC 从 0.922 降到 0.916。",
+      "url": "https://arxiv.org/abs/2611.37302",
+      "pdf": "https://arxiv.org/pdf/2611.37302",
+      "code": null,
+      "keywords": [
+        "上下文检索",
+        "相似性与多样性",
+        "LimiX-16M",
+        "OpenML-CC18",
+        "TabReD"
+      ],
+      "aliases": [
+        "TabDivER"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2611.37302",
+        "https://arxiv.org/html/2611.37302v1"
+      ],
+      "addedAt": "2026-12-01"
+    },
+    {
+      "id": "arxiv-2611.36830",
+      "title": "Scaling Context Down for On-Device Tabular Foundation Models",
+      "date": "2026-11-27",
+      "updated": "2026-11-27",
+      "category": 5,
+      "section": "inference-efficiency",
+      "topicId": "context-compression",
+      "related": [
+        1
+      ],
+      "status": "workshop",
+      "venue": "NeurIPS 2026 On-Device Intelligence Workshop",
+      "summary": "作者固定训练集的选样规则，测量三种表格模型减少上下文行数后的分类精度，并在配备 24 GB 内存的 M2 MacBook Air 上实测推理。仅用 128 行时，三种模型都跑完了 32 项任务。与完整输入相比，96 个模型与任务组合中有 58 个的 AUC 降幅在 5 个百分点以内，最大降幅为 25.79 个百分点。",
+      "url": "https://arxiv.org/abs/2611.36830",
+      "pdf": "https://arxiv.org/pdf/2611.36830",
+      "code": null,
+      "keywords": [
+        "端侧推理",
+        "上下文行数",
+        "TabArena",
+        "MacBook Air",
+        "峰值内存"
+      ],
+      "aliases": [
+        "端侧表格模型的上下文压缩"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2611.36830",
+        "https://arxiv.org/html/2611.36830v1"
+      ],
+      "addedAt": "2026-12-01"
+    },
+    {
+      "id": "arxiv-2611.33645",
+      "title": "Pretraining for Forecasting in Relational Databases",
+      "date": "2026-11-25",
+      "updated": "2026-11-25",
+      "category": 1,
+      "section": "industry-models",
+      "topicId": "relational-releases",
+      "related": [
+        4,
+        6
+      ],
+      "status": "workshop",
+      "venue": "NeurIPS 2026 Foundation Models for Temporal Systems Workshop",
+      "summary": "QCRP 把针对不同实体和未来时间窗的查询变成预训练目标，让普通图编码器学习同一数据库里的多种预测任务。在 Rel-Amazon 留出的 14 种任务上，冻结特征并另训小网络，平均 AUC 为 0.817，逐项从头训练为 0.816。这组对照使用一个随机种子，考察的是同库换任务。",
+      "url": "https://arxiv.org/abs/2611.33645",
+      "pdf": "https://arxiv.org/pdf/2611.33645",
+      "code": null,
+      "keywords": [
+        "关系数据库",
+        "多目标预测",
+        "冻结编码器",
+        "RelBench",
+        "时间切分"
+      ],
+      "aliases": [
+        "QCRP",
+        "Query-Conditioned Relational Pretraining"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2611.33645",
+        "https://arxiv.org/html/2611.33645v1"
+      ],
+      "addedAt": "2026-12-01"
+    },
+    {
+      "id": "arxiv-2611.37203",
+      "title": "Can Semiconductor Virtual Metrology Work with an Off-the-Shelf Model? Evaluating In-Context Learning with TabPFN-3.5",
+      "date": "2026-11-27",
+      "updated": "2026-11-27",
+      "category": 1,
+      "section": "industry-applications",
+      "topicId": "engineering-applications",
+      "related": [
+        5
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "作者把每片晶圆的逐秒传感器读数展开成一行，给冻结的 TabPFN-3.5 提供同工艺且已有实测质量的样本，预测新晶圆质量。按生产批次分组验证时，六种工况下的平均绝对误差都低于八个对照模型，单片推理也都更慢。批次未按生产时间排序，未来时段的精度仍待检验。",
+      "url": "https://arxiv.org/abs/2611.37203",
+      "pdf": "https://arxiv.org/pdf/2611.37203",
+      "code": null,
+      "keywords": [
+        "晶圆",
+        "虚拟量测",
+        "工艺传感器",
+        "上下文回归",
+        "TabPFN-3.5"
+      ],
+      "aliases": [
+        "半导体虚拟量测中的 TabPFN-3.5"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2611.37203",
+        "https://arxiv.org/html/2611.37203v1"
+      ],
+      "addedAt": "2026-12-01"
+    },
+    {
+      "id": "arxiv-2611.37669",
+      "title": "BRACE: Calibrated Multi-View Tabular Ensembles for Interbank Credit Rating and Graph Anomaly Detection",
+      "date": "2026-11-27",
+      "updated": "2026-11-27",
+      "category": 1,
+      "section": "industry-applications",
+      "topicId": "credit-risk",
+      "related": [
+        2
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "BRACE 用本季已知的少量银行评级校准历史模型，再合并基于财务指标与过往评级的多组预测。在留出的 2023 年，九组实验的宏平均 F1 都高于包含同等校准步骤的对照组，平均高 0.40 个百分点。主数据的评级含插补，对手方关系也由模型重建，不能直接代表真实敞口。",
+      "url": "https://arxiv.org/abs/2611.37669",
+      "pdf": "https://arxiv.org/pdf/2611.37669",
+      "code": "https://github.com/AI4DataSynth/BRACE",
+      "keywords": [
+        "银行信用评级",
+        "跨季度预测",
+        "代理评级",
+        "图异常检测",
+        "概率校准"
+      ],
+      "aliases": [
+        "BRACE",
+        "BRACE-Ultra"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2611.37669",
+        "https://arxiv.org/html/2611.37669v1",
+        "https://github.com/AI4DataSynth/BRACE"
+      ],
+      "addedAt": "2026-12-01"
+    },
+    {
+      "id": "arxiv-2611.36063",
+      "title": "pyconformal: Exact and Fast Conformal Prediction for Tabular Data and Time Series",
+      "date": "2026-11-26",
+      "updated": "2026-11-26",
+      "category": 2,
+      "section": "prediction-distributions",
+      "topicId": "prediction-intervals",
+      "related": [],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "作者实现表格和时间序列的共形预测，并用有限样本的精确分位数检查常用工具。在 4,000 条独立模拟序列上，两款预测工具默认每个预测步只用两个历史误差，标称 90% 的区间实际覆盖约 63%–65%。当误差在时间上相关时，独立样本下的覆盖保证也不能直接套用。",
+      "url": "https://arxiv.org/abs/2611.36063",
+      "pdf": "https://arxiv.org/pdf/2611.36063",
+      "code": "https://github.com/valeman/pyconformal",
+      "keywords": [
+        "共形预测",
+        "区间覆盖率",
+        "有限样本",
+        "校准集",
+        "时间序列"
+      ],
+      "aliases": [
+        "pyconformal"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2611.36063",
+        "https://arxiv.org/html/2611.36063v1",
+        "https://github.com/valeman/pyconformal"
+      ],
+      "addedAt": "2026-12-01"
+    },
+    {
+      "id": "arxiv-2512.15798",
+      "title": "Bridging Business Intent and Data: A Benchmark for Automatic Relational Data Product Generation",
+      "date": "2025-12-16",
+      "updated": "2026-11-25",
+      "category": 4,
+      "section": "semantic-integration",
+      "topicId": "data-integration",
+      "related": [
+        1
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "DP-Bench 给定业务需求，要求从数据库选出所需的表、列和派生列，并用后续 SQL 问答检验整理后的数据。30 个复杂数据库上，用人工参考方案，生成 SQL 的平均输入从完整数据库的 8,432 个 token 减少到 2,192 个，执行正确率从 45.6% 升到 49.8%。自动选列方案仍可能漏掉回答问题必需的列。",
+      "url": "https://arxiv.org/abs/2512.15798",
+      "pdf": "https://arxiv.org/pdf/2512.15798",
+      "code": null,
+      "keywords": [
+        "关系数据库",
+        "业务需求",
+        "选列",
+        "衍生列",
+        "SQL",
+        "数据产品"
+      ],
+      "aliases": [
+        "DP-Bench"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2512.15798",
+        "https://arxiv.org/html/2512.15798v3",
+        "https://huggingface.co/datasets/ibm-research/dp-bench"
+      ],
+      "addedAt": "2026-12-01"
     }
   ],
   "collectionUpdates": [
@@ -15855,6 +16092,21 @@
         "doi-10.18860-cauchy.v11i2.45897"
       ],
       "updated": []
+    },
+    {
+      "date": "2026-12-01",
+      "added": [
+        "arxiv-2512.15798",
+        "arxiv-2611.33645",
+        "arxiv-2611.36063",
+        "arxiv-2611.36830",
+        "arxiv-2611.37203",
+        "arxiv-2611.37302",
+        "arxiv-2611.37669"
+      ],
+      "updated": [
+        "arxiv-2609.23574"
+      ]
     }
   ]
 }
