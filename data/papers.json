@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "结构化数据论文库",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "description": "围绕表格基础模型与结构化决策，按研究领域、子方向和具体议题整理模型、方法及应用证据。",
   "categories": [
     {
@@ -717,7 +717,7 @@
       "summary": "CFGNP 用观测上下文编码与事实—反事实双图消息传递学习反事实分布，并测试从 10 节点向 30 节点图迁移。合成实验有积极结果，但训练使用基线没有的反事实样本对，优势不能全部归因于架构；观测数据下不可识别的问题仍不可识别。适合作为摊销因果推理的探索路线。",
       "url": "https://arxiv.org/abs/2610.13724",
       "pdf": "https://arxiv.org/pdf/2610.13724",
-      "code": "https://github.com/Zelos1/CFGNP",
+      "code": null,
       "keywords": [
         "CFGNP",
         "统一因果模型与路线",
@@ -729,8 +729,7 @@
       ],
       "sources": [
         "https://arxiv.org/abs/2610.13724",
-        "https://arxiv.org/html/2610.13724",
-        "https://github.com/Zelos1/CFGNP"
+        "https://arxiv.org/html/2610.13724"
       ],
       "topic": "统一因果模型与路线",
       "addedAt": "2026-10-16"
@@ -9668,7 +9667,7 @@
       "id": "arxiv-2611.06342",
       "title": "CoRTeC: A Differentially Private Release for Synthetic Tabular Data, Decodable by Any Generator",
       "date": "2026-09-24",
-      "updated": "2026-11-04",
+      "updated": "2026-11-29",
       "category": 4,
       "section": "semantic-fusion",
       "topicId": "text-tabular-models",
@@ -9679,7 +9678,7 @@
       ],
       "status": "preprint",
       "venue": "预印本",
-      "summary": "CoRTeC 先发布加噪的分组计数，再由最大熵方法或语言模型生成表格，并按统计量筛选样本。作者在 Adult 三次划分上报告：不使用语言模型，分类排序指标与同规模真实样本差距也在0.02内；主要收益来自统计量和筛选，LLM并非必需。实验仅覆盖三个公共数据集、每次最多1000行；理论按行保护，浮点噪声实现仍有漏洞。代码已公开。",
+      "summary": "CoRTeC 先发布加噪的分组计数，再用最大熵方法或语言模型生成表格。第二版重新选择配置并筛选生成样本。在 NHANES 上，与同规模真实数据的下游 AUC 最大差距为 0.031（三次划分平均），银行营销数据为 0.039（单次划分）。相较此前配置，收益集中在 300 行设置，不能外推至 1,000 行。形式化保护以单行为单位。",
       "url": "https://arxiv.org/abs/2611.06342",
       "pdf": "https://arxiv.org/pdf/2611.06342",
       "code": "https://github.com/Calyie/cortec",
@@ -9700,9 +9699,10 @@
         "https://arxiv.org/pdf/2611.06342",
         "https://zenodo.org/records/22945316",
         "https://zenodo.org/records/23812612",
-        "https://github.com/Calyie/cortec"
+        "https://github.com/Calyie/cortec",
+        "https://arxiv.org/pdf/2611.06342v2"
       ],
-      "dateNote": "同一 CoRTeC 版本链的 Zenodo v1.0.0 首发为2026-09-24；本条方法与实验依据2026-11-04 arXiv v1，未拆成重复论文。",
+      "dateNote": "沿用同一版本链的 Zenodo v1.0.0 首发日 2026-09-24。arXiv v1 于 2026-11-04，v2 于 2026-11-29，重测的结果见 v2 §5 与附录 E.9。",
       "addedAt": "2026-11-06"
     },
     {
@@ -12249,7 +12249,7 @@
       "id": "arxiv-2605.04911",
       "title": "Breaking the Quality–Privacy Tradeoff in Tabular Data Generation via In-Context Learning",
       "date": "2026-05-06",
-      "updated": "2026-05-06",
+      "updated": "2026-11-28",
       "category": 1,
       "section": "industry-models",
       "topicId": "tabular-releases",
@@ -12273,13 +12273,14 @@
         5,
         6
       ],
-      "summary": "冻结 LimiX 编码器，在表征空间学习条件扩散，再为新数据集训练逐特征解码器生成表格。作者在14数据集报告合成数据效用与近邻距离隐私指标的改善，并测试数据增强；但距离指标不是差分隐私保证，基线选检查点的数据隔离说明不足。可参考 LimiX 表征的生成用途，实际使用仍需训练解码器，代码可用性未核实。",
+      "summary": "DiffICL 冻结 LimiX 编码器，学习条件扩散，再为目标表训练逐特征解码器。第二版固定训练步数，对照 50、100、200、826 张预训练表。用合成样本训练 XGBoost，在真实数据上测试，鲍鱼回归 R² 从 0.414 升至 0.560。近邻距离不是差分隐私保证，基线选择检查点的数据隔离说明仍不足。",
       "sources": [
         "https://arxiv.org/abs/2605.04911",
         "https://arxiv.org/html/2605.04911v1",
-        "https://nips.cc/Downloads/2026"
+        "https://nips.cc/Downloads/2026",
+        "https://arxiv.org/html/2605.04911v2"
       ],
-      "dateNote": "首发采用arXiv2026-05-06；NeurIPS2026官方论文目录核实收录，未附展示等级。",
+      "dateNote": "首发采用 arXiv 2026-05-06。NeurIPS 2026 官方目录核实收录，未标展示等级。2026-11-28 的 arXiv v2 新增预训练表规模消融。",
       "addedAt": "2026-11-16"
     },
     {
@@ -15231,6 +15232,378 @@
         "https://huggingface.co/datasets/ibm-research/dp-bench"
       ],
       "addedAt": "2026-12-01"
+    },
+    {
+      "id": "arxiv-2509.21489",
+      "title": "GraphPFN: A Prior-Data Fitted Graph Foundation Model",
+      "date": "2025-09-25",
+      "updated": "2026-08-20",
+      "category": 1,
+      "section": "industry-models",
+      "topicId": "relational-releases",
+      "related": [
+        5,
+        6
+      ],
+      "status": "published",
+      "venue": "ICML 2026",
+      "summary": "GraphPFN 从 LimiX 权重出发，在网络中加入沿边交换信息的图适配器，再用合成图预训练。在 GraphLand 的 8 个少标签随机划分任务上，两种方法都微调时，它均优于先把图转成表格的 G2T-LimiX。整图计算限制了可处理的图规模。",
+      "url": "https://proceedings.mlr.press/v306/eremeev26a.html",
+      "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/eremeev26a/eremeev26a.pdf",
+      "code": "https://github.com/yandex-research/graphpfn",
+      "keywords": [
+        "图基础模型",
+        "LimiX",
+        "节点预测",
+        "图适配器"
+      ],
+      "aliases": [
+        "GraphPFN",
+        "图节点预测",
+        "图先验"
+      ],
+      "sources": [
+        "https://proceedings.mlr.press/v306/eremeev26a.html",
+        "https://arxiv.org/abs/2509.21489",
+        "https://arxiv.org/html/2509.21489v4",
+        "https://github.com/yandex-research/graphpfn"
+      ],
+      "addedAt": "2026-12-02"
+    },
+    {
+      "id": "arxiv-2611.39205",
+      "title": "From Synthetic Databases to Relational Representations: The Role of Curricula, DFS, and Depth in Graph-Based Relational Foundation Models",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "semantic-relational-benchmarks",
+      "related": [
+        5,
+        6
+      ],
+      "status": "workshop",
+      "venue": "NeurIPS 2026 Geometric Distributional Deep Learning Workshop",
+      "summary": "作者用 Griffin 编码数据库，再用冻结的 TabICL 预测。先在相同四表结构的数据上学，再换成多种表结构，16 项分类任务平均 ROC-AUC 为 0.648，把两批数据混合训练为 0.626。8 项回归任务中，各个冻结编码器的平均误差均高于只用目标行字段的对照。",
+      "url": "https://arxiv.org/abs/2611.39205",
+      "pdf": "https://arxiv.org/pdf/2611.39205v1",
+      "code": null,
+      "keywords": [
+        "关系数据库",
+        "合成预训练",
+        "训练顺序",
+        "Griffin",
+        "TabICL"
+      ],
+      "aliases": [
+        "关系模型的合成预训练",
+        "关系预训练顺序"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2611.39205",
+        "https://arxiv.org/html/2611.39205v1"
+      ],
+      "addedAt": "2026-12-02"
+    },
+    {
+      "id": "arxiv-2609.18130",
+      "title": "Benchmarking Tabular Foundation Models as Surrogates in Expensive Evolutionary Optimization",
+      "date": "2026-09-16",
+      "updated": "2026-11-29",
+      "category": 2,
+      "section": "prediction-decisions",
+      "topicId": "scores-routing",
+      "related": [
+        1
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "实验让 TabPFNv2 为演化算法估计候选解的目标值。替换粒子群中的高斯过程后，87 组对照有 71 组最终结果显著更好。换到一种千维搜索算法，TabPFNv2 在 10 个子空间回归对照中预测误差更低，但在 5 道优化题上找到的解都逊于原来的径向基网络。",
+      "url": "https://arxiv.org/abs/2609.18130",
+      "pdf": "https://arxiv.org/pdf/2609.18130v2",
+      "code": null,
+      "keywords": [
+        "代理模型",
+        "演化优化",
+        "TabPFNv2",
+        "高成本评估"
+      ],
+      "aliases": [
+        "表格模型做优化代理",
+        "TabPFN-SLPSO"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2609.18130",
+        "https://arxiv.org/html/2609.18130v2"
+      ],
+      "addedAt": "2026-12-02"
+    },
+    {
+      "id": "arxiv-2611.05986",
+      "title": "A Comparative Study of Importance Attribution to Columns in Deep Learning over Relational Databases",
+      "date": "2026-11-04",
+      "updated": "2026-11-30",
+      "category": 4,
+      "section": "semantic-features",
+      "topicId": "feature-search",
+      "related": [
+        1
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "作者让逐列遮蔽、两种 Shapley 估计和可学习掩码给关系模型的字段排序。在四个数据库的回归任务中，多种方法对重要字段的判断较为接近，分类上的分歧更大。按文中的收敛设置，逐列遮蔽的运行时间中位加速比相对 Kernel SHAP 为 9.3 倍。",
+      "url": "https://arxiv.org/abs/2611.05986",
+      "pdf": "https://arxiv.org/pdf/2611.05986v2",
+      "code": "https://github.com/Hila-Levi/Comparing-Explanation-Methods-in-RDL",
+      "keywords": [
+        "列归因",
+        "关系数据库",
+        "Shapley",
+        "特征重要性"
+      ],
+      "aliases": [
+        "关系模型的列归因"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2611.05986",
+        "https://arxiv.org/html/2611.05986v2",
+        "https://github.com/Hila-Levi/Comparing-Explanation-Methods-in-RDL"
+      ],
+      "addedAt": "2026-12-02"
+    },
+    {
+      "id": "arxiv-2611.11045",
+      "title": "Schemas That Hold: Verified Agentic Ingestion of Heterogeneous Scientific Tables into Relational Databases",
+      "date": "2026-11-08",
+      "updated": "2026-11-28",
+      "category": 4,
+      "section": "semantic-integration",
+      "topicId": "data-integration",
+      "related": [
+        1
+      ],
+      "status": "workshop",
+      "venue": "IEEE BigData 2026 BTSD Workshop",
+      "summary": "语言模型依据列摘要拟定关系库结构，程序检查主键、外键、行数及数据来源，疑难项可交人复核。五套公开科学数据各运行五次，流程的键和数据粒度均一致；单次提示的编程助手有 17/25 次保全约定的事实表主键和必要连接。",
+      "url": "https://arxiv.org/abs/2611.11045",
+      "pdf": "https://arxiv.org/pdf/2611.11045v2",
+      "code": null,
+      "keywords": [
+        "科学数据入库",
+        "主键",
+        "外键",
+        "异构表"
+      ],
+      "aliases": [
+        "Schemas That Hold",
+        "科学表格入库校验"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2611.11045",
+        "https://arxiv.org/html/2611.11045v2"
+      ],
+      "addedAt": "2026-12-02"
+    },
+    {
+      "id": "arxiv-2611.40072",
+      "title": "TableLoop: Tabularizing Multimodal Data via Rubric Evolution",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "category": 4,
+      "section": "semantic-features",
+      "topicId": "text-structure",
+      "related": [
+        1
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "TableLoop 让冻结的多模态模型按一组可读规则给文本或图像打分，得到可拼入表格的数值列。规则用验证集错误来修订。ELLIPSE 作文评分任务中，相同表格预测器下的测试 MAE 从最佳对照的 0.3743 降至 0.3334。",
+      "url": "https://arxiv.org/abs/2611.40072",
+      "pdf": "https://arxiv.org/pdf/2611.40072v1",
+      "code": null,
+      "keywords": [
+        "多模态特征",
+        "文本评分",
+        "图像评分",
+        "TabPFN"
+      ],
+      "aliases": [
+        "TableLoop",
+        "评分规则生成表格列"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2611.40072",
+        "https://arxiv.org/html/2611.40072v1"
+      ],
+      "addedAt": "2026-12-02"
+    },
+    {
+      "id": "arxiv-2611.38843",
+      "title": "Emergent Abilities of Tabular Foundation Models: From Tables, to Text, Images, and Robotics",
+      "date": "2026-11-28",
+      "updated": "2026-11-28",
+      "category": 4,
+      "section": "semantic-fusion",
+      "topicId": "multimodal-schema",
+      "related": [
+        1
+      ],
+      "status": "report",
+      "venue": "研究技术报告",
+      "summary": "技术报告把文本、图像等输入转成数值特征，测试冻结的表格模型。虚假招聘识别上，TabH2O 只用结构化字段时平衡准确率为 54.64%，仅用文本嵌入为 77.08%，合并为 78.56%。同一嵌入配线性分类器在部分任务也有竞争力。",
+      "url": "https://arxiv.org/abs/2611.38843",
+      "pdf": "https://arxiv.org/pdf/2611.38843v1",
+      "code": null,
+      "keywords": [
+        "TabH2O",
+        "固定文本嵌入",
+        "图像",
+        "表格特征"
+      ],
+      "aliases": [
+        "TabH2O 跨模态实验"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2611.38843",
+        "https://arxiv.org/html/2611.38843v1"
+      ],
+      "addedAt": "2026-12-02"
+    },
+    {
+      "id": "arxiv-2602.08629",
+      "title": "CauScale: Neural Causal Discovery at Scale",
+      "date": "2026-02-09",
+      "updated": "2026-06-24",
+      "category": 3,
+      "section": "causal-discovery",
+      "topicId": "causal-graphs",
+      "related": [
+        5
+      ],
+      "status": "published",
+      "venue": "ICML 2026",
+      "summary": "CauScale 用观测值、干预标记和数据的统计关系推断有向边。训练图最多 500 个节点，在 1,000 节点、2,000 条边的合成图上，线性机制的边识别 mAP 为 96.6%，训练中未见的多项式机制为 18.9%，后者的预测图全部出现了环。",
+      "url": "https://proceedings.mlr.press/v306/peng26c.html",
+      "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/peng26c/peng26c.pdf",
+      "code": "https://github.com/OpenCausaLab/CauScale",
+      "keywords": [
+        "因果发现",
+        "干预数据",
+        "图结构",
+        "大规模推理"
+      ],
+      "aliases": [
+        "CauScale",
+        "千节点因果发现"
+      ],
+      "sources": [
+        "https://proceedings.mlr.press/v306/peng26c.html",
+        "https://arxiv.org/abs/2602.08629",
+        "https://arxiv.org/html/2602.08629v2",
+        "https://github.com/OpenCausaLab/CauScale"
+      ],
+      "addedAt": "2026-12-02"
+    },
+    {
+      "id": "arxiv-2603.27320",
+      "title": "Retrospective Counterfactual Prediction by Conditioning on the Factual Outcome: A Cross-World Approach",
+      "date": "2026-03-28",
+      "updated": "2026-03-28",
+      "category": 3,
+      "section": "causal-estimation",
+      "topicId": "treatment-effects",
+      "related": [
+        2
+      ],
+      "status": "published",
+      "venue": "CLeaR 2026",
+      "summary": "这项研究把一个人已经出现的结果作为信息，估算换一种处理的反事实结果。方法要求先指定两种潜在结果的依赖关系。模拟中二者无关时，加入已知结果几乎没有帮助；正相关且假设接近真值时，点预测误差更低。",
+      "url": "https://proceedings.mlr.press/v323/bodik26a.html",
+      "pdf": "https://raw.githubusercontent.com/mlresearch/v323/main/assets/bodik26a/bodik26a.pdf",
+      "code": "https://github.com/jurobodik/Counterfactual_prediction",
+      "keywords": [
+        "个体反事实",
+        "结果依赖",
+        "识别假设",
+        "预测区间"
+      ],
+      "aliases": [
+        "已知实际结果的反事实预测",
+        "Retrospective Counterfactual Prediction"
+      ],
+      "sources": [
+        "https://proceedings.mlr.press/v323/bodik26a.html",
+        "https://arxiv.org/abs/2603.27320",
+        "https://arxiv.org/html/2603.27320v1",
+        "https://github.com/jurobodik/Counterfactual_prediction"
+      ],
+      "addedAt": "2026-12-02"
+    },
+    {
+      "id": "arxiv-2602.02766",
+      "title": "Privately Fine-Tuned LLMs Preserve Temporal Dynamics in Tabular Data",
+      "date": "2026-02-02",
+      "updated": "2026-02-02",
+      "category": 4,
+      "section": "semantic-fusion",
+      "topicId": "text-tabular-models",
+      "related": [],
+      "status": "published",
+      "venue": "ICML 2026",
+      "summary": "PATH 将一个实体的纵向记录序列化，按照完整用户表做差分隐私微调，再逐行合成轨迹。表 1 在 MIMIC 上比较相同隐私预算时，PATH 的状态转移误差低于展平后的边际统计基线。不同模型尺寸和指标上的排名并不一致。",
+      "url": "https://proceedings.mlr.press/v306/rosenblatt26a.html",
+      "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/rosenblatt26a/rosenblatt26a.pdf",
+      "code": null,
+      "keywords": [
+        "纵向表格",
+        "合成数据",
+        "用户级差分隐私",
+        "时序轨迹"
+      ],
+      "aliases": [
+        "PATH",
+        "用户级轨迹合成",
+        "Private Autoregressive Trajectory Histories"
+      ],
+      "sources": [
+        "https://proceedings.mlr.press/v306/rosenblatt26a.html",
+        "https://arxiv.org/abs/2602.02766",
+        "https://arxiv.org/html/2602.02766v1"
+      ],
+      "addedAt": "2026-12-02"
+    },
+    {
+      "id": "arxiv-2606.08259",
+      "title": "Differentially Private Synthetic Data via APIs 4: Tabular Data",
+      "date": "2026-06-06",
+      "updated": "2026-06-06",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "general-benchmarks",
+      "related": [],
+      "status": "published",
+      "venue": "ICML 2026",
+      "summary": "Tab-PE 在隐私预算内筛选并调整候选行，以保留多列共同决定标签的关系。在 Artificial Characters 数据上，ε=1 时合成数据训练出的分类器准确率为 49.38%，最佳边际统计对照为 40.36%，真实训练数据为 80.80%。",
+      "url": "https://proceedings.mlr.press/v306/tran26a.html",
+      "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/tran26a/tran26a.pdf",
+      "code": "https://github.com/microsoft/DPSDA",
+      "keywords": [
+        "合成表格",
+        "差分隐私",
+        "高阶特征依赖",
+        "数据效用"
+      ],
+      "aliases": [
+        "Tab-PE",
+        "Private Evolution"
+      ],
+      "sources": [
+        "https://proceedings.mlr.press/v306/tran26a.html",
+        "https://arxiv.org/abs/2606.08259",
+        "https://arxiv.org/html/2606.08259v1",
+        "https://github.com/microsoft/DPSDA"
+      ],
+      "addedAt": "2026-12-02"
     }
   ],
   "collectionUpdates": [
@@ -16106,6 +16479,27 @@
       ],
       "updated": [
         "arxiv-2609.23574"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "added": [
+        "arxiv-2509.21489",
+        "arxiv-2602.02766",
+        "arxiv-2602.08629",
+        "arxiv-2603.27320",
+        "arxiv-2606.08259",
+        "arxiv-2609.18130",
+        "arxiv-2611.05986",
+        "arxiv-2611.11045",
+        "arxiv-2611.38843",
+        "arxiv-2611.39205",
+        "arxiv-2611.40072"
+      ],
+      "updated": [
+        "arxiv-2605.04911",
+        "arxiv-2610.13724",
+        "arxiv-2611.06342"
       ]
     }
   ]

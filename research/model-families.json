@@ -486,8 +486,7 @@
       ],
       "sources": [
         "https://arxiv.org/abs/2610.13724",
-        "https://arxiv.org/html/2610.13724",
-        "https://github.com/Zelos1/CFGNP"
+        "https://arxiv.org/html/2610.13724"
       ]
     },
     {
@@ -703,7 +702,8 @@
         "doi-10.1145-3770855.3818030"
       ],
       "sources": [
-        "https://doi.org/10.1145/3770855.3818030"
+        "https://doi.org/10.1145/3770855.3818030",
+        "https://github.com/GuanZhengkang/StablePFN"
       ]
     },
     {
@@ -1677,6 +1677,26 @@
       ],
       "sources": [
         "https://arxiv.org/abs/2611.33645"
+      ]
+    },
+    {
+      "name": "GraphPFN",
+      "paperIds": [
+        "arxiv-2509.21489"
+      ],
+      "sources": [
+        "https://proceedings.mlr.press/v306/eremeev26a.html",
+        "https://github.com/yandex-research/graphpfn"
+      ]
+    },
+    {
+      "name": "CauScale",
+      "paperIds": [
+        "arxiv-2602.08629"
+      ],
+      "sources": [
+        "https://proceedings.mlr.press/v306/peng26c.html",
+        "https://github.com/OpenCausaLab/CauScale"
       ]
     }
   ]

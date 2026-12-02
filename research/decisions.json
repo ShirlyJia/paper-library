@@ -17054,5 +17054,429 @@
         "https://arxiv.org/html/2609.23574v1"
       ]
     }
+  },
+  {
+    "id": "arxiv-2509.21489",
+    "title": "GraphPFN: A Prior-Data Fitted Graph Foundation Model",
+    "url": "https://proceedings.mlr.press/v306/eremeev26a.html",
+    "sourceUpdated": "2026-08-20",
+    "decision": "included",
+    "reviewedAt": "2026-12-02",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "claim": "表格基础模型可以通过图适配器和图预训练迁移到节点分类及回归。",
+      "contribution": "保留 LimiX 的表格主干，加入局部消息传递，为合成图生成结构相关的节点属性，并联合训练节点预测与图建模任务。",
+      "evidence": "§5 表 1，GraphLand Random Low 的 3 个分类和 5 个回归任务上，GraphPFN 与 G2T-LimiX 都微调时前者逐项更高。附录 B 表 5 中，度校正随机块模型在部分任务上与定制图先验相当或更好。",
+      "limitations": "模型整图计算且内存随图规模增长。与 G2T-LimiX 的整体对照同时更换了结构和预训练，无法单独估算加一层适配器的收益。",
+      "value": "给 LimiX 处理带边数据提供两个可直接比较的起点，也提供图先验消融。",
+      "reproducibility": "已核对作者的实现入口。指标来自论文，本次未独立复现实验。",
+      "readScope": "§3–5、表 1、附录 A、B 的图生成器消融及与 NodePFN 的架构比较。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://proceedings.mlr.press/v306/eremeev26a.html",
+        "https://arxiv.org/abs/2509.21489",
+        "https://arxiv.org/html/2509.21489v4",
+        "https://github.com/yandex-research/graphpfn"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 QCRP 和 PluRel 做多表关系预测；GraphPFN 用 G2T-LimiX 作直接对照，针对单图的节点分类与回归。",
+      "reason": "给 LimiX 处理带边数据提供两个可直接比较的起点，也提供图先验消融。"
+    }
+  },
+  {
+    "id": "arxiv-2611.39205",
+    "title": "From Synthetic Databases to Relational Representations: The Role of Curricula, DFS, and Depth in Graph-Based Relational Foundation Models",
+    "url": "https://arxiv.org/abs/2611.39205",
+    "sourceUpdated": "2026-11-29",
+    "decision": "included",
+    "reviewedAt": "2026-12-02",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "claim": "对图编码器而言，合成库的结构和训练顺序会改变迁移到真实关系库的表现。",
+      "contribution": "把同一销售库四张表的外键结构用于 500 个合成库，另从三类生成器取得 9,143 个各自采用新结构的库，比较混合训练和分阶段训练。",
+      "evidence": "表 1、3 在 1,024 行上下文下比较。16 项分类任务的分阶段平均 ROC-AUC 为 0.648±0.010，混合为 0.626±0.010，5 个种子。8 项回归的负标准化 MAE 为 −1.338，只用目标行的对照为 −1.240，后者更好。",
+      "limitations": "回归、深度和微调消融只跑一个种子。两批语料还改变了训练任务，各阶段独立早停，结果不足以单独归因于表结构。",
+      "value": "有助于选择关系库预训练课程，并提醒分类和回归需要各自的对照。",
+      "reproducibility": "论文给出了实验设置。未核实独立实现，本次未复现实验。",
+      "readScope": "§2–4，表 1–3，附录的训练配置、同任务子集和消融。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.39205",
+        "https://arxiv.org/html/2611.39205v1"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 PluRel 提出合成关系库生成和扩展，QCRP 研究关系预测；本文固定读出模型，直接比较相同两批语料的顺序与混合。",
+      "reason": "有助于选择关系库预训练课程，并提醒分类和回归需要各自的对照。"
+    }
+  },
+  {
+    "id": "arxiv-2609.18130",
+    "title": "Benchmarking Tabular Foundation Models as Surrogates in Expensive Evolutionary Optimization",
+    "url": "https://arxiv.org/abs/2609.18130",
+    "sourceUpdated": "2026-11-29",
+    "decision": "included",
+    "reviewedAt": "2026-12-02",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "claim": "评估表格基础模型做昂贵优化的代理时，要同时测代理的拟合误差与整个搜索最终找到的解。",
+      "contribution": "在 MGP-SLPSO 中替换高斯过程，在 LSEO-S3 中替换径向基网络。分别做固定预算的在线优化和离线子空间预测对照。",
+      "evidence": "表 3 是 CEC2017 的 29 个函数各取 3 个维度，显著优/劣/无差为 71/2/14。表 5–6 的 5 个千维问题中，10 组局部和全局子空间预测 RMSE 都更低，5 道题的最终目标值却都显著更差。",
+      "limitations": "不同维度的实验使用不同搜索算法和基线。作者对超出采样范围时预测向均值收缩的分析来自指定问题，不能解释全部优化任务。",
+      "value": "评估从预测分数选择下一次昂贵试验时，可用相同真实评估预算下的最终方案衡量实际作用。",
+      "reproducibility": "论文给出了实验设置。未核实独立实现，本次未复现实验。",
+      "readScope": "主要算法、§4–5 的在线与离线实验、表 3、5、6，以及补充材料的大规模设置。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2609.18130",
+        "https://arxiv.org/html/2609.18130v2"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 Out-of-the-Box Tabular Foundation Models for Bayesian Optimization 研究贝叶斯优化；本文专门替换演化算法中的代理，比较预测误差和最终目标。",
+      "reason": "评估从预测分数选择下一次昂贵试验时，可用相同真实评估预算下的最终方案衡量实际作用。"
+    }
+  },
+  {
+    "id": "arxiv-2611.05986",
+    "title": "A Comparative Study of Importance Attribution to Columns in Deep Learning over Relational Databases",
+    "url": "https://arxiv.org/abs/2611.05986",
+    "sourceUpdated": "2026-11-30",
+    "decision": "included",
+    "reviewedAt": "2026-12-02",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "claim": "模型所用字段的重要性排序取决于预测任务和归因算法。",
+      "contribution": "对训练好的关系模型逐列替换、对列集估计 Shapley 值或学习掩码，再比较排序和计时。",
+      "evidence": "正文四个数据库各设分类与回归任务，比较 HGS 和 RelGT。图 2–7 分析排名差别；逐列去除相对 Kernel SHAP 的加速比中位数为 9.3，另附采样收敛检查。",
+      "limitations": "不同模型与任务的排序一致性不同；重复得到类似排序也不能说明该字段是结果的真实原因。计时取决于采样和停止条件。",
+      "value": "适合决定何时用便宜的单列消融，以及在哪些任务上需要复核归因排名。",
+      "reproducibility": "已核对作者的实现入口。指标来自论文，本次未独立复现实验。",
+      "readScope": "§3–5 的方法与对照、各任务的排序、采样和运行时间分析。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.05986",
+        "https://arxiv.org/html/2611.05986v2",
+        "https://github.com/Hila-Levi/Comparing-Explanation-Methods-in-RDL"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "TICDA 分摊上下文中每一行的贡献，本文比较关系数据库各列的重要性和求取开销。",
+      "reason": "适合决定何时用便宜的单列消融，以及在哪些任务上需要复核归因排名。"
+    }
+  },
+  {
+    "id": "arxiv-2611.11045",
+    "title": "Schemas That Hold: Verified Agentic Ingestion of Heterogeneous Scientific Tables into Relational Databases",
+    "url": "https://arxiv.org/abs/2611.11045",
+    "sourceUpdated": "2026-11-28",
+    "decision": "included",
+    "reviewedAt": "2026-12-02",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "claim": "把建表规划和可核查的入库约束分开，可减少科学数据入库时丢失键和表间关系的情况。",
+      "contribution": "先提议模式，再由程序验证键、链接、行数和来源。文中流程保留人工检查点。",
+      "evidence": "表 VI 的五套数据各重复五次。受约束流程均保持相同粒度和键、载入后行数核对无缺口，通用编程助手仅 17/25 次同时满足事实表键与必要连接。",
+      "limitations": "作者只测五套数据及一种通用助手提示，部分留出数据的首份方案已通过检查，不能由此估出复杂数据上的自动修复率。",
+      "value": "可用主键、记录粒度和外键单独验收导表结果，逐值核对不足以发现关系丢失。",
+      "reproducibility": "论文给出了实验设置。未核实独立实现，本次未复现实验。",
+      "readScope": "§III–V 的入库和检查点设计、表 VI 的 25 次对照与留出数据分析。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.11045",
+        "https://arxiv.org/html/2611.11045v2"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 DP-Bench 评估把业务意图转为数据流程，本文给出真正载入关系库后的键与外键检查。",
+      "reason": "可用主键、记录粒度和外键单独验收导表结果，逐值核对不足以发现关系丢失。"
+    }
+  },
+  {
+    "id": "arxiv-2611.40072",
+    "title": "TableLoop: Tabularizing Multimodal Data via Rubric Evolution",
+    "url": "https://arxiv.org/abs/2611.40072",
+    "sourceUpdated": "2026-11-29",
+    "decision": "included",
+    "reviewedAt": "2026-12-02",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "claim": "针对预测任务修订的具名评分列，有时比通用嵌入更适合与表格一起使用。",
+      "contribution": "在验证集选择三个评分方案并组合，用冻结的语言或视觉模型生成数值列，再与既有字段共同预测。",
+      "evidence": "§4 共 6 套数据、9 项任务。表 4 在 7 项有嵌入对照的任务上做比较；ELLIPSE 上最好的对照 MAE 为 0.3743，TableLoop 为 0.3334。",
+      "limitations": "要多次调用模型并在验证集挑选规则，论文未给可跨数据集通用的时延。可命名也不等于人工已验证评分含义。",
+      "value": "能检验任务相关评分与固定向量对同一个表格预测器分别贡献多少。",
+      "reproducibility": "论文给出了实验设置。未核实独立实现，本次未复现实验。",
+      "readScope": "§3 的演化与选择流程，§4 的划分、表 1/4 和去除重叠字段消融。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.40072",
+        "https://arxiv.org/html/2611.40072v1"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "与同批固定 BGE 表征送入 TabH2O 的技术报告不同，这里用验证错误调整列的定义。",
+      "reason": "能检验任务相关评分与固定向量对同一个表格预测器分别贡献多少。"
+    }
+  },
+  {
+    "id": "arxiv-2611.38843",
+    "title": "Emergent Abilities of Tabular Foundation Models: From Tables, to Text, Images, and Robotics",
+    "url": "https://arxiv.org/abs/2611.38843",
+    "sourceUpdated": "2026-11-28",
+    "decision": "included",
+    "reviewedAt": "2026-12-02",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "claim": "冻结的表格模型能利用外部模型编码的非表格信息，增益与已有字段和表征有关。",
+      "contribution": "文本实验使用冻结的 BGE-small，在训练集拟合 PCA，从 384 维压缩到 96 维，再比较文本、元数据和组合输入。",
+      "evidence": "表 4 报告虚假招聘识别三种输入的平衡准确率；表 2 另以相同表征比较线性探针。结果随任务而变。",
+      "limitations": "研究技术报告仍在修订。特征来自外部编码器，结果不支持把跨模态理解全部归因于表格模型或视作所有任务上的提升。",
+      "value": "三路输入对照可直接用于分辨语义特征和原有字段各自的贡献。",
+      "reproducibility": "论文给出了实验设置。未核实独立实现，本次未复现实验。",
+      "readScope": "正文跨模态实验设置，重点核对文本编码、表 2 的线性探针与表 4 的三路输入消融。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.38843",
+        "https://arxiv.org/html/2611.38843v1"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "TableLoop 用标签反馈调规则，本报告固定文本编码器与表格检查点，单独测信息来源。",
+      "reason": "三路输入对照可直接用于分辨语义特征和原有字段各自的贡献。"
+    }
+  },
+  {
+    "id": "arxiv-2602.08629",
+    "title": "CauScale: Neural Causal Discovery at Scale",
+    "url": "https://proceedings.mlr.press/v306/peng26c.html",
+    "sourceUpdated": "2026-06-24",
+    "decision": "included",
+    "reviewedAt": "2026-12-02",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "claim": "合成训练得到的神经因果发现模型可以扩展到千节点，但准确性受生成机制影响很大。",
+      "contribution": "按样本轴压缩表征并共享注意力权重，结合由数据估计的逆协方差先验和干预标记，输出有向边的分数。",
+      "evidence": "表 1 在 1,000 条观测、1,000 个节点和 2,000 条边下报告线性机制 96.6% mAP，多项式机制 18.9%。表 2 多项式设置下的预测图均有环，转为无环图平均需移除 103 条边。",
+      "limitations": "实验证据来自模拟设置。训练涉及有标记的单节点干预，同样的分数不能移用于只有观测数据、机制未知的实际表。",
+      "value": "给大图扩展实验同时改变节点数、因果机制和检查成环情况提供对照。",
+      "reproducibility": "已核对作者的实现入口。指标来自论文，本次未独立复现实验。",
+      "readScope": "§3–5，表 1–4、图先验和算力附录。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://proceedings.mlr.press/v306/peng26c.html",
+        "https://arxiv.org/abs/2602.08629",
+        "https://arxiv.org/html/2602.08629v2",
+        "https://github.com/OpenCausaLab/CauScale"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 Arrow 和 DAG-FM 涉及因果图发现；该文单独报告从最多 500 节点外推到 1,000 节点、按机制分开的准确率与成环率。",
+      "reason": "给大图扩展实验同时改变节点数、因果机制和检查成环情况提供对照。"
+    }
+  },
+  {
+    "id": "arxiv-2603.27320",
+    "title": "Retrospective Counterfactual Prediction by Conditioning on the Factual Outcome: A Cross-World Approach",
+    "url": "https://proceedings.mlr.press/v323/bodik26a.html",
+    "sourceUpdated": "2026-03-28",
+    "decision": "included",
+    "reviewedAt": "2026-12-02",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "claim": "反事实点预测和区间能否受益于已经观测到的结果，取决于两种潜在结果之间如何相关。",
+      "contribution": "用两种处理下结果的条件分布和预设的高斯 copula 构造点预测与区间，并考察依赖参数设错的敏感性。",
+      "evidence": "§4、图 2 及附录 C 对比仅用协变量的回归与加入事实结果的方法。在模拟的正相关设置中后者降低均方误差，相关为零时与前者接近，维度增加时优势减小。",
+      "limitations": "通常每人只能观察到一种结果，同一人的两种潜在结果之间的依赖参数不能只从普通观测数据识别；区间也依赖这些假设。",
+      "value": "帮助区分哪些个体反事实结论来自数据、哪些依赖额外假设。",
+      "reproducibility": "已核对作者的实现入口。指标来自论文，本次未独立复现实验。",
+      "readScope": "识别结果与假设、§3 区间构造、§4 图 2 及附录的实验设置和误设敏感性。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://proceedings.mlr.press/v323/bodik26a.html",
+        "https://arxiv.org/abs/2603.27320",
+        "https://arxiv.org/html/2603.27320v1",
+        "https://github.com/jurobodik/Counterfactual_prediction"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 CFGNP 学习图上的事实与反事实联合表征；此文给出个体事实结果能否带来信息的识别条件与敏感性检验。",
+      "reason": "帮助区分哪些个体反事实结论来自数据、哪些依赖额外假设。"
+    }
+  },
+  {
+    "id": "arxiv-2602.02766",
+    "title": "Privately Fine-Tuned LLMs Preserve Temporal Dynamics in Tabular Data",
+    "url": "https://proceedings.mlr.press/v306/rosenblatt26a.html",
+    "sourceUpdated": "2026-02-02",
+    "decision": "included",
+    "reviewedAt": "2026-12-02",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "claim": "以整段用户记录为隐私单位训练语言模型，可保留纵向表格的部分时序特征。",
+      "contribution": "将每个用户的整张表序列化，用用户级差分隐私微调 Gemma，再生成可解析的时间序列。",
+      "evidence": "表 1 在 ε=2 的 MIMIC 数据上，4B 模型的平均状态转移误差 0.3867，AIM 为 0.7412，Direct Markov 为 0.5640。表 2、3 报告模拟及纽约 311 数据，4B 在各指标并非都优于 1B。",
+      "limitations": "转移指标按单变量的相邻时点计算，不涵盖所有跨字段滞后依赖。三个数据集的序列粒度和对照可用性也不同。",
+      "value": "评估隐私表格合成时，可把用户级单位和相邻行依赖纳入验收。",
+      "reproducibility": "论文给出了实验设置。未核实独立实现，本次未复现实验。",
+      "readScope": "§3–7 的隐私单位、序列化、状态转移定义与表 1–3。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://proceedings.mlr.press/v306/rosenblatt26a.html",
+        "https://arxiv.org/abs/2602.02766",
+        "https://arxiv.org/html/2602.02766v1"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 CoRTeC 面向按行保护的表，PATH 的保护单位是一名用户的整段轨迹，评测另有时间转移统计。",
+      "reason": "评估隐私表格合成时，可把用户级单位和相邻行依赖纳入验收。"
+    }
+  },
+  {
+    "id": "arxiv-2606.08259",
+    "title": "Differentially Private Synthetic Data via APIs 4: Tabular Data",
+    "url": "https://proceedings.mlr.press/v306/tran26a.html",
+    "sourceUpdated": "2026-06-06",
+    "decision": "included",
+    "reviewedAt": "2026-12-02",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "claim": "多列共同决定标签时，直接筛选和调整合成行能比主要拟合低阶边际统计的方法保留更多分类信号。",
+      "contribution": "从候选表格行出发，用差分隐私分数选样并反复调整候选，再在保留的真实测试集上评估下游分类。",
+      "evidence": "§5.2–5.4 对照模拟高阶依赖与真实任务。表 1 的 Artificial Characters 在 ε=1 时，Tab-PE 的准确率为 49.38%，PrivGSD 为 40.36%，真实数据为 80.80%。低阶数据上并非始终占优。",
+      "limitations": "结果随数据依赖阶数、隐私预算和下游任务而变，字符数据的合成训练结果与真实数据仍有明显差距。",
+      "value": "为面向多字段高阶关系的合成数据增加一个有公开实现的比较对象。",
+      "reproducibility": "已核对作者的实现入口。指标来自论文，本次未独立复现实验。",
+      "readScope": "§4、§5 的模拟与真实表格、表 1、计算与低阶任务附录。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://proceedings.mlr.press/v306/tran26a.html",
+        "https://arxiv.org/abs/2606.08259",
+        "https://arxiv.org/html/2606.08259v1",
+        "https://github.com/microsoft/DPSDA"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "CoRTeC 将 Tab-PE 用作基线，但重点是生成器和已发布统计量；本文专门比较不同阶数的依赖及下游效用。",
+      "reason": "为面向多字段高阶关系的合成数据增加一个有公开实现的比较对象。"
+    }
+  },
+  {
+    "id": "arxiv-2605.04911",
+    "title": "Breaking the Quality–Privacy Tradeoff in Tabular Data Generation via In-Context Learning",
+    "url": "https://arxiv.org/abs/2605.04911",
+    "sourceUpdated": "2026-11-28",
+    "decision": "existing",
+    "reviewedAt": "2026-12-02",
+    "reason": "附录新增固定架构、优化方法和训练步数的规模消融，补记修订日期、数据与测量边界。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "reproducibility": "已核对作者版本与对应表格，数值为作者报告，本次未独立复现。",
+      "claim": "不同规模的预训练表会改变生成样本的下游效用，距离指标没有随表数同步改善。",
+      "contribution": "在旧版条件扩散和目标表解码器的基础上，v2 新增固定其他训练配置的语料规模对照。",
+      "evidence": "附录 E.2 表 8：取 50、100、200、826 张表，Abalone 的 XGBoost 测试 R²×100 依次为 41.4、42.9、47.8、56.0。14 数据集平均的近邻过拟合指标依次为 76.8%、75.5%、74.8%、76.1%。",
+      "limitations": "数据效用由在生成数据上训练、真实留出数据上测试的 XGBoost 度量。距离指标没有提供形式化隐私保证。基线检查点选择的隔离仍不清楚。",
+      "value": "能把语料规模带来的下游效用变化和距离指标分别评估。",
+      "readScope": "比较 v1、v2 的实验附录，核对 E.2 的固定条件、表 8 的数据集与指标单位。",
+      "sources": [
+        "https://arxiv.org/abs/2605.04911",
+        "https://arxiv.org/html/2605.04911v1",
+        "https://nips.cc/Downloads/2026",
+        "https://arxiv.org/html/2605.04911v2"
+      ]
+    }
+  },
+  {
+    "id": "arxiv-2611.06342",
+    "title": "CoRTeC: A Differentially Private Release for Synthetic Tabular Data, Decodable by Any Generator",
+    "url": "https://arxiv.org/abs/2611.06342",
+    "sourceUpdated": "2026-11-29",
+    "decision": "existing",
+    "reviewedAt": "2026-12-02",
+    "reason": "v2 新增重新选择配置的实测结果，与旧版概览所引用设置不同，更新效用差距和样本量边界。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "reproducibility": "已核对作者版本与对应表格，数值为作者报告，本次未独立复现。",
+      "claim": "从加噪统计量生成表格时，下游分类效用受解码配置、筛选与样本量影响。",
+      "contribution": "v2 加入重新选择配置后的最大熵解码和筛选重测，区分先前给定的配置与重测。",
+      "evidence": "§5 和 E.9，NHANES 的最大 AUC 差距 0.031（3 个随机划分均值）、银行营销 0.039（单一划分）。重测比先前配置好主要在 300 行，1,000 行时对应的差距反而由 0.027、0.025 扩至 0.031、0.039。",
+      "limitations": "结果来自三个公开表。行级隐私不能直接等同于用户级保护，不同重测的隐私支出需分别核对。",
+      "value": "在比较统计量的解码方式时，可以区分配置选择、生成样本数和随机划分的效应。",
+      "readScope": "对照作者 v1、v2 PDF，核对当前 §5 的评估、配置重测、小样本结论与附录 E.9。",
+      "sources": [
+        "https://arxiv.org/abs/2611.06342",
+        "https://arxiv.org/pdf/2611.06342",
+        "https://zenodo.org/records/22945316",
+        "https://zenodo.org/records/23812612",
+        "https://github.com/Calyie/cortec",
+        "https://arxiv.org/pdf/2611.06342v2"
+      ]
+    }
+  },
+  {
+    "id": "arxiv-2610.13724",
+    "title": "Amortized Counterfactual Prediction with Graph Neural Networks",
+    "url": "https://arxiv.org/abs/2610.13724",
+    "sourceUpdated": "2026-10-09",
+    "decision": "existing",
+    "reviewedAt": "2026-12-02",
+    "reason": "复查确认作者列出的 GitHub 项目地址和公开 API 均返回 404。更正代码可用性，原论文日期和方法结论沿用。",
+    "qualityReview": {
+      "reviewedAt": "2026-12-02",
+      "reviewStatus": "completed",
+      "claim": "双图结构本身相对其他反事实学习器的普遍性能优势，目前尚未被等监督条件的实验充分隔离。",
+      "contribution": "用 GNN 汇总观测上下文并在对应事实—反事实变量间传递信息，以混合高斯输出模型平均的 backtracking 反事实分布，无需推理前先固定估计 DAG。",
+      "evidence": "第 4–5 节：Triangle、M-shape 以及半合成 German Loan；5 个种子的 MSE 汇总、10–30 节点规模迁移；附录 B 提供机制和训练参数。CheXpert 仅用属性分类器评估生成图像，不能作为真实反事实 ground truth。",
+      "limitations": "CFGNP 训练使用反事实对，而 BGM/VACA/CFM 等基线只获观测和图／顺序信息，属于不同监督条件；图规模试验给基线固定完整 DAG。German Loan 为半合成 SCM，而非真实银行干预。不可识别情形只能给出与训练先验相关的模型平均分布；观测上下文增加计算成本，未本地复现。",
+      "value": "保留可迁移的双图归纳偏置和摊销思想，同时防止把监督反事实预测误读为无假设的因果识别。",
+      "conclusion": "有迹象但证据不足",
+      "reproducibility": "论文确实给出项目地址，但本次访问项目页及 GitHub 公开 API 均返回 404，未核实其他公开实现。早前方法与实验依据论文，未独立复现。",
+      "sources": [
+        "https://arxiv.org/html/2610.13724",
+        "https://github.com/Zelos1/CFGNP",
+        "https://arxiv.org/html/2610.13724v1",
+        "https://api.github.com/repos/Zelos1/CFGNP"
+      ],
+      "readScope": "沿用前次已完成的方法与实验审核。本次重查作者论文 §7 所列程序地址、GitHub 项目页与公开 API。",
+      "sourceSnapshot": {
+        "url": "https://arxiv.org/html/2610.13724",
+        "retrievedAt": "2026-10-16T02:11:51.870667+00:00",
+        "textSha256": "eed945827175c2423c7934db4039b2678b1340d1c7fe0c7748975f7da48fc139"
+      }
+    }
+  },
+  {
+    "id": "arxiv-2611.38252",
+    "title": "Learning Tunable and Auditable Specifications for Private Tabular Data",
+    "url": "https://arxiv.org/abs/2611.38252",
+    "sourceUpdated": "2026-11-27",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-02",
+    "reason": "读 §3–5 与表 1、3，规则可读且可编辑；作者按原数据上的效用选择配置，多次运行取优，未交代与最终测试分隔，负 R² 又截为零。等待固定规则在独立留出集上的效用，或编辑前后的受控比较。"
   }
 ]
