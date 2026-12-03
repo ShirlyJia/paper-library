@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "结构化数据论文库",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "description": "围绕表格基础模型与结构化决策，按研究领域、子方向和具体议题整理模型、方法及应用证据。",
   "categories": [
     {
@@ -13799,27 +13799,30 @@
     },
     {
       "id": "report-lattice",
-      "title": "Lattice",
+      "title": "Lattice: From Tabular Foundation Models to General-Purpose Predictive Systems",
       "date": "2026-11-18",
-      "updated": "2026-11-21",
+      "updated": "2026-12-01",
       "category": 1,
       "section": "industry-models",
       "topicId": "tabular-releases",
-      "status": "report",
-      "venue": "官方模型说明",
-      "summary": "南京大学与 Hachure-AI 发布两种尺寸的表格基础模型，分类和回归各有冻结权重。TabArena 同一默认协议下复跑显示，Tiny 的中位预测用时从每千行 0.114 秒降至 0.074 秒，Elo 从 1796 降至 1691。该差异只反映两种完整配置，代码与研究用途权重分别发布。",
-      "url": "https://github.com/hachure-ai/Lattice",
-      "pdf": null,
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "Lattice 为单表分类、回归提供标准和小型模型；完整论文另报告多目标版本 Lattice-MT。在 18 个多目标回归数据集上，同一模型每次合算全部目标时，整套流程用时的几何平均为 3.82 秒，每次最多算两个目标为 6.70 秒。全部合算时平均相对均方根误差由 0.5004 升至 0.5073。",
+      "url": "https://arxiv.org/abs/2612.02229",
+      "pdf": "https://arxiv.org/pdf/2612.02229v1",
       "code": "https://github.com/hachure-ai/Lattice",
       "aliases": [
         "Lattice",
-        "Lattice-tiny"
+        "Lattice-tiny",
+        "Lattice-MT"
       ],
       "related": [
         2,
         5
       ],
       "sources": [
+        "https://arxiv.org/abs/2612.02229",
+        "https://arxiv.org/html/2612.02229v1",
         "https://github.com/hachure-ai/Lattice",
         "https://huggingface.co/hachure-ai/Lattice",
         "https://huggingface.co/hachure-ai/Lattice-tiny",
@@ -13828,7 +13831,14 @@
         "https://huggingface.co/spaces/TabArena/leaderboard/blob/87bdf9f8c91a21ecfd2a23184aabcf7c75fe612d/data/entrants_models/imputation_yes/splits_all/tasks_all/datasets_all/website_leaderboard.csv",
         "https://github.com/hachure-ai/Lattice/blob/e106f9fba5994f85aca9593ae82af561054ab77a/src/lattice/_model_interleave/model.py"
       ],
-      "addedAt": "2026-11-25"
+      "addedAt": "2026-11-25",
+      "keywords": [
+        "表格基础模型",
+        "多目标回归",
+        "多目标分类",
+        "推理成本"
+      ],
+      "dateNote": "模型最早于 2026-11-18 公开，完整论文于 2026-12-01 首次提交。"
     },
     {
       "id": "report-inpriora",
@@ -15604,6 +15614,552 @@
         "https://github.com/microsoft/DPSDA"
       ],
       "addedAt": "2026-12-02"
+    },
+    {
+      "id": "arxiv-2612.01629",
+      "title": "Few Anomaly Labels Are Better Spent on Training Than on Detector Selection",
+      "date": "2026-12-01",
+      "updated": "2026-12-01",
+      "category": 2,
+      "section": "prediction-quality",
+      "topicId": "anomaly-detection",
+      "related": [
+        1
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "只有 5 个已确认的异常时，作者比较了把它们用于选检测器和训练分类器的效果。在 328 个留出任务、异常占 2% 时，校正基准率后的平均精确率分别为 0.082（选检测器）、0.121（训练逻辑回归）和 0.265（训练 TabPFN）。多数任务由分类数据构造，另有 16 个真实语义异常任务单列验证。",
+      "url": "https://arxiv.org/abs/2612.01629",
+      "pdf": "https://arxiv.org/pdf/2612.01629v1",
+      "code": "https://github.com/ApartsinProjects/NoMaS",
+      "keywords": [
+        "异常检测",
+        "少样本分类",
+        "TabPFN",
+        "检测器选择"
+      ],
+      "aliases": [
+        "ADReal",
+        "少量异常标签的用法"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.01629",
+        "https://arxiv.org/html/2612.01629v1",
+        "https://github.com/ApartsinProjects/NoMaS",
+        "https://doi.org/10.5281/zenodo.24714892"
+      ],
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "arxiv-2612.00821",
+      "title": "QDMAC: Query-Distribution Mask-Aligned Context for TabPFN",
+      "date": "2026-12-01",
+      "updated": "2026-12-01",
+      "category": 2,
+      "section": "prediction-quality",
+      "topicId": "missing-noisy-data",
+      "related": [
+        5
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "整组字段上线后经常缺失时，QDMAC 按查询批次的缺失组合遮蔽带标签的参考行，只需一次 TabPFN V3 推理。独立复验的 15 个 OpenML 分类集有 12 个对数损失下降。与等比例随机遮蔽相比，中位额外改善为 0.0032 nats。",
+      "url": "https://arxiv.org/abs/2612.00821",
+      "pdf": "https://arxiv.org/pdf/2612.00821v1",
+      "code": null,
+      "keywords": [
+        "TabPFN V3",
+        "成组缺失",
+        "上下文选择",
+        "分类概率"
+      ],
+      "aliases": [
+        "QDMAC",
+        "参考行缺失模式对齐"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.00821",
+        "https://arxiv.org/html/2612.00821v1"
+      ],
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "arxiv-2612.02222",
+      "title": "Tabular Selective Attention",
+      "date": "2026-12-01",
+      "updated": "2026-12-01",
+      "category": 5,
+      "section": "inference-strategies",
+      "topicId": "inference-mechanisms",
+      "related": [
+        6
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "TSA 让待预测行按注意力头学习应当压低哪些参考行的权重。按同一条件从头预训练的 TabICLv2，在 TabArena 的 38 项分类任务上，相对普通注意力的对阵胜率为 66.1%。每千行预测用时从 0.36 秒增至 0.49 秒。较大表上的另行剪枝实验显示了速度与精度的取舍。",
+      "url": "https://arxiv.org/abs/2612.02222",
+      "pdf": "https://arxiv.org/pdf/2612.02222v1",
+      "code": "https://github.com/daniallegue/TSA",
+      "keywords": [
+        "TabArena",
+        "TabICLv2",
+        "TabDPT",
+        "上下文剪枝",
+        "注意力"
+      ],
+      "aliases": [
+        "TSA",
+        "表格选择性注意力"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.02222",
+        "https://arxiv.org/html/2612.02222v1",
+        "https://github.com/daniallegue/TSA"
+      ],
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "arxiv-2612.01168",
+      "title": "Neural Engineering with Weight-Space Programming: Efficient Tabular Predictors Built by LLMs",
+      "date": "2026-12-01",
+      "updated": "2026-12-01",
+      "category": 5,
+      "section": "inference-efficiency",
+      "topicId": "model-compression",
+      "related": [
+        6
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "CoreWSP 让语言模型根据训练数据的统计摘要和交叉验证反馈写出小网络，再单独部署。在 30 个 TabArena 二分类任务上，测试 AUC 中位数为 0.831，调参 CatBoost 为 0.845。八线程 CPU 上每千行预测用时中位数为 0.8 毫秒，前期构建 120 个网络合计用时 80.5 小时。",
+      "url": "https://arxiv.org/abs/2612.01168",
+      "pdf": "https://arxiv.org/pdf/2612.01168v1",
+      "code": null,
+      "keywords": [
+        "TabArena",
+        "表格二分类",
+        "轻量网络",
+        "权重空间编程"
+      ],
+      "aliases": [
+        "CoreWSP",
+        "权重空间编程"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.01168",
+        "https://arxiv.org/html/2612.01168v1"
+      ],
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "arxiv-2612.00511",
+      "title": "StruggleTab: A Challenging Benchmark for Tabular Synthesis Models",
+      "date": "2026-11-30",
+      "updated": "2026-11-30",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "general-benchmarks",
+      "related": [
+        2
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "StruggleTab 用有自由文本、稀有类别或精细数值关系的表测试合成模型。在限价订单簿上，用真实数据训练的回归器 R² 为 0.0923，五种合成方案在真实测试集上均接近或低于均值基线。能支持一项下游预测的合成数据，也可能很容易被区分于原数据。",
+      "url": "https://arxiv.org/abs/2612.00511",
+      "pdf": "https://arxiv.org/pdf/2612.00511v1",
+      "code": null,
+      "keywords": [
+        "表格合成",
+        "保真度",
+        "合成数据效用",
+        "高精度数值"
+      ],
+      "aliases": [
+        "StruggleTab",
+        "表格合成压力测试"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.00511",
+        "https://arxiv.org/pdf/2612.00511v1"
+      ],
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "arxiv-2612.00911",
+      "title": "Fairness Labels on Synthetic Tables: The Causal Graph Sets the Price of Parity",
+      "date": "2026-12-01",
+      "updated": "2026-12-01",
+      "category": 3,
+      "section": "causal-models",
+      "topicId": "causal-reliability",
+      "related": [
+        2
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "作者在 11 套数据上比较因果图删边和随机扰动标签。把 AUC 损失对齐后，随机扰动几乎重现了追求人口统计均等那组删边缩小的群体差距。在抵押贷款样本上，较粗的群体指标改善，也可能掩盖更细人群之间仍然存在的差距。",
+      "url": "https://arxiv.org/abs/2612.00911",
+      "pdf": "https://arxiv.org/pdf/2612.00911v1",
+      "code": "https://github.com/steveng9/CausalFairnessInSDG",
+      "keywords": [
+        "合成数据",
+        "因果图",
+        "群体公平",
+        "标签噪声对照"
+      ],
+      "aliases": [
+        "合成表公平性的代价",
+        "Fairness Labels on Synthetic Tables"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.00911",
+        "https://arxiv.org/html/2612.00911v1",
+        "https://github.com/steveng9/CausalFairnessInSDG"
+      ],
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "arxiv-2612.01226",
+      "title": "Foundation models for predicting human responses: When are they useful, and how do they compare with conventional models?",
+      "date": "2026-12-01",
+      "updated": "2026-12-01",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "general-benchmarks",
+      "related": [
+        2
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "在美国参与者的 10 组行为研究数据上，作者让不同模型使用相同的特征和训练人数来预测个人回答。每次只取 25 人时，三种表格基础模型预测二元结果的平衡错误率比常规机器学习模型的平均值低 1.66 至 2.58 个百分点。连续结果上的优势随样本量增加而收窄。",
+      "url": "https://arxiv.org/abs/2612.01226",
+      "pdf": "https://arxiv.org/pdf/2612.01226v1",
+      "code": "https://github.com/li-zonghan/foundation-model",
+      "keywords": [
+        "表格基础模型",
+        "小样本",
+        "行为科学",
+        "预测评测"
+      ],
+      "aliases": [
+        "人类回答预测"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.01226",
+        "https://arxiv.org/html/2612.01226v1",
+        "https://github.com/li-zonghan/foundation-model"
+      ],
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "arxiv-2603.23016",
+      "title": "A Sobering Look at Tabular Data Generation via Probabilistic Circuits",
+      "date": "2026-03-24",
+      "updated": "2026-08-10",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "general-benchmarks",
+      "related": [
+        2
+      ],
+      "status": "published",
+      "venue": "UAI 2026",
+      "summary": "作者构建了用概率电路生成表格的 TabPC，并比较不同评测能否发现生成数据丢失的关系。只看单列分布时，多数模型的得分已接近上限。换用 XGBoost 区分真假行后，TabPC 在 7 个数据集中的 4 个超过扩散基线，在 6 个数据集上采样快于 TabDiff 和 TabSyn。",
+      "url": "https://proceedings.mlr.press/v337/scassola26a.html",
+      "pdf": "https://raw.githubusercontent.com/mlresearch/v337/main/assets/scassola26a/scassola26a.pdf",
+      "code": "https://github.com/april-tools/tabpc",
+      "keywords": [
+        "表格生成",
+        "概率电路",
+        "合成数据评测",
+        "联合分布"
+      ],
+      "aliases": [
+        "TabPC",
+        "Tabular Probabilistic Circuits"
+      ],
+      "sources": [
+        "https://proceedings.mlr.press/v337/scassola26a.html",
+        "https://raw.githubusercontent.com/mlresearch/v337/main/assets/scassola26a/scassola26a.pdf",
+        "https://arxiv.org/abs/2603.23016",
+        "https://github.com/april-tools/tabpc"
+      ],
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "arxiv-2501.01216",
+      "title": "TabTreeFormer: Tabular Data Generation Using Hybrid Tree-Transformer",
+      "date": "2025-01-02",
+      "updated": "2026-08-30",
+      "category": 1,
+      "section": "industry-models",
+      "topicId": "tabular-releases",
+      "related": [
+        2
+      ],
+      "status": "published",
+      "venue": "AISTATS 2026",
+      "summary": "TabTreeFormer 把树模型的叶节点编码和离散化后的表格数值交给自回归 Transformer，学习生成新行。9 个数据集上，无掩码版本的合成数据训练成绩相对真实训练成绩的平均误差为 0.011，TabSyn 为 0.024。其他版本在同一指标上表现不同。",
+      "url": "https://proceedings.mlr.press/v300/li26h.html",
+      "pdf": "https://raw.githubusercontent.com/mlresearch/v300/main/assets/li26h/li26h.pdf",
+      "code": "https://github.com/li-jiayu-ljy/tabtreeformer",
+      "keywords": [
+        "表格生成",
+        "树模型",
+        "自回归 Transformer",
+        "下游效用"
+      ],
+      "aliases": [
+        "TabTreeFormer",
+        "TTF-NM"
+      ],
+      "sources": [
+        "https://proceedings.mlr.press/v300/li26h.html",
+        "https://raw.githubusercontent.com/mlresearch/v300/main/assets/li26h/li26h.pdf",
+        "https://arxiv.org/abs/2501.01216",
+        "https://github.com/li-jiayu-ljy/tabtreeformer"
+      ],
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "arxiv-2607.11508",
+      "title": "CDFM: Towards a General-Purpose Causal Discovery Foundation Model",
+      "date": "2026-07-13",
+      "updated": "2026-07-13",
+      "category": 3,
+      "section": "causal-discovery",
+      "topicId": "causal-mechanisms",
+      "related": [
+        1
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "CDFM 用多种合成因果机制预训练网络，从观测样本直接估计有向边。在 Causal Chamber 的 A1 设置上，CDFM 和 TabCausal 的边 F1 分别为 0.727 和 0.603。在 Tübingen 的 95 对变量上，两者判断因果方向的加权准确率为 67.1% 和 63.8%。",
+      "url": "https://arxiv.org/abs/2607.11508",
+      "pdf": "https://arxiv.org/pdf/2607.11508v1",
+      "code": "https://github.com/DMIRLAB-Group/CDFM",
+      "keywords": [
+        "因果发现",
+        "观测数据",
+        "合成机制预训练",
+        "因果方向"
+      ],
+      "aliases": [
+        "CDFM",
+        "Causal Discovery Foundation Model"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2607.11508",
+        "https://arxiv.org/html/2607.11508v1",
+        "https://github.com/DMIRLAB-Group/CDFM"
+      ],
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "doi-10.1038-s41467-026-75163-w",
+      "title": "A multi-fidelity tabular prior-data fitted network model for accurate prediction and uncertainty quantification",
+      "date": "2026-07-04",
+      "updated": "2026-07-04",
+      "category": 2,
+      "section": "prediction-distributions",
+      "topicId": "predictive-distributions",
+      "related": [
+        1,
+        6
+      ],
+      "status": "published",
+      "venue": "Nature Communications",
+      "summary": "MFTabPFN 先用低保真数据建立基线，再用高保真观测微调两者之间的残差。对留出实验测点，分层建模比直接混合两类观测更准确。在作者检验低、高保真差值的一组实验中，模型与非线性高斯过程的预测相关系数分别为 0.7567 和 0.7552。",
+      "url": "https://www.nature.com/articles/s41467-026-75163-w",
+      "pdf": "https://www.nature.com/articles/s41467-026-75163-w.pdf",
+      "code": "https://github.com/Rockou/MFTabPFN",
+      "keywords": [
+        "多保真回归",
+        "预测分布",
+        "不确定性",
+        "TabPFN"
+      ],
+      "aliases": [
+        "MFTabPFN",
+        "Multi-fidelity TabPFN"
+      ],
+      "sources": [
+        "https://www.nature.com/articles/s41467-026-75163-w",
+        "https://www.nature.com/articles/s41467-026-75163-w.pdf",
+        "https://github.com/Rockou/MFTabPFN"
+      ],
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "doi-10.1038-s41598-026-68541-3",
+      "title": "Combining BulkFormer and TabPFN to predict post-transplant function from kidney biopsies during normothermic machine perfusion or cold storage",
+      "date": "2026-04-06",
+      "updated": "2026-08-27",
+      "category": 1,
+      "section": "industry-applications",
+      "topicId": "biomedical-applications",
+      "related": [
+        2
+      ],
+      "status": "published",
+      "venue": "Scientific Reports",
+      "summary": "作者用冻结的 BulkFormer 表征和 TabPFN 2.5，从不同来源的既有测量预测移植肾功能延迟恢复。同一种聚合方式在 34 例灌注队列和 263 例冷保存队列的区分度分别为 0.82 和 0.59。两组患者和采集条件不同，结果体现对数据来源的敏感性。",
+      "url": "https://www.nature.com/articles/s41598-026-68541-3",
+      "pdf": "https://www.nature.com/articles/s41598-026-68541-3.pdf",
+      "code": "https://github.com/TxDataIncubator/BulkFormer_with_TabPFN_RNA-Seq_Kidney_Transcriptomics",
+      "keywords": [
+        "外部评估",
+        "冻结表征",
+        "TabPFN",
+        "队列差异"
+      ],
+      "aliases": [
+        "移植肾功能预测",
+        "BulkFormer–TabPFN"
+      ],
+      "sources": [
+        "https://www.nature.com/articles/s41598-026-68541-3",
+        "https://www.nature.com/articles/s41598-026-68541-3.pdf",
+        "https://github.com/TxDataIncubator/BulkFormer_with_TabPFN_RNA-Seq_Kidney_Transcriptomics",
+        "https://doi.org/10.21203/rs.3.rs-9242336/v1"
+      ],
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "arxiv-2612.00115",
+      "title": "Personalization of Machine Learning Fear Predictions for Exposure Therapy",
+      "date": "2026-11-30",
+      "updated": "2026-11-30",
+      "category": 1,
+      "section": "industry-applications",
+      "topicId": "biomedical-applications",
+      "related": [
+        5
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "在 241 名对蜘蛛感到恐惧的参与者中，作者按人留出 121 人检验 TabICL。预测新参与者对图片的主观评分时，给模型加入此人 5 条低强度图片评分，个人平均绝对误差的中位数由 22.92 分降至 19.54 分，评分范围为 0–100。研究检验的是评分预测。",
+      "url": "https://arxiv.org/abs/2612.00115",
+      "pdf": "https://arxiv.org/pdf/2612.00115v1",
+      "code": null,
+      "keywords": [
+        "个体校准",
+        "TabICL",
+        "少样本",
+        "主观评分"
+      ],
+      "aliases": [
+        "个人恐惧评分预测"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.00115",
+        "https://arxiv.org/pdf/2612.00115v1",
+        "https://osf.io/qgmvr/"
+      ],
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "arxiv-2612.00649",
+      "title": "Verifiable Tabular Foundation Models",
+      "date": "2026-12-01",
+      "updated": "2026-12-01",
+      "category": 5,
+      "section": "inference-efficiency",
+      "topicId": "context-cache",
+      "related": [
+        1
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "作者在基于 TabPFN v2 的压缩模型上，先离线验证上下文缓存，再为在线预测出具可核验的计算证明。在所测表格上，生成一条预测的证明约需 1.6 秒，单线程核验约需 0.18 秒。26 个 TabArena 数据集上，定点与相同压缩率的浮点模型对 99.98% 的测试行给出相同类别。",
+      "url": "https://arxiv.org/abs/2612.00649",
+      "pdf": "https://arxiv.org/pdf/2612.00649",
+      "code": null,
+      "aliases": [
+        "可验证的表格模型推理"
+      ],
+      "keywords": [
+        "计算验证",
+        "推理缓存",
+        "定点量化"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.00649",
+        "https://arxiv.org/html/2612.00649"
+      ],
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "arxiv-2509.09960",
+      "title": "Limited reference, reliable generation: Rule-guided tabular data generation with dual-granularity filtering",
+      "date": "2025-09-12",
+      "updated": "2026-11-30",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "general-benchmarks",
+      "related": [
+        2
+      ],
+      "status": "published",
+      "venue": "Information Processing & Management（待刊）",
+      "summary": "ReFine 从少量参考行归纳规则，让语言模型按规则生成数据，再逐行和分块筛选。以 XGBoost 检验下游预测能力，在 8 个数据集的 30、60、120 和 200 行设置下，方法平均排名第一。参考数据增至 500 行时，其他方法也能赶上。",
+      "url": "https://arxiv.org/abs/2509.09960",
+      "pdf": "https://arxiv.org/pdf/2509.09960",
+      "code": null,
+      "aliases": [
+        "ReFine",
+        "Limited Reference, Reliable Generation: A Two-Component Framework for Tabular Data Generation in Low-Data Regimes"
+      ],
+      "keywords": [
+        "表格生成",
+        "规则归纳",
+        "少样本",
+        "下游效用"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2509.09960",
+        "https://arxiv.org/html/2509.09960",
+        "https://doi.org/10.1016/j.ipm.2026.105294",
+        "https://api.crossref.org/works/10.1016/j.ipm.2026.105294"
+      ],
+      "dateNote": "首发日期按作者预印本，期刊 DOI 登记于 2026 年 11 月，已编入 2027 年 3 月卷期。实验依据 2026 年 6 月 25 日的作者版本。",
+      "doi": "10.1016/j.ipm.2026.105294",
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "arxiv-2611.38583",
+      "title": "Fitting Bayesian stable isotope mixing models in under a second with prior-data fitted networks",
+      "date": "2026-11-28",
+      "updated": "2026-11-28",
+      "category": 2,
+      "section": "prediction-distributions",
+      "topicId": "predictive-distributions",
+      "related": [
+        1,
+        5
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "MixSIARPFN 学习近似生态混合模型的后验分布，估计动物食物的来源比例。400 组独立模拟数据上，在常用误差结构下，其概率评分比 MCMC 差约 3%–4%，95% 区间覆盖率为 96%–97%。报告的单核拟合不到一秒，重尾等偏离训练假设的情况会拉大误差。",
+      "url": "https://arxiv.org/abs/2611.38583",
+      "pdf": "https://arxiv.org/pdf/2611.38583",
+      "code": "https://github.com/andrewcparnell/MixSIARPFN",
+      "aliases": [
+        "MixSIARPFN"
+      ],
+      "keywords": [
+        "先验数据拟合网络",
+        "后验分布",
+        "概率预测",
+        "稳定同位素"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2611.38583",
+        "https://arxiv.org/html/2611.38583",
+        "https://github.com/andrewcparnell/MixSIARPFN",
+        "https://doi.org/10.5281/zenodo.24002247"
+      ],
+      "addedAt": "2026-12-03"
     }
   ],
   "collectionUpdates": [
@@ -16500,6 +17056,30 @@
         "arxiv-2605.04911",
         "arxiv-2610.13724",
         "arxiv-2611.06342"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "added": [
+        "arxiv-2501.01216",
+        "arxiv-2509.09960",
+        "arxiv-2603.23016",
+        "arxiv-2607.11508",
+        "arxiv-2611.38583",
+        "arxiv-2612.00115",
+        "arxiv-2612.00511",
+        "arxiv-2612.00649",
+        "arxiv-2612.00821",
+        "arxiv-2612.00911",
+        "arxiv-2612.01168",
+        "arxiv-2612.01226",
+        "arxiv-2612.01629",
+        "arxiv-2612.02222",
+        "doi-10.1038-s41467-026-75163-w",
+        "doi-10.1038-s41598-026-68541-3"
+      ],
+      "updated": [
+        "report-lattice"
       ]
     }
   ]

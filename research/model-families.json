@@ -1516,7 +1516,8 @@
         "report-lattice"
       ],
       "sources": [
-        "https://github.com/hachure-ai/Lattice"
+        "https://github.com/hachure-ai/Lattice",
+        "https://arxiv.org/abs/2612.02229"
       ],
       "needsContext": true,
       "searchNames": [
@@ -1697,6 +1698,46 @@
       "sources": [
         "https://proceedings.mlr.press/v306/peng26c.html",
         "https://github.com/OpenCausaLab/CauScale"
+      ]
+    },
+    {
+      "name": "TabTreeFormer",
+      "paperIds": [
+        "arxiv-2501.01216"
+      ],
+      "sources": [
+        "https://proceedings.mlr.press/v300/li26h.html",
+        "https://github.com/li-jiayu-ljy/tabtreeformer"
+      ]
+    },
+    {
+      "name": "CDFM",
+      "paperIds": [
+        "arxiv-2607.11508"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2607.11508",
+        "https://github.com/DMIRLAB-Group/CDFM"
+      ]
+    },
+    {
+      "name": "MFTabPFN",
+      "paperIds": [
+        "doi-10.1038-s41467-026-75163-w"
+      ],
+      "sources": [
+        "https://www.nature.com/articles/s41467-026-75163-w",
+        "https://github.com/Rockou/MFTabPFN"
+      ]
+    },
+    {
+      "name": "MixSIARPFN",
+      "paperIds": [
+        "arxiv-2611.38583"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2611.38583",
+        "https://github.com/andrewcparnell/MixSIARPFN"
       ]
     }
   ]
