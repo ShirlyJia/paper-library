@@ -16160,6 +16160,48 @@
         "https://doi.org/10.5281/zenodo.24002247"
       ],
       "addedAt": "2026-12-03"
+    },
+    {
+      "id": "arxiv-2402.03941",
+      "title": "Discovery of the Hidden World with Large Language Models",
+      "date": "2024-02-06",
+      "updated": "2024-10-31",
+      "dateNote": "首发日期取 arXiv v1。本条按 NeurIPS 2024 对应的 v2 收录，修订日期和实验数据均取该版本。arXiv 后续已于 2026-10-26 发布 v4。",
+      "category": 3,
+      "section": "causal-discovery",
+      "topicId": "causal-graphs",
+      "related": [
+        4
+      ],
+      "status": "published",
+      "venue": "NeurIPS 2024",
+      "summary": "做因果发现时，原始记录里可能还没有要分析的变量。COAT 让语言模型提出候选因素并逐条标注，再挑出现有因素难以解释的样本，回到原文补找遗漏。在 200 条合成苹果品评上，用 GPT-4 找回评分周围预设因素的 F1，单轮提取为 0.72，单轮加思维链为 0.84，COAT 为 0.85。部分因果边的方向仍无法确定。",
+      "url": "https://arxiv.org/abs/2402.03941v2",
+      "pdf": "https://arxiv.org/pdf/2402.03941v2",
+      "code": "https://github.com/tmlr-group/CausalCOAT",
+      "aliases": [
+        "COAT",
+        "Causal Representation Assistant",
+        "CausalCOAT"
+      ],
+      "keywords": [
+        "因果发现",
+        "马尔可夫毯",
+        "因果变量发现",
+        "非结构化数据",
+        "大语言模型",
+        "FCI",
+        "文本转字段"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2402.03941v2",
+        "https://arxiv.org/pdf/2402.03941v2",
+        "https://arxiv.org/html/2402.03941v2",
+        "https://proceedings.neurips.cc/paper_files/paper/2024/hash/b99a07486702417d3b1bd64ec2cf74ad-Abstract-Conference.html",
+        "https://causalcoat.github.io/neurips-24/",
+        "https://github.com/tmlr-group/CausalCOAT"
+      ],
+      "addedAt": "2026-12-03"
     }
   ],
   "collectionUpdates": [
@@ -17061,6 +17103,7 @@
     {
       "date": "2026-12-03",
       "added": [
+        "arxiv-2402.03941",
         "arxiv-2501.01216",
         "arxiv-2509.09960",
         "arxiv-2603.23016",

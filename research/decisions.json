@@ -18030,5 +18030,37 @@
     "decision": "deferred",
     "reviewedAt": "2026-12-03",
     "reason": "文中说明部分配置选择参考了评估期，结果属于回顾性比较。待完全独立时段检验非对称辅助目标的增量后复审。"
+  },
+  {
+    "id": "arxiv-2402.03941",
+    "title": "Discovery of the Hidden World with Large Language Models",
+    "url": "https://arxiv.org/abs/2402.03941v2",
+    "sourceUpdated": "2024-10-31",
+    "decision": "included",
+    "reviewedAt": "2026-12-03",
+    "reason": "核对用户指定的 NeurIPS 2024 对应版本。补收从原始观测发现变量并恢复目标局部因果图的工作。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "当目标已知而高层变量尚未定义时，COAT 能从原始观测构建可解释的因素列，再迭代识别目标的局部因果结构。",
+      "contribution": "语言模型提出因素、给出取值规则并标注样本。FCI 根据变量值和目标估计因果图，方法把现有因素解释不足的样本反馈给语言模型，指导下一轮提出因素。",
+      "evidence": "v2 第 3.1–3.2 节、表 1。AppleGastronome 使用 GPT-4 生成的 200 条品评，生成机制指定了评分的马尔可夫毯。GPT-4 的因素识别 F1 为 0.72±0.04（单轮 DATA）、0.84±0.06（DATA+CoT）、0.85±0.11（COAT）。附录 E.1 表 3 另测因果关系恢复，同用 GPT-4，逐对推断边的 F1 为 0.51±0.06，COAT 为 0.79±0.04。",
+      "limitations": "上述分数来自有预设真值的合成任务。COAT 与加入思维链的基线在因素 F1 上均值接近。方法主要恢复单一目标的局部结构，因素语义重叠会妨碍条件独立性检验，观测数据可能留下无法定向的边。",
+      "value": "把发现变量和判断变量之间的关系分别评测，适合研究如何从原始文本构造可供因果分析的表格。",
+      "reproducibility": "作者的 NeurIPS 项目归档和公开代码仓库可核对方法与实验。此条核对了指定 v2 的原文和表格，未复跑模型。",
+      "conclusion": "证据已支持",
+      "readScope": "指定 v2 PDF 与 HTML 的 §2.1–2.3 方法及反馈、§3.1–3.2 基准构造及表 1、图 5、附录 E.1 表 3，以及讨论中的假设和局限。NeurIPS 官方论文集与作者会议归档用于核实发布时间、方法名及代码入口。",
+      "sources": [
+        "https://arxiv.org/pdf/2402.03941v2",
+        "https://arxiv.org/html/2402.03941v2",
+        "https://proceedings.neurips.cc/paper_files/paper/2024/hash/b99a07486702417d3b1bd64ec2cf74ad-Abstract-Conference.html",
+        "https://causalcoat.github.io/neurips-24/",
+        "https://github.com/tmlr-group/CausalCOAT"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 TabCausal 从已有变量估计因果边，《LLMs as Feature Engineers for Text-and-Tabular Prediction》从预测误差反馈构造文本特征。COAT 同时研究变量尚未定义和目标局部图未知的情形，用因果发现反馈修订变量，并分别评测因素识别及边恢复。",
+      "reason": "作为早期工作，它补上了从原始观测提出因果分析变量的方法和有真值的对照。可据此区分变量本身找错与变量间关系判断错误。"
+    }
   }
 ]
