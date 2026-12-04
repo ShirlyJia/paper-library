@@ -75,7 +75,7 @@ npm run collect:finish -- 本次目录 --review-input 本次目录/review-input.
 - 按群、北京时间日期和论文 ID 清单去重；回执保存在 `work/notifications/receipts/`，成功回读后也保存到运行目录的 `feishu-delivery.json`。同一清单正文变更不另发重复话题，先核对已有消息。CLI 请求使用固定幂等键；网络结果不明时先回查群历史，超过安全重试窗口不盲目重发。
 - `npm run briefing:send -- --run 本次目录 --dry-run` 预览；去掉 `--dry-run` 发送该次小报；不传 `--run` 重试启用日期以来尚未发送的已发布小报。换机器时需迁移本机配置和回执，或设置新的启用日期，避免补发历史内容。
 
-每篇新增或更正在 `review-input.json` 里附 `brief`（不超过 80 字，说明它是什么；更正写明改了什么），可选 `name` 指定简称。`apply:review` 会检查 `brief`。
+每篇新增或更正在 `review-input.json` 里附 `brief`（不超过 80 字，更正写明改了什么），可选 `name` 指定简称。完成本期选稿后填写 `briefingPaperIds`，含值得推荐的新增和须告知读者的实质更正。空列表且没有更正时，仅更新目录。历史稿件缺少该字段时沿用原来的论文清单。`apply:review` 会检查 `brief`。
 
 ## 检查点格式
 

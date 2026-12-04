@@ -218,6 +218,27 @@ class BriefingTests(unittest.TestCase):
         self.assertEqual(selected, {"included": [html], "corrected": [paper]})
         self.assertIsNone(daily.write_briefing(None, {}, {"included": [model], "corrected": [project]}))
 
+    def test_curated_edition_keeps_catalogue_total_and_selected_links(self):
+        import tempfile
+        featured = {"paper": PAPER, "brief": "主要发现。"}
+        background = {"paper": {**PAPER, "id": "previous", "title": "Previous",
+                                "date": "2025-01-01", "url": "https://example.org/previous"}, "brief": "资料。"}
+        applied = {"included": [featured, background], "briefingPaperIds": [PAPER["id"]]}
+        with tempfile.TemporaryDirectory() as folder:
+            run = Path(folder)
+            (run / "briefing-highlights.md").write_text(f"## 今天的看点\n\n[New]({PAPER['url']}) 的发现。")
+            text = daily.write_briefing(run, {"until": "2026-10-16"}, applied).read_text()
+        self.assertIn("新收 2 篇论文（1 篇为近一个月首发，1 篇为补录）", text)
+        self.assertIn("其中 1 篇列入本期选读", text)
+        self.assertNotIn(background["paper"]["url"], text)
+        self.assertIsNone(daily.write_briefing(None, {}, {**applied, "briefingPaperIds": []}))
+        with self.assertRaisesRegex(ValueError, "briefingPaperIds"):
+            daily.write_briefing(None, {"requireBriefingSelection": True}, {"included": [featured]})
+        papers = {"included": [featured], "corrected": [background]}
+        for ids in ([], ["unknown"], ["previous", "previous"]):
+            with self.subTest(ids=ids), self.assertRaises(ValueError):
+                daily.select_briefing_entries(papers, ids)
+
     def test_highlights_require_the_matching_link_for_each_featured_paper(self):
         import tempfile
         other = {**PAPER, "title": "Other", "url": "https://doi.org/10.1234/a(b)"}

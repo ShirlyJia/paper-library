@@ -1739,6 +1739,26 @@
         "https://arxiv.org/abs/2611.38583",
         "https://github.com/andrewcparnell/MixSIARPFN"
       ]
+    },
+    {
+      "name": "FirePFN",
+      "paperIds": [
+        "arxiv-2612.05628"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.05628",
+        "https://github.com/LUH-AI/FirePFN"
+      ]
+    },
+    {
+      "name": "EpICL",
+      "paperIds": [
+        "arxiv-2612.04473"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04473",
+        "https://github.com/ElSacho/EpICL"
+      ]
     }
   ]
 }

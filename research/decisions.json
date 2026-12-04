@@ -18556,5 +18556,98 @@
     "decision": "deferred",
     "reviewedAt": "2026-12-04",
     "reason": "特征构建只在单一 METABRIC 队列和 SVM 上验证。仅采用所构造特征时 AUC 接近 0.5，额外组合的增量缺少独立数据或分类器验证。"
+  },
+  {
+    "id": "arxiv-2612.05628",
+    "title": "FirePFN: Fast In-Context Representation Encoding For Scaling Tabular PFNs",
+    "url": "https://arxiv.org/abs/2612.05628",
+    "sourceUpdated": "2026-12-03",
+    "decision": "included",
+    "reviewedAt": "2026-12-04",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "把带标签行的编码与待预测行读取上下文的计算分开，可在受测表格分类任务中降低推理时间并处理更长的参考表。",
+      "contribution": "冻结 Kumo-Tabular 行编码器，以状态空间层和线性注意力处理上下文行，每个待预测样本只经过一层交叉注意力读取上下文。大规模推理另行采用分块、重算和主存卸载。",
+      "evidence": "第 5 节的 TabArena、TALENT、BeyondArena 和 RamanBench 固定每个模型使用一个估计器，FirePFN 基准上下文上限为 100,000 行。图 6 的合成二分类实验固定 20 列、1,000 个测试样本；单张 B300（268 GB 显存），宿主节点配 2 TB 内存，1.2 亿行上下文的端到端耗时低于 20 分钟。",
+      "limitations": "真实数据的准确性并未在亿行上下文上验证。超过 200 列先做 ANOVA 特征筛选；模型限分类；在部分模型无法完成的基准任务中沿用随机森林填补。更慢的强模型在准确率上仍有优势。",
+      "value": "为长参考表的架构选择提供可比基线，且同文可核对真实分类精度和固定列宽的合成扩展上限。",
+      "reproducibility": "作者仓库提供预训练、推理、基准配置和权重入口。论文披露硬件、单估计器设定、行数上限和失败补值规则。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.05628",
+        "https://arxiv.org/html/2612.05628v1",
+        "https://arxiv.org/pdf/2612.05628v1",
+        "https://github.com/LUH-AI/FirePFN"
+      ],
+      "readScope": "arXiv v1 第 4.1–4.4、5.1–5.4 节，图 2–6，核对摘要口径与图 6 设置、精度基准上下文上限及项目代码。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 TabFlex 使用线性注意力扩展表格模型；FirePFN 将线性骨干限于上下文行，并在 TabICLv2 等快速模型之外报告单张卡上的主存卸载和端到端扩展实验。",
+      "reason": "为长参考表的架构选择提供可比基线，且同文可核对真实分类精度和固定列宽的合成扩展上限。"
+    }
+  },
+  {
+    "id": "arxiv-2612.04473",
+    "title": "EpICL: Epistemic Tabular Foundation Models for Full Bayesian Inference",
+    "url": "https://arxiv.org/abs/2612.04473",
+    "sourceUpdated": "2026-12-02",
+    "decision": "included",
+    "reviewedAt": "2026-12-04",
+    "reason": "阅读相关方法与实验正文后收录；概览保留贡献、证据及使用限制。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "学习多个测试行之间的联合预测分布，能够为表格回归估计认知不确定性，并在指定的批量主动学习对照中提高标签利用效率。",
+      "contribution": "通过随上下文变化的随机过程表示条件规律及其后验；也可将学到的依赖结构与其他表格模型的边缘预测组合。应用中按一批新标签能削减的整体方差选行。",
+      "evidence": "第 4.2.1 节图 4 与附录 I.2.1 固定 Kumo Tabular-L 作为评估器。大预算从 256 增至 4,352 个标签，16 个真实回归数据集上达到随机选样同等误差时，所需标签数中位降幅约 20%–30%。图 8 在半合成 BeyondArena 上评估条件均值的可信区间，目标覆盖 80%，KumoL-Epi 从约 500 行起实测约 71%。",
+      "limitations": "采样收益来自指定回归池、批量预算和同一评估器。可信区间结果依赖半合成真值；不能把一次实验的标签节省当作其他数据或 LimiX 的保证。模型原生处理连续标签。",
+      "value": "能检验一批看似难预测的样本是否提供重复信息，既有实际标签预算对照，也有长上下文下覆盖率低于目标的反例。",
+      "reproducibility": "作者公开预训练代码和权重。正文及附录标明标签预算、关联估计、评分模型、真实与半合成目标的区别。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.04473",
+        "https://arxiv.org/html/2612.04473v1",
+        "https://arxiv.org/pdf/2612.04473v1",
+        "https://github.com/ElSacho/EpICL"
+      ],
+      "readScope": "arXiv v1 第 2 节模型与依赖耦合、第 4.2.1 节、图 4 与 8，附录 I.2 的标签预算和对照协议及局限。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 PFN 摊销推断误差和不确定性分解研究检验模型是否校准；本篇显式输出测试行间的依赖，还在不同选样规则使用同一预测器的条件下检验其决策价值。",
+      "reason": "能检验一批看似难预测的样本是否提供重复信息，既有实际标签预算对照，也有长上下文下覆盖率低于目标的反例。"
+    }
+  },
+  {
+    "id": "arxiv-2605.10315",
+    "title": "Active Tabular Augmentation via Policy-Guided Diffusion Inpainting",
+    "url": "https://proceedings.mlr.press/v306/zhang26hn.html",
+    "sourceUpdated": "2026-05-11",
+    "decision": "existing",
+    "reviewedAt": "2026-12-04",
+    "reason": "补足与表格基础模型直接相关的实验设计，区分 TabPFN 作为训练期评估器和独立下游模型上的最终收益。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "可以用真实训练样本的交叉验证损失指导生成、筛选及加入合成行，在部分少样本任务中提高下游预测质量。",
+      "contribution": "扩散模型按策略生成候选行；训练折内由 TabPFN 给注入候选排序，最终收益由另外训练的常规分类器或回归器评估。",
+      "evidence": "第 3 节与附录数据拆分说明基于真实训练折的损失给候选池排序，最终报告独立下游模型的结果。附录表 8 固定 50 个真实样本，五个随机划分，完整 TAP 平均分类准确率 62.02±1.36%，换 RF/LR/MLP 集成评估为 60.97±1.21%，换留出验证评估为 61.30±2.28%。表 1 的 MiceProtein 对照在 20 与 500 条真样本的收益不同。",
+      "limitations": "收益依赖数据集与标注数量，策略、代理学习器及重复评估引入额外计算。单个任务的差值不代表所有表格。",
+      "value": "少标签表格增强时，可直接复用训练折内选样、独立预测器验收两步协议，避免让筛选合成数据的模型同时决定最终结果。",
+      "reproducibility": "PMLR 正式论文、作者代码及附录给出真样本抽取、训练折内效用评估和独立测试集的做法。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://proceedings.mlr.press/v306/zhang26hn.html",
+        "https://arxiv.org/abs/2605.10315",
+        "https://arxiv.org/html/2605.10315",
+        "https://github.com/oooranz/TAP"
+      ],
+      "readScope": "第 3–4 节和表 1、附录 F 的在线评估器替换实验（表 8）、训练和测试拆分。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "与库内 PFN-Syn 直接用冻结表格模型生成样本相比，TAP 用扩散模型生成、用 TabPFN 评估是否注入；表 8 以相同生成方法替换在线评估器。",
+      "reason": "少标签表格增强时，可直接复用训练折内选样、独立预测器验收两步协议，避免让筛选合成数据的模型同时决定最终结果。"
+    }
   }
 ]

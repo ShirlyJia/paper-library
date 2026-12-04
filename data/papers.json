@@ -16417,7 +16417,7 @@
       "related": [],
       "status": "published",
       "venue": "ICML 2026",
-      "summary": "少量真样本该配哪些合成样本？TAP 用现有预测器在训练折上留出的真实记录，判断一批扩散生成的数据是否值得加入。MiceProtein 仅有 20 条真样本时，六个分类器平均准确率从 36.2% 升至 44.6%。真样本增至 500 条时，只用真样本的结果略好。",
+      "summary": "TAP 用 TabPFN 筛选扩散模型生成的表格行。它先在真实训练样本内分折，比较加入一批合成行前后，TabPFN 对留出折的预测损失，再用独立的下游分类器或回归器检验保留下来的样本。每组 50 条真样本的消融中，改用传统模型集成评分，平均分类准确率从 62.02% 变为 60.97%。这组差距小于报告的随机波动。",
       "url": "https://proceedings.mlr.press/v306/zhang26hn.html",
       "pdf": "https://arxiv.org/pdf/2605.10315",
       "code": "https://github.com/oooranz/TAP",
@@ -16673,6 +16673,84 @@
         "https://faith.futuretechsci.org/index.php/FAITH/article/view/482",
         "https://doi.org/10.21203/rs.3.rs-11467404/v1",
         "https://github.com/m-peker/pix2db"
+      ],
+      "addedAt": "2026-12-04"
+    },
+    {
+      "id": "arxiv-2612.05628",
+      "title": "FirePFN: Fast In-Context Representation Encoding For Scaling Tabular PFNs",
+      "date": "2026-12-03",
+      "updated": "2026-12-03",
+      "dateNote": "日期取 arXiv v1 提交记录，论文列在北京时间 12 月 4 日可见的新稿目录。",
+      "category": 1,
+      "section": "industry-models",
+      "topicId": "tabular-releases",
+      "related": [
+        5
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "FirePFN 用冻结的 Kumo-Tabular 编码器把每行压成向量，以线性复杂度汇总带标签的示例，再让每个待预测样本用一层交叉注意力读取上下文。在单张 268 GB B300 上，20 列合成二分类表的 1.2 亿行示例加 1,000 行预测，端到端耗时不到 20 分钟。四个真实数据基准的精度评测最多使用 10 万行示例，当前模型支持分类。",
+      "url": "https://arxiv.org/abs/2612.05628",
+      "pdf": "https://arxiv.org/pdf/2612.05628v1",
+      "code": "https://github.com/LUH-AI/FirePFN",
+      "aliases": [
+        "FirePFN",
+        "Fast In-Context Representation Encoding"
+      ],
+      "keywords": [
+        "表格基础模型",
+        "长上下文",
+        "线性注意力",
+        "状态空间模型",
+        "TabArena",
+        "分类"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.05628",
+        "https://arxiv.org/html/2612.05628v1",
+        "https://arxiv.org/pdf/2612.05628v1",
+        "https://github.com/LUH-AI/FirePFN"
+      ],
+      "addedAt": "2026-12-04"
+    },
+    {
+      "id": "arxiv-2612.04473",
+      "title": "EpICL: Epistemic Tabular Foundation Models for Full Bayesian Inference",
+      "date": "2026-12-02",
+      "updated": "2026-12-02",
+      "dateNote": "日期取 arXiv v1 提交记录，论文列在北京时间 12 月 4 日可见的新稿目录。",
+      "category": 2,
+      "section": "prediction-distributions",
+      "topicId": "predictive-distributions",
+      "related": [
+        1,
+        5
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "EpICL 估计多行预测之间的关联，并区分多收集标签有望降低的不确定性与观测噪声。作者让各选样方法把标签交给同一个回归模型。在 16 个真实数据集的较大预算实验中，按 EpICL 的联合不确定性选样，达到随机选样同等误差所需的标签数，中位降幅约 20%–30%。半合成实验也显示，大上下文时它仍会低估不确定性。",
+      "url": "https://arxiv.org/abs/2612.04473",
+      "pdf": "https://arxiv.org/pdf/2612.04473v1",
+      "code": "https://github.com/ElSacho/EpICL",
+      "aliases": [
+        "EpICL",
+        "EpICL-Lat",
+        "KumoL-Epi"
+      ],
+      "keywords": [
+        "表格基础模型",
+        "认知不确定性",
+        "联合预测分布",
+        "主动学习",
+        "回归",
+        "BeyondArena"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04473",
+        "https://arxiv.org/html/2612.04473v1",
+        "https://arxiv.org/pdf/2612.04473v1",
+        "https://github.com/ElSacho/EpICL"
       ],
       "addedAt": "2026-12-04"
     }
@@ -17613,6 +17691,8 @@
         "arxiv-2612.03623",
         "arxiv-2612.03651",
         "arxiv-2612.03736",
+        "arxiv-2612.04473",
+        "arxiv-2612.05628",
         "doi-10.48786-edbt.2027.37",
         "doi-10.62411-faith.3048-3719-482"
       ],

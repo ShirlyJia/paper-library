@@ -170,7 +170,7 @@ def direction_digest(bundle, catalogue, site, overview):
                     if kind == "corrected":
                         corrections.append(f"- {link} {entry['brief']}")
                     else:
-                        venue = "" if p["status"] == "preprint" or p["venue"] in entry["brief"] else f"（{p['venue']}）"
+                        venue = "" if p["status"] == "preprint" or p["venue"] in entry["brief"] else f" · {p['venue']}"
                         additions.append(f"- {entry['brief']} {link}{venue}")
         if additions:
             heading = f"### [{category['name']}]({site}?category={category['id']}&sort=added)"

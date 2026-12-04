@@ -90,6 +90,7 @@ def plan_window(today, state, only=None):
     return {
         "timezone": "Asia/Shanghai",
         "until": today.isoformat(),
+        "requireBriefingSelection": True,
         "groups": [{"since": since.isoformat(), "channels": names} for since, names in sorted(groups.items())],
         "manual": [{"channel": name, "todo": MANUAL[name]} for names in groups.values() for name in names if name in MANUAL],
         "skipped": skipped,
@@ -233,6 +234,22 @@ def briefing_entries(applied):
             for kind in ("included", "corrected")}
 
 
+def select_briefing_entries(papers, paper_ids):
+    """An edition can recommend a subset of additions. Always report material corrections."""
+    if paper_ids is None:
+        return papers
+    if not isinstance(paper_ids, list) or any(not isinstance(value, str) for value in paper_ids):
+        raise ValueError("briefingPaperIds 必须是论文 ID 列表")
+    selected = set(paper_ids)
+    eligible = {entry["paper"]["id"] for entries in papers.values() for entry in entries}
+    if selected - eligible or len(selected) != len(paper_ids):
+        raise ValueError("briefingPaperIds 只能列本期有原文的论文，每篇一次")
+    if any(entry["paper"]["id"] not in selected for entry in papers["corrected"]):
+        raise ValueError("briefingPaperIds 须包含本期的实质更正")
+    return {kind: [entry for entry in entries if entry["paper"]["id"] in selected]
+            for kind, entries in papers.items()}
+
+
 def read_highlights(path, entries):
     if not path.is_file():
         raise ValueError("请先写 briefing-highlights.md，并将重点论文名称链接到原文")
@@ -262,7 +279,10 @@ def read_highlights(path, entries):
 
 def write_briefing(run_dir, plan, applied):
     """Render a paper-only edition from a review bundle using the current catalogue hierarchy."""
-    selected = briefing_entries(applied)
+    papers = briefing_entries(applied)
+    if plan.get("requireBriefingSelection") and any(papers.values()) and applied.get("briefingPaperIds") is None:
+        raise ValueError("请列出本期选读的 briefingPaperIds。只有资料入库时可填空列表。")
+    selected = select_briefing_entries(papers, applied.get("briefingPaperIds"))
     included, corrected = selected["included"], selected["corrected"]
     if not included and not corrected:
         return None
@@ -270,19 +290,24 @@ def write_briefing(run_dir, plan, applied):
     from apply_review import direction_digest
     catalogue = json.loads((ROOT / "data/papers.json").read_text())
     recent = (date.fromisoformat(plan["until"]) - timedelta(days=30)).isoformat()
-    fresh = sum(1 for e in included if e["paper"]["date"] >= recent)
+    additions = papers["included"]
+    fresh = sum(1 for e in additions if e["paper"]["date"] >= recent)
     highlights = read_highlights(run_dir / "briefing-highlights.md", included + corrected)
     changes = []
-    if included:
+    if additions:
         ages = []
         if fresh:
             ages.append(f"{fresh} 篇为近一个月首发")
-        if len(included) > fresh:
-            ages.append(f"{len(included) - fresh} 篇为补录")
-        changes.append(f"新收 {len(included)} 篇论文（{'，'.join(ages)}）")
+        if len(additions) > fresh:
+            ages.append(f"{len(additions) - fresh} 篇为补录")
+        changes.append(f"新收 {len(additions)} 篇论文（{'，'.join(ages)}）")
     if corrected:
         changes.append(f"更正 {len(corrected)} 篇")
     overview = f"本期{'，'.join(changes)}。"
+    if len(included) < len(additions):
+        if included:
+            overview += f"其中 {len(included)} 篇列入本期选读。"
+        overview += f"[查看论文库上新]({SITE}?sort=added)"
     parts = [f"# 结构化数据研究小报｜{plan['until']}", highlights,
              direction_digest(selected, catalogue, SITE, overview)]
     path = run_dir / "briefing.md"
@@ -337,7 +362,8 @@ def finish(run_dir, review_input, published, notes):
     state = json.loads(STATE_PATH.read_text()) if STATE_PATH.exists() else {}
     advanced = [name for name, info in channels.items() if info["status"] == "complete"]
     briefing = write_briefing(run_dir, plan, applied)
-    briefing_ids = [e["paper"]["id"] for entries in briefing_entries(applied).values() for e in entries]
+    selected = select_briefing_entries(briefing_entries(applied), applied.get("briefingPaperIds"))
+    briefing_ids = [e["paper"]["id"] for entries in selected.values() for e in entries]
     write_run_notes(run_dir, plan, channels, applied, queue, published, notes)
     review = validate_review({
         "schemaVersion": 2, "date": plan["until"], "runDirectory": str(run_dir.relative_to(ROOT)),
