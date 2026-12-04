@@ -18649,5 +18649,347 @@
       "comparison": "与库内 PFN-Syn 直接用冻结表格模型生成样本相比，TAP 用扩散模型生成、用 TabPFN 评估是否注入；表 8 以相同生成方法替换在线评估器。",
       "reason": "少标签表格增强时，可直接复用训练折内选样、独立预测器验收两步协议，避免让筛选合成数据的模型同时决定最终结果。"
     }
+  },
+  {
+    "id": "arxiv-2612.03623",
+    "title": "Web-to-Table: A Comparison of RAG Pipelines for Web-based Table Completion",
+    "url": "https://arxiv.org/abs/2612.03623",
+    "sourceUpdated": "2026-12-02",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-04",
+    "reason": "三类公开实体的补表结果，尚不足以决定团队在真实异构资料上怎样构造可用于预测的字段。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在相同实体匹配、证据抽取和合并规则下，检索粒度主要影响能填多少空格。",
+      "contribution": "把逐格查、逐行查和有针对性的补查放在同样的抽取与合并流程中，单独比较搜索策略的效果和成本。",
+      "evidence": "表 IV–V、RQ1 的空表结果为 89.9%、85.1%、70.4%。与逐格法相比，自适应流程用更少的搜索把其漏掉的 121 个格子中的 66 个填对。",
+      "limitations": "限三个领域、一次网页检索服务和指定模型。额外检索对已填值的可靠性改善有限，时间敏感字段仍可能过时。",
+      "value": "帮助决定网页表格补全应把检索预算花在哪些字段，以及在评估时如何区分填错和留空。",
+      "reproducibility": "正文给出三条流程、检索上限、匹配与裁定规则。在线网页和搜索排序会变化。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.03623",
+        "https://arxiv.org/html/2612.03623"
+      ],
+      "readScope": "第 II–V 节、表 IV–V、漏填单元格的配对分析、检索次数与费用。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "comparison": "TableLoop 检验新增字段是否改善预测。本文三类表上的对照隔离了网页搜索策略，主要改善空格补全和查询成本。",
+      "reason": "三类公开实体的补表结果，尚不足以决定团队在真实异构资料上怎样构造可用于预测的字段。"
+    },
+    "restoreWhen": "在有歧义或时效性字段的真实表上复核，给出可复用的字段质量或下游效果对照。"
+  },
+  {
+    "id": "arxiv-2612.03736",
+    "title": "Scalable Tokenization of Transactional Payment Data for Generative AI Modeling",
+    "url": "https://arxiv.org/abs/2612.03736",
+    "sourceUpdated": "2026-12-02",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-04",
+    "reason": "这组数据能说明训练更省，尚不能判断高基数编码是否保留了支付风险预测需要的信号。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "把高基数交易标识分解为有界子词表中的定长序列，可以压小嵌入和输出矩阵，并保留标识的可逆性。",
+      "contribution": "比较的两种表示共享预测骨干，文中区分了标识词表开销与 Transformer 本体，能解释规模扩大后速度差距的来源。",
+      "evidence": "表 4 在相同双层骨干、有效批量 16、8 张 H100 下比较一轮训练。200 万张卡的耗时为 39,822 秒和 1,885 秒。表 5 中作者定义的加权掩码恢复准确率为 0.6800 与 0.7569。",
+      "limitations": "使用非公开交易记录，只训练一轮；指标是字段恢复，未衡量信贷、反欺诈等下游任务的收益。",
+      "value": "可用于评估交易序列输入方案，尤其是先检查高基数列消耗了多少嵌入和输出参数。",
+      "reproducibility": "表 3–5 给出词表、骨干、训练硬件和字段指标，无法从公开数据重建相同的持卡人样本。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.03736",
+        "https://arxiv.org/html/2612.03736",
+        "https://icaif2026.org/workshop-papers/",
+        "https://thebal.ai/2026/11/21/mfmb-2026-academia-and-industry-on-foundation-models-in-banking/"
+      ],
+      "readScope": "方法中的定长编码和掩码处理，表 3–5 的规模、时间、恢复准确率；另核会议工作坊程序及作者。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "comparison": "以同一支付序列骨干比较子词和大词表，测量了一轮训练的词表开销与字段恢复质量。",
+      "reason": "这组数据能说明训练更省，尚不能判断高基数编码是否保留了支付风险预测需要的信号。"
+    },
+    "restoreWhen": "补充在相同数据划分和训练预算下比较下游交易任务的结果，或提供可复核该取舍的公开任务。"
+  },
+  {
+    "id": "arxiv-2611.17044",
+    "title": "[Experiment, Analysis, and Benchmark] How well do LLMs comprehend and design relational database schemata?",
+    "url": "https://arxiv.org/abs/2611.17044",
+    "sourceUpdated": "2026-11-12",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-04",
+    "reason": "设计需求允许多种合理模式。外键重建分数不足以判断已有数据库中哪些字段或关系应当匹配。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "自然语言描述和原设计看起来相似，不足以判断字段或外键是否保留；不同结构成分应分别评分。",
+      "contribution": "在 Text-to-SQL 已给定结构的任务之外，单独评估从需求设计结构及往返重建，并分开计数域、主键和外键。",
+      "evidence": "第 III–V 节将 902 个模式按大小与约束复杂度分层。外键的来源表列与目标表列四项须同时正确。六个模型对人工需求的参照完整性 F1 均未超过 0.27。",
+      "limitations": "人工需求可能省略设计细节，和参考模式不一致不能直接算作业务需求不合理。模板详述后的往返重建也有输入信息优势。",
+      "value": "为自动建表或语义建模增加外键、类型和空值约束的可复查指标。",
+      "reproducibility": "作者仓库提供拆分、模式数据和评测代码；模型及提示配置见正文。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.17044",
+        "https://arxiv.org/html/2611.17044",
+        "https://github.com/iamsriom/SchemaBridge"
+      ],
+      "readScope": "第 III–VI 节，基准来源、大小分层、外键精确匹配、需求转模式和往返生成；核对项目仓库。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "comparison": "同批的字段匹配阈值研究和库内 JevNexus 直接检验跨库配对。SchemaBridge 检验根据自然语言需求重新设计数据库时能还原哪些约束。",
+      "reason": "设计需求允许多种合理模式。外键重建分数不足以判断已有数据库中哪些字段或关系应当匹配。"
+    },
+    "restoreWhen": "出现可迁移至现有库对齐的评测，或对缺失约束如何影响后续关系任务给出单独对照。"
+  },
+  {
+    "id": "arxiv-2603.23205",
+    "title": "Beyond Validity: Statistical Power Limits in the Joint Discovery Process of Conformal Anomaly Detection",
+    "url": "https://arxiv.org/abs/2603.23205",
+    "sourceUpdated": "2026-12-02",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-04",
+    "reason": "被早版引用的检出率差异来自设定好的分数分布和批次组成。尚未据此建立对表格异常评测的可复用取舍。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "错误发现率达到设定目标时，异常检出的概率仍取决于尾部区分度、校准样本与同批其他样本。",
+      "contribution": "在只报告 AUROC 或错误发现率的评测之上，分解同一评分器与不同阈值检验设计的差别。",
+      "evidence": "图 9 的配对模拟固定一个异常，以同一焦点 p 值比较批大小与组成；每批 25 和 250 个候选时检出率为 0.745 与 0.447。大批次中增加 9 个异常后，焦点异常检出概率升到 0.699。",
+      "limitations": "引述数值来自指定分数分布与批次设计的模拟，不能直接用于估算生产告警召回。",
+      "value": "比较异常检测方法时可同时固定批大小与异常比例，并报告可接受误报下的检出概率。",
+      "reproducibility": "v2 正文和附录交代模拟分布、校准规模、批次设计及蒙特卡洛重复。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2603.23205",
+        "https://arxiv.org/pdf/2603.23205"
+      ],
+      "readScope": "v2 PDF 的联合检出建模、尾部分析、图 9 批次实验、加权和条件控制边界。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "comparison": "ADReal 提供表格异常检测器和少量真实确认标签的下游对照。该文把评分器与多重检验分开分析。",
+      "reason": "被早版引用的检出率差异来自设定好的分数分布和批次组成。尚未据此建立对表格异常评测的可复用取舍。"
+    },
+    "restoreWhen": "在真实或公开表格异常分数上，提供可比误报控制下批大小、异常比例与检出率的对照。"
+  },
+  {
+    "id": "arxiv-2605.17934",
+    "title": "Conditional Predictive Inference for General Structured Data with Group Symmetries",
+    "url": "https://arxiv.org/abs/2605.17934",
+    "sourceUpdated": "2026-12-02",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-04",
+    "reason": "相关理论和 Cora 结果成立有特定对称性要求。团队面对的客户或交易分组中，哪些变换保持数据分布仍无对应证据。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "当观测对指定群变换保持不变时，可据此构造带条件覆盖保证的预测集合。",
+      "contribution": "相比统一阈值的分割共形方法，结合图或分组结构与条件校准，并以同覆盖下的区间长度衡量代价。",
+      "evidence": "理论部分给出对称性与条件函数类要求；第 5.2.2 节表 4 的 Cora 任务目标覆盖 90%，C-SymmPI 和 Split-CP 实测覆盖都为 0.9100，平均长度 1.0437 与 1.2667。",
+      "limitations": "保证依赖群对称等假设及选定的条件函数类。一个网络上的区间缩短幅度无法外推到任意关系数据。",
+      "value": "对同客户多条记录或图上样本，可先判断哪类重排保持数据结构，再比较区间覆盖和宽度。",
+      "reproducibility": "作者提供方法仓库；正文列出 Cora 特征、任务构造和区间比较。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2605.17934",
+        "https://arxiv.org/html/2605.17934",
+        "https://github.com/ycshen0117/C-SymmPI"
+      ],
+      "readScope": "群对称设定及条件推断、分组与网络案例、第 5.2.2 节表 4、作者代码。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "comparison": "TabCUQ 检验有限上下文表格预测的区间覆盖。C-SymmPI 从网络或层次结构的群对称性出发给出条件推断。",
+      "reason": "相关理论和 Cora 结果成立有特定对称性要求。团队面对的客户或交易分组中，哪些变换保持数据分布仍无对应证据。"
+    },
+    "restoreWhen": "明确一种相关业务表或关系任务满足的对称性，并给出可与现有方法比较的覆盖率和区间宽度。"
+  },
+  {
+    "id": "arxiv-2604.05635",
+    "title": "From Uniform to Learned Knots: A Study of Spline-Based Numerical Encodings for Tabular Deep Learning",
+    "url": "https://arxiv.org/abs/2604.05635",
+    "sourceUpdated": "2026-08-17",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-04",
+    "reason": "这项补录回答监督模型如何选数值预处理。其结果尚未说明团队已有表格基础模型应该换哪种输入编码。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "样条和分段线性编码的选择与任务类型、维数、骨干和预算有关。",
+      "contribution": "对比仅替换一种嵌入的单模型结果，论文把节点布置、样条类型、输出维度和骨干拆开评估。",
+      "evidence": "第 4 节在 25 个数据集上做五折交叉验证，三种骨干、14 种处理，合计 5,250 个主要训练组合；另分析不同输出维数、节点选择和耗时。",
+      "limitations": "结论来自受测监督学习骨干和搜索预算，尚未在预训练表格模型的输入层上验证。",
+      "value": "选数值编码时可以先设置容易复现的分类与回归基线，再判断学习节点的训练开销。",
+      "reproducibility": "期刊索引核实正式发表，作者仓库公开数值编码、评测和配置。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2604.05635",
+        "https://arxiv.org/html/2604.05635",
+        "https://jmlr.org/tmlr/papers/",
+        "https://openreview.net/forum?id=str7wQt9Qc",
+        "https://github.com/mkumar73/tdl-numerical-encodings/"
+      ],
+      "readScope": "数值表示定义、节点规则、实验设计、图 4–5、横向比较与成本消融；核对 TMLR 目录和代码。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "comparison": "在三种逐数据集训练的骨干里，论文对比分段线性编码与多种样条，对不同任务的结论并不一致。",
+      "reason": "这项补录回答监督模型如何选数值预处理。其结果尚未说明团队已有表格基础模型应该换哪种输入编码。"
+    },
+    "restoreWhen": "给出在可复用的表格预训练或迁移设置里固定其他条件、只换数值编码的对照。"
+  },
+  {
+    "id": "arxiv-2504.08712",
+    "title": "Beyond Black-Box Predictions: Identifying Marginal Feature Effects in Tabular Transformer Networks",
+    "url": "https://proceedings.mlr.press/v300/thielmann26a.html",
+    "sourceUpdated": "2025-04-11",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-04",
+    "reason": "补录的八个实际任务没有真实效应曲线，现有结果未补上团队解释已有表格预测器时面对的验证缺口。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在论文设定的可识别性约束下，可以从表格模型中分离单变量边际效应，同时保留交互预测。",
+      "contribution": "与直接给黑箱预测作事后归因不同，NAMformer 在训练时约束主效应分解，并另外检验模型预测水平。",
+      "evidence": "表 1 对合成数据的已知边际函数计算 R²；表 2 在八个数据集以相同超参做五折对照，两个模型平均预测结果的差异落在折间标准差范围内。",
+      "limitations": "实际任务没有已知因果效应可供验证。方法未显式分解成对交互，也不提供经典加性模型的显著性统计。",
+      "value": "适合需要向使用者展示单列响应曲线的场景，表 1–2 提供了分开检验曲线与预测质量的做法。",
+      "reproducibility": "AISTATS 论文附结构、假设、模拟与控制实验，作者提供 NAMpy 实现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://proceedings.mlr.press/v300/thielmann26a.html",
+        "https://arxiv.org/abs/2504.08712",
+        "https://arxiv.org/html/2504.08712",
+        "https://github.com/OpenTabular/NAMpy"
+      ],
+      "readScope": "模型结构、主效应约束、第 5–7 节、表 1–2 和局限性；PMLR 正式论文及作者代码。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "comparison": "CoGA2M 已检验可视化单列效应、成对交互和预测表现。本文另给出已知边际曲线的受控恢复实验。",
+      "reason": "补录的八个实际任务没有真实效应曲线，现有结果未补上团队解释已有表格预测器时面对的验证缺口。"
+    },
+    "restoreWhen": "补充可检验现有表格预测器解释的基准，或证明其曲线恢复方法能解决同类对照留下的具体问题。"
+  },
+  {
+    "id": "arxiv-2612.02711",
+    "title": "Integrating Surface Observations and Numerical Weather Prediction Guidance for Wind Gust Nowcasting Using a Tabular Foundation Model",
+    "url": "https://arxiv.org/abs/2612.02711",
+    "sourceUpdated": "2026-12-01",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-04",
+    "reason": "该对照能指导纽约州的阵风输入选择。它未独立说明同样输入下应优先使用表格基础模型，或哪条经验能迁移到团队的其他预测任务。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在固定地区和测试年的六小时阵风回报实验中，地面观测和数值模式对不同时效提供互补信息。",
+      "contribution": "除直接比持续性预测外，保持 TabPFN 骨干不变，分别输入观测、数值预报及组合，分解了信息来源的作用。",
+      "evidence": "图 2(a) 比较 2023 年 122 个站点的 5,000 个随机样本。单用观测约在 130 分钟后被数值预报后处理模型超过，混合模型在总体曲线各时效 RMSE 最低。图 2(b–d) 另按强阵风阈值评估。",
+      "limitations": "回溯实验限纽约州，极端事件和预报资料送达延迟另行分析；不能据此认定在别的区域、实时业务或其他骨干上同样领先。",
+      "value": "为结构化预测中已有物理预报与新鲜实测的取舍提供按预测时效评估的实例。",
+      "reproducibility": "论文列出纽约州气象站、HRRR、四个基线和资料迟到实验。2021–2022 年用于上下文学习，2023 年用于测试。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.02711",
+        "https://arxiv.org/html/2612.02711"
+      ],
+      "readScope": "第 2–3 节、图 2 的总体及极端事件对照、补充材料关于数值预报到达延迟的实验。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "comparison": "时间留出的 122 个站点能支持地面观测与数值预报互补。模型变体主要保留 TabPFN，只更换气象输入。",
+      "reason": "该对照能指导纽约州的阵风输入选择。它未独立说明同样输入下应优先使用表格基础模型，或哪条经验能迁移到团队的其他预测任务。"
+    },
+    "restoreWhen": "给出相同输入下与有竞争力的预测器比较，或在不同区域复核信息源与预测时长的取舍。"
+  },
+  {
+    "id": "arxiv-2612.03651",
+    "title": "AutoCache: Agentic Search for LLM Prefix Cache Compression",
+    "url": "https://arxiv.org/abs/2612.03651",
+    "sourceUpdated": "2026-12-02",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-04",
+    "reason": "存储与解压数据不能直接回答表格上下文缓存命中后，查询延迟和预测质量如何变化。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "针对具体模型与任务搜索组合压缩方法，可在限定精度损失下减少持久化前缀所占的字节数。",
+      "contribution": "与固定一套量化配置相比，明确约束任务得分并逐类统计状态体积，实际比较组合压缩与单一基线。",
+      "evidence": "图 4 及附录分项字节表在 Qwen3.5-9B、RULER-32K、约保留原始准确率 95% 的设置报告 291.1 倍 KV 压缩，对照 KVTC 为 16 倍。论文另计混合模型的循环状态，两个分母不同。",
+      "limitations": "量化的是缓存存储，不等同于解码显存或吞吐。搜索需要计算预算；没有表格基础模型及表格任务的准确率对照。",
+      "value": "可借鉴其缓存测量口径，为可重复使用的表格上下文分别测试压缩、恢复开销和预测损失。",
+      "reproducibility": "正文与附录给出受测语言模型、任务、搜索预算、保留精度门槛以及字节分解。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.03651",
+        "https://arxiv.org/html/2612.03651"
+      ],
+      "readScope": "方法与搜索、图 2/4、受控 KV 比较和附录逐类字节表；迁移限于评测设计。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "comparison": "库内 FastKVComp 测过压缩、传输与系统吞吐；本篇在语言模型上搜索压缩策略。291 倍对应特定任务的 KV 存储字节。",
+      "reason": "存储与解压数据不能直接回答表格上下文缓存命中后，查询延迟和预测质量如何变化。"
+    },
+    "restoreWhen": "给出与可复用表格上下文匹配的缓存布局和对照，可据此检验恢复后的预测损失、查询延迟或实际内存收益。"
+  },
+  {
+    "id": "arxiv-2608.06748",
+    "title": "KReF: Retrieval-Based Probabilistic Forecasting and Calibration",
+    "url": "https://arxiv.org/abs/2608.06748",
+    "sourceUpdated": "2026-12-02",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-04",
+    "reason": "标签持续回流是该方法的关键条件。现有实验未说明怎样据此改善团队静态表格预测或跨表任务的校准。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在多步序列检索预测中，按发出时的预测与已到达的真值配对，可改善部分在线校准器的区间得分。",
+      "contribution": "相对只根据最近一次反馈移动区间的控制器，该方法把反馈对应回它原先预测的时效，再用局部与整体历史共同校准。",
+      "evidence": "表 1 比较七个多变量数据集、两种时域及两种检索表示组成的 28 个任务；三个覆盖水平共 84 个条件。固定 KReF 的 90% 经验覆盖为 89.09%，各任务绝对覆盖误差的均值为 1.26 个百分点。",
+      "limitations": "对四个共享预测设置的反馈控制器有优势；另训的 PatchTST 分位数模型区间得分往往更低。没有静态表格预测实验。",
+      "value": "适合标签到达有时差的结构化预测，可检查评测是否在真值可用前更新了校准器。",
+      "reproducibility": "v2 正文给出历史库构造、分时效残差、固定与验证选参两种方案，表格逐项报告区间得分和覆盖。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2608.06748",
+        "https://arxiv.org/html/2608.06748"
+      ],
+      "readScope": "方法与按时效更新的在线协议、第 5–6 节、表 1 及附录逐任务结果，区分共享预测与独立预测器。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "comparison": "TabCUQ 等库内工作检验表格区间校准。KReF 以历史轨迹和按预测时长陆续返回的标签校准时间序列区间。",
+      "reason": "标签持续回流是该方法的关键条件。现有实验未说明怎样据此改善团队静态表格预测或跨表任务的校准。"
+    },
+    "restoreWhen": "补充相同反馈约束下的相关结构化预测对照，或给出能在现有任务中检验的校准方法及结果。"
+  },
+  {
+    "id": "doi-10.62411-faith.3048-3719-482",
+    "title": "PIX2DB: Reconstructing Executable Relational Databases from Document Images with a 2B Vision-Language Model",
+    "url": "https://doi.org/10.62411/faith.3048-3719-482",
+    "sourceUpdated": "2026-11-30",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-04",
+    "reason": "基准衡量图像抽取和结构重建。现有指标还不足以支持团队对跨库字段关系或预测输入可用性的判断。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "经过专门训练的小模型能够从图像重建可执行的关系数据，但结构合法与在新来源上读对单元格是两个问题。",
+      "contribution": "补足只评估识别文字或产生 HTML 的任务，直接测试生成数据库能否加载、重建真实单元格与外键，同时用跨来源测试暴露读图弱点。",
+      "evidence": "作者用 36,589 对训练样本微调 Qwen3-VL-2B，加固定的校验修复流程。结果表分开报告单元格、整表完全匹配和外键指标；TabRecSet 的单元格 F1 为 0.52，对照 8B HTML 流程为 0.58。",
+      "limitations": "部分真实留出数据与训练数据同源，未见域的性能明显更低；评分忽略输出列名质量。",
+      "value": "对于文档入库管线，可以分开验收数据库可执行性、关系恢复和新来源的单元格精度。",
+      "reproducibility": "原文和作者代码提供 SQLite 重建目标、模型、训练集、评估产物和同源/跨来源拆分。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://doi.org/10.62411/faith.3048-3719-482",
+        "https://www.researchsquare.com/article/rs-11467404/v1.pdf",
+        "https://faith.futuretechsci.org/index.php/FAITH/article/view/482",
+        "https://doi.org/10.21203/rs.3.rs-11467404/v1",
+        "https://github.com/m-peker/pix2db"
+      ],
+      "readScope": "Research Square v1 正文的训练资料、拆分、结果与消融、跨来源评估和效度限制；核对期刊标题、DOI和上线日期。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "comparison": "MaDI-Bench 检查字段、实体与融合后的整合结果。PIX2DB 从图像重建可加载的数据库，在未见来源上单元格识别明显退化。",
+      "reason": "基准衡量图像抽取和结构重建。现有指标还不足以支持团队对跨库字段关系或预测输入可用性的判断。"
+    },
+    "restoreWhen": "发布含真实跨表关系或下游结构化任务的独立跨来源评测，并对明显的识别损失作单独分析。"
   }
 ]
