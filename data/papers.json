@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "结构化数据论文库",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "description": "围绕表格基础模型与结构化决策，按研究领域、子方向和具体议题整理模型、方法及应用证据。",
   "categories": [
     {
@@ -16202,6 +16202,479 @@
         "https://github.com/tmlr-group/CausalCOAT"
       ],
       "addedAt": "2026-12-03"
+    },
+    {
+      "id": "arxiv-2612.03125",
+      "title": "Supporting Time Series and Tabular Foundation Models in BigQuery",
+      "date": "2026-12-02",
+      "updated": "2026-12-02",
+      "category": 5,
+      "section": "inference-efficiency",
+      "topicId": "context-cache",
+      "related": [
+        1
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "BigQuery 用一个工作节点先算好示例行的上下文缓存，把缓存分发给预测节点。每个节点的线程共享同一份缓存，每批最多处理 1,280 个待预测样本。CPU 实验固定 5,000 行示例和 50 列特征时，预计算约 11.5 秒。待预测样本从 1,000 行增至 10 万行，预测耗时从 4.5 秒增至约 150 秒。",
+      "url": "https://arxiv.org/abs/2612.03125",
+      "pdf": "https://arxiv.org/pdf/2612.03125",
+      "code": null,
+      "aliases": [
+        "BigQuery 表格模型推理",
+        "TabFM on BigQuery",
+        "AI.PREDICT"
+      ],
+      "keywords": [
+        "上下文缓存",
+        "批量预测",
+        "CPU",
+        "TabFM",
+        "TimesFM",
+        "数据库系统"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.03125",
+        "https://arxiv.org/html/2612.03125"
+      ],
+      "addedAt": "2026-12-04"
+    },
+    {
+      "id": "arxiv-2612.03623",
+      "title": "Web-to-Table: A Comparison of RAG Pipelines for Web-based Table Completion",
+      "date": "2026-12-02",
+      "updated": "2026-12-02",
+      "category": 4,
+      "section": "semantic-features",
+      "topicId": "text-structure",
+      "related": [
+        2
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "从网页给一行记录补多个属性时，先查实体，再单独查还缺证据的字段。在只给出实体名称的运动员、城市和产品表上，正确填入的单元格平均占 89.9%，逐格搜索为 85.1%，按整行搜索为 70.4%。改进主要来自补上原本会留空的格子。",
+      "url": "https://arxiv.org/abs/2612.03623",
+      "pdf": "https://arxiv.org/pdf/2612.03623",
+      "code": null,
+      "aliases": [
+        "Web-to-Table"
+      ],
+      "keywords": [
+        "网页补表",
+        "证据抽取",
+        "检索增强生成",
+        "实体匹配"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.03623",
+        "https://arxiv.org/html/2612.03623"
+      ],
+      "addedAt": "2026-12-04"
+    },
+    {
+      "id": "arxiv-2612.03736",
+      "title": "Scalable Tokenization of Transactional Payment Data for Generative AI Modeling",
+      "date": "2026-11-15",
+      "updated": "2026-12-02",
+      "dateNote": "工作坊主办方记录 11 月 15 日的同题海报展示。12 月 2 日发布 arXiv 全文，本条实验取该版本。",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "semantic-relational-benchmarks",
+      "related": [
+        4
+      ],
+      "status": "workshop",
+      "venue": "ICAIF 2026 MFMB Workshop",
+      "summary": "商户标识种类很多，若每个标识都占一个词元，词表会随商户数增长。作者把高基数字段拆成固定长度的短编码。在 200 万张卡的交易序列上，词表从近 698 万项缩至 7,798 项。两种编码使用相同的双层骨干和 8 张 H100，训练一轮的时间从约 11 小时降至约 31 分钟。",
+      "url": "https://arxiv.org/abs/2612.03736",
+      "pdf": "https://arxiv.org/pdf/2612.03736",
+      "code": null,
+      "aliases": [
+        "支付交易字段编码"
+      ],
+      "keywords": [
+        "支付交易",
+        "高基数类别",
+        "可逆编码",
+        "掩码预测",
+        "词表"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.03736",
+        "https://arxiv.org/html/2612.03736",
+        "https://icaif2026.org/workshop-papers/",
+        "https://thebal.ai/2026/11/21/mfmb-2026-academia-and-industry-on-foundation-models-in-banking/"
+      ],
+      "addedAt": "2026-12-04"
+    },
+    {
+      "id": "arxiv-2611.17044",
+      "title": "[Experiment, Analysis, and Benchmark] How well do LLMs comprehend and design relational database schemata?",
+      "date": "2026-11-12",
+      "updated": "2026-11-12",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "semantic-relational-benchmarks",
+      "related": [
+        4
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "一段数据库需求要写多细，模型才能据此重建表、列和外键？SchemaBridge 用三个来源的 902 个关系模式，分别评估读设计、写设计以及先描述再重建。六个模型从人工需求恢复外键时，最高 F1 只有 0.27；要求描述明确写出约束后，重建更接近原设计。",
+      "url": "https://arxiv.org/abs/2611.17044",
+      "pdf": "https://arxiv.org/pdf/2611.17044",
+      "code": "https://github.com/iamsriom/SchemaBridge",
+      "aliases": [
+        "SchemaBridge"
+      ],
+      "keywords": [
+        "数据库设计",
+        "关系模式",
+        "外键",
+        "自然语言需求",
+        "结构评测"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2611.17044",
+        "https://arxiv.org/html/2611.17044",
+        "https://github.com/iamsriom/SchemaBridge"
+      ],
+      "addedAt": "2026-12-04"
+    },
+    {
+      "id": "arxiv-2603.23205",
+      "title": "Beyond Validity: Statistical Power Limits in the Joint Discovery Process of Conformal Anomaly Detection",
+      "date": "2026-03-24",
+      "updated": "2026-12-02",
+      "category": 2,
+      "section": "prediction-quality",
+      "topicId": "anomaly-detection",
+      "related": [],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "共形异常检测将分数换成 p 值后，还要在同批样本中控制错误发现率。作者在模拟中固定评分器 AUROC 为 0.99、每批一个异常。批大小从 25 增至 250，该异常被检出的概率从 74.5% 降到 44.7%。同一个评分器的离线排名指标无法反映这一变化。",
+      "url": "https://arxiv.org/abs/2603.23205",
+      "pdf": "https://arxiv.org/pdf/2603.23205",
+      "code": null,
+      "aliases": [
+        "共形异常检测的检出能力",
+        "Beyond Validity"
+      ],
+      "keywords": [
+        "异常检出率",
+        "错误发现率",
+        "共形校准",
+        "批量检验"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2603.23205",
+        "https://arxiv.org/pdf/2603.23205"
+      ],
+      "addedAt": "2026-12-04"
+    },
+    {
+      "id": "arxiv-2605.17934",
+      "title": "Conditional Predictive Inference for General Structured Data with Group Symmetries",
+      "date": "2026-05-18",
+      "updated": "2026-12-02",
+      "category": 2,
+      "section": "prediction-distributions",
+      "topicId": "prediction-intervals",
+      "related": [
+        3
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "同组记录或相连节点不能任意打乱。C-SymmPI 只使用数据允许的对称变换，构造随预测对象变化的区间。Cora 引文网络实验把目标覆盖率设为 90%，该方法与普通分割共形都覆盖了 91% 的测试对象，平均区间长度分别为 1.04 和 1.27。",
+      "url": "https://arxiv.org/abs/2605.17934",
+      "pdf": "https://arxiv.org/pdf/2605.17934",
+      "code": "https://github.com/ycshen0117/C-SymmPI",
+      "aliases": [
+        "C-SymmPI"
+      ],
+      "keywords": [
+        "条件覆盖",
+        "预测区间",
+        "群对称性",
+        "图数据",
+        "分层数据"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2605.17934",
+        "https://arxiv.org/html/2605.17934",
+        "https://github.com/ycshen0117/C-SymmPI"
+      ],
+      "addedAt": "2026-12-04"
+    },
+    {
+      "id": "arxiv-2605.10315",
+      "title": "Active Tabular Augmentation via Policy-Guided Diffusion Inpainting",
+      "date": "2026-05-11",
+      "updated": "2026-05-11",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "general-benchmarks",
+      "related": [],
+      "status": "published",
+      "venue": "ICML 2026",
+      "summary": "少量真样本该配哪些合成样本？TAP 用现有预测器在训练折上留出的真实记录，判断一批扩散生成的数据是否值得加入。MiceProtein 仅有 20 条真样本时，六个分类器平均准确率从 36.2% 升至 44.6%。真样本增至 500 条时，只用真样本的结果略好。",
+      "url": "https://proceedings.mlr.press/v306/zhang26hn.html",
+      "pdf": "https://arxiv.org/pdf/2605.10315",
+      "code": "https://github.com/oooranz/TAP",
+      "aliases": [
+        "TAP"
+      ],
+      "keywords": [
+        "合成数据",
+        "少样本",
+        "数据增强",
+        "扩散补全",
+        "下游效用"
+      ],
+      "sources": [
+        "https://proceedings.mlr.press/v306/zhang26hn.html",
+        "https://arxiv.org/abs/2605.10315",
+        "https://arxiv.org/html/2605.10315",
+        "https://github.com/oooranz/TAP"
+      ],
+      "addedAt": "2026-12-04"
+    },
+    {
+      "id": "arxiv-2604.05635",
+      "title": "From Uniform to Learned Knots: A Study of Spline-Based Numerical Encodings for Tabular Deep Learning",
+      "date": "2026-04-07",
+      "updated": "2026-08-17",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "general-benchmarks",
+      "related": [
+        4
+      ],
+      "status": "published",
+      "venue": "TMLR 2026",
+      "summary": "连续数值应该在哪里分段，分段位置是否值得随训练调整？作者在 25 个分类和回归数据集、三种骨干上比较了分段线性编码与不同样条。分类任务上，分段线性编码表现稳定；回归可从 B 样条起步，放开节点位置只在部分配置下有收益。",
+      "url": "https://arxiv.org/abs/2604.05635",
+      "pdf": "https://arxiv.org/pdf/2604.05635",
+      "code": "https://github.com/mkumar73/tdl-numerical-encodings/",
+      "aliases": [
+        "数值特征的样条编码"
+      ],
+      "keywords": [
+        "数值特征编码",
+        "样条",
+        "分段线性编码",
+        "可学习节点",
+        "表格深度学习"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2604.05635",
+        "https://arxiv.org/html/2604.05635",
+        "https://jmlr.org/tmlr/papers/",
+        "https://openreview.net/forum?id=str7wQt9Qc",
+        "https://github.com/mkumar73/tdl-numerical-encodings/"
+      ],
+      "addedAt": "2026-12-04"
+    },
+    {
+      "id": "arxiv-2504.08712",
+      "title": "Beyond Black-Box Predictions: Identifying Marginal Feature Effects in Tabular Transformer Networks",
+      "date": "2025-04-11",
+      "updated": "2025-04-11",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "general-benchmarks",
+      "related": [
+        4
+      ],
+      "status": "published",
+      "venue": "AISTATS 2026",
+      "summary": "NAMformer 在表格 Transformer 旁边为每列拟合一条效应曲线，并约束交互部分，让单列曲线有明确含义。合成实验用已知的真实曲线检验恢复程度。八个实际任务的五折比较中，它与同配置 FT-Transformer 的预测成绩相近。曲线解释模型中的关联。",
+      "url": "https://proceedings.mlr.press/v300/thielmann26a.html",
+      "pdf": "https://arxiv.org/pdf/2504.08712",
+      "code": "https://github.com/OpenTabular/NAMpy",
+      "aliases": [
+        "NAMformer"
+      ],
+      "keywords": [
+        "特征效应",
+        "可解释预测",
+        "加性模型",
+        "FT-Transformer"
+      ],
+      "sources": [
+        "https://proceedings.mlr.press/v300/thielmann26a.html",
+        "https://arxiv.org/abs/2504.08712",
+        "https://arxiv.org/html/2504.08712",
+        "https://github.com/OpenTabular/NAMpy"
+      ],
+      "addedAt": "2026-12-04"
+    },
+    {
+      "id": "arxiv-2612.02711",
+      "title": "Integrating Surface Observations and Numerical Weather Prediction Guidance for Wind Gust Nowcasting Using a Tabular Foundation Model",
+      "date": "2026-12-01",
+      "updated": "2026-12-01",
+      "category": 1,
+      "section": "industry-applications",
+      "topicId": "engineering-applications",
+      "related": [],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "作者用 TabPFN 同时读取气象站近期观测、邻站信息和数值天气预报，预测未来六小时的阵风。纽约州 122 个站点的 2023 年评估中，近期观测对短时段更有用，单用观测在约 130 分钟后落后于单用数值预报的模型。结合两类输入的模型在总体比较中各时效的均方根误差最低。",
+      "url": "https://arxiv.org/abs/2612.02711",
+      "pdf": "https://arxiv.org/pdf/2612.02711",
+      "code": null,
+      "aliases": [
+        "TabPFN 阵风临近预报"
+      ],
+      "keywords": [
+        "气象",
+        "阵风预报",
+        "TabPFN",
+        "数值天气预报",
+        "气象站"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.02711",
+        "https://arxiv.org/html/2612.02711"
+      ],
+      "addedAt": "2026-12-04"
+    },
+    {
+      "id": "doi-10.48786-edbt.2027.37",
+      "title": "Calibrate Once, Match Everywhere? Cross-Dataset Transfer of False-Positive Rejection Thresholds in LLM-Based Schema Matching",
+      "date": "2026-12-01",
+      "updated": "2026-12-01",
+      "dateNote": "DOI 于 2026 年 12 月 1 日登记并指向公开的论文集 PDF。论文集及会议标为 2027 年。",
+      "category": 4,
+      "section": "semantic-integration",
+      "topicId": "schema-matching",
+      "related": [
+        2
+      ],
+      "status": "published",
+      "venue": "EDBT 2027（已公开短文）",
+      "summary": "两个库的字段名称不同，让语言模型推荐对应关系时，可用置信度阈值筛掉可疑配对。作者在四个基准间互换阈值，按综合指标选出的阈值往往接近各库最优结果，但接收配对的错误比例会变。同一条线在其他测试中把错配控制在一成以内，换到 OC3-FO 时约三成。",
+      "url": "https://openproceedings.org/2027/conf/edbt/paper-116.pdf",
+      "pdf": "https://openproceedings.org/2027/conf/edbt/paper-116.pdf",
+      "code": "https://github.com/WSE-research/EDBT2027-Appendix-Schema-Matching-Threshold-Transfer",
+      "aliases": [
+        "字段匹配阈值的跨库迁移"
+      ],
+      "keywords": [
+        "字段匹配",
+        "置信度阈值",
+        "误配",
+        "跨数据集",
+        "精确率"
+      ],
+      "sources": [
+        "https://openproceedings.org/2027/conf/edbt/paper-116.pdf",
+        "https://doi.org/10.48786/edbt.2027.37",
+        "https://api.datacite.org/dois/10.48786/edbt.2027.37",
+        "https://github.com/WSE-research/EDBT2027-Appendix-Schema-Matching-Threshold-Transfer"
+      ],
+      "addedAt": "2026-12-04"
+    },
+    {
+      "id": "arxiv-2612.03651",
+      "title": "AutoCache: Agentic Search for LLM Prefix Cache Compression",
+      "date": "2026-12-02",
+      "updated": "2026-12-02",
+      "category": 5,
+      "section": "inference-efficiency",
+      "topicId": "llm-efficiency-transfer",
+      "related": [],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "AutoCache 针对给定语言模型和评测任务搜索前缀缓存的压缩方案，把量化、低秩分解和重点位置保护组合起来。在 Qwen3.5-9B 的 RULER 32K 实验中，以保留约 95% 的原始准确率为条件，KV 存储压缩比达到 291 倍，最强对照为 16 倍。这是语言模型的缓存字节数，表格推理需另测精度和读取耗时。",
+      "url": "https://arxiv.org/abs/2612.03651",
+      "pdf": "https://arxiv.org/pdf/2612.03651",
+      "code": null,
+      "aliases": [
+        "AutoCache"
+      ],
+      "keywords": [
+        "前缀缓存",
+        "KV 压缩",
+        "离线搜索",
+        "精度约束",
+        "语言模型"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.03651",
+        "https://arxiv.org/html/2612.03651"
+      ],
+      "addedAt": "2026-12-04"
+    },
+    {
+      "id": "arxiv-2608.06748",
+      "title": "KReF: Retrieval-Based Probabilistic Forecasting and Calibration",
+      "date": "2026-08-07",
+      "updated": "2026-12-02",
+      "category": 2,
+      "section": "prediction-distributions",
+      "topicId": "prediction-intervals",
+      "related": [
+        5
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "预测未来多步时，远期结果到得晚，校准区间时很容易用错反馈。KReF 检索相似的历史轨迹，只用已经揭晓且与原先预测时效相符的误差校正区间。七个多变量时间序列上，目标覆盖率 90% 时，固定配置的平均绝对覆盖误差是 1.26 个百分点。",
+      "url": "https://arxiv.org/abs/2608.06748",
+      "pdf": "https://arxiv.org/pdf/2608.06748",
+      "code": null,
+      "aliases": [
+        "KReF"
+      ],
+      "keywords": [
+        "多步预测",
+        "反馈延迟",
+        "历史轨迹检索",
+        "区间校准"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2608.06748",
+        "https://arxiv.org/html/2608.06748"
+      ],
+      "addedAt": "2026-12-04"
+    },
+    {
+      "id": "doi-10.62411-faith.3048-3719-482",
+      "title": "PIX2DB: Reconstructing Executable Relational Databases from Document Images with a 2B Vision-Language Model",
+      "date": "2026-10-23",
+      "updated": "2026-11-30",
+      "dateNote": "Research Square v1 于 10 月 23 日公开，正式期刊版本于 11 月 30 日发表。",
+      "category": 4,
+      "section": "semantic-fusion",
+      "topicId": "multimodal-schema",
+      "related": [
+        1
+      ],
+      "status": "published",
+      "venue": "Journal of Future Artificial Intelligence and Technologies 2026",
+      "summary": "PIX2DB 把发票或表格图片直接还原成可查询的 SQLite 表，连同字段类型、行记录和表间关系一起生成。2B 模型在与训练数据同来源的 FinTabNet 留出集上取得 0.96 的单元格 F1。换到训练时没见过的 TabRecSet，F1 降到 0.52，低于先提取 HTML 再转库的 8B 对照的 0.58。",
+      "url": "https://doi.org/10.62411/faith.3048-3719-482",
+      "pdf": "https://www.researchsquare.com/article/rs-11467404/v1.pdf",
+      "code": "https://github.com/m-peker/pix2db",
+      "aliases": [
+        "PIX2DB"
+      ],
+      "keywords": [
+        "文档图像",
+        "数据库重建",
+        "SQLite",
+        "外键",
+        "表格识别"
+      ],
+      "sources": [
+        "https://doi.org/10.62411/faith.3048-3719-482",
+        "https://www.researchsquare.com/article/rs-11467404/v1.pdf",
+        "https://faith.futuretechsci.org/index.php/FAITH/article/view/482",
+        "https://doi.org/10.21203/rs.3.rs-11467404/v1",
+        "https://github.com/m-peker/pix2db"
+      ],
+      "addedAt": "2026-12-04"
     }
   ],
   "collectionUpdates": [
@@ -17124,6 +17597,26 @@
       "updated": [
         "report-lattice"
       ]
+    },
+    {
+      "date": "2026-12-04",
+      "added": [
+        "arxiv-2504.08712",
+        "arxiv-2603.23205",
+        "arxiv-2604.05635",
+        "arxiv-2605.10315",
+        "arxiv-2605.17934",
+        "arxiv-2608.06748",
+        "arxiv-2611.17044",
+        "arxiv-2612.02711",
+        "arxiv-2612.03125",
+        "arxiv-2612.03623",
+        "arxiv-2612.03651",
+        "arxiv-2612.03736",
+        "doi-10.48786-edbt.2027.37",
+        "doi-10.62411-faith.3048-3719-482"
+      ],
+      "updated": []
     }
   ]
 }
