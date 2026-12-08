@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "结构化数据论文库",
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-08",
   "description": "围绕表格基础模型与结构化决策，按研究领域、子方向和具体议题整理模型、方法及应用证据。",
   "categories": [
     {
@@ -4886,7 +4886,7 @@
       "id": "arxiv-2610.08078",
       "title": "ProximalFM: Amortized Proximal Causal Inference under Hidden Confounding",
       "date": "2026-10-06",
-      "updated": "2026-10-06",
+      "updated": "2026-10-13",
       "category": 3,
       "section": "causal-estimation",
       "topicId": "treatment-effects",
@@ -4914,7 +4914,8 @@
       "sources": [
         "https://arxiv.org/abs/2610.08078",
         "https://arxiv.org/html/2610.08078",
-        "https://github.com/ChristopheMuller/ProximalFM"
+        "https://github.com/ChristopheMuller/ProximalFM",
+        "https://arxiv.org/html/2610.08078v2"
       ],
       "addedAt": "2026-10-14"
     },
@@ -11658,7 +11659,7 @@
       "id": "arxiv-2611.13219",
       "title": "MediPFN: Amortized In-Context Nuisance Learning and Inference for Causal Mediation Analysis",
       "date": "2026-11-09",
-      "updated": "2026-11-09",
+      "updated": "2026-11-11",
       "category": 3,
       "section": "causal-estimation",
       "topicId": "treatment-effects",
@@ -11682,9 +11683,10 @@
       ],
       "sources": [
         "https://arxiv.org/abs/2611.13219",
-        "https://arxiv.org/html/2611.13219"
+        "https://arxiv.org/html/2611.13219",
+        "https://arxiv.org/html/2611.13219v2"
       ],
-      "summary": "冻结 TabPFN v3，用角色适配器学习因果中介估计所需的预测，再以嵌套交叉拟合和校准输出区间。作者在合成及半合成任务中减少重复拟合成本；覆盖率改善主要依靠独立校准和扩大区间，仍需无遗漏混杂等识别条件，不能直接推广到真实中介效应。",
+      "summary": "MediPFN 用冻结的 TabPFN v3 估计因果中介分析所需的回归量，再用交叉拟合和独立校准构造区间。在 v2 的 160 张模拟表上，原区间对自然间接效应的覆盖率为 80%。用已知生成机制给出的偏差上界扩大区间后，覆盖率为 98.75%，平均区间长度由 0.606 增至 1.030。真实数据应用需要另行确定可信的偏差上界。",
       "addedAt": "2026-11-13"
     },
     {
@@ -15011,7 +15013,7 @@
       "id": "arxiv-2611.37302",
       "title": "TabDivER: A Diversity-Enhanced Retrieval Framework for Tabular Foundation Models",
       "date": "2026-11-27",
-      "updated": "2026-11-27",
+      "updated": "2026-12-01",
       "category": 5,
       "section": "context-selection",
       "topicId": "retrieval-shots",
@@ -15036,7 +15038,8 @@
       ],
       "sources": [
         "https://arxiv.org/abs/2611.37302",
-        "https://arxiv.org/html/2611.37302v1"
+        "https://arxiv.org/html/2611.37302v1",
+        "https://arxiv.org/html/2611.37302v2"
       ],
       "addedAt": "2026-12-01"
     },
@@ -16207,7 +16210,7 @@
       "id": "arxiv-2612.03125",
       "title": "Supporting Time Series and Tabular Foundation Models in BigQuery",
       "date": "2026-12-02",
-      "updated": "2026-12-02",
+      "updated": "2026-12-03",
       "category": 5,
       "section": "inference-efficiency",
       "topicId": "context-cache",
@@ -16235,7 +16238,9 @@
       ],
       "sources": [
         "https://arxiv.org/abs/2612.03125",
-        "https://arxiv.org/html/2612.03125"
+        "https://arxiv.org/html/2612.03125",
+        "https://arxiv.org/abs/2612.03125v2",
+        "https://arxiv.org/html/2612.03125v2"
       ],
       "addedAt": "2026-12-04"
     },
@@ -16385,6 +16390,279 @@
         "https://github.com/ElSacho/EpICL"
       ],
       "addedAt": "2026-12-04"
+    },
+    {
+      "id": "arxiv-2612.07865",
+      "title": "Transparent Where It Matters Most: Combining Interpretable and Black-Box AI for High-Stakes Decisions",
+      "date": "2026-12-04",
+      "updated": "2026-12-04",
+      "category": 2,
+      "section": "prediction-decisions",
+      "topicId": "scores-routing",
+      "related": [
+        1
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "逻辑回归先审批，TabICLv2 只复核初步拒绝的申请，可以改判通过。作者在六份信贷数据上把错放的代价设为误拒的 10 倍。这种复核平均弥合了逻辑回归与单用 TabICLv2 之间 53.6% 的误判成本差距，所有最终拒绝都能追溯到初审规则。",
+      "url": "https://arxiv.org/abs/2612.07865",
+      "pdf": "https://arxiv.org/pdf/2612.07865",
+      "code": null,
+      "aliases": [
+        "Adverse Decision Interpretability"
+      ],
+      "keywords": [
+        "信贷审批",
+        "可解释决策",
+        "模型复核",
+        "TabICLv2",
+        "误判成本"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.07865",
+        "https://arxiv.org/html/2612.07865v1"
+      ],
+      "addedAt": "2026-12-08"
+    },
+    {
+      "id": "arxiv-2612.02419",
+      "title": "TextPredOpt: A Testbed for LLM Predict-then-Optimize with Textual Information",
+      "date": "2026-12-01",
+      "updated": "2026-12-01",
+      "category": 2,
+      "section": "prediction-decisions",
+      "topicId": "scores-routing",
+      "related": [
+        1,
+        4
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "同一条商品评论，经文本模型编码后，能降低需求预测误差，却可能让选出的商品组合更差。TextPredOpt 在五项任务中固定决策规则，同时测预测误差和决策损失。零售回测以已购评论数近似需求，线性预测器加入 Granite 文本向量后预测误差最低，与事后最优组合的利润差却比不用文本扩大了 22%。",
+      "url": "https://arxiv.org/abs/2612.02419",
+      "pdf": "https://arxiv.org/pdf/2612.02419",
+      "code": null,
+      "aliases": [
+        "TextPredOpt"
+      ],
+      "keywords": [
+        "预测后优化",
+        "文本特征",
+        "选品",
+        "决策损失",
+        "需求预测"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.02419",
+        "https://arxiv.org/html/2612.02419v1"
+      ],
+      "addedAt": "2026-12-08"
+    },
+    {
+      "id": "arxiv-2612.07730",
+      "title": "Beyond Synthetic Priors: Context-Aware Learning Curve Extrapolation for Data Collection",
+      "date": "2026-12-04",
+      "updated": "2026-12-04",
+      "category": 5,
+      "section": "inference-strategies",
+      "topicId": "pipeline-search",
+      "related": [
+        1,
+        2
+      ],
+      "status": "published",
+      "venue": "AAAI 2027（作者注明已录用）",
+      "summary": "用真实表格分类任务的学习曲线，估计达到目标准确率还要采集多少样本。训练集表现和分类算法名称有助于外推。作者在留出数据集上从曲线前 10% 起步，允许追加三轮时，原版 LC-PFN 的未达标率为 3%，用真实曲线训练的 Real-LC-PFN 为 0.1%。目标在完整曲线上均可达到，实验固定了分类器的超参数。",
+      "url": "https://arxiv.org/abs/2612.07730",
+      "pdf": "https://arxiv.org/pdf/2612.07730",
+      "code": null,
+      "aliases": [
+        "CTX-LC-PFN",
+        "Real-LC-PFN"
+      ],
+      "keywords": [
+        "学习曲线",
+        "样本量规划",
+        "数据采集",
+        "概率外推",
+        "LCDB"
+      ],
+      "dateNote": "日期取自 arXiv v1。作者在 arXiv 注明 AAAI 2027 已录用，未以会议年份替换首发日期。",
+      "sources": [
+        "https://arxiv.org/abs/2612.07730",
+        "https://arxiv.org/html/2612.07730v1",
+        "https://github.com/learning-curve-research/CTX-LC-PFN"
+      ],
+      "addedAt": "2026-12-08"
+    },
+    {
+      "id": "arxiv-2612.05159",
+      "title": "Multivariate Time Series Causal Foundation Model with In-Context Learning",
+      "date": "2026-12-03",
+      "updated": "2026-12-03",
+      "category": 3,
+      "section": "causal-estimation",
+      "topicId": "treatment-effects",
+      "related": [
+        2,
+        5
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "给定历史轨迹和后续干预方案，MTS-CFM 一次预测结果及多项随时间变化的指标。作者在两个模拟数据集和一个真实 ICU 数据集上预测五步后状态，23 个指标中有 19 个的归一化误差最低。真实记录只能核对已实施方案下的变化，替代方案的结果只在模拟数据中可检验。",
+      "url": "https://arxiv.org/abs/2612.05159",
+      "pdf": "https://arxiv.org/pdf/2612.05159",
+      "code": null,
+      "aliases": [
+        "MTS-CFM"
+      ],
+      "keywords": [
+        "纵向因果推断",
+        "序列干预",
+        "多变量时间序列",
+        "协变量预测"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.05159",
+        "https://arxiv.org/html/2612.05159v1"
+      ],
+      "addedAt": "2026-12-08"
+    },
+    {
+      "id": "arxiv-2612.06806",
+      "title": "CohesER: Cohesive Aggregation for Efficient Entity Resolution",
+      "date": "2026-12-04",
+      "updated": "2026-12-04",
+      "category": 4,
+      "section": "semantic-integration",
+      "topicId": "entity-matching",
+      "related": [
+        5
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "多张表的重复记录先分组，再把联系紧密的候选合成代表记录，余下的交给匹配器。保持分组和匹配器设置一致时，四种匹配器加预合并后的耗时几何平均加速 4.9–6.6 倍。商品目录里相似商品容易混淆，完整方法在 Amazon–Google 上的聚类准确率为 0.400，低于 LLM-CER 的 0.523。",
+      "url": "https://arxiv.org/abs/2612.06806",
+      "pdf": "https://arxiv.org/pdf/2612.06806",
+      "code": null,
+      "aliases": [
+        "CohesER"
+      ],
+      "keywords": [
+        "实体匹配",
+        "记录去重",
+        "候选分块",
+        "聚类",
+        "推理耗时"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.06806",
+        "https://arxiv.org/html/2612.06806v1"
+      ],
+      "addedAt": "2026-12-08"
+    },
+    {
+      "id": "arxiv-2604.18966",
+      "title": "TabRSI: Recursive Self-Improvement of Tabular Language Models via Stratified Group Contrast Optimization",
+      "date": "2026-04-21",
+      "updated": "2026-12-03",
+      "category": 2,
+      "section": "prediction-distributions",
+      "topicId": "predictive-distributions",
+      "related": [
+        6
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "用两批独立生成的表格行，一批训练评分器，另一批按评分高低分组、更新生成器。作者也试过复用同一批行，五个数据集的平均分布距离看起来更小，但四项分类任务用合成数据训练后在真实数据上的平均 AUC 从 0.8763 降至 0.8680。",
+      "url": "https://arxiv.org/abs/2604.18966",
+      "pdf": "https://arxiv.org/pdf/2604.18966",
+      "code": null,
+      "aliases": [
+        "TabRSI",
+        "TabGRAA",
+        "SGCO"
+      ],
+      "keywords": [
+        "合成表格",
+        "奖励模型",
+        "表格语言模型",
+        "下游评测"
+      ],
+      "dateNote": "4 月 21 日首发，5 月的 v2 使用 TabGRAA 名称，12 月 3 日的 v3 改用 TabRSI。",
+      "sources": [
+        "https://arxiv.org/abs/2604.18966",
+        "https://arxiv.org/html/2604.18966v3",
+        "https://arxiv.org/html/2604.18966v2"
+      ],
+      "addedAt": "2026-12-08"
+    },
+    {
+      "id": "arxiv-2612.06662",
+      "title": "COIN: Training-Free Remote-Sensing Mapping From a Few Labeled Regions via TabPFN In-Context Learning",
+      "date": "2026-12-04",
+      "updated": "2026-12-04",
+      "category": 1,
+      "section": "industry-applications",
+      "topicId": "engineering-applications",
+      "related": [
+        4,
+        5
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "url": "https://arxiv.org/abs/2612.06662",
+      "pdf": "https://arxiv.org/pdf/2612.06662",
+      "code": null,
+      "aliases": [
+        "COIN"
+      ],
+      "keywords": [
+        "遥感",
+        "植被制图",
+        "表格上下文学习",
+        "空间留出",
+        "上下文选择"
+      ],
+      "summary": "把每个影像区域的光谱和形状写成一行，冻结 TabPFN，用已标注区域给同一地点的其他区域分类。在六个植被站点各用至多 1,000 个带标签区域、按空间分块留出测试时，平均交并比为 0.710，同预算对照最高 0.670。改用聚类选示例没有稳定收益，去掉近红外特征使平均交并比降约 0.09。",
+      "sources": [
+        "https://arxiv.org/abs/2612.06662",
+        "https://arxiv.org/html/2612.06662v1"
+      ],
+      "addedAt": "2026-12-08"
+    },
+    {
+      "id": "arxiv-2609.05955",
+      "title": "LoGIC: Budgeted Context Construction for Node-Level Graph In-Context Learning with Tabular Foundation Models",
+      "date": "2026-09-05",
+      "updated": "2026-09-05",
+      "category": 5,
+      "section": "context-selection",
+      "topicId": "retrieval-shots",
+      "related": [
+        1
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "url": "https://arxiv.org/abs/2609.05955",
+      "pdf": "https://arxiv.org/pdf/2609.05955",
+      "code": null,
+      "aliases": [
+        "LoGIC"
+      ],
+      "keywords": [
+        "图节点预测",
+        "上下文检索",
+        "LimiX",
+        "GraphPFN",
+        "显存"
+      ],
+      "summary": "LoGIC 把邻近的待预测节点分成一批，共用一组筛选过的带标签节点，图适配器另取少量不带标签的邻居。对照已发表的全量上下文结果，LimiX 在八个图任务上五项均值更高、一项持平、两项更低。单独测量 GraphPFN 时，artnet-exp 的峰值显存从 19.59 GB 降至 8.24 GB。这一显存结果只对应 GraphPFN。",
+      "sources": [
+        "https://arxiv.org/abs/2609.05955",
+        "https://arxiv.org/html/2609.05955v1"
+      ],
+      "addedAt": "2026-12-08"
     }
   ],
   "collectionUpdates": [
@@ -17318,6 +17596,25 @@
         "doi-10.48786-edbt.2027.37"
       ],
       "updated": []
+    },
+    {
+      "date": "2026-12-08",
+      "added": [
+        "arxiv-2604.18966",
+        "arxiv-2609.05955",
+        "arxiv-2612.02419",
+        "arxiv-2612.05159",
+        "arxiv-2612.06662",
+        "arxiv-2612.06806",
+        "arxiv-2612.07730",
+        "arxiv-2612.07865"
+      ],
+      "updated": [
+        "arxiv-2610.08078",
+        "arxiv-2611.13219",
+        "arxiv-2611.37302",
+        "arxiv-2612.03125"
+      ]
     }
   ]
 }

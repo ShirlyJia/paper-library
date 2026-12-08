@@ -1759,6 +1759,24 @@
         "https://arxiv.org/abs/2612.04473",
         "https://github.com/ElSacho/EpICL"
       ]
+    },
+    {
+      "name": "Real-LC-PFN / CTX-LC-PFN",
+      "paperIds": [
+        "arxiv-2612.07730"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.07730"
+      ]
+    },
+    {
+      "name": "MTS-CFM",
+      "paperIds": [
+        "arxiv-2612.05159"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.05159"
+      ]
     }
   ]
 }
