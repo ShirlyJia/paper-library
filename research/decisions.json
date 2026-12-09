@@ -19379,5 +19379,379 @@
     "decision": "deferred",
     "reviewedAt": "2026-12-08",
     "reason": "第 4–6 节中，主要正例依赖本地重新训练的弱 Do-PFN、一个匹配的模拟域。随机图与语义图的额外差异只有三个种子且 p=0.071，域不匹配和维度超出支持也同时变化。待在多个匹配域上隔离语义先验的贡献，并与同预算强基座比较。"
+  },
+  {
+    "id": "arxiv-2612.08668",
+    "title": "Causilo 1.5 Technical Report",
+    "url": "https://arxiv.org/abs/2612.08668",
+    "sourceUpdated": "2026-12-05",
+    "decision": "included",
+    "reviewedAt": "2026-12-09",
+    "reason": "能明确在何种集成预算下名次反转，还能独立验证同步改列序时输出是否稳定。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "分别核对集成预算、列顺序和特征侧计算量对推理的影响。",
+      "contribution": "相对 Causilo 1.0 扩展模型容量，以每列诱导向量和每行四个摘要向量组织交互，并提供单估计器及不同集成次数的对照。",
+      "evidence": "第 3.2、3.5 节与图 5 说明同步重排列的结构性质及 51 个数据集、816 个划分的实测。图 6 与锁定的排行榜 CSV 均列出 E8 2037.1、Light 1976.8、LimiX-2 2002.2 Elo。图 7 另设包含 1/2/4/8 个估计器的评分池，报告自身 1 与 8 个估计器耗时 0.56 与 1.76 秒/千行。",
+      "limitations": "特征侧注意力随列数线性增长，最终行注意力仍含上下文长度的平方项。图 7 使用 RTX PRO 6000 Blackwell，关闭 KV 缓存，主机 CPU 与官方计时环境不同。模型卡区分报告 E8 与 1.5.1 分类默认 E4，两个 Elo 池也应分别解释。",
+      "value": "与 LimiX 对标时可用同一 Elo 池分别对单次和集成配置，并在完全相同的机器上补测成本。",
+      "reproducibility": "核读技术报告、作者模型卡和含配置标识的排行榜 CSV。作者提供模型和实现，本次没有独立跑榜。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.08668",
+        "https://arxiv.org/html/2612.08668v1",
+        "https://github.com/nums-ai/causilo",
+        "https://nums.world/blog/causilo-1-5/",
+        "https://huggingface.co/nums-ai/causilo-1.5/blob/44bd17de30a947b53d5e2a4f3824b892cf4b10b2/benchmarks/README.md",
+        "https://huggingface.co/nums-ai/causilo-1.5/blob/c2109e225b6cad0e827acf2e454c82fc550f5e7e/benchmarks/tabarena/leaderboard.csv"
+      ],
+      "readScope": "第 3.1–3.5、4.2、4.5、5.1 节，图 5–7，作者 12 月 8 日的基准说明与 TabArena Full 结果文件。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "相对库内 Causilo 1.0 和前次暂缓的 1.5 发布公告，本次独立技术报告和固定版本 CSV 给出了 E1/E8 与 LimiX-2 同池的结果。",
+      "reason": "能明确在何种集成预算下名次反转，还能独立验证同步改列序时输出是否稳定。"
+    }
+  },
+  {
+    "id": "arxiv-2612.09765",
+    "title": "TabJEV: Evaluating and Adapting Typed-Decision Models for Tabular Classification",
+    "url": "https://arxiv.org/abs/2612.09765",
+    "sourceUpdated": "2026-12-06",
+    "decision": "included",
+    "reviewedAt": "2026-12-09",
+    "reason": "同一模型、同一评测定义提供可复用的跨源对照，可以判断训练增益是否覆盖新来源。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "类型化决策模型在表格行分类上的零样本表现，以及增强微调能否改善新数据源的分类。",
+      "contribution": "在比较开放与闭源决策模型的基础上，把同一原始来源的增强记录与原始记录一起留出，并固定训练步数和处理的 token 数。",
+      "evidence": "第 2–3 节、表 2 对照 10 项二分类和 2 项多分类。Jev-1.14.0 在两项多分类的 AUC、AP、macro-F1 均值领先其他零样本模型。第 5.4 节与表 4 将 Adult/Income 合并，作 11 次按来源留出。与含目标源的微调相比，10 个来源组的 AUC 下降；按 12 个任务汇总为 0.7145，基础模型为 0.7162。",
+      "limitations": "微调比较针对 StartLux-Decision 27B，不代表闭源 Jev 微调。树用任务标签训练，和零样本模型的数据预算不同。部分模型拒答或未完成的记录被排除；多分类仅两项，未检验概率校准或行动成本。",
+      "value": "能将已有数据源上仅留测试行的收益，与面对新客户、新表时的跨源收益分别验收。",
+      "reproducibility": "逐项核对论文表 2–4 和作者仓库。仓库 README 注明训练数据、训练与评测代码、微调权重仍待内部审核，本次未复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.09765",
+        "https://arxiv.org/html/2612.09765v1",
+        "https://github.com/CatherineHao/TableJEV"
+      ],
+      "readScope": "第 2.1–2.4、3.1、4.4、5.2、5.4、6.1 和 6.4 节，表 2–4 与作者仓库的发布状态。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 Typed Decision Models on Tabular Data 聚焦格式改写与逐行稳定性。本研究固定微调预算，直接测了整组来源留出后增强收益的变化。",
+      "reason": "同一模型、同一评测定义提供可复用的跨源对照，可以判断训练增益是否覆盖新来源。"
+    }
+  },
+  {
+    "id": "arxiv-2612.11190",
+    "title": "Tabular-Language Predictor: Empowering LLMs with Tabular In-Context Learning",
+    "url": "https://arxiv.org/abs/2612.11190",
+    "sourceUpdated": "2026-12-07",
+    "decision": "included",
+    "reviewedAt": "2026-12-09",
+    "reason": "对少标签表格，给出了是否值得单独采集整表说明的直接对照。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "解释表格含义的文字能否在少量标签时，为表格编码器补充有用的分类信息。",
+      "contribution": "将已看过示例的查询行表示映射为少量 token，与表及任务说明一起送入语言模型。作者训练了两种编码器组合，并对同一已训模型逐项删改文字。",
+      "evidence": "第 5.1 节主评测从三个套件选 31 张分类表；第 5.3.3 节图 8 的同权重消融单独评估 25 张 STRABLE 表。8 行示例时，TabICLv2 + Qwen3 版本比 TabICLv2 高 0.157 AUROC，移除整表描述使其下降 0.045。换入其他表的文字与不加文字相差不超过 0.009，配对检验未区分二者。",
+      "limitations": "表与字段的文字由作者据公开资料整理。研究只测分类，主体评测限制类别、列数和可用行数，拆分亦不同于三个原基准的官方协议。不能从有语义描述的表外推到匿名业务宽表或回归。",
+      "value": "可以在相同字段和示例行上比较有无整表说明，估计为内部数据补写业务语义的收益。",
+      "reproducibility": "核读论文、NVIDIA 仓库中 TLP 评测目录及 Kumo/Nemotron 变体的模型卡，本文所引用的语义消融是 TabICLv2/Qwen3 变体；未本地重跑。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.11190",
+        "https://arxiv.org/html/2612.11190v1",
+        "https://github.com/NVIDIA/structured-data-models",
+        "https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor"
+      ],
+      "readScope": "第 3、4、5.1、5.2、5.3.1、5.3.3 和 7 节，图 8 与作者仓库、官方模型卡。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "相对库内 Variable names provide priors 与 TARTE，此文保留原生表格编码器，在同一模型上分别去掉表说明、列注释或换成别表文字，量出了文字本身的贡献。",
+      "reason": "对少标签表格，给出了是否值得单独采集整表说明的直接对照。"
+    }
+  },
+  {
+    "id": "arxiv-2612.11688",
+    "title": "Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL",
+    "url": "https://arxiv.org/abs/2612.11688",
+    "sourceUpdated": "2026-12-07",
+    "decision": "included",
+    "reviewedAt": "2026-12-09",
+    "reason": "在对照数据上可检验只看最终答案是否掩盖缺表，避免误判一次检索改动的实际贡献。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "公开 Text-to-SQL 基准按执行结果计分时，能否正确评价检索器提供的表对生成查询的帮助。",
+      "contribution": "在原库和去除可辨识表名与标识键值的副本上重放相同检索，补充 GEX 对已生成 SQL 的出处检查，并逐项估算检索配置变化的影响。",
+      "evidence": "第 4–5 节、表 1–4。343 道 BIRD 题，三种 top-5 检索合并后每个模型有 408 个缺至少一张参考表的条件。Sonnet 的原库执行匹配率 49.0%，原库 GEX 为 7.8%，副本上的执行匹配率 9.1%；GPT-5.4 分别为 21.3%、5.9%、7.4%。六项检索变更的效应量误差均值由 4.9 个百分点降至 1.2 个百分点。",
+      "limitations": "副本与 GEX 共同调整过，吻合程度部分来自设计。仅 BIRD 做了完整迁移对照，BEAVER 的企业模式未观察到同样的未展示表行为。两个 API 使用不同推理设置。",
+      "value": "可用于核查检索器调优时，执行分数是否把生成器从公开库中记住的信息误计为检索收益。",
+      "reproducibility": "原始数据来源、过滤规则和成对结果见正文与附录。作者在 arXiv 标注代码计划公开，本轮未独立复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.11688",
+        "https://arxiv.org/html/2612.11688v1"
+      ],
+      "readScope": "第 3–5、6、9 节，表 1–4 与 BEAVER 范围说明。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "相对库内 TableCache 的延迟实验和 No Fixed Configuration Is Best 的流程选型，该研究固定检索结果，隔离公开表名与键值对执行指标的影响。",
+      "reason": "在对照数据上可检验只看最终答案是否掩盖缺表，避免误判一次检索改动的实际贡献。"
+    }
+  },
+  {
+    "id": "arxiv-2612.08393",
+    "title": "When Do Balancing Weights Help CATE Estimation?",
+    "url": "https://arxiv.org/abs/2612.08393",
+    "sourceUpdated": "2026-12-04",
+    "decision": "included",
+    "reviewedAt": "2026-12-09",
+    "reason": "给出了同条件的反例，避免将缺乏重叠直接当成一定应改用平衡权重的理由。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "考察在二元处理的 RD-learner 中，何时平衡处理组与对照组的权重能在结果模型之外改善个体化效应估计。",
+      "contribution": "固定二阶段损失和比较条件，将组间失衡与主效应估计误差的乘积写入偏差项，再用匹配的权重及结果模型交叉比较。",
+      "evidence": "第 3–5 节、图 5、表 15。两组皆用 SuperLearner 二阶段，选择强度 κ=3、噪声 0.5 时，分布平衡权重相对均匀权重的平均 PEHE 变化为 −0.175（SuperLearner 主效应）、−0.011（TabPFN v2 主效应），真主效应为 +0.013。模拟结果取 100 次重复均值，并核对 IHDP 和选定的 ACIC 条件。",
+      "limitations": "结果局限于无未测混杂、二元处理的模拟和半合成设计；有限样本权重会改变方差和拟合区域。使用 TabPFN 作为第二阶段时未直接使用逐样本权重。",
+      "value": "可以在同一二阶段下替换主效应模型，分辨改进来自结果拟合还是权重。",
+      "reproducibility": "正文与附录提供了权重、设计参数、重复次数和成对结果，本轮未独立运行。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.08393",
+        "https://arxiv.org/html/2612.08393v1"
+      ],
+      "readScope": "第 3–6 节、图 5，第 5.2 节的匹配比较及附录表 15。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 CausalPFN 关注上下文估计器整体表现。该研究固定估计流程，单独辨别权重在弱结果模型与较准的结果模型上增加了多少价值。",
+      "reason": "给出了同条件的反例，避免将缺乏重叠直接当成一定应改用平衡权重的理由。"
+    }
+  },
+  {
+    "id": "arxiv-2606.30258",
+    "title": "KnowsTFM: Towards Knowledge-Grounded Tabular Foundation Models",
+    "url": "https://arxiv.org/abs/2606.30258",
+    "sourceUpdated": "2026-12-07",
+    "decision": "included",
+    "reviewedAt": "2026-12-09",
+    "reason": "团队测试领域知识约束时，可用这组对照判断是否有必要标注精确连接，而非只控制注意力范围。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在表格模型微调中，特征注意力的收益能否归因于知识图中的具体连接。",
+      "contribution": "由小模型对照扩展至 TabPFN-v3，区分纯密度、节点度分布与具体边的作用，并测试跨领域特征图。",
+      "evidence": "第 3–5 节、图 3–4 与附录 M，含 42 个医学分类集和 13 张跨领域表。对 CUMIDA 随机特征子集，小模型的等边数随机图与原图相近；TabPFN-v3 的软门控中，原图优于等密度随机图，保留度数的重连仍与原图相近。",
+      "limitations": "前沿模型的图对照结论限定于特定特征抽样和软门控。跨领域需有可对齐的特征含义，不同骨干的特征注意力接口并不相同；实验不足以归因为每一条知识边的语义。",
+      "value": "为结构先验消融提供两级基线，可以分辨收益来自稀疏度、节点连接分布还是确切知识边。",
+      "reproducibility": "核对两版 arXiv 题名、修订正文和匹配对照表，作者列出基座实现。本轮未独立复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2606.30258",
+        "https://arxiv.org/html/2606.30258v2",
+        "https://arxiv.org/abs/2606.30258v1",
+        "https://arxiv.org/abs/2606.30258v2"
+      ],
+      "readScope": "v1 摘要与版本历史，v2 第 3–6 节、图 3–4、附录 M 表 23–25。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "相对库内 TARTE 的特征语义表示和既有图结构对表格模型的引导，本次补录的 v2 给出同密度及同度数重连两种对照，且在两种模型规模上结论不同。",
+      "reason": "团队测试领域知识约束时，可用这组对照判断是否有必要标注精确连接，而非只控制注意力范围。"
+    }
+  },
+  {
+    "id": "arxiv-2612.08752",
+    "title": "Federated Learning vs TabPFN: Does Data Federation Still Add Value for Rare Clinical Outcomes?",
+    "url": "https://arxiv.org/abs/2612.08752",
+    "sourceUpdated": "2026-12-05",
+    "decision": "included",
+    "reviewedAt": "2026-12-09",
+    "reason": "同一阳性率设置下两个数据集出现反向结果，提供了可直接复用的选型对照。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在罕见结局的临床表格上，单机构使用 TabPFN 是否能达到联合多机构信息的表现。",
+      "contribution": "将所有站点一起抽稀阳性样本，与只抽稀本站、保留合作方原有数据分开，并在相同折和随机种子下比较本地及联邦模型。",
+      "evidence": "第 3–4 节、表 1–4。四组临床数据，同一划分上与本地及联邦 LR/XGBoost 比较。表 4 本地训练阳性率 2% 时，联邦 LR 减本地 TabPFN 的站点规模加权 AUC 差在 Heart 为 +0.064、Thyroid 为 −0.070，两项均在表中标为显著。",
+      "limitations": "阳性率由抽样人为调整，Pima 的站点由模拟划分生成。模型、分类任务与合作方样本量共同影响结果，不能由这些材料推导临床使用效果。",
+      "value": "本地模型与多机构训练的对照可以分别改变本站、外站的阳性样本量，检查合作数据究竟何时有帮助。",
+      "reproducibility": "公开资料包括论文使用的数据来源和作者代码仓库，本文未独立重跑。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.08752",
+        "https://arxiv.org/html/2612.08752v1",
+        "https://github.com/piternicolaas/TabPFN-v-FL"
+      ],
+      "readScope": "第 3 节、3.1 节、第 4–5 节，表 1–4 与作者仓库。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "相对库内按医院留出的分类研究，此文额外固定本地评测折，分别调整本站和合作方的训练样本组成，观察是否值得联邦训练。",
+      "reason": "同一阳性率设置下两个数据集出现反向结果，提供了可直接复用的选型对照。"
+    }
+  },
+  {
+    "id": "arxiv-2612.09408",
+    "title": "SHIBA: Benchmarking In-Database ML Inference over Images and Relational Data",
+    "url": "https://arxiv.org/abs/2612.09408",
+    "sourceUpdated": "2026-12-06",
+    "decision": "included",
+    "reviewedAt": "2026-12-09",
+    "reason": "团队排查批量预测耗时，可以先测一次库外同模型对照，再判断是否值得优化数据库与 Python 间的调用。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在数据库查询中嵌入推理时，调用粒度与查询位置各造成哪些可观测开销。",
+      "contribution": "提供可复用的图像与结构化元数据工作负载、20 个查询和单进程对照，分开模型推理、跨语言调用和优化器重复求值。",
+      "evidence": "第 III–V 节，表 IV 及优化对照。1,000 条记录在 CPU 单个 Python 进程中比较批量和逐行的 XGBoost，作者报告驻留模型批量调用约快 63 倍。DuckDB 的端到端比较同时改变 Arrow 传输与调用方式，不能将其全部算作批处理收益。",
+      "limitations": "模型为树模型和三种图像模型，没有测量表格基础模型。固定工作负载及服务器上的倍率随模型、线程、查询和数据传输而变，不能作为 LimiX 性能指标。",
+      "value": "能复用其库外基线与库内查询对照，在同一模型上区分逐行调用开销、批处理收益和上下文准备。",
+      "reproducibility": "核对作者公开基准仓库和实验正文，未在相同数据库及硬件上独立执行。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.09408",
+        "https://arxiv.org/html/2612.09408v1",
+        "https://github.com/starfuryz2040/shiba"
+      ],
+      "readScope": "第 III 节的数据、模型与表 IV，第 IV 节的执行配置，第 V 节的批处理及查询位置对照。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "BigQuery 技术报告记录表格模型的上下文缓存与分发；SHIBA 额外提供同一已加载模型在数据库外逐行/批量、再回数据库比较传输的可复用对照。",
+      "reason": "团队排查批量预测耗时，可以先测一次库外同模型对照，再判断是否值得优化数据库与 Python 间的调用。"
+    }
+  },
+  {
+    "id": "arxiv-2608.04174",
+    "title": "TS2TabPFN: Time Series Classification and Extrinsic Regression through Feature Extraction and a Tabular Foundation Model",
+    "url": "https://arxiv.org/abs/2608.04174",
+    "sourceUpdated": "2026-08-04",
+    "decision": "included",
+    "reviewedAt": "2026-12-09",
+    "reason": "同一骨干、两类任务的最优特征不同，可据此安排对照，并保留显存限制和模型选择偏差。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "同一表格模型读取时间序列时，用哪类固定特征表示对分类和外部连续目标预测更有效。",
+      "contribution": "固定 TabPFN 2.5，对 catch22、tsfresh 和 ROCKET 系列表示做并列对照，区分分类和对完整序列的标量回归。",
+      "evidence": "第 4–5 节，图 2、5–7。134 个可运行的分类数据集上 MultiROCKET 组合居首；55 个序列到标量回归数据集上 tsfresh 组合平均排名 1.4364。采用基准对应的 30 次重采样和成对检验。对传统算法的大范围结果取自已发表基线。",
+      "limitations": "显存限制导致排除部分长序列和大样本数据。特征方案按同一批基准的汇总结果选择，没有独立验证择优规则。规模分组中的速度数据仅为少量代表任务，不能当作所有任务或模型的推理加速。",
+      "value": "可复用同一表格骨干、同一重采样下只换特征表示的对照，在外部连续目标回归和分类间单独选取候选表示。",
+      "reproducibility": "核对作者公开实现、arXiv 全文和 Springer 的正式研究轨篇目。未独立运行。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2608.04174",
+        "https://arxiv.org/html/2608.04174v1",
+        "https://github.com/gabrielcmerlin/TS2TabPFN",
+        "https://doi.org/10.1007/978-3-032-37676-3_32"
+      ],
+      "readScope": "第 3 节，第 4.1–4.4、5.1–5.2 节，图 2、5–7；arXiv 版本和出版社书目。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "与直接换时间编码和预训练目标的 TSPFN 不同，这里保留同一 TabPFN，具体比较三种特征族；相对库内时间序列预测，新增覆盖的是整段分类和外部标量目标，而非下一时刻预测。",
+      "reason": "同一骨干、两类任务的最优特征不同，可据此安排对照，并保留显存限制和模型选择偏差。"
+    }
+  },
+  {
+    "id": "arxiv-2612.03125",
+    "title": "Supporting Time Series and Tabular Foundation Models in BigQuery",
+    "url": "https://arxiv.org/abs/2612.03125",
+    "sourceUpdated": "2026-12-04",
+    "decision": "existing",
+    "reviewedAt": "2026-12-09",
+    "reason": "v2 与 v3 提取文本逐行比较，差别仅为版本行和作者名单。原有方法与实验审核可复用。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "相同示例被大量待预测行复用时，可以将 TabFM 上下文构建与逐批预测放入独立的 SQL 执行阶段。",
+      "contribution": "既有 TabFM 论文报告预测质量，tabctx 讨论多租户复用。本篇补上无状态数据库节点怎样分发同一份上下文，并将 CPU 预计算和解码分别计时。",
+      "evidence": "图 6–7 在 CPU 上固定 5,000 行、50 特征。预填充约 11.5 秒，峰值 5.1 GB，缓存约 300 MB。不分批时，10 万行解码用到约 42 GB。图 8 另比较 9 个不均衡数据集上的上下文采样。",
+      "limitations": "线程共享的独立加速倍数没有消融。论文另列的 TimesFM 时间、内存和冷启动收益属于时序模型。",
+      "value": "为固定参考表的大批量预测提供可复用的测量设计，能区分上下文构建、预测行扩展和峰值内存。",
+      "reproducibility": "论文给出算子、分块、线程与分批策略，TabArena 任务公开。BigQuery 内部工作节点的实现和环境限制外部复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.03125",
+        "https://arxiv.org/html/2612.03125",
+        "https://arxiv.org/html/2612.03125v1",
+        "https://arxiv.org/html/2612.03125v2",
+        "https://arxiv.org/abs/2612.03125v2",
+        "https://arxiv.org/html/2612.03125v3"
+      ],
+      "readScope": "沿用已有方法、实验审核。本次逐行对比 v2 和 v3 完整 HTML 文本，并核对 arXiv 版本日期与作者名单。"
+    }
+  },
+  {
+    "id": "arxiv-2612.11450",
+    "title": "Rethinking Tabular Foundation Models for Decision Making with Enterprise Data: Ontology Renormalization for Transferable Representations",
+    "url": "https://arxiv.org/abs/2612.11450",
+    "sourceUpdated": "2026-12-07",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-09",
+    "reason": "十个项目留一时，固定本体分组的模型在加入预训练后平均 ROC-AUC 从 0.657 升至 0.686。留出项目的无标签表可参与预训练，研究没有比较随机分组，也未测后续行动的收益。待有全新项目及同预算分组对照，再判断本体映射的独立作用。"
+  },
+  {
+    "id": "arxiv-2612.11366",
+    "title": "Tables as Graphs: A Unified GNN-Transformer Framework for In-Context Tabular Prediction",
+    "url": "https://arxiv.org/abs/2612.11366",
+    "sourceUpdated": "2026-12-07",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-09",
+    "reason": "行、列和单元格组成的图值得跟踪。第 3 节和附录 B 的 14 个私有企业任务中方法间差异均未达显著，开放数据又排除了小表；与 CARTE 等已有表图工作相比，尚缺同一训练流程下去掉图消息传递的对照。待公开可复核的消融或企业数据外部验证。"
+  },
+  {
+    "id": "arxiv-2608.02604",
+    "title": "ISEE: Interactive Semantic Enrichment for Database Fields",
+    "url": "https://arxiv.org/abs/2608.02604",
+    "sourceUpdated": "2026-12-05",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-09",
+    "reason": "8 人交叉研究评估了编辑负担。完整 BIRD 的下游测试依赖能读参考描述的模拟用户，100 题的人工评估只有一名作者参与。待外部领域专家不接触参考答案，在真实、原先未记录的字段语义上独立验证后，再判断迁移价值。"
+  },
+  {
+    "id": "arxiv-2509.11259",
+    "title": "ICR-RL: Deep Reinforcement Learning via In-Context Regression",
+    "url": "https://arxiv.org/abs/2509.11259",
+    "sourceUpdated": "2026-07-06",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-09",
+    "reason": "三项 Gymnasium 经典控制任务，每种环境 10 个种子、比较 250 个回合。作者注明 TabPFN 依赖稠密奖励，换算成相同交互步数、调参开销和墙钟成本后的差异尚未确立。要用这篇 2025 年前作判断结构化业务决策，仍需真实日志上的验证或同预算的稀疏回报对照。"
+  },
+  {
+    "id": "arxiv-2503.02152",
+    "title": "Tabby: A Language Model Architecture for Tabular and Structured Data Synthesis",
+    "url": "https://arxiv.org/abs/2503.02152",
+    "sourceUpdated": "2026-01-02",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-09",
+    "reason": "在八张表上读到普通序列训练与按列专家的分别比较。Plain 本身已能显著改变生成器下游表现，专家还增加了列专用参数。本轮判断合成训练样本对预测的用处，需要同容量对照或独立跨表验证，暂缓补录旧作。"
+  },
+  {
+    "id": "arxiv-2608.31013",
+    "title": "TSPFN: A Temporal Tabular Foundation Model for Physiological Time Series Classification",
+    "url": "https://arxiv.org/abs/2608.31013",
+    "sourceUpdated": "2026-08-31",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-09",
+    "reason": "表 2 给出了领域预训练、时间编码与通道编码的逐步消融。方法写分层五折，图 3 写三折；公开的数据读取代码也包含不同折数。尚未能把各结果表对应到具体划分并确认同一患者的片段是否隔离。待完整的划分清单或作者核准后，再评估跨域增益。"
+  },
+  {
+    "id": "arxiv-2608.25048",
+    "title": "Tabular Foundation Models for Multi-View Information Cascade Popularity Prediction",
+    "url": "https://arxiv.org/abs/2608.25048",
+    "sourceUpdated": "2026-08-25",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-09",
+    "reason": "Twitter、EventCas 两个数据集的同参数量 MLP 对照支持表格骨干在该多视图任务中的价值。作者分别在各平台上预测传播量，现有结果尚未分辨换平台、缺视觉特征或更换表结构后的适配收益。待有这些对照再评估其对通用结构化任务的参考价值。"
+  },
+  {
+    "id": "arxiv-2612.07400",
+    "title": "Evolutionary In-Context Learning for Classification with Large Language Models",
+    "url": "https://arxiv.org/abs/2612.07400",
+    "sourceUpdated": "2026-12-04",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-09",
+    "reason": "同一演化搜索同时选择提示语与示例，第 4 节的实验集中在 Iris 与 Seeds 两张小表。待用同一调用预算在更多真实表上比较只选示例、只改提示和联合搜索，再判断独立增益。"
   }
 ]

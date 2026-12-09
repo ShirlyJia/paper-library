@@ -96,11 +96,13 @@
     {
       "name": "Causilo",
       "paperIds": [
-        "arxiv-2609.22866"
+        "arxiv-2609.22866",
+        "arxiv-2612.08668"
       ],
       "sources": [
         "https://arxiv.org/abs/2609.22866",
-        "https://github.com/nums-ai/causilo"
+        "https://github.com/nums-ai/causilo",
+        "https://arxiv.org/abs/2612.08668"
       ]
     },
     {
@@ -1776,6 +1778,15 @@
       ],
       "sources": [
         "https://arxiv.org/abs/2612.05159"
+      ]
+    },
+    {
+      "name": "Tabular-Language Predictor",
+      "paperIds": [
+        "arxiv-2612.11190"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.11190"
       ]
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "结构化数据论文库",
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "description": "围绕表格基础模型与结构化决策，按研究领域、子方向和具体议题整理模型、方法及应用证据。",
   "categories": [
     {
@@ -16210,7 +16210,7 @@
       "id": "arxiv-2612.03125",
       "title": "Supporting Time Series and Tabular Foundation Models in BigQuery",
       "date": "2026-12-02",
-      "updated": "2026-12-03",
+      "updated": "2026-12-04",
       "category": 5,
       "section": "inference-efficiency",
       "topicId": "context-cache",
@@ -16240,7 +16240,9 @@
         "https://arxiv.org/abs/2612.03125",
         "https://arxiv.org/html/2612.03125",
         "https://arxiv.org/abs/2612.03125v2",
-        "https://arxiv.org/html/2612.03125v2"
+        "https://arxiv.org/html/2612.03125v2",
+        "https://arxiv.org/abs/2612.03125v3",
+        "https://arxiv.org/html/2612.03125v3"
       ],
       "addedAt": "2026-12-04"
     },
@@ -16663,6 +16665,335 @@
         "https://arxiv.org/html/2609.05955v1"
       ],
       "addedAt": "2026-12-08"
+    },
+    {
+      "id": "arxiv-2612.08668",
+      "title": "Causilo 1.5 Technical Report",
+      "date": "2026-12-05",
+      "updated": "2026-12-05",
+      "category": 1,
+      "section": "industry-models",
+      "topicId": "tabular-releases",
+      "related": [
+        5
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "Causilo 1.5 在每列内共享编码，再通过每行的四个摘要向量汇集特征。作者在 TabArena 的 51 个数据集上报告，轻量版为 1,977 Elo，八次集成为 2,037，同一比较中的 LimiX-2 为 2,002。报告另测了列顺序，在 816 个划分上给上下文与查询同步调换列，保留的比较中预测均相同。",
+      "url": "https://arxiv.org/abs/2612.08668",
+      "pdf": "https://arxiv.org/pdf/2612.08668",
+      "code": "https://github.com/nums-ai/causilo",
+      "aliases": [
+        "Causilo 1.5",
+        "Causilo 1.5 Light"
+      ],
+      "keywords": [
+        "TabArena",
+        "LimiX-2",
+        "集成推理",
+        "列顺序不变性",
+        "宽表"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.08668",
+        "https://arxiv.org/html/2612.08668v1",
+        "https://github.com/nums-ai/causilo",
+        "https://nums.world/blog/causilo-1-5/",
+        "https://huggingface.co/nums-ai/causilo-1.5/blob/44bd17de30a947b53d5e2a4f3824b892cf4b10b2/benchmarks/README.md",
+        "https://huggingface.co/nums-ai/causilo-1.5/blob/c2109e225b6cad0e827acf2e454c82fc550f5e7e/benchmarks/tabarena/leaderboard.csv"
+      ],
+      "addedAt": "2026-12-09"
+    },
+    {
+      "id": "arxiv-2612.09765",
+      "title": "TabJEV: Evaluating and Adapting Typed-Decision Models for Tabular Classification",
+      "date": "2026-12-06",
+      "updated": "2026-12-06",
+      "category": 2,
+      "section": "prediction-decisions",
+      "topicId": "scores-routing",
+      "related": [
+        6,
+        1
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "TabJEV 在 12 个表格分类任务上比较直接给候选类别打分的决策模型、语言模型和用本表标签训练的提升树。将目标数据源及其增强样本一起移出微调后，StartLux-Decision 在 12 个配置上的平均 AUC 为 0.7145，微调前为 0.7162。测试记录留出与整个数据源留出，给出的泛化判断不同。",
+      "url": "https://arxiv.org/abs/2612.09765",
+      "pdf": "https://arxiv.org/pdf/2612.09765",
+      "code": null,
+      "aliases": [
+        "TabJEV",
+        "TableJEV",
+        "Jev 表格分类评测"
+      ],
+      "keywords": [
+        "Jev",
+        "类型化决策",
+        "表格分类",
+        "零样本",
+        "跨来源泛化",
+        "StartLux-Decision"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.09765",
+        "https://arxiv.org/html/2612.09765v1",
+        "https://github.com/CatherineHao/TableJEV"
+      ],
+      "addedAt": "2026-12-09"
+    },
+    {
+      "id": "arxiv-2612.11190",
+      "title": "Tabular-Language Predictor: Empowering LLMs with Tabular In-Context Learning",
+      "date": "2026-12-07",
+      "updated": "2026-12-07",
+      "category": 4,
+      "section": "semantic-fusion",
+      "topicId": "text-tabular-models",
+      "related": [
+        1,
+        5
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "TLP 先用表格模型读带标签的示例行，将查询行的表示送入语言模型，再结合整表说明、列名和类别描述做分类。在 25 张 STRABLE 表的文本消融中，只有 8 行示例时，带完整说明的版本比 TabICLv2 的平均 AUROC 高 0.157，去掉说明仅保留约三分之一的优势。",
+      "url": "https://arxiv.org/abs/2612.11190",
+      "pdf": "https://arxiv.org/pdf/2612.11190",
+      "code": "https://github.com/NVIDIA/structured-data-models",
+      "aliases": [
+        "TLP",
+        "Tabular-Language Predictor",
+        "Kumo Labs Tabular Language Predictor"
+      ],
+      "keywords": [
+        "表格与文本",
+        "少样本分类",
+        "TabICLv2",
+        "Kumo Tabular",
+        "表描述",
+        "上下文学习"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.11190",
+        "https://arxiv.org/html/2612.11190v1",
+        "https://github.com/NVIDIA/structured-data-models",
+        "https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor"
+      ],
+      "addedAt": "2026-12-09"
+    },
+    {
+      "id": "arxiv-2612.11688",
+      "title": "Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL",
+      "date": "2026-12-07",
+      "updated": "2026-12-07",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "semantic-relational-benchmarks",
+      "related": [
+        4
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "生成的 SQL 返回正确结果，也可能引用了检索器没有提供的表。作者在 BIRD 副本上更换表名与标识键值，重新生成并执行查询。原库漏检参考表时，Sonnet 的执行匹配率为 49.0%，相同检索在副本上只剩 9.1%。只检查 SQL 是否使用展示过或题目证据点名的表，就能消除相当一部分高估。",
+      "url": "https://arxiv.org/abs/2612.11688",
+      "pdf": "https://arxiv.org/pdf/2612.11688",
+      "code": null,
+      "aliases": [
+        "GEX",
+        "Credit Without Context",
+        "检索增强 Text-to-SQL 评测"
+      ],
+      "keywords": [
+        "Text-to-SQL",
+        "表检索",
+        "执行准确率",
+        "BIRD",
+        "检索评测",
+        "GEX"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.11688",
+        "https://arxiv.org/html/2612.11688v1"
+      ],
+      "addedAt": "2026-12-09"
+    },
+    {
+      "id": "arxiv-2612.08393",
+      "title": "When Do Balancing Weights Help CATE Estimation?",
+      "date": "2026-12-04",
+      "updated": "2026-12-04",
+      "category": 3,
+      "section": "causal-estimation",
+      "topicId": "treatment-effects",
+      "related": [
+        2
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "在估计不同个体的处理效应时，研究者固定第二阶段模型，比较各样本等权与按组间差异加权。一个接受处理的概率与预后相关的模拟条件下，用 SuperLearner 估计主效应时，加权将处理效应误差降低 0.175；换成 TabPFN v2 估计主效应，降幅缩至 0.011。选定的 ACIC 条件中整体收益很小。",
+      "url": "https://arxiv.org/abs/2612.08393",
+      "pdf": "https://arxiv.org/pdf/2612.08393",
+      "code": null,
+      "aliases": [
+        "处理效应估计中的平衡权重",
+        "RD-learner 加权对照"
+      ],
+      "keywords": [
+        "异质处理效应",
+        "平衡权重",
+        "TabPFN v2",
+        "结果模型",
+        "半合成基准"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.08393",
+        "https://arxiv.org/html/2612.08393v1"
+      ],
+      "addedAt": "2026-12-09"
+    },
+    {
+      "id": "arxiv-2606.30258",
+      "title": "KnowsTFM: Towards Knowledge-Grounded Tabular Foundation Models",
+      "date": "2026-06-29",
+      "updated": "2026-12-07",
+      "category": 6,
+      "section": "adaptation-target",
+      "topicId": "parameter-finetuning",
+      "related": [
+        4,
+        1
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "KnowsTFM 在微调时让相关特征更容易彼此关注。作者用随机图检验模型究竟用到了哪些知识：小型 TabPFN 上，只要边数相同，随机连边就能取得相近效果。TabPFN-v3 在随机选取特征的医学分类任务上能区分原图和等密度随机图，但保留每个节点的连接数再打乱边，表现仍与原图相近。",
+      "url": "https://arxiv.org/abs/2606.30258",
+      "pdf": "https://arxiv.org/pdf/2606.30258",
+      "code": null,
+      "aliases": [
+        "KnowsTFM",
+        "Knowledge-Informed Fine-Tuning of Small Tabular Foundation Models"
+      ],
+      "keywords": [
+        "知识图谱",
+        "特征注意力",
+        "随机图对照",
+        "TabPFN-v3",
+        "稀疏先验"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2606.30258",
+        "https://arxiv.org/html/2606.30258v2",
+        "https://arxiv.org/abs/2606.30258v1",
+        "https://arxiv.org/abs/2606.30258v2"
+      ],
+      "addedAt": "2026-12-09"
+    },
+    {
+      "id": "arxiv-2612.08752",
+      "title": "Federated Learning vs TabPFN: Does Data Federation Still Add Value for Rare Clinical Outcomes?",
+      "date": "2026-12-05",
+      "updated": "2026-12-05",
+      "category": 1,
+      "section": "industry-applications",
+      "topicId": "biomedical-applications",
+      "related": [
+        6
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "研究用四份临床数据比较单机构 TabPFN 与多机构联合训练。在只把本地训练集的阳性率降到 2%、保留合作方数据的对照中，联邦逻辑回归在心脏病数据上的 AUC 比本地 TabPFN 高 0.064，在甲状腺数据上却低 0.070。其他站点能提供哪些样本，和各自选用的模型都会影响结果。",
+      "url": "https://arxiv.org/abs/2612.08752",
+      "pdf": "https://arxiv.org/pdf/2612.08752",
+      "code": "https://github.com/piternicolaas/TabPFN-v-FL",
+      "aliases": [
+        "联邦学习与本地 TabPFN",
+        "TabPFN-v-FL"
+      ],
+      "keywords": [
+        "联邦学习",
+        "TabPFN",
+        "稀有结局",
+        "多中心验证",
+        "阳性率"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.08752",
+        "https://arxiv.org/html/2612.08752v1",
+        "https://github.com/piternicolaas/TabPFN-v-FL"
+      ],
+      "addedAt": "2026-12-09"
+    },
+    {
+      "id": "arxiv-2612.09408",
+      "title": "SHIBA: Benchmarking In-Database ML Inference over Images and Relational Data",
+      "date": "2026-12-06",
+      "updated": "2026-12-06",
+      "category": 5,
+      "section": "inference-efficiency",
+      "topicId": "serving-scheduling",
+      "related": [
+        1
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "SHIBA 在五种数据库系统上把相同预测分别放入筛选、连接和排序等查询。作者还在数据库外单独测试调用开销：模型已驻留时，对同一批 1,000 条记录，CPU 批量调用 XGBoost 约比逐行调用快 63 倍。该数字衡量树模型的调用方式，表格基础模型还需分别计时上下文准备与查询前向。",
+      "url": "https://arxiv.org/abs/2612.09408",
+      "pdf": "https://arxiv.org/pdf/2612.09408",
+      "code": "https://github.com/starfuryz2040/shiba",
+      "aliases": [
+        "SHIBA",
+        "数据库内推理基准"
+      ],
+      "keywords": [
+        "数据库内推理",
+        "批处理",
+        "Python UDF",
+        "XGBoost",
+        "运行时"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.09408",
+        "https://arxiv.org/html/2612.09408v1",
+        "https://github.com/starfuryz2040/shiba"
+      ],
+      "addedAt": "2026-12-09"
+    },
+    {
+      "id": "arxiv-2608.04174",
+      "title": "TS2TabPFN: Time Series Classification and Extrinsic Regression through Feature Extraction and a Tabular Foundation Model",
+      "date": "2026-08-04",
+      "updated": "2026-08-04",
+      "category": 4,
+      "section": "semantic-features",
+      "topicId": "feature-search",
+      "related": [
+        1,
+        5
+      ],
+      "status": "published",
+      "venue": "ECML PKDD 2026 · Research Track",
+      "summary": "TS2TabPFN 先把每条时间序列变成一行数值特征，交给同一 TabPFN 2.5。对比三种特征提取方法，134 个分类数据集上 MultiROCKET 最好；55 个由整段序列预测一个连续目标的任务上，tsfresh 的平均排名最高。样本过多或序列过长、显存放不下的数据集被排除。",
+      "url": "https://arxiv.org/abs/2608.04174",
+      "pdf": "https://arxiv.org/pdf/2608.04174",
+      "code": "https://github.com/gabrielcmerlin/TS2TabPFN",
+      "aliases": [
+        "TS2TabPFN",
+        "TS2TabPFN 时间序列表征"
+      ],
+      "keywords": [
+        "时间序列分类",
+        "序列到标量回归",
+        "TabPFN 2.5",
+        "MultiROCKET",
+        "tsfresh"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2608.04174",
+        "https://arxiv.org/html/2608.04174v1",
+        "https://github.com/gabrielcmerlin/TS2TabPFN",
+        "https://doi.org/10.1007/978-3-032-37676-3_32"
+      ],
+      "addedAt": "2026-12-09"
     }
   ],
   "collectionUpdates": [
@@ -17613,6 +17944,23 @@
         "arxiv-2610.08078",
         "arxiv-2611.13219",
         "arxiv-2611.37302",
+        "arxiv-2612.03125"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "added": [
+        "arxiv-2606.30258",
+        "arxiv-2608.04174",
+        "arxiv-2612.08393",
+        "arxiv-2612.08668",
+        "arxiv-2612.08752",
+        "arxiv-2612.09408",
+        "arxiv-2612.09765",
+        "arxiv-2612.11190",
+        "arxiv-2612.11688"
+      ],
+      "updated": [
         "arxiv-2612.03125"
       ]
     }
