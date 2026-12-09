@@ -19753,5 +19753,152 @@
     "decision": "deferred",
     "reviewedAt": "2026-12-09",
     "reason": "同一演化搜索同时选择提示语与示例，第 4 节的实验集中在 Iris 与 Seeds 两张小表。待用同一调用预算在更多真实表上比较只选示例、只改提示和联合搜索，再判断独立增益。"
+  },
+  {
+    "id": "arxiv-2406.08527",
+    "title": "Optimized Feature Generation for Tabular Data via LLMs with Decision Tree Reasoning",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/a7ebe2e8d8cfd2fcec6cd77f9e6fd34d-Abstract-Conference.html",
+    "sourceUpdated": "2024-11-18",
+    "decision": "included",
+    "reviewedAt": "2026-12-09",
+    "reason": "补齐 CAAFE 与后续表格特征搜索工作的直接前作，记录验证分数以外的决策树反馈及其适用条件。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-12-09",
+      "claim": "在作者测试的部分表格任务上，结合决策树分裂条件和验证得分改写特征规则能够改善下游预测。",
+      "contribution": "每轮在训练表上拟合 CART，把树的分裂路径、特征定义和验证分数写进候选历史，供语言模型改写同一条特征规则。搜索结束后按验证分数选规则。",
+      "evidence": [
+        "方法 §3 说明训练集拟合树、验证集评价候选，以及如何把二者送入下一轮提示。",
+        "§4 和附录 E.1 表 13 用 GPT-4o 对照 CAAFE。Enefit 按时间切分，XGBoost 的测试 MAE 为原始表 8.00、CAAFE 7.97、OCTree 7.82（单位均为 ×10⁻³）。",
+        "§4.3 表 6 比较启用迭代优化时有无决策树推理文本的结果。同底座跨方法比较还包含不同的规则生成与选择步骤。"
+      ],
+      "limitations": "Enefit 是单一时间序列回归任务。表 13 的 CAAFE 由作者修改以支持回归。两个完整方法的误差差异不能全部归于决策树反馈。",
+      "value": "可在固定生成模型和预测器时，检验反馈里加入具体分裂条件能否帮助改写新列。",
+      "reproducibility": "核对 NeurIPS 正文、附录 E.1 和作者公开代码入口，本次未复跑实验。",
+      "readScope": "NeurIPS 主会正文 §3–4，Enefit 设置、决策树反馈消融及附录 E.1 表 13。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://proceedings.neurips.cc/paper_files/paper/2024/hash/a7ebe2e8d8cfd2fcec6cd77f9e6fd34d-Abstract-Conference.html",
+        "https://arxiv.org/abs/2406.08527",
+        "https://proceedings.neurips.cc/paper_files/paper/2024/file/a7ebe2e8d8cfd2fcec6cd77f9e6fd34d-Paper-Conference.pdf",
+        "https://github.com/jaehyun513/OCTree"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库里 CAAFE 用验证分数筛选代码。OCTree 补充了训练数据上学到的分裂条件，并给出同生成模型、同预测器的回归比较。",
+      "reason": "这篇关键前作提供了与 CAAFE 可对齐的 Enefit 时间切分结果，以及可直接检验的反馈设计。"
+    }
+  },
+  {
+    "id": "arxiv-2503.14434",
+    "title": "LLM-FE: Automated Feature Engineering for Tabular Data with LLMs as Evolutionary Optimizers",
+    "url": "https://arxiv.org/abs/2503.14434",
+    "sourceUpdated": "2026-05-10",
+    "decision": "included",
+    "reviewedAt": "2026-12-09",
+    "reason": "补录 TabDAG 使用的特征程序搜索基线，保留原文的采样预算、下游任务和后续受控复测之间的区别。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-12-09",
+      "claim": "在原论文的实验设置中，以验证得分迭代搜索完整的特征程序，可以改善 XGBoost 的表格预测。",
+      "contribution": "把整段特征变换写成可运行函数，维护多个候选群体。从各群体抽取高分程序作下一轮提示，按固定下游模型的验证分数筛选改写结果。",
+      "evidence": [
+        "§3 给出候选程序在训练子集拟合、验证子集打分的流程；§4.1–4.4 主对照以 XGBoost 为预测器，LLM 方法固定 20 次采样。",
+        "表 2、3 覆盖 19 个分类和 10 个回归数据集，在五次划分上报告结果。两组中 LLM-FE 的平均排名都居首。图 2 比较去掉领域信息、演化改写或数据示例后的表现。",
+        "后续 TabDAG 的 §4、表 1 用相同生成底座与每组 100 个已评估候选重新比较，按每组预测器和指标引导搜索。此设置与 LLM-FE 原文的 20 次采样分开解读。"
+      ],
+      "limitations": "分类和回归的对照方法不同。采样次数相同并不保证总时长或模型训练次数相同，平均排名也不保证在某个新表或另一种预测器上领先。",
+      "value": "提供可复用的自由程序搜索基线，可与固定算子或受约束图编辑在相同底座、候选数和验证协议下比较。",
+      "reproducibility": "核对 TMLR 定稿、作者项目页及公开仓库，另核对 TabDAG 复测协议。本次未运行这些程序。",
+      "readScope": "TMLR 定稿 §3、§4 的协议、表 2–3 和图 2；TabDAG 实验设置与表 1。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2503.14434",
+        "https://openreview.net/forum?id=qvI35hkpOO",
+        "https://scientific-discovery.github.io/llm-fe/",
+        "https://arxiv.org/pdf/2503.14434v3",
+        "https://github.com/nikhilsab/LLMFE",
+        "https://arxiv.org/html/2611.22828"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "CAAFE 迭代更改预测特征，TabDAG 搜索受约束的计算图。LLM-FE 把整段 Python 函数作为可保留、可变异的搜索单位，且已有 TabDAG 的同预算复测。",
+      "reason": "补回 TabDAG 所引用的直接方法来源，能对齐生成预算、验证目标和搜索表示，便于设计可解释的基线比较。"
+    }
+  },
+  {
+    "id": "acl-2026-eacl-long-28",
+    "title": "PromptFE: Automated Feature Engineering by Prompting",
+    "url": "https://aclanthology.org/2026.eacl-long.28/",
+    "sourceUpdated": "2026-03",
+    "decision": "included",
+    "reviewedAt": "2026-12-09",
+    "reason": "合并早期 FEBP 与 EACL 正式版，补上限制公式表示、识别重复候选和分开评估单个公式与特征组合的证据。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-12-09",
+      "claim": "让语言模型在规范化的算子表达式中搜索，并反馈训练折中的增益，可在所测数据上构造有预测价值的新特征。",
+      "contribution": "为交换律等情形规定统一表达顺序，将表达式树写为规范化逆波兰形式。每个有效且未重复的候选按训练集交叉验证打分，再按验证表现选取要合并的特征数。",
+      "evidence": [
+        "§4 算法 1 区分生成、去重、单特征交叉验证和组合选择。§5.1 将样本按训练 64%、验证 16%、测试 20% 随机划分。",
+        "§5 表 2、3 在 7 个分类或回归数据集及三类下游模型上给出方法比较，并对照去掉语义上下文或公式规范化的变体。作者报告线性模型获得的平均增益大于随机森林和 LightGBM。"
+      ],
+      "limitations": "实验覆盖 7 个数据集，并在预先指定的数值或列变换中搜索。高阶或涉及时间顺序的表格特征是否同样受益，还需要相应任务的验证。",
+      "value": "适合比较固定算子与自由代码两种搜索空间，并把新增特征的评分、去重和组合选择分别评估。",
+      "reproducibility": "核对 EACL 正式论文、早期 FEBP 论文和作者的 PromptFE 代码仓库，本次未复跑。",
+      "readScope": "EACL 长文 §3–5.7，算法 1、表 1–3 及附录 I 的代码说明；早期稿的 FEBP 名称与规范表达式方法。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://aclanthology.org/2026.eacl-long.28/",
+        "https://doi.org/10.18653/v1/2026.eacl-long.28",
+        "https://openreview.net/forum?id=ZXO7iURZfW",
+        "https://aclanthology.org/2026.eacl-long.28.pdf",
+        "https://github.com/zyf505/PromptFE"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 CAAFE 用自由代码生成特征，TabDAG 使用受约束的图编辑。PromptFE 单独对照公式规范化和语义提示，还把单公式评分与最终组合的验证分开。",
+      "reason": "表 2、3 可以帮助判断对哪类下游模型值得投入特征搜索，以及规范表示带来的影响。早期名称 FEBP 和正式版共用一张卡。"
+    }
+  },
+  {
+    "id": "arxiv-2601.21060",
+    "title": "Human-LLM Collaborative Feature Engineering for Tabular Learning",
+    "url": "https://arxiv.org/html/2601.21060v1",
+    "sourceUpdated": "2026-01-28",
+    "decision": "included",
+    "reviewedAt": "2026-12-09",
+    "reason": "补录以人类偏好介入表格特征搜索的对照实验，区分模拟专家的多表结果与单任务真人研究。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-12-09",
+      "claim": "在所测航班满意度任务中，以候选收益的不确定性触发偏好询问，可降低参与者完成特征搜索所需的时间。",
+      "contribution": "把提出候选和挑选候选分开。根据已试操作的验证增益更新效用及不确定性，只在一对操作的收益区间重叠且潜在收益可能超过询问成本时请求偏好反馈。",
+      "evidence": [
+        "§3 给出操作表示、效用估计、置信界和询问条件。§4 主表覆盖 13 个分类数据集，其中专家偏好用 GPT-4o 模拟。",
+        "§4.5 将 31 名参与者随机分到三组，在同一航班满意度任务上使用相同的 40 轮预算。图 2 显示按算法触发询问的一组完成时间短于人工逐轮指挥组，也短于由 LLM 自行决定何时询问的一组。"
+      ],
+      "limitations": "真人研究只做了一个数据集，且参与者具有机器学习背景。多表实验用 GPT-4o 模拟专家，主文按训练与验证划分报告结果，不能把它解释为真实专家在 13 张表上的独立测试收益。",
+      "value": "可用来设计需要业务专家参与的表格特征搜索，把预测表现、提问时机和人员耗时分别评估。",
+      "reproducibility": "核对 ICLR 会议条目、论文和附录方法描述，本次未复跑算法或用户实验。",
+      "readScope": "ICLR 正文 §3、§4.1–4.5，主表 1–2、图 2 和航班用户实验的随机分组及预算。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/html/2601.21060v1",
+        "https://arxiv.org/abs/2601.21060",
+        "https://openreview.net/forum?id=ohVOD2ixBH",
+        "https://iclr.cc/virtual/2026/poster/10007382",
+        "https://arxiv.org/pdf/2601.21060v1",
+        "https://iclr.cc/media/iclr-2026/Slides/10007382.pdf"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "CAAFE 与 MALMAS 依赖自动验证反馈，这篇工作加入可选择的人类成对偏好，并与人工全程指挥、LLM 自选提问时机直接比较。",
+      "reason": "真人研究提供独立于验证集排名的完成时长证据，以限定的范围支持是否、何时引入人工判断的设计。"
+    }
   }
 ]

@@ -16994,6 +16994,150 @@
         "https://doi.org/10.1007/978-3-032-37676-3_32"
       ],
       "addedAt": "2026-12-09"
+    },
+    {
+      "id": "arxiv-2406.08527",
+      "title": "Optimized Feature Generation for Tabular Data via LLMs with Decision Tree Reasoning",
+      "date": "2024-06-12",
+      "updated": "2024-11-18",
+      "dateNote": "arXiv v1 于 2024-06-12 公开，v2 于 2024-11-18 修订。论文收录于 NeurIPS 2024 主会。",
+      "category": 4,
+      "section": "semantic-features",
+      "topicId": "feature-search",
+      "related": [],
+      "status": "published",
+      "venue": "NeurIPS 2024",
+      "summary": "OCTree 让语言模型改写新特征的计算规则。每轮除验证分数外，还把决策树在训练数据上学到的分裂条件交给模型，供它决定下一轮怎么改。在按时间切分的 Enefit 能源回归任务上，同用 GPT-4o 和 XGBoost，相对原始特征，OCTree 将平均绝对误差降低 2.3%，作者适配到回归的 CAAFE 降低 0.4%。",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/a7ebe2e8d8cfd2fcec6cd77f9e6fd34d-Abstract-Conference.html",
+      "pdf": "https://proceedings.neurips.cc/paper_files/paper/2024/file/a7ebe2e8d8cfd2fcec6cd77f9e6fd34d-Paper-Conference.pdf",
+      "code": "https://github.com/jaehyun513/OCTree",
+      "aliases": [
+        "OCTree",
+        "决策树反馈特征生成"
+      ],
+      "keywords": [
+        "表格特征工程",
+        "特征生成",
+        "决策树",
+        "验证集反馈",
+        "XGBoost"
+      ],
+      "sources": [
+        "https://proceedings.neurips.cc/paper_files/paper/2024/hash/a7ebe2e8d8cfd2fcec6cd77f9e6fd34d-Abstract-Conference.html",
+        "https://arxiv.org/abs/2406.08527",
+        "https://proceedings.neurips.cc/paper_files/paper/2024/file/a7ebe2e8d8cfd2fcec6cd77f9e6fd34d-Paper-Conference.pdf",
+        "https://github.com/jaehyun513/OCTree"
+      ],
+      "addedAt": "2026-12-09"
+    },
+    {
+      "id": "arxiv-2503.14434",
+      "title": "LLM-FE: Automated Feature Engineering for Tabular Data with LLMs as Evolutionary Optimizers",
+      "date": "2025-03-18",
+      "updated": "2026-05-10",
+      "dateNote": "arXiv v1 于 2025-03-18 公开，收录的 v3 于 2026-05-10 修订，标明发表于 TMLR。",
+      "category": 4,
+      "section": "semantic-features",
+      "topicId": "feature-search",
+      "related": [],
+      "status": "published",
+      "venue": "TMLR 2026",
+      "summary": "LLM-FE 让语言模型生成整段 Python 特征变换函数。它按验证分数保留多组候选，再把高分程序作为下一轮改写的样例。作者固定 XGBoost 和每种 LLM 方法 20 次采样，在 19 个分类、10 个回归数据集上比较，两个任务组中 LLM-FE 的平均排名均居首。TabDAG 后来用它作对照，比较自由改写程序和编辑特征计算图。",
+      "url": "https://arxiv.org/abs/2503.14434",
+      "pdf": "https://arxiv.org/pdf/2503.14434v3",
+      "code": "https://github.com/nikhilsab/LLMFE",
+      "aliases": [
+        "LLM-FE",
+        "LLMFE"
+      ],
+      "keywords": [
+        "表格特征工程",
+        "程序搜索",
+        "演化搜索",
+        "验证集反馈"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2503.14434",
+        "https://openreview.net/forum?id=qvI35hkpOO",
+        "https://scientific-discovery.github.io/llm-fe/",
+        "https://arxiv.org/pdf/2503.14434v3",
+        "https://github.com/nikhilsab/LLMFE"
+      ],
+      "addedAt": "2026-12-09"
+    },
+    {
+      "id": "acl-2026-eacl-long-28",
+      "title": "PromptFE: Automated Feature Engineering by Prompting",
+      "date": "2024-10-04",
+      "updated": "2026-03",
+      "dateNote": "早期稿以 FEBP 为方法名，于 2024-10-04 在 OpenReview 公开。EACL 2026 长文改用 PromptFE，正式版本的日期按论文集记至 2026-03。",
+      "category": 4,
+      "section": "semantic-features",
+      "topicId": "feature-search",
+      "related": [],
+      "status": "published",
+      "venue": "EACL 2026 · Long Papers",
+      "summary": "PromptFE 用一组预定义算子构造新特征，把 a+b 和 b+a 这样的等价写法记为同一个候选。每个公式先在训练集上做交叉验证，高分公式和得分进入下一轮提示，再由单独的验证集决定合并多少个特征。作者在 7 个数据集上比较了线性模型、随机森林和 LightGBM，线性模型从新特征中受益最多。",
+      "url": "https://aclanthology.org/2026.eacl-long.28/",
+      "pdf": "https://aclanthology.org/2026.eacl-long.28.pdf",
+      "code": "https://github.com/zyf505/PromptFE",
+      "aliases": [
+        "PromptFE",
+        "FEBP",
+        "Automated Feature Engineering by Prompting"
+      ],
+      "keywords": [
+        "表格特征工程",
+        "公式搜索",
+        "逆波兰表示",
+        "特征去重",
+        "交叉验证"
+      ],
+      "sources": [
+        "https://aclanthology.org/2026.eacl-long.28/",
+        "https://doi.org/10.18653/v1/2026.eacl-long.28",
+        "https://openreview.net/forum?id=ZXO7iURZfW",
+        "https://aclanthology.org/2026.eacl-long.28.pdf",
+        "https://github.com/zyf505/PromptFE"
+      ],
+      "addedAt": "2026-12-09"
+    },
+    {
+      "id": "arxiv-2601.21060",
+      "title": "Human-LLM Collaborative Feature Engineering for Tabular Learning",
+      "date": "2025-10-08",
+      "updated": "2026-01-28",
+      "dateNote": "早期稿于 2025-10-08 在 OpenReview 公开，arXiv v1 于 2026-01-28 上传。条目采用该版正文题名 Tabular Learning，会议目录和 arXiv 摘要页使用 Tabular Data。",
+      "category": 4,
+      "section": "semantic-features",
+      "topicId": "feature-search",
+      "related": [],
+      "status": "published",
+      "venue": "ICLR 2026",
+      "summary": "语言模型提出候选特征操作，系统根据历史验证结果估计每项操作的收益和不确定性。当两个候选难分高下时，才请人二选一。31 人参加的航班满意度预测实验中，这种协作方式比人工逐轮指挥用时更短。主表 13 个分类数据集使用 GPT-4o 模拟专家偏好，真人实验只覆盖航班这一项任务。",
+      "url": "https://arxiv.org/html/2601.21060v1",
+      "pdf": "https://arxiv.org/pdf/2601.21060v1",
+      "code": null,
+      "aliases": [
+        "Human-LLM Collaborative FE",
+        "Human-LLM Collaborative Feature Engineering for Tabular Data",
+        "人机协作特征工程"
+      ],
+      "keywords": [
+        "表格特征工程",
+        "成对偏好",
+        "主动询问",
+        "不确定性",
+        "验证集反馈"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2601.21060v1",
+        "https://arxiv.org/abs/2601.21060",
+        "https://openreview.net/forum?id=ohVOD2ixBH",
+        "https://iclr.cc/virtual/2026/poster/10007382",
+        "https://arxiv.org/pdf/2601.21060v1"
+      ],
+      "addedAt": "2026-12-09"
     }
   ],
   "collectionUpdates": [
@@ -17950,6 +18094,10 @@
     {
       "date": "2026-12-09",
       "added": [
+        "acl-2026-eacl-long-28",
+        "arxiv-2406.08527",
+        "arxiv-2503.14434",
+        "arxiv-2601.21060",
         "arxiv-2606.30258",
         "arxiv-2608.04174",
         "arxiv-2612.08393",
