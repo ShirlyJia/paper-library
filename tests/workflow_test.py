@@ -218,26 +218,55 @@ class BriefingTests(unittest.TestCase):
         self.assertEqual(selected, {"included": [html], "corrected": [paper]})
         self.assertIsNone(daily.write_briefing(None, {}, {"included": [model], "corrected": [project]}))
 
-    def test_curated_edition_keeps_catalogue_total_and_selected_links(self):
+    def test_every_paper_is_indexed_even_without_highlights_or_in_an_old_selection(self):
         import tempfile
         featured = {"paper": PAPER, "brief": "主要发现。"}
         background = {"paper": {**PAPER, "id": "previous", "title": "Previous",
-                                "date": "2025-01-01", "url": "https://example.org/previous"}, "brief": "资料。"}
-        applied = {"included": [featured, background], "briefingPaperIds": [PAPER["id"]]}
+                                "date": "2025-01-01", "url": "https://example.org/previous"}, "brief": "补录的发现。"}
+        corrected = {"paper": {**PAPER, "id": "correction", "url": "https://example.org/corrected"}, "brief": "更名。"}
+        applied = {"included": [featured, background], "corrected": [corrected], "briefingPaperIds": [PAPER["id"]]}
         with tempfile.TemporaryDirectory() as folder:
             run = Path(folder)
-            (run / "briefing-highlights.md").write_text(f"## 今天的看点\n\n[New]({PAPER['url']}) 的发现。")
-            text = daily.write_briefing(run, {"until": "2026-10-16"}, applied).read_text()
-        self.assertIn("新收 2 篇论文（1 篇为近一个月首发，1 篇为补录）", text)
-        self.assertIn("其中 1 篇列入本期选读", text)
-        self.assertNotIn(background["paper"]["url"], text)
-        self.assertIsNone(daily.write_briefing(None, {}, {**applied, "briefingPaperIds": []}))
-        with self.assertRaisesRegex(ValueError, "briefingPaperIds"):
-            daily.write_briefing(None, {"requireBriefingSelection": True}, {"included": [featured]})
-        papers = {"included": [featured], "corrected": [background]}
-        for ids in ([], ["unknown"], ["previous", "previous"]):
-            with self.subTest(ids=ids), self.assertRaises(ValueError):
-                daily.select_briefing_entries(papers, ids)
+            plan = {"until": "2026-10-16"}
+            for legacy_ids in ([PAPER["id"]], []):
+                applied["briefingPaperIds"] = legacy_ids
+                text = daily.write_briefing(run, plan, applied).read_text()
+                self.assertNotIn("看点", text)
+                directions, corrections = text.split("## 论文更正")
+                self.assertIn("新收 2 篇论文（1 篇为近一个月首发，1 篇为补录）", directions)
+                self.assertEqual(directions.count(background["paper"]["url"]), 1)
+                self.assertIn("2025-01 首发", directions)
+                self.assertEqual(directions.count(PAPER["url"]), 1)
+                self.assertNotIn(corrected["paper"]["url"], directions)
+                self.assertIn(corrected["paper"]["url"], corrections)
+            (run / "briefing-highlights.md").write_text(f"## 今日看点\n\n[New]({PAPER['url']}) 的发现。")
+            highlights, directions = daily.write_briefing(run, plan, applied).read_text().split("## 按方向浏览")
+            self.assertIn(PAPER["url"], highlights)
+            self.assertNotIn(background["paper"]["url"], highlights)
+            self.assertIn(background["paper"]["url"], directions)
+
+    def test_two_runs_and_manual_additions_share_one_daily_index(self):
+        import tempfile
+        day = "2026-10-16"
+        first, second, manual = [{**PAPER, "id": key, "title": key, "url": "https://example.org/" + key,
+                                  "addedAt": day, "summary": "已核验的发现。条件见原文。"} for key in ("first", "second", "manual")]
+        catalogue = {"papers": [first, second, manual], "collectionUpdates": [{"date": day, "added": ["first", "second"]}]}
+        current = {"included": [{"paper": second, "brief": "本轮发现。"}],
+                   "corrected": [{"paper": first, "brief": "本日稍后修订。"}]}
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            previous = root / "0900"
+            previous.mkdir()
+            (previous / "review-input.json").write_text(json.dumps({"included": [{"paper": first, "brief": "早一轮的短评。"}]}))
+            result = daily.complete_day_entries(current, catalogue, day, root)
+            empty = {"included": [], "corrected": []}
+            self.assertEqual(len(daily.complete_day_entries(empty, catalogue, day, root)["included"]), 3)
+            (previous / "feishu-delivery.json").write_text(json.dumps({"date": day, "status": "verified",
+                                                                        "paperIds": ["first", "second", "manual"]}))
+            self.assertEqual(daily.complete_day_entries(empty, catalogue, day, root), empty)
+        self.assertEqual({r["paper"]["id"]: r["brief"] for r in result["included"]},
+                         {"first": "早一轮的短评。", "second": "本轮发现。", "manual": "已核验的发现。"})
+        self.assertFalse(result["corrected"])
 
     def test_highlights_require_the_matching_link_for_each_featured_paper(self):
         import tempfile

@@ -90,7 +90,6 @@ def plan_window(today, state, only=None):
     return {
         "timezone": "Asia/Shanghai",
         "until": today.isoformat(),
-        "requireBriefingSelection": True,
         "groups": [{"since": since.isoformat(), "channels": names} for since, names in sorted(groups.items())],
         "manual": [{"channel": name, "todo": MANUAL[name]} for names in groups.values() for name in names if name in MANUAL],
         "skipped": skipped,
@@ -220,34 +219,39 @@ CHANNEL_NAMES = {"arxiv": "arXiv", "fulltext": "OpenAlex 全文", "semantic": "�
 
 def briefing_entries(applied):
     """The catalogue also tracks model releases. Only research publications go in the briefing."""
-    def is_paper(entry):
-        paper = entry["paper"]
-        if paper["status"] != "report":
-            return paper["status"] in {"preprint", "workshop", "published"}
-        venue = paper["venue"].casefold()
-        if any(label in venue for label in ("模型说明", "模型卡", "项目文档", "架构说明", "model card", "readme")):
-            return False
-        # A research report can be published in HTML without a separate PDF.
-        return bool(paper.get("pdf") or "技术报告" in venue or "technical report" in venue)
-
-    return {kind: [entry for entry in applied.get(kind, []) if is_paper(entry)]
+    from apply_review import is_briefing_paper
+    return {kind: [entry for entry in applied.get(kind, []) if is_briefing_paper(entry["paper"])]
             for kind in ("included", "corrected")}
 
 
-def select_briefing_entries(papers, paper_ids):
-    """An edition can recommend a subset of additions. Always report material corrections."""
-    if paper_ids is None:
+def complete_day_entries(papers, catalogue, day, day_dir):
+    """Use approved entries from other runs; a manual addition has its public catalogue summary."""
+    from apply_review import day_additions
+    additions = day_additions(catalogue, day)
+    if not any(papers.values()) and additions:
+        receipts = (json.loads(path.read_text()) for path in day_dir.glob("*/feishu-delivery.json"))
+        delivered = {key for receipt in receipts if receipt.get("date") == day and receipt.get("status") == "verified"
+                     for key in receipt.get("paperIds", [])}
+        if additions.keys() <= delivered:
+            return papers
+    current = {entry["paper"]["id"] for entry in papers["included"]}
+    missing = additions.keys() - current
+    if not missing:
         return papers
-    if not isinstance(paper_ids, list) or any(not isinstance(value, str) for value in paper_ids):
-        raise ValueError("briefingPaperIds 必须是论文 ID 列表")
-    selected = set(paper_ids)
-    eligible = {entry["paper"]["id"] for entries in papers.values() for entry in entries}
-    if selected - eligible or len(selected) != len(paper_ids):
-        raise ValueError("briefingPaperIds 只能列本期有原文的论文，每篇一次")
-    if any(entry["paper"]["id"] not in selected for entry in papers["corrected"]):
-        raise ValueError("briefingPaperIds 须包含本期的实质更正")
-    return {kind: [entry for entry in entries if entry["paper"]["id"] in selected]
-            for kind, entries in papers.items()}
+    previous = {}
+    for path in sorted(day_dir.glob("*/review-input.json")):
+        for entry in json.loads(path.read_text()).get("included", []):
+            key = entry["paper"]["id"]
+            if key in missing:
+                previous[key] = entry
+    included = list(papers["included"])
+    for key, paper in additions.items():
+        if key in missing:
+            row = previous.get(key, {})
+            brief = row.get("brief") or re.split(r"(?<=[。！？])", paper["summary"], maxsplit=1)[0]
+            included.append({**row, "paper": paper, "brief": brief})
+    return {"included": included, "corrected": [entry for entry in papers["corrected"]
+                                                if entry["paper"]["id"] not in additions]}
 
 
 def read_highlights(path, entries):
@@ -277,39 +281,33 @@ def read_highlights(path, entries):
     return text
 
 
-def write_briefing(run_dir, plan, applied):
+def write_briefing(run_dir, plan, applied, *, papers=None):
     """Render a paper-only edition from a review bundle using the current catalogue hierarchy."""
-    papers = briefing_entries(applied)
-    if plan.get("requireBriefingSelection") and any(papers.values()) and applied.get("briefingPaperIds") is None:
-        raise ValueError("请列出本期选读的 briefingPaperIds。只有资料入库时可填空列表。")
-    selected = select_briefing_entries(papers, applied.get("briefingPaperIds"))
-    included, corrected = selected["included"], selected["corrected"]
+    papers = briefing_entries(applied) if papers is None else papers
+    included, corrected = papers["included"], papers["corrected"]
     if not included and not corrected:
         return None
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from apply_review import direction_digest
     catalogue = json.loads((ROOT / "data/papers.json").read_text())
     recent = (date.fromisoformat(plan["until"]) - timedelta(days=30)).isoformat()
-    additions = papers["included"]
-    fresh = sum(1 for e in additions if e["paper"]["date"] >= recent)
-    highlights = read_highlights(run_dir / "briefing-highlights.md", included + corrected)
+    fresh = sum(1 for e in included if e["paper"]["date"] >= recent)
     changes = []
-    if additions:
+    if included:
         ages = []
         if fresh:
             ages.append(f"{fresh} 篇为近一个月首发")
-        if len(additions) > fresh:
-            ages.append(f"{len(additions) - fresh} 篇为补录")
-        changes.append(f"新收 {len(additions)} 篇论文（{'，'.join(ages)}）")
+        if len(included) > fresh:
+            ages.append(f"{len(included) - fresh} 篇为补录")
+        changes.append(f"新收 {len(included)} 篇论文（{'，'.join(ages)}）")
     if corrected:
         changes.append(f"更正 {len(corrected)} 篇")
     overview = f"本期{'，'.join(changes)}。"
-    if len(included) < len(additions):
-        if included:
-            overview += f"其中 {len(included)} 篇列入本期选读。"
-        overview += f"[查看论文库上新]({SITE}?sort=added)"
-    parts = [f"# 结构化数据研究小报｜{plan['until']}", highlights,
-             direction_digest(selected, catalogue, SITE, overview)]
+    parts = [f"# 结构化数据研究小报｜{plan['until']}"]
+    highlights = run_dir / "briefing-highlights.md"
+    if highlights.is_file() and highlights.read_text().strip():
+        parts.append(read_highlights(highlights, included + corrected))
+    parts.append(direction_digest(papers, catalogue, SITE, overview, recent=recent))
     path = run_dir / "briefing.md"
     path.write_text("\n\n".join(parts) + "\n")
     return path
@@ -361,9 +359,12 @@ def finish(run_dir, review_input, published, notes):
     queue = json.loads(queue_path.read_text()) if queue_path.exists() else {"items": []}
     state = json.loads(STATE_PATH.read_text()) if STATE_PATH.exists() else {}
     advanced = [name for name, info in channels.items() if info["status"] == "complete"]
-    briefing = write_briefing(run_dir, plan, applied)
-    selected = select_briefing_entries(briefing_entries(applied), applied.get("briefingPaperIds"))
-    briefing_ids = [e["paper"]["id"] for entries in selected.values() for e in entries]
+    catalogue = json.loads((ROOT / "data/papers.json").read_text())
+    edition = briefing_entries(applied)
+    if any(edition.values()) or not applied.get("withdrawn"):
+        edition = complete_day_entries(edition, catalogue, plan["until"], run_dir.parent)
+    briefing = write_briefing(run_dir, plan, applied, papers=edition)
+    briefing_ids = [e["paper"]["id"] for entries in edition.values() for e in entries]
     write_run_notes(run_dir, plan, channels, applied, queue, published, notes)
     review = validate_review({
         "schemaVersion": 2, "date": plan["until"], "runDirectory": str(run_dir.relative_to(ROOT)),
@@ -371,7 +372,7 @@ def finish(run_dir, review_input, published, notes):
         "plan": plan, "channels": channels, "decisions": decisions, "qualityReviewedIds": reviewed,
         "queue": {"open": sum(1 for item in queue["items"] if item.get("open")), "total": len(queue["items"])},
         "briefing": str(briefing.relative_to(ROOT)) if briefing else None,
-        "publication": {"published": published, "briefingPaperIds": briefing_ids}, "checkpoint": {"advanced": advanced,
+        "publication": {"published": published, "coverage": "all-papers", "briefingPaperIds": briefing_ids}, "checkpoint": {"advanced": advanced,
                         "kept": sorted(set(channels) - set(advanced))}, "notes": notes,
     })
     (run_dir / "review.json").write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n")

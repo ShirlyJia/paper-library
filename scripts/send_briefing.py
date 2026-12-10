@@ -102,13 +102,61 @@ def resolve_chat(config, config_path, request):
     return config["chatId"]
 
 
+def check_index(body, groups):
+    """Each eligible paper needs its own linked row in the appropriate index section."""
+    headings = {"## 按方向浏览": "included", "## 论文更正": "corrected"}
+    rows = {kind: [] for kind in groups}
+    section = None
+    for line in body.splitlines():
+        if line.startswith("## "):
+            section = headings.get(line.strip())
+        elif section and line.startswith("- "):
+            rows[section].append(line)
+    for kind, papers in groups.items():
+        links = {f"]({p['url']})" for p in papers}
+        seen = []
+        for row in rows[kind]:
+            matches = [link for link in links if link in row]
+            if len(matches) != 1:
+                raise ValueError("方向清单或更正须逐篇链接各自原文")
+            seen.extend(matches)
+        if len(seen) != len(papers) or set(seen) != links:
+            raise ValueError("方向清单或更正与本期实际收录不一致")
+
+
 def prepare(run_dir, root=ROOT):
     review = read_json(run_dir / "review.json")
     reviewed = set(review["decisions"]["included"] + review["decisions"]["corrected"])
     # Legacy receipts used the entire review. Freeze each new edition's selection at generation time.
     changed = sorted(set(review.get("publication", {}).get("briefingPaperIds", reviewed)))
-    if not set(changed) <= reviewed:
+    full_index = review.get("publication", {}).get("coverage") == "all-papers"
+    if not full_index and not set(changed) <= reviewed:
         raise ValueError("小报论文超出本期已审核的新增与更正范围")
+    if not changed and (not full_index or not reviewed):
+        return None
+    catalogue = read_json(root / "data/papers.json")
+    papers = {p["id"]: p for p in catalogue["papers"]}
+    archive_path = root / "research/withheld-papers.json"
+    archived = {e["paper"]["id"]: e["paper"] for e in read_json(archive_path)["papers"]} if archive_path.exists() else {}
+    known = {**archived, **papers}
+    if full_index:
+        from apply_review import day_additions, is_briefing_paper
+        if (reviewed | set(changed)) - known.keys():
+            raise ValueError("本期审核记录含有无法核对的论文 ID")
+        added = {i for i in review["decisions"]["included"] if is_briefing_paper(known[i])}
+        receipt_path = run_dir / "feishu-delivery.json"
+        receipt = read_json(receipt_path) if receipt_path.is_file() else {}
+        today = day_additions(catalogue, review["date"])
+        if receipt.get("status") == "verified" and set(receipt.get("paperIds", [])) == set(changed):
+            # A delivered edition keeps its snapshot if a later run adds more papers that day.
+            added.update(i for i in changed if i not in review["decisions"]["corrected"] or i in today
+                         or known[i].get("addedAt") == review["date"])
+        else:
+            added.update(today)
+        corrected = {i for i in review["decisions"]["corrected"] if i not in added and is_briefing_paper(known[i])}
+        groups = {"included": [known[i] for i in added], "corrected": [known[i] for i in corrected]}
+        if set(changed) != added | corrected:
+            raise ValueError("投递清单未与本期全部论文对齐")
     if not changed:
         return None
     if review.get("publication", {}).get("published") is not True:
@@ -122,11 +170,9 @@ def prepare(run_dir, root=ROOT):
         raise ValueError("小报标题日期与运行记录不一致")
     if re.search(r"file://|/Users/|work/collection/|<at\b|!\[", body):
         raise ValueError("小报含本机路径、提及或图片，须先整理为公开文字和链接")
-    papers = {p["id"]: p for p in read_json(root / "data/papers.json")["papers"]}
-    archive_path = root / "research/withheld-papers.json"
-    archived = {e["paper"]["id"]: e["paper"] for e in read_json(archive_path)["papers"]} if archive_path.exists() else {}
     withdrawn = [key for key in changed if key not in papers and key in archived]
-    known = {**archived, **papers}
+    if full_index:
+        check_index(body, groups)
     for paper_id in changed:
         if paper_id not in known or known[paper_id]["url"] not in body:
             raise ValueError(f"小报未覆盖已发布论文：{paper_id}")
@@ -194,8 +240,11 @@ def deliver(run_dir, config, config_path=CONFIG, root=ROOT, dry_run=False):
     path = root / "work/notifications/receipts" / f"{key}.json"
     digest = hashlib.sha256(prepared["body"].encode()).hexdigest()
     prior_path = run_dir / "feishu-delivery.json"
-    if prior_path.exists():
-        prior = read_json(prior_path)
+    earlier_receipts = [prior_path] if prior_path.exists() else sorted(run_dir.parent.glob("*/feishu-delivery.json"))
+    for earlier_path in earlier_receipts:
+        prior = read_json(earlier_path)
+        if earlier_path != prior_path and (prior.get("date"), prior.get("chatId")) != (prepared["date"], chat_id):
+            continue
         if prior.get("messageId") and prior.get("idempotencyKey") != key:
             raise ValueError("本次小报已有已发消息，论文清单已变化；须更正原消息并回读更新回执，不会另发重复话题")
     stored_receipt = None

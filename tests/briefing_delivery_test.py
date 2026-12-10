@@ -1,4 +1,4 @@
-import importlib.util
+import sys
 import json
 import tempfile
 import unittest
@@ -6,12 +6,50 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-spec = importlib.util.spec_from_file_location("send_briefing", Path(__file__).resolve().parents[1] / "scripts/send_briefing.py")
-sender = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(sender)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import send_briefing as sender
 
 
 class BriefingDeliveryTests(unittest.TestCase):
+    def test_full_index_matches_decisions_and_checks_the_location_of_each_link(self):
+        second = {**self.paper, "id": "paper-2", "url": "https://example.org/source(b)"}
+        report = {**self.paper, "id": "card", "status": "report", "venue": "模型卡"}
+        papers = [{**p, "status": "preprint"} for p in (self.paper, second)] + [report]
+        sender.save_json(self.root / "data/papers.json", {"papers": papers})
+        ids = [p["id"] for p in papers[:2]]
+        self.review["decisions"] = {"included": [ids[0], "card"], "corrected": [ids[1]]}
+        self.review["publication"].update(coverage="all-papers", briefingPaperIds=ids)
+        sender.save_json(self.run / "review.json", self.review)
+        top = "# 结构化数据研究小报｜2026-10-19\n\n"
+        first, last = [f"- [{p['title']}]({p['url']})" for p in papers[:2]]
+        body = top + "## 按方向浏览\n" + first + "\n## 论文更正\n" + last
+        file = self.run / "briefing.md"
+        file.write_text(body)
+        self.assertEqual(sender.prepare(self.run, self.root)["ids"], ids)
+        for bad in [top + first + "\n## 论文更正\n" + last, body + "\n" + last,
+                    body.replace(first, last), body.replace(last, "正文见站点")]:
+            file.write_text(bad)
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "清单|更正"):
+                sender.prepare(self.run, self.root)
+        self.review["publication"]["briefingPaperIds"] = []
+        sender.save_json(self.run / "review.json", self.review)
+        with self.assertRaisesRegex(ValueError, "全部论文"):
+            sender.prepare(self.run, self.root)
+
+    def test_later_batch_validates_the_entire_day_and_reuses_the_original_topic(self):
+        current = {**self.paper, "status": "preprint", "addedAt": self.review["date"]}
+        other = {**current, "id": "manual", "url": "https://example.org/manual"}
+        sender.save_json(self.root / "data/papers.json", {"papers": [current, other]})
+        self.review["publication"].update(coverage="all-papers", briefingPaperIds=[current["id"], other["id"]])
+        sender.save_json(self.run / "review.json", self.review)
+        body = "# 结构化数据研究小报｜2026-10-19\n\n## 按方向浏览\n" + "\n".join(f"- [论文]({p['url']})" for p in (current, other))
+        (self.run / "briefing.md").write_text(body)
+        self.assertEqual(sender.prepare(self.run, self.root)["ids"], ["manual", "paper-1"])
+        sender.save_json(self.run.parent / "earlier" / "feishu-delivery.json",
+                         {"messageId": "om_original", "idempotencyKey": "old", "date": self.review["date"], "chatId": self.config["chatId"]})
+        with self.assertRaisesRegex(ValueError, "更正原消息"):
+            sender.deliver(self.run, self.config, self.config_path, self.root)
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

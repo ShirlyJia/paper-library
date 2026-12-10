@@ -150,7 +150,25 @@ def display_name(paper):
     return alias or paper["title"]
 
 
-def direction_digest(bundle, catalogue, site, overview):
+def is_briefing_paper(paper):
+    if paper["status"] != "report":
+        return paper["status"] in {"preprint", "workshop", "published"}
+    venue = paper["venue"].casefold()
+    if any(label in venue for label in ("模型说明", "模型卡", "项目文档", "架构说明", "model card", "readme")):
+        return False
+    # A research report can be published in HTML without a separate PDF.
+    return bool(paper.get("pdf") or "技术报告" in venue or "technical report" in venue)
+
+
+def day_additions(catalogue, day):
+    """Include papers recorded by a separate update on the same Beijing date."""
+    recorded = {key for update in catalogue.get("collectionUpdates", []) if update["date"] == day
+                for key in update["added"]}
+    return {p["id"]: p for p in catalogue["papers"]
+            if (p.get("addedAt") == day or p["id"] in recorded) and is_briefing_paper(p)}
+
+
+def direction_digest(bundle, catalogue, site, overview, recent=None):
     """Group additions by their catalogue direction and keep bibliographic corrections together."""
     topics = defaultdict(list)
     for kind in ("included", "corrected"):
@@ -171,7 +189,8 @@ def direction_digest(bundle, catalogue, site, overview):
                         corrections.append(f"- {link} {entry['brief']}")
                     else:
                         venue = "" if p["status"] == "preprint" or p["venue"] in entry["brief"] else f" · {p['venue']}"
-                        additions.append(f"- {entry['brief']} {link}{venue}")
+                        first_date = f"（{p['date'][:7]} 首发）" if recent and p["date"] < recent else ""
+                        additions.append(f"- {entry['brief']} {link}{venue}{first_date}")
         if additions:
             heading = f"### [{category['name']}]({site}?category={category['id']}&sort=added)"
             directions.extend([heading, "", *additions, ""])
