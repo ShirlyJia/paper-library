@@ -1788,6 +1788,53 @@
       "sources": [
         "https://arxiv.org/abs/2612.11190"
       ]
+    },
+    {
+      "name": "nanoMaternalPFN",
+      "paperIds": [
+        "arxiv-2612.13471"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.13471"
+      ]
+    },
+    {
+      "name": "ICED",
+      "paperIds": [
+        "arxiv-2608.09348"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2608.09348"
+      ],
+      "needsContext": true
+    },
+    {
+      "name": "FairTFM",
+      "paperIds": [
+        "arxiv-2608.14211"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2608.14211"
+      ]
+    },
+    {
+      "name": "CORE",
+      "paperIds": [
+        "arxiv-2607.27615"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2607.27615"
+      ],
+      "needsContext": true
+    },
+    {
+      "name": "HAT-GPT-S",
+      "paperIds": [
+        "arxiv-2612.13142"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.13142"
+      ]
     }
   ]
 }

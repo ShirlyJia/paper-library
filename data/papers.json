@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "结构化数据论文库",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-10",
   "description": "围绕表格基础模型与结构化决策，按研究领域、子方向和具体议题整理模型、方法及应用证据。",
   "categories": [
     {
@@ -16706,9 +16706,9 @@
     },
     {
       "id": "arxiv-2612.09765",
-      "title": "TabJEV: Evaluating and Adapting Typed-Decision Models for Tabular Classification",
+      "title": "TableJEV: Evaluating and Adapting Typed-Decision Models for Tabular Classification",
       "date": "2026-12-06",
-      "updated": "2026-12-06",
+      "updated": "2026-12-08",
       "category": 2,
       "section": "prediction-decisions",
       "topicId": "scores-routing",
@@ -16718,13 +16718,13 @@
       ],
       "status": "preprint",
       "venue": "预印本",
-      "summary": "TabJEV 在 12 个表格分类任务上比较直接给候选类别打分的决策模型、语言模型和用本表标签训练的提升树。将目标数据源及其增强样本一起移出微调后，StartLux-Decision 在 12 个配置上的平均 AUC 为 0.7145，微调前为 0.7162。测试记录留出与整个数据源留出，给出的泛化判断不同。",
+      "summary": "TableJEV 在 12 个表格分类任务上比较直接给候选类别打分的决策模型、语言模型和用本表标签训练的提升树。将目标数据源及其增强样本一起移出微调后，StartLux-Decision 在 12 个配置上的平均 AUC 为 0.7145，微调前为 0.7162。测试记录留出与整个数据源留出，给出的泛化判断不同。",
       "url": "https://arxiv.org/abs/2612.09765",
       "pdf": "https://arxiv.org/pdf/2612.09765",
       "code": null,
       "aliases": [
-        "TabJEV",
         "TableJEV",
+        "TabJEV",
         "Jev 表格分类评测"
       ],
       "keywords": [
@@ -16737,7 +16737,7 @@
       ],
       "sources": [
         "https://arxiv.org/abs/2612.09765",
-        "https://arxiv.org/html/2612.09765v1",
+        "https://arxiv.org/html/2612.09765v2",
         "https://github.com/CatherineHao/TableJEV"
       ],
       "addedAt": "2026-12-09"
@@ -17138,6 +17138,475 @@
         "https://arxiv.org/pdf/2601.21060v1"
       ],
       "addedAt": "2026-12-09"
+    },
+    {
+      "id": "arxiv-2612.12150",
+      "title": "Robustness from the Prior: Regression in Context from Contaminated Tables",
+      "date": "2026-12-07",
+      "updated": "2026-12-07",
+      "category": 2,
+      "section": "prediction-quality",
+      "topicId": "missing-noisy-data",
+      "related": [
+        5,
+        6
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "作者在合成表中给部分示例行的回归标签加上误差，让模型继续预测干净的查询目标。在预留的 25 张回归表上，每次给 256 行示例，其中 20% 的标签随机偏高或偏低 8 个标准差。这样继续训练的 TabPFN-3.5 比原版将预测分布误差（CRPS）降低 54%。使用干净标签时，误差反而增加 1.4%。",
+      "url": "https://arxiv.org/abs/2612.12150",
+      "pdf": "https://arxiv.org/pdf/2612.12150",
+      "code": null,
+      "aliases": [
+        "Robustness from the Prior",
+        "受污染上下文中的回归"
+      ],
+      "keywords": [
+        "TabPFN-3.5",
+        "TabICLv2",
+        "回归标签噪声",
+        "TabArena",
+        "OpenML-CTR23",
+        "CRPS"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.12150",
+        "https://arxiv.org/html/2612.12150v1"
+      ],
+      "addedAt": "2026-12-10"
+    },
+    {
+      "id": "arxiv-2612.13471",
+      "title": "nanoMaternalPFN: A Family of Efficient Lightweight Tabular Foundation Models for Maternal and Perinatal Health Prediction",
+      "date": "2026-12-08",
+      "updated": "2026-12-08",
+      "category": 1,
+      "section": "industry-applications",
+      "topicId": "biomedical-applications",
+      "related": [
+        5
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "nanoMaternalPFN 用合成分类任务训练轻量表格模型。作者在 7 个回顾性队列的 8 项任务上比较，每次给 16–64 条带标签记录。约 35.7 万参数的 Tiny Generic 和单估计器 TabPFN v2 的 AUROC 接近，但前者的概率评分较差。同一台单线程 CPU 上，两者用 PyTorch 预热后的单次查询分别为 6.01 和 66.38 毫秒。",
+      "url": "https://arxiv.org/abs/2612.13471",
+      "pdf": "https://arxiv.org/pdf/2612.13471",
+      "code": "https://github.com/HELPMUMCHATBOT/nanoMaternalPFN",
+      "aliases": [
+        "nanoMaternalPFN",
+        "nanoMaternalPFN-Tiny",
+        "Tiny Generic",
+        "Tiny Mix70"
+      ],
+      "keywords": [
+        "轻量表格模型",
+        "少样本",
+        "围产期",
+        "CPU 推理",
+        "概率校准",
+        "TabPFN v2"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.13471",
+        "https://arxiv.org/html/2612.13471v1",
+        "https://github.com/HELPMUMCHATBOT/nanoMaternalPFN"
+      ],
+      "addedAt": "2026-12-10"
+    },
+    {
+      "id": "arxiv-2612.12720",
+      "title": "VESPER: Variable-Specific Regularization for Enhancing Predictive Performance in Tabular Deep Learning",
+      "date": "2026-12-08",
+      "updated": "2026-12-08",
+      "category": 4,
+      "section": "semantic-features",
+      "topicId": "feature-search",
+      "related": [
+        2
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "VESPER 保留所有输入列，用训练集上的特征重要性或因果结构给弱相关列做标记，再对这些列连到第一层的权重施加额外惩罚。用 CatBoost 重要性标记时，与原版 TabM 比较，46 个数据集上按作者的胜平负口径为 25 胜、17 平、4 负。实验主要覆盖多层感知机架构。",
+      "url": "https://arxiv.org/abs/2612.12720",
+      "pdf": "https://arxiv.org/pdf/2612.12720",
+      "code": null,
+      "aliases": [
+        "VESPER",
+        "Variable-Specific Regularization"
+      ],
+      "keywords": [
+        "特征筛选",
+        "逐列正则化",
+        "TabM",
+        "CatBoost",
+        "TabReD",
+        "弱相关特征"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.12720",
+        "https://arxiv.org/html/2612.12720v1"
+      ],
+      "addedAt": "2026-12-10"
+    },
+    {
+      "id": "arxiv-2612.12029",
+      "title": "Rearchitecting the KV Cache for On-CPU LLM Serving",
+      "date": "2026-12-07",
+      "updated": "2026-12-07",
+      "category": 5,
+      "section": "inference-efficiency",
+      "topicId": "llm-efficiency-transfer",
+      "related": [],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "TileKV 把同一请求的多个查询一起送入 CPU 矩阵单元，使它们共读一段缓存，并按矩阵单元可直接相乘的 INT8 格式存放键和值。在 Xeon AMX 上运行 Qwen3-8B，两套系统都能缓存全部测试文档时，前缀为 16K token 的负载下，满足时延要求的吞吐为 vLLM 默认 BF16 缓存的 4.12 倍。表格模型复用示例行缓存时的收益仍待实测。",
+      "url": "https://arxiv.org/abs/2612.12029",
+      "pdf": "https://arxiv.org/pdf/2612.12029",
+      "code": "https://github.com/GyuyeongKim/TileKV-public",
+      "aliases": [
+        "TileKV",
+        "Rearchitecting the KV Cache for On-CPU LLM Serving"
+      ],
+      "keywords": [
+        "CPU 推理",
+        "前缀缓存",
+        "AMX",
+        "KV 缓存复用",
+        "查询批处理",
+        "LLM 方法借鉴"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.12029",
+        "https://arxiv.org/html/2612.12029v1",
+        "https://github.com/GyuyeongKim/TileKV-public"
+      ],
+      "addedAt": "2026-12-10"
+    },
+    {
+      "id": "arxiv-2602.19378",
+      "title": "Identification and estimation of the conditional average treatment effect with nonignorable missing covariates, treatment, and outcome",
+      "date": "2026-02-22",
+      "updated": "2026-12-08",
+      "category": 3,
+      "section": "causal-estimation",
+      "topicId": "treatment-effects",
+      "related": [
+        2
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "当协变量、处理和结局都可能缺失时，还能估计哪类人的处理效应？作者针对先记录协变量和处理、后测结局的研究，给出条件平均处理效应仍可识别的三组条件。结局本身影响是否被记录时，通常还需要能解释结局、但可从缺失机制中排除的变量及完备性条件。总体平均效应仍可能无法识别。",
+      "url": "https://arxiv.org/abs/2602.19378",
+      "pdf": "https://arxiv.org/pdf/2602.19378",
+      "code": "https://github.com/sushi133/CATE-MNAR",
+      "aliases": [
+        "CATE-MNAR",
+        "条件平均处理效应与非随机缺失"
+      ],
+      "keywords": [
+        "异质处理效应",
+        "非随机缺失",
+        "可识别性",
+        "条件平均处理效应",
+        "影子变量"
+      ],
+      "dateNote": "arXiv 初版于 2026-02-22 公开，2026-12-08 修订，本次按修订稿核对。",
+      "sources": [
+        "https://arxiv.org/abs/2602.19378",
+        "https://arxiv.org/html/2602.19378v2",
+        "https://github.com/sushi133/CATE-MNAR"
+      ],
+      "addedAt": "2026-12-10"
+    },
+    {
+      "id": "arxiv-2612.11739",
+      "title": "Causal Discovery under Endogenous Contexts:Predictable Ancestor Errors and Reweighting Limits",
+      "date": "2026-10-16",
+      "updated": "2026-10-16",
+      "category": 3,
+      "section": "causal-discovery",
+      "topicId": "causal-mechanisms",
+      "related": [],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "如果根据结果变量来挑选样本，因果发现算法可能把它的上游变量误认成干预对象。作者在 10 个节点的模拟图上比较筛选前后的结构。在结果节点没有下游、只保留 5% 候选样本的设定中，UT-IGSP 在 3,000 个入选样本上平均把 4 个上游节点也判为干预目标。该结果限于已知筛选机制的模拟。",
+      "url": "https://arxiv.org/abs/2612.11739",
+      "pdf": "https://arxiv.org/pdf/2612.11739",
+      "code": null,
+      "aliases": [
+        "Causal Discovery under Endogenous Contexts",
+        "Endogenous Contexts",
+        "内生环境下的因果发现"
+      ],
+      "keywords": [
+        "选择偏差",
+        "干预目标",
+        "因果图",
+        "内生环境",
+        "逆概率加权"
+      ],
+      "dateNote": "arXiv 的提交记录将 v1 记为 2026-10-16。12 月 9 日的分类公告列出此文，按提交记录保留首发日期。",
+      "sources": [
+        "https://arxiv.org/abs/2612.11739",
+        "https://arxiv.org/html/2612.11739v1"
+      ],
+      "addedAt": "2026-12-10"
+    },
+    {
+      "id": "arxiv-2609.13202",
+      "title": "Do Tabular Foundation Models Still Need Feature Engineering?",
+      "date": "2026-08-14",
+      "updated": "2026-08-14",
+      "category": 4,
+      "section": "semantic-features",
+      "topicId": "feature-search",
+      "related": [
+        1,
+        5
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "在 13 个 TabArena 任务上，作者对不同代际的 TabPFN 逐一测试 26 种特征变换。即使事后为每个任务挑出增益最大的变换，8 项分类任务的 macro-F1 增益中位数也从 v1 的 1.21 个百分点降至 v3 的 0.25 个百分点。多数变换给新版模型带来的收益更小。",
+      "url": "https://arxiv.org/abs/2609.13202",
+      "pdf": "https://arxiv.org/pdf/2609.13202",
+      "code": null,
+      "aliases": [
+        "表格基模还需要特征工程吗？",
+        "TabPFN 特征工程代际对照"
+      ],
+      "keywords": [
+        "特征工程",
+        "特征变换",
+        "TabArena",
+        "TabPFN",
+        "macro-F1",
+        "RMSE"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2609.13202",
+        "https://arxiv.org/html/2609.13202"
+      ],
+      "addedAt": "2026-12-10"
+    },
+    {
+      "id": "arxiv-2608.06559",
+      "title": "Bootstrap-Conditioned Action Selection with Tabular Foundation Models",
+      "date": "2026-06-08",
+      "updated": "2026-08-06",
+      "category": 3,
+      "section": "causal-estimation",
+      "topicId": "causal-policy",
+      "related": [
+        2
+      ],
+      "status": "workshop",
+      "venue": "ICML 2026 FMSD Workshop",
+      "summary": "每次选择行动前，从已观察到的行动与回报中有放回抽样，让冻结的表格基模按这份历史给候选行动打分。8 个由分类数据改造的模拟任务上，重采样帮助模型在部分任务上探索。它在 Letter 上降低累积遗憾，在 Shuttle 上则落后于直接选择最高分行动。",
+      "url": "https://arxiv.org/abs/2608.06559",
+      "pdf": "https://arxiv.org/pdf/2608.06559",
+      "code": null,
+      "aliases": [
+        "BC-ICL",
+        "Bootstrap-Conditioned Action Selection"
+      ],
+      "keywords": [
+        "上下文赌博机",
+        "在线决策",
+        "探索",
+        "TabPFN",
+        "TabICL",
+        "累积遗憾"
+      ],
+      "dateNote": "2026-06-08 的研讨会官方公开名单已链接本稿，后于 2026-08-06 提交 arXiv。",
+      "sources": [
+        "https://arxiv.org/abs/2608.06559",
+        "https://arxiv.org/html/2608.06559",
+        "https://openreview.net/forum?id=aBu8Xd6R6s"
+      ],
+      "addedAt": "2026-12-10"
+    },
+    {
+      "id": "arxiv-2608.09348",
+      "title": "In-Context Density Estimation for Tabular Data",
+      "date": "2026-08-10",
+      "updated": "2026-08-10",
+      "category": 2,
+      "section": "prediction-quality",
+      "topicId": "anomaly-detection",
+      "related": [
+        5
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "给定一组参考行，ICED 为新行估计未归一化的联合密度，用低密度识别异常。ADBench 上，参考行全为正常样本时，平均 AUROC 为 0.883。改用混有异常的无标签参考行，同一模型降至 0.767。",
+      "url": "https://arxiv.org/abs/2608.09348",
+      "pdf": "https://arxiv.org/pdf/2608.09348",
+      "code": "https://github.com/gmum/iced",
+      "aliases": [
+        "ICED",
+        "In-Context Energy-based Density estimator"
+      ],
+      "keywords": [
+        "异常检测",
+        "联合密度估计",
+        "能量模型",
+        "上下文学习",
+        "ADBench"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2608.09348",
+        "https://arxiv.org/html/2608.09348",
+        "https://github.com/gmum/iced"
+      ],
+      "addedAt": "2026-12-10"
+    },
+    {
+      "id": "arxiv-2608.14211",
+      "title": "Training Fair Tabular Foundation Models",
+      "date": "2026-06-08",
+      "updated": "2026-08-14",
+      "category": 1,
+      "section": "industry-models",
+      "topicId": "tabular-releases",
+      "related": [
+        6,
+        2
+      ],
+      "status": "workshop",
+      "venue": "ICML 2026 FMSD Workshop",
+      "summary": "FairTFM 在合成任务上预训练时加入对抗目标，让表格表示更难泄露敏感属性。在 Alabama ACSIncome 上，随约束增强，从表示预测敏感属性的 AUC 从基线的 0.746 降到 0.542，收入预测 AUC 也从 0.823 降至 0.787。",
+      "url": "https://arxiv.org/abs/2608.14211",
+      "pdf": "https://arxiv.org/pdf/2608.14211",
+      "code": "https://github.com/patrikken/FairTFM-inference",
+      "aliases": [
+        "FairTFM"
+      ],
+      "keywords": [
+        "表格基础模型",
+        "公平性",
+        "敏感属性",
+        "梯度反转",
+        "ACS",
+        "分类"
+      ],
+      "dateNote": "2026-06-08 的研讨会官方公开名单已链接本稿，后于 2026-08-14 提交 arXiv。",
+      "recognition": {
+        "label": "Spotlight Oral",
+        "source": "https://icml-structured-fm-workshop.github.io/accepted-papers/",
+        "verifiedAt": "2026-12-10"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2608.14211",
+        "https://arxiv.org/html/2608.14211",
+        "https://github.com/patrikken/FairTFM-inference",
+        "https://openreview.net/forum?id=ajIvCEbadL"
+      ],
+      "addedAt": "2026-12-10"
+    },
+    {
+      "id": "arxiv-2607.27615",
+      "title": "CORE: In-Context Reconstruction for Unified Tabular Anomaly Detection",
+      "date": "2026-07-30",
+      "updated": "2026-07-30",
+      "category": 2,
+      "section": "prediction-quality",
+      "topicId": "anomaly-detection",
+      "related": [
+        5
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "CORE 从目标表抽取已知正常的行作为参照，用预训练模型重构待测行，以重构误差识别异常。模型在 7 个来源数据集上训练，在另外 34 个数据集上的平均 AUROC 为 0.8488，参照方法 OFA-TAD 为 0.8345。",
+      "url": "https://arxiv.org/abs/2607.27615",
+      "pdf": "https://arxiv.org/pdf/2607.27615",
+      "code": null,
+      "aliases": [
+        "CORE",
+        "CORE 表格异常检测"
+      ],
+      "keywords": [
+        "异常检测",
+        "上下文重构",
+        "正常参考集",
+        "跨表泛化",
+        "AUROC"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2607.27615",
+        "https://arxiv.org/html/2607.27615"
+      ],
+      "addedAt": "2026-12-10"
+    },
+    {
+      "id": "arxiv-2612.13142",
+      "title": "HAT-GPT-S: A Structurally-Aware Foundation Model for Hierarchical Transaction Sequences",
+      "date": "2026-12-08",
+      "updated": "2026-12-08",
+      "category": 1,
+      "section": "industry-applications",
+      "topicId": "credit-risk",
+      "related": [
+        2,
+        4
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "HAT-GPT-S 先按商户、类别和支付场景对银行卡流水分组，再用每组的月度序列预测下一月支出。测试时同时留出了账户和月份。仅在训练时加上整卡总额的误差，账户总支出的 sMAPE 就从 0.7435 降至 0.5061，但分项支出的 sMAPE 从 0.2391 升至 0.2459。",
+      "url": "https://arxiv.org/abs/2612.13142",
+      "pdf": "https://arxiv.org/pdf/2612.13142",
+      "code": null,
+      "aliases": [
+        "HAT-GPT-S",
+        "Hierarchical Transaction Sequences"
+      ],
+      "keywords": [
+        "银行卡交易",
+        "账户现金流",
+        "分组预测",
+        "支出预测",
+        "流失",
+        "反欺诈"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.13142",
+        "https://arxiv.org/html/2612.13142v1"
+      ],
+      "addedAt": "2026-12-10"
+    },
+    {
+      "id": "arxiv-2612.14220",
+      "title": "TIPBO: TabPFN-Informed Priors for High-Dimensional Bayesian Optimization",
+      "date": "2026-12-09",
+      "updated": "2026-12-09",
+      "category": 2,
+      "section": "prediction-decisions",
+      "topicId": "strategic-feedback",
+      "related": [
+        5
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "TIPBO 用冻结的 TabPFN 估计目标均值和各输入维度的重要性，再由高斯过程拟合剩余误差、决定下一次在哪里评估。作者平移并重新加权测试函数以减少已知最优点带来的偏差。在 50 项解析任务和 20 项应用基准上，优化期间遗憾曲线的平均名次为 1.49，最强对照 BO-DSP 为 2.24，名次越小越好。",
+      "url": "https://arxiv.org/abs/2612.14220",
+      "pdf": "https://arxiv.org/pdf/2612.14220",
+      "code": null,
+      "aliases": [
+        "TIPBO",
+        "TabPFN-Informed Priors"
+      ],
+      "keywords": [
+        "高维贝叶斯优化",
+        "TabPFN",
+        "高斯过程",
+        "序贯决策",
+        "代理模型",
+        "遗憾"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.14220",
+        "https://arxiv.org/html/2612.14220v1"
+      ],
+      "addedAt": "2026-12-10"
     }
   ],
   "collectionUpdates": [
@@ -18110,6 +18579,27 @@
       ],
       "updated": [
         "arxiv-2612.03125"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "added": [
+        "arxiv-2602.19378",
+        "arxiv-2607.27615",
+        "arxiv-2608.06559",
+        "arxiv-2608.09348",
+        "arxiv-2608.14211",
+        "arxiv-2609.13202",
+        "arxiv-2612.11739",
+        "arxiv-2612.12029",
+        "arxiv-2612.12150",
+        "arxiv-2612.12720",
+        "arxiv-2612.13142",
+        "arxiv-2612.13471",
+        "arxiv-2612.14220"
+      ],
+      "updated": [
+        "arxiv-2612.09765"
       ]
     }
   ]
