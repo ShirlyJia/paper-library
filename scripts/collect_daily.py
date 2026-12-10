@@ -88,7 +88,7 @@ def plan_window(today, state, only=None):
             since = min(six_months_before(today), last - timedelta(days=3))
         groups.setdefault(since, []).append(name)
     return {
-        "timezone": "Asia/Shanghai",
+        "requireReadingValue": True, "timezone": "Asia/Shanghai",
         "until": today.isoformat(),
         "groups": [{"since": since.isoformat(), "channels": names} for since, names in sorted(groups.items())],
         "manual": [{"channel": name, "todo": MANUAL[name]} for names in groups.values() for name in names if name in MANUAL],
@@ -238,12 +238,14 @@ def complete_day_entries(papers, catalogue, day, day_dir):
     missing = additions.keys() - current
     if not missing:
         return papers
-    previous = {}
+    decisions = json.loads((ROOT / "research/decisions.json").read_text())
+    previous = {row["id"]: {"readingValue": row["readingValue"]} for row in decisions
+                if row["id"] in missing and row.get("decision") == "included" and row.get("readingValue")}
     for path in sorted(day_dir.glob("*/review-input.json")):
         for entry in json.loads(path.read_text()).get("included", []):
             key = entry["paper"]["id"]
             if key in missing:
-                previous[key] = entry
+                previous[key] = {**previous.get(key, {}), **entry}
     included = list(papers["included"])
     for key, paper in additions.items():
         if key in missing:
@@ -288,7 +290,10 @@ def write_briefing(run_dir, plan, applied, *, papers=None):
     if not included and not corrected:
         return None
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from apply_review import direction_digest
+    from apply_review import check_reading_value, direction_digest
+    if plan.get("requireReadingValue"):
+        for entry in included:
+            check_reading_value(entry)
     catalogue = json.loads((ROOT / "data/papers.json").read_text())
     recent = (date.fromisoformat(plan["until"]) - timedelta(days=30)).isoformat()
     fresh = sum(1 for e in included if e["paper"]["date"] >= recent)

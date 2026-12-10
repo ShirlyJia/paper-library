@@ -101,19 +101,26 @@ class ApplyReviewTests(unittest.TestCase):
         return apply_review.apply(bundle, self.catalogue, self.decisions, self.registry)
 
     def test_inclusion_updates_catalogue_decisions_and_family(self):
-        self.run_apply({"date": "2026-10-16", "included": [{"paper": PAPER, "qualityReview": REVIEW, "valueAssessment": VALUE, "brief": "b", "family": "NewFM"}],
+        self.run_apply({"date": "2026-10-16", "included": [{"paper": PAPER, "qualityReview": REVIEW, "valueAssessment": VALUE, "brief": "b", "readingValue": "提供同预算的比较基线。", "family": "NewFM"}],
                         "deferred": [{"id": "d", "title": "D", "url": "https://d", "sourceUpdated": "2026-10-01", "reason": "需全文"}]})
         self.assertEqual([p["id"] for p in self.catalogue["papers"]], ["old", PAPER["id"]])
         self.assertEqual([d["decision"] for d in self.decisions], ["included", "deferred"])
         self.assertEqual(self.registry["families"][0]["paperIds"], [PAPER["id"]])
+        self.assertEqual(self.decisions[0]["readingValue"], "提供同预算的比较基线。")
+
+    def test_relevance_without_a_distinct_reading_value_cannot_be_admitted(self):
+        entry = {"paper": PAPER, "qualityReview": REVIEW, "valueAssessment": VALUE, "brief": "同一项实验。"}
+        for value in (None, "  ", entry["brief"]):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "readingValue"):
+                self.run_apply({"date": "2026-12-10", "included": [{**entry, "readingValue": value}]})
 
     def test_direction_headings_link_to_catalogue_and_corrections_stand_alone(self):
-        edition = {"included": [{"paper": {**PAPER, "aliases": ["NewFM"]}, "brief": "一句话。"}],
+        edition = {"included": [{"paper": {**PAPER, "aliases": ["NewFM"]}, "brief": "一句话。", "readingValue": "可据此选对照。"}],
                    "corrected": [{"paper": self.catalogue["papers"][0], "brief": "补记录用。"}]}
         digest = apply_review.direction_digest(edition, self.catalogue, daily.SITE, "本期收录。")
         headings = [line for line in digest.splitlines() if line.startswith("#")]
         self.assertEqual(headings, ["## 按方向浏览", f"### [改名后的方向]({daily.SITE}?category=1&sort=added)", "## 论文更正"])
-        self.assertIn("- 一句话。 [NewFM](https://arxiv.org/abs/2610.00001)", digest)
+        self.assertIn("- 一句话。 可据此选对照。 [NewFM](https://arxiv.org/abs/2610.00001)", digest)
         self.assertIn("## 论文更正\n\n- [New](https://x/old) 补记录用。", digest)
         only_corrections = apply_review.direction_digest({"corrected": edition["corrected"]}, self.catalogue, daily.SITE, "更正 1 篇。")
         self.assertEqual(only_corrections, "## 论文更正\n\n更正 1 篇。\n\n- [New](https://x/old) 补记录用。")
@@ -244,6 +251,18 @@ class BriefingTests(unittest.TestCase):
             self.assertIn(PAPER["url"], highlights)
             self.assertNotIn(background["paper"]["url"], highlights)
             self.assertIn(background["paper"]["url"], directions)
+
+    def test_daily_index_needs_public_value_for_every_new_paper(self):
+        import tempfile
+        entry = {"paper": PAPER, "brief": "比较了两类损失。"}
+        with tempfile.TemporaryDirectory() as folder:
+            run = Path(folder)
+            plan = {"until": "2026-10-16", "requireReadingValue": True}
+            with self.assertRaisesRegex(ValueError, "readingValue"):
+                daily.write_briefing(run, plan, {"included": [entry]})
+            entry["readingValue"] = "选择损失函数时可对照干净数据上的代价。"
+            body = daily.write_briefing(run, plan, {"included": [entry]}).read_text()
+            self.assertIn(entry["brief"] + " " + entry["readingValue"], body)
 
     def test_two_runs_and_manual_additions_share_one_daily_index(self):
         import tempfile

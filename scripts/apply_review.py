@@ -2,7 +2,7 @@
 
 Input (JSON), each list optional:
   {"date": "YYYY-MM-DD",
-   "included":  [{"paper": {...}, "qualityReview": {...}, "valueAssessment": {"decision": "include", "comparison": "相对前作/已有条目的增量", "reason": "得到证据支持的独立收录价值"}, "brief": "一句话：它是什么", "name": "简称（可选）", "family": "Name"}],
+   "included":  [{"paper": {...}, "qualityReview": {...}, "valueAssessment": {"decision": "include", "comparison": "相对前作/已有条目的增量", "reason": "得到证据支持的独立收录价值"}, "brief": "主要发现及适用条件", "readingValue": "这项证据能帮助读者判断什么", "name": "简称（可选）", "family": "Name"}],
    "corrected": [{"paper": {...}, "qualityReview": {...}, "brief": "一句话：改了什么", "reason": "..."}],
    "deferred":  [{"id", "title", "url", "sourceUpdated", "reason", "qualityReview"?}],
    "excluded":  [{"id", "title", "url", "sourceUpdated", "reason"}],
@@ -45,6 +45,12 @@ def check_value(assessment, paper_id, expected):
             raise ValueError(f"{paper_id} 价值筛选缺少 {field}")
 
 
+def check_reading_value(entry):
+    value = entry.get("readingValue")
+    if not isinstance(value, str) or not value.strip() or value.strip() == (entry.get("brief") or "").strip():
+        raise ValueError(f"{entry['paper']['id']} 缺少独立的 readingValue，请写明具体研究用途或选择依据")
+
+
 def decision(entry, kind, date, reason):
     paper = entry.get("paper", entry)
     record = {"id": paper["id"], "title": paper["title"], "url": paper["url"],
@@ -56,6 +62,8 @@ def decision(entry, kind, date, reason):
         record["qualityReview"] = entry["qualityReview"]
     if entry.get("valueAssessment"):
         record["valueAssessment"] = entry["valueAssessment"]
+    if entry.get("readingValue"):
+        record["readingValue"] = entry["readingValue"].strip()
     if entry.get("restoreWhen"):
         record["restoreWhen"] = entry["restoreWhen"]
     return record
@@ -79,6 +87,8 @@ def apply(bundle, catalogue, decisions, registry, archive=None):
             check_review(entry.get("qualityReview"), paper["id"])
             if kind == "included":
                 check_value(entry.get("valueAssessment"), paper["id"], "include")
+                if is_briefing_paper(paper):
+                    check_reading_value(entry)
             if not 0 < len(entry.get("brief") or "") <= 80:
                 raise ValueError(f"{paper['id']} 需要 brief：一句话（不超过 80 字）说明它是什么；更正写明改了什么")
             if kind == "included" and paper["id"] in papers:
@@ -190,7 +200,8 @@ def direction_digest(bundle, catalogue, site, overview, recent=None):
                     else:
                         venue = "" if p["status"] == "preprint" or p["venue"] in entry["brief"] else f" · {p['venue']}"
                         first_date = f"（{p['date'][:7]} 首发）" if recent and p["date"] < recent else ""
-                        additions.append(f"- {entry['brief']} {link}{venue}{first_date}")
+                        reading_note = " ".join(filter(None, [entry["brief"], entry.get("readingValue")]))
+                        additions.append(f"- {reading_note} {link}{venue}{first_date}")
         if additions:
             heading = f"### [{category['name']}]({site}?category={category['id']}&sort=added)"
             directions.extend([heading, "", *additions, ""])
