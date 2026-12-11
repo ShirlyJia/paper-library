@@ -1835,6 +1835,15 @@
       "sources": [
         "https://arxiv.org/abs/2612.13142"
       ]
+    },
+    {
+      "name": "TCPFN",
+      "paperIds": [
+        "arxiv-2606.20889"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2606.20889"
+      ]
     }
   ]
 }

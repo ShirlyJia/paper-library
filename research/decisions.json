@@ -20328,5 +20328,335 @@
       "reason": "量出了在相同初始观测下表格先验的搜索表现，并显式区分目标调用次数和调参耗时。"
     },
     "readingValue": "做序贯优化时，可直接比较让基模给候选打分与只让它提供先验，并把逐任务调参成本算入总预算。"
+  },
+  {
+    "id": "arxiv-2612.14820",
+    "title": "Policy Learning under Distribution Shift with Infinite-Dimensional Policy Classes: An Application to Consumer Credit Allocation",
+    "url": "https://arxiv.org/abs/2612.14820",
+    "sourceUpdated": "2026-12-09",
+    "decision": "included",
+    "reviewedAt": "2026-12-11",
+    "reason": "固定五档动作与未来季度，在同一数据上交叉比较学习目标和重训频率，为成本敏感决策设置可复查的离线对照。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在历史策略下学习五档信用额度调整，防范训练与使用期分布变化，并在灵活策略类中选择复杂度。",
+      "contribution": "用 KL 邻域内的最坏收益选择策略，用留出样本中的复杂度惩罚挑选策略类。对照设计同时固定了更新频率和复杂度选择方式。",
+      "evidence": "第 5 节使用约七万名消费者的专有记录。表 5 中固定复杂度惩罚、训练一次时，普通目标和稳健目标的平均归一化 IPW 值分别为 0.4324 和 0.4820，按季重训为 0.4512 和 0.4833。表 3–4 按开发和未来 Q5–Q7 划分，附录 E.4 对同一消费者聚类自助，E.5 另用双重稳健估值。",
+      "limitations": "实际只能看到历史调整产生的收益。离线估值需要动作有覆盖、倾向估计合理且无未观测混杂。利润已缩放至 0–1，数值差不能折算成真实新增收入。单一平台数据未公开。",
+      "value": "固定五档动作与未来季度，在同一数据上交叉比较学习目标和重训频率，为成本敏感决策设置可复查的离线对照。",
+      "reproducibility": "作者仓库提供理论附录和模拟实验代码。商业平台明细未公开，本次核对原文和仓库，未复算授信结果。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.14820",
+        "https://arxiv.org/html/2612.14820v1",
+        "https://github.com/lyjsilence/Robust-credit-allocation"
+      ],
+      "readScope": "第 3–4 节假设与策略学习，第 5 节、表 3–5，附录 E.3–E.5；作者仓库目录。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内《Policy Learning With Observational Data》讨论如何在观测数据里估计和优化干预价值。本文另外检验历史样本分布改变时，稳健目标是否有超出按季重训和普通复杂度选择的收益。",
+      "reason": "固定五档动作与未来季度，在同一数据上交叉比较学习目标和重训频率，为成本敏感决策设置可复查的离线对照。"
+    },
+    "readingValue": "评估授信策略时，可以固定重训频率比较两种训练目标，再固定目标，检验按季重训能多带来多少收益。"
+  },
+  {
+    "id": "arxiv-2609.14299",
+    "title": "Learning When to Stop: Posterior-Divergence Supervision for Active Feature Acquisition",
+    "url": "https://arxiv.org/abs/2609.14299",
+    "sourceUpdated": "2026-12-09",
+    "decision": "included",
+    "reviewedAt": "2026-12-11",
+    "reason": "给按需取数提供成本相同且可解释的基线，也给出固定顺序会失效的反例。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在固定分类器和特征采集成本下，区分为每条记录调整采集顺序与停止位置各自的贡献。",
+      "contribution": "按固定顺序对是否继续采集做逆向递推，用加入下一组特征后的预测概率变化监督停止规则。另设同一单步打分下的四种策略作因子对照。",
+      "evidence": "第 5.1–5.3 节和表 1–2，六项主任务、五个随机种子共享校准过的遮挡 MLP。在实际平均成本 0–0.75 上，统一顺序与停止、只适配顺序、只适配停止、两者皆适配的平均 Brier 损失分别为 0.2475、0.2494、0.2448、0.2444。采用逆向递推的 PF-RB 为 0.2439。CUBE-NM 验证先获得看似无用的线索再选下一项时，单步策略会失效。",
+      "limitations": "主消融固定同一预测器、成本表与单步打分。概率变化只有在符合条件后验时才等价于期望收益。结论依赖数据的异质程度，真实采集费用和效用需要重新标定。",
+      "value": "给按需取数提供成本相同且可解释的基线，也给出固定顺序会失效的反例。",
+      "reproducibility": "原文列出特征组、成本、六段拆分、随机种子与合成诊断。本次核对表格，未本地复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2609.14299",
+        "https://arxiv.org/html/2609.14299v2"
+      ],
+      "readScope": "第 2–5 节、表 1–3、停止遗憾的条件与 CUBE-NM 反例。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内《Evaluation of Active Feature Acquisition Policies with Tabular Foundation Models》研究怎样用缺失记录估值。本研究用同一预测器、同一成本和成对消融，直接区分何时停止与下一项测什么。",
+      "reason": "给按需取数提供成本相同且可解释的基线，也给出固定顺序会失效的反例。"
+    },
+    "readingValue": "设计付费取数方案时，先比较统一停止和按人停止，再看为每个人调整采集顺序还值不值得。"
+  },
+  {
+    "id": "arxiv-2611.26598",
+    "title": "Active Feature Acquisition by Distilling an Oracle Teacher",
+    "url": "https://arxiv.org/abs/2611.26598",
+    "sourceUpdated": "2026-11-19",
+    "decision": "included",
+    "reviewedAt": "2026-12-11",
+    "reason": "若部署时看不到完整记录，标签监督带来的约一点准确率和教师动作的可恢复程度是两项可分别核对的指标。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "可把完整训练记录上的逐项误差直接用作采集策略的教师，比较教师额外知道标签能提供多少监督。",
+      "contribution": "教师从隐藏字段和训练标签构造条件动作排序，学生部署时只看已取得信息。固定学生架构、数据增强与超参数，更换随机、预测熵和 Brier 三种教师。",
+      "evidence": "第 5.4 节表 1，五折后跨预算的准确率，熵教师到 Brier 教师在 Heart 为 0.646→0.655，Glioma 为 0.800→0.810，Adult 为 0.790→0.801。第 6 节用可见字段的近邻估算学生与教师动作一致率的上限，跨数据集估计为 0.30–0.53，属于模型化估计。",
+      "limitations": "真实应用和模拟字段费用并存。教师能访问训练标签与缺失字段，估计的可恢复程度依赖局部近邻假设，不能当作部署准确率。",
+      "value": "若部署时看不到完整记录，标签监督带来的约一点准确率和教师动作的可恢复程度是两项可分别核对的指标。",
+      "reproducibility": "论文列出拆分、成本日程、候选打分和多种教师控制。本次核对主表和附录说明，未本地复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.26598",
+        "https://arxiv.org/html/2611.26598v1"
+      ],
+      "readScope": "第 3–6 节、表 1，附录 B 的预测器与取数预算。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "PF-RB 检验自适应采集顺序相对提前停止的增量。本文固定学生，只替换教师可见信息，专门检验按标签排列下一项是否值得。",
+      "reason": "若部署时看不到完整记录，标签监督带来的约一点准确率和教师动作的可恢复程度是两项可分别核对的指标。"
+    },
+    "readingValue": "做特征采集的蒸馏实验时，除了比较最终准确率，还可以测学生只看已采集字段时，有多少次能选中教师推荐的下一项。"
+  },
+  {
+    "id": "arxiv-2612.14618",
+    "title": "DNOF: Diverse Neural Oblique Forest for High Dimensional, Low Sample Size Tabular Learning",
+    "url": "https://arxiv.org/abs/2612.14618",
+    "sourceUpdated": "2026-12-09",
+    "decision": "included",
+    "reviewedAt": "2026-12-11",
+    "reason": "宽表模型需要决定按任务筛一次列还是随样本分配列；同一批宽表上的掩码消融直接回答这个问题。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在高维小样本分类中，为每棵树按输入选择不同特征子集，并共享斜分裂参数，可改善分类表现。",
+      "contribution": "每棵树有独立门控，使用输入和带噪选择来形成稀疏子空间。消融分别固定随机掩码、共享门控及解耦斜决策网络。",
+      "evidence": "32 个 OpenML/scikit-feature 分类数据集，50–1545 个样本、856–54621 列，五次重复分层五折，以 macro-F1 排名。图 5 与附录消融中，完整组 3.27、固定随机掩码 4.47、共享掩码 6.02。总体 18 种模型中完整组平均名次 3.06，TabPFNv3 为 3.55。后者用 8 个估计器，含各自子采样。",
+      "limitations": "名次是不同任务上的相对排序，不能换算为准确率百分点，也不代表逐对显著。包含高维小样本的特定分类数据，未测试普通宽度、回归或按原样推广至其他基模。",
+      "value": "宽表模型需要决定按任务筛一次列还是随样本分配列；同一批宽表上的掩码消融直接回答这个问题。",
+      "reproducibility": "作者提供 DNOF、示例数据和测试代码，示例按训练集拟合预处理。论文另述完整重复五折。未本地重跑。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.14618",
+        "https://arxiv.org/html/2612.14618v1",
+        "https://github.com/MLDMXM2017/DNOF"
+      ],
+      "readScope": "方法中独立门控与共享网络，实验设置、图 4–5、补充材料 F 与消融，作者仓库测试入口。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "SelectArena 在受控特征预算下比较通用筛选器，VESPER 在保留全部列时抑制弱列。本文在分类器内部为每棵树、每个样本分配子集，并用共享与随机掩码隔离这项设计。",
+      "reason": "宽表模型需要决定按任务筛一次列还是随样本分配列；同一批宽表上的掩码消融直接回答这个问题。"
+    },
+    "readingValue": "做宽表特征筛选时，可以保留相同的树和训练预算，单独比较固定选列、按样本选列，以及每棵树各自选列。"
+  },
+  {
+    "id": "arxiv-2612.15816",
+    "title": "Does machine learning on Raman spectra still need preprocessing? A benchmark from chemometrics to tabular foundation models",
+    "url": "https://arxiv.org/abs/2612.15816",
+    "sourceUpdated": "2026-12-09",
+    "decision": "included",
+    "reviewedAt": "2026-12-11",
+    "reason": "可以据此为传感器预测设计原始输入、逐条校正和逐列缩放三种可复核对照，并估算验证选方案的失败比例。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在固定拉曼数据、划分与模型的条件下，对照原始光谱与预处理方案，检验可在新任务上选择的方案实际能兑现多大收益。",
+      "contribution": "14 种预测模型与 26 套预处理交叉。分别比较固定方案、按模型家族选方案、训练折内选方案和在测试结果上事后挑出的上限。",
+      "evidence": "RamanBench v1 筛至 106 项回归目标与 12 项分类目标。第 3.5、4.3 节和表 4，四种 TFM 的回归模型–目标组合中，逐任务在训练折选方案比不处理 RMSE 中位降低 6.4%（作者 bootstrap 区间 3.4%–10.7%），32% 的组合误差增加。四模型家族按留出数据集选择散射校正的中位降幅为 5.8%。跨全部 14 种模型的 16.9% 是不同统计总体。",
+      "limitations": "多为公开实验室光谱，分类目标仅 12 项；有样本、受试者或试件标识时按组分折，其余回归数据按相同参考值分组。没有测试所有处理顺序、学习式预处理器和现场传感器。",
+      "value": "可以据此为传感器预测设计原始输入、逐条校正和逐列缩放三种可复核对照，并估算验证选方案的失败比例。",
+      "reproducibility": "作者仓库公开预处理组件、配置、逐折分数和分析笔记。本次核对论文与仓库，未重训。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.15816",
+        "https://arxiv.org/html/2612.15816v1",
+        "https://github.com/ml-lab-htw/RamanPreprocessing"
+      ],
+      "readScope": "第 3.1、3.4–3.6、4.1–4.4 与第 5 节，表 2、表 4；作者代码仓库。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内《Do Tabular Foundation Models Still Need Feature Engineering?》在通用表上测试列变换，RamanPFN 介绍专门的光谱表示。这里测出了逐条光谱校正、逐列缩放与原始输入之间的差别，并报告验证集选错后造成损失的频率。",
+      "reason": "可以据此为传感器预测设计原始输入、逐条校正和逐列缩放三种可复核对照，并估算验证选方案的失败比例。"
+    },
+    "readingValue": "测试传感器宽表时，把原始信号、逐条光谱校正和逐列缩放放在同一组对照里，才能判断哪一步值得保留。"
+  },
+  {
+    "id": "arxiv-2611.34511",
+    "title": "SMOTE 25 Years of Magic: What Has Been Done, What the Evidence Shows, and Whom It Reached",
+    "url": "https://arxiv.org/abs/2611.34511",
+    "sourceUpdated": "2026-12-09",
+    "decision": "included",
+    "reviewedAt": "2026-12-11",
+    "reason": "风控不平衡实验需要区分移动决策阈值、排对样本和报准概率，原文给出三者选择不同方法的实证反例。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "少数类合成采样在阈值指标上的优势，并不总能转化为排序或概率质量的改善。",
+      "contribution": "在相同数据切分下分开比较原始样本、调阈值、加权和过采样，同时从阈值、排序和概率误差三个角度检验。",
+      "evidence": "原文复核实验与结果表。五次重复分层五折，缩放、采样和阈值均只在训练折拟合。可用的 106 个二分类数据集来自 34 个来源家族。六种分类器共 636 个组合中，SMOTE 相对原样训练的 G-mean 为 531 胜，ROC-AUC 为 49.7% 胜，PR-AUC 为 34.3% 胜，470 组的 Brier 误差上升。随机森林和直方图梯度提升的阈值对照见按来源家族汇总的结果。",
+      "limitations": "数据集共享来源，不能把 636 个组合理解为独立复现。未直接比较广泛的表格基模或实际业务损益；少数类样本数不足以使用 SMOTE 的四表未参加主比较。",
+      "value": "风控不平衡实验需要区分移动决策阈值、排对样本和报准概率，原文给出三者选择不同方法的实证反例。",
+      "reproducibility": "阅读作者 v3 正文结果与复核协议，核实作者存档代码页面；没有独立复跑 636 个组合。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.34511",
+        "https://arxiv.org/html/2611.34511v3",
+        "https://github.com/tohnperfect/smote25-deposit"
+      ],
+      "readScope": "v3 实验方案、原始与调阈值和类权重的比较、按指标及数据来源汇总的结果、证据局限与资料说明。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 Comparing Cost-Sensitive LightGBM and TabPFN 在一个心脏病任务上同时改变模型及加权。本文在同一分类器和训练折内比较采样、类权重和调阈值，可辨别改善来自哪里。",
+      "reason": "风控不平衡实验需要区分移动决策阈值、排对样本和报准概率，原文给出三者选择不同方法的实证反例。"
+    },
+    "readingValue": "评估罕见风险事件时，把原始训练数据加可调阈值作为对照，分开看漏报、风险排序和概率误差。"
+  },
+  {
+    "id": "arxiv-2606.20889",
+    "title": "Temporal Causal Prior-Data Fitted Networks for Panel Data with Learned Reliability Signals",
+    "url": "https://arxiv.org/abs/2606.20889",
+    "sourceUpdated": "2026-12-08",
+    "decision": "included",
+    "reviewedAt": "2026-12-11",
+    "reason": "团队可以在时间依赖的因果图任务上分开比较统计检验、网络和混合模型，将效果归因到具体组件。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "预训练时序网络与偏相关筛选的组合可以在多个时序上给有向边排序，但其中相当一部分排序信号来自统计筛选。",
+      "contribution": "把完整模型拆成原始边得分和筛选后的结果，在相同生成数据与公共参考图上定位贡献，同时披露与传统方法的差距。",
+      "evidence": "§5.1–5.4、附录消融。50 组含 10 个变量、500 行的滞后随机图有 49 组可共同对比，模型 ROC-AUC 均值 0.667、Granger 0.671、PCMCI+ 0.696。偏相关相对纯网络提高 0.107，配对区间 0.080–0.134。Tennessee Eastman 纯网络 0.570，筛后 0.658。",
+      "limitations": "模拟来自一个生成器；公共记录的参考图有漏边的可能。后续对输入打包方式的诊断来自训练先验，缺乏独立外部验证。CPU 与 GPU 的时间不能作为同硬件加速比。",
+      "value": "团队可以在时间依赖的因果图任务上分开比较统计检验、网络和混合模型，将效果归因到具体组件。",
+      "reproducibility": "论文说明本版未附代码、模型权重、先验生成器、运行输出及整理后的参考图；已读正文及消融，未独立复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2606.20889",
+        "https://arxiv.org/html/2606.20889v2"
+      ],
+      "readScope": "v2 方法、五个公开参考图、模拟对照及统计筛选消融、输入布局诊断、复现资料与局限，§3–6 及附录。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 Composable Causality 提供时序因果评测工具，Multivariate Time Series Causal Foundation Model 给出预训练模型。TCPFN 在同一图上拆出网络与传统偏相关筛选的作用，补了判断基模能否单独恢复有向边的反例。",
+      "reason": "团队可以在时间依赖的因果图任务上分开比较统计检验、网络和混合模型，将效果归因到具体组件。"
+    },
+    "readingValue": "测时序因果基模时，可以分别跑纯网络、统计方法和两者组合，看哪些边是预训练真正帮忙找出来的。"
+  },
+  {
+    "id": "arxiv-2610.00817",
+    "title": "TabJoinBench: A Benchmark for Joinable Table Discovery",
+    "url": "https://arxiv.org/abs/2610.00817",
+    "sourceUpdated": "2026-09-30",
+    "decision": "included",
+    "reviewedAt": "2026-12-11",
+    "reason": "在规划跨表特征搜索评测时，可以按后续是直接采用一个连接还是让模型重排多个候选选择指标。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "可连接表检索对数据湖的构造和取回候选数敏感，只比较第一张表会改变方法排序。",
+      "contribution": "给语义实体关联、数据库外键和同源表纵向拆分三种场景提供可追溯标签，叠加结构、编码和语义扰动，允许在同一相关集合下比较不同检索深度。",
+      "evidence": "正文 §3–4、表 2–4。WikiTables、MMQA、NYC Open Data 分别有 295、408、70 个查询。WikiTables 表中 LSH Ensemble 的 P@1 / P@R 为 0.969 / 0.529，DeepJoin 为 0.879 / 0.762；R 为该查询已知相关候选数。",
+      "limitations": "数据来源及已知相关集合有边界。WikiTables 的逆转不能外推到所有真实业务库；变换保留已知正例的设计也不等于能标全自然语义连接。",
+      "value": "在规划跨表特征搜索评测时，可以按后续是直接采用一个连接还是让模型重排多个候选选择指标。",
+      "reproducibility": "核对三类来源的标注办法、扰动和结果表；作者说明发布处理数据与管线，本次未独立复跑检索结果。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2610.00817",
+        "https://arxiv.org/html/2610.00817v1"
+      ],
+      "readScope": "v1 数据湖与标注构造、扰动、三个子集的规模、检索度量、主结果与按扰动拆分的解释。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 JevNexus、SemStruct 都针对给定表之间的字段对齐。这里单独测试上游从许多表中找能连接的表，并给出首条检索与候选集准确率发生反转的对照。",
+      "reason": "在规划跨表特征搜索评测时，可以按后续是直接采用一个连接还是让模型重排多个候选选择指标。"
+    },
+    "readingValue": "给一张表找外部特征时，只接一张表可看首条命中率。若还要重排候选，则要看整组里有多少表真能连接。"
+  },
+  {
+    "id": "arxiv-2607.13314",
+    "title": "Tabular Foundation Models for Discrete Choice Estimation",
+    "url": "https://arxiv.org/abs/2607.13314",
+    "sourceUpdated": "2026-07-20",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-11",
+    "reason": "全文比较个人历史、选择集表示和不同训练方式。消费者样本只有同一市场的 98 人、固定四个品牌且没有不购买选项；多种配置共用一次留出。库内已有经济一致性评测，在有独立市场、选择集变化或留出验证的新增证据后再评。"
+  },
+  {
+    "id": "arxiv-2609.20218",
+    "title": "Is It Still Worth Training a Classical Model in the Era of LLMs? A Crossover Benchmark on Tabular Data",
+    "url": "https://arxiv.org/abs/2609.20218",
+    "sourceUpdated": "2026-07-28",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-11",
+    "reason": "冻结语言模型的评估最多取 100 条测试记录；多个提示选择最优，传统模型的交叉点取自另一次拟合的学习曲线。两边缺少在独立数据上选配置且共享误差区间的比较，暂不足以据此选择某个训练样本阈值。"
+  },
+  {
+    "id": "arxiv-2605.05125",
+    "title": "Joint Treatment Effect Estimation from Incomplete Healthcare Data: Temporal Causal Normalizing Flows with LLM-driven Evolutionary MNAR Imputation",
+    "url": "https://arxiv.org/abs/2605.05125",
+    "sourceUpdated": "2026-12-08",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-11",
+    "reason": "第 3–6 节在设定的因果图上模拟缺失。逐格填得更准没有带来最小的平均效应误差；80% 非随机缺失时该误差为 0.124，前值填补为 0.052。与现有缺失数据因果评测相比，仍需跨图或已知干预真值的独立检验，才能据此选择插补器。"
+  },
+  {
+    "id": "arxiv-2612.14237",
+    "title": "Rolling KV Caches for Efficient Streaming Inference of Time-Series Foundation Models",
+    "url": "https://arxiv.org/abs/2612.14237",
+    "sourceUpdated": "2026-12-09",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-11",
+    "reason": "正文给出的缓存复用依赖每次沿窗口平移一个时间片与特定位置编码。现有结果针对自回归时序预测器，尚缺行集合或列模式变化时仍可复用哪些表格上下文状态的证据。"
+  },
+  {
+    "id": "arxiv-2612.13790",
+    "title": "BiTonic: Unlocking NVFP4 KV Cache for Long-Context LLM Decoding on FP8 Tensor Cores",
+    "url": "https://arxiv.org/abs/2612.13790",
+    "sourceUpdated": "2026-12-08",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-11",
+    "reason": "技术与评测使用 Hopper 上的自回归 GQA 解码缓存。需要先对应到表格模型实际缓存的张量布局、读取阶段与精度敏感度，再评估相对库内量化工作的增量。"
+  },
+  {
+    "id": "arxiv-2611.30027",
+    "title": "Faster than FP8 Without FP4 Hardware: 4-bit KV-Cache Decoding on Hopper GPUs",
+    "url": "https://arxiv.org/abs/2611.30027",
+    "sourceUpdated": "2026-12-08",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-11",
+    "reason": "该更改面向特定 GPU 上的低精度自回归解码。当前测量未对应团队表格预测器的查询批次与分组注意力布局，缺少可据以选择表格实现的独立对照。"
+  },
+  {
+    "id": "arxiv-2612.13471",
+    "title": "nanoMaternalPFN: A Family of Efficient Lightweight Tabular Foundation Models for Maternal and Perinatal Health Prediction",
+    "url": "https://arxiv.org/abs/2612.13471",
+    "sourceUpdated": "2026-12-09",
+    "decision": "existing",
+    "reviewedAt": "2026-12-11",
+    "reason": "核对 v1、v2 正文与作者题头，方法和实验没有实质变化，保留原收录日期。",
+    "qualityReview": {
+      "claim": "在公开回顾性任务和给定的单线程 CPU 配置中，Tiny Generic 减少单次查询延迟和内存，排序成绩接近对照，概率质量仍有损失。",
+      "contribution": "在合成任务上训练紧凑 PFN，分别比较通用先验和母婴领域混合先验；用同一批有标签样本、同一批查询比较排序、概率质量和单核部署开销。",
+      "evidence": "7 个来源队列、8 项任务，按预测特征完全相同的记录分组切分，16、32、64 个标签共 471 次配对抽样。Tiny Generic 对单估计器 TabPFN v2 的 AUROC 为 0.6914 对 0.6873，队列差异的 95% 区间为 −3.42 至 +4.23 个百分点。Brier 为 0.3594 对 0.3433，越低越好。同机单线程 PyTorch 热查询 6.01 对 66.38 毫秒，进程峰值内存 283 对 527 MiB。",
+      "limitations": "包含一项非母婴对照和一项代理标签。开发阶段看过评测，作者将区间视为探索性。没有外部临床部署或等效性检验，主要比较采用单估计器，领域先验在多重校正后也未显示明确收益。",
+      "value": "为低算力部署提供同机、同运行时、同标签预算的实验，同时说明风险排序、概率数值和响应时间需要分别验收。",
+      "reviewStatus": "completed",
+      "reproducibility": "作者仓库列有 Tiny 模型配置、预训练及基准程序。正文区分原生 PyTorch 与 ONNX 运行时，未将跨运行时的差异全归因于模型。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.13471",
+        "https://arxiv.org/html/2612.13471v1",
+        "https://github.com/HELPMUMCHATBOT/nanoMaternalPFN",
+        "https://arxiv.org/html/2612.13471v2"
+      ],
+      "readScope": "第 4 节、第 5.1–5.5 节及表 1–3，附录 A.1、B 和作者代码目录。。本轮逐段比对 arXiv v1 和 v2，变更限题头、作者单位和排版。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 ElTab 以可调网络深度比较前向计算量。这项工作给出专门小模型在同一主机上的实际延迟、峰值内存和概率质量，且报告比较对象的估计器数量。",
+      "reason": "小样本下速度与概率质量的取舍有匹配实验，可以直接用来设计 CPU 部署评测。"
+    },
+    "readingValue": "选 CPU 部署方案时，可以用同一标签预算分别比较响应时间、风险排序和概率误差。"
   }
 ]

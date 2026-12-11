@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "结构化数据论文库",
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "description": "围绕表格基础模型与结构化决策，按研究领域、子方向和具体议题整理模型、方法及应用证据。",
   "categories": [
     {
@@ -17179,7 +17179,7 @@
       "id": "arxiv-2612.13471",
       "title": "nanoMaternalPFN: A Family of Efficient Lightweight Tabular Foundation Models for Maternal and Perinatal Health Prediction",
       "date": "2026-12-08",
-      "updated": "2026-12-08",
+      "updated": "2026-12-09",
       "category": 1,
       "section": "industry-applications",
       "topicId": "biomedical-applications",
@@ -17209,7 +17209,8 @@
       "sources": [
         "https://arxiv.org/abs/2612.13471",
         "https://arxiv.org/html/2612.13471v1",
-        "https://github.com/HELPMUMCHATBOT/nanoMaternalPFN"
+        "https://github.com/HELPMUMCHATBOT/nanoMaternalPFN",
+        "https://arxiv.org/html/2612.13471v2"
       ],
       "addedAt": "2026-12-10"
     },
@@ -17607,6 +17608,283 @@
         "https://arxiv.org/html/2612.14220v1"
       ],
       "addedAt": "2026-12-10"
+    },
+    {
+      "id": "arxiv-2612.14820",
+      "title": "Policy Learning under Distribution Shift with Infinite-Dimensional Policy Classes: An Application to Consumer Credit Allocation",
+      "date": "2026-12-09",
+      "updated": "2026-12-09",
+      "category": 3,
+      "section": "causal-estimation",
+      "topicId": "causal-policy",
+      "related": [
+        1,
+        2
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "用历史交易和还款记录学习额度调整策略。作者将消费带来的收益扣除违约损失，在未来三个季度离线估算每种策略的价值。沿用同一复杂度选择规则、只训练一次时，考虑分布变化后，归一化策略价值从 0.4324 升至 0.4820。结果依赖历史授信能反映各个备选动作的前提。",
+      "url": "https://arxiv.org/abs/2612.14820",
+      "pdf": "https://arxiv.org/pdf/2612.14820",
+      "code": "https://github.com/lyjsilence/Robust-credit-allocation",
+      "aliases": [
+        "PDRP",
+        "稳健授信额度分配"
+      ],
+      "keywords": [
+        "离线策略学习",
+        "额度调整",
+        "跨季度评估",
+        "逆概率加权",
+        "分布变化"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.14820",
+        "https://arxiv.org/html/2612.14820v1",
+        "https://github.com/lyjsilence/Robust-credit-allocation"
+      ],
+      "addedAt": "2026-12-11"
+    },
+    {
+      "id": "arxiv-2609.14299",
+      "title": "Learning When to Stop: Posterior-Divergence Supervision for Active Feature Acquisition",
+      "date": "2026-09-13",
+      "updated": "2026-12-09",
+      "category": 2,
+      "section": "prediction-decisions",
+      "topicId": "scores-routing",
+      "related": [
+        4
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "为每条记录决定还要不要再测一组特征。六个表格分类任务共用同一个冻结预测器，在同一成本范围内比较采集策略。固定顺序和统一停止位置时，平均 Brier 损失为 0.2475，允许逐人停止后降到 0.2448，再允许动态换序为 0.2444。不同人群依赖不同特征的模拟任务中，换序的作用会增大。",
+      "url": "https://arxiv.org/abs/2609.14299",
+      "pdf": "https://arxiv.org/pdf/2609.14299",
+      "code": null,
+      "aliases": [
+        "PF-RB",
+        "按成本学习停止采集"
+      ],
+      "keywords": [
+        "主动特征获取",
+        "采集成本",
+        "停止规则",
+        "Brier 损失"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2609.14299",
+        "https://arxiv.org/html/2609.14299v2"
+      ],
+      "addedAt": "2026-12-11"
+    },
+    {
+      "id": "arxiv-2611.26598",
+      "title": "Active Feature Acquisition by Distilling an Oracle Teacher",
+      "date": "2026-11-19",
+      "updated": "2026-11-19",
+      "category": 2,
+      "section": "prediction-decisions",
+      "topicId": "scores-routing",
+      "related": [
+        4,
+        6
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "训练时让教师看完整记录，逐项测算补充哪个特征最能减少分类误差，再让学生只看已经取得的字段来选下一项。固定学生后，在三项教师消融任务上，教师额外看见真实标签，相比只用预测熵给学生带来的跨预算平均准确率增益约一个百分点。",
+      "url": "https://arxiv.org/abs/2611.26598",
+      "pdf": "https://arxiv.org/pdf/2611.26598",
+      "code": null,
+      "aliases": [
+        "OracleImitator",
+        "主动特征采集的教师蒸馏"
+      ],
+      "keywords": [
+        "特征采集",
+        "教师监督",
+        "可见信息",
+        "采集预算"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2611.26598",
+        "https://arxiv.org/html/2611.26598v1"
+      ],
+      "addedAt": "2026-12-11"
+    },
+    {
+      "id": "arxiv-2612.14618",
+      "title": "DNOF: Diverse Neural Oblique Forest for High Dimensional, Low Sample Size Tabular Learning",
+      "date": "2026-12-09",
+      "updated": "2026-12-09",
+      "category": 4,
+      "section": "semantic-features",
+      "topicId": "feature-search",
+      "related": [
+        1,
+        2
+      ],
+      "status": "published",
+      "venue": "AAAI 2027（作者注明已录用）",
+      "summary": "少量样本面对成千上万个字段时，DNOF 让每棵树根据当前样本选择自己的列，再共享用于分裂的网络。32 张宽表的消融中，按 macro-F1 从高到低排名，完整模型平均第 3.27，改成固定随机选列为 4.47，所有树共用一个选列网络为 6.02。",
+      "url": "https://arxiv.org/abs/2612.14618",
+      "pdf": "https://arxiv.org/pdf/2612.14618",
+      "code": "https://github.com/MLDMXM2017/DNOF",
+      "aliases": [
+        "DNOF",
+        "可学习特征门控的斜决策森林"
+      ],
+      "keywords": [
+        "宽表",
+        "样本级选列",
+        "神经决策树",
+        "高维小样本"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.14618",
+        "https://arxiv.org/html/2612.14618v1",
+        "https://github.com/MLDMXM2017/DNOF"
+      ],
+      "addedAt": "2026-12-11"
+    },
+    {
+      "id": "arxiv-2612.15816",
+      "title": "Does machine learning on Raman spectra still need preprocessing? A benchmark from chemometrics to tabular foundation models",
+      "date": "2026-12-09",
+      "updated": "2026-12-09",
+      "category": 4,
+      "section": "semantic-features",
+      "topicId": "feature-search",
+      "related": [
+        1,
+        5
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "作者在拉曼光谱上固定数据划分，交叉比较 14 种模型和 26 套预处理方案。对四种表格基模，用训练折为每个回归任务选方案，相对直接输入原始光谱，模型与目标组合的 RMSE 中位降幅为 6.4%，但 32% 的组合误差上升。光谱的散射校正与逐列缩放起的作用不同。",
+      "url": "https://arxiv.org/abs/2612.15816",
+      "pdf": "https://arxiv.org/pdf/2612.15816",
+      "code": "https://github.com/ml-lab-htw/RamanPreprocessing",
+      "aliases": [
+        "拉曼光谱还需要预处理吗？",
+        "Raman preprocessing benchmark"
+      ],
+      "keywords": [
+        "RamanBench",
+        "光谱预处理",
+        "TabPFN-3.5",
+        "RamanPFN",
+        "嵌套交叉验证"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.15816",
+        "https://arxiv.org/html/2612.15816v1",
+        "https://github.com/ml-lab-htw/RamanPreprocessing"
+      ],
+      "addedAt": "2026-12-11"
+    },
+    {
+      "id": "arxiv-2611.34511",
+      "title": "SMOTE 25 Years of Magic: What Has Been Done, What the Evidence Shows, and Whom It Reached",
+      "date": "2026-11-25",
+      "updated": "2026-12-09",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "general-benchmarks",
+      "related": [
+        2
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "SMOTE 在少数类样本之间插值。作者在 106 个二分类数据集上复核，把同一对模型先按两类召回率的几何平均打分，再按风险排序打分。636 组比较中，前者有 83.5% 改善，ROC-AUC 只有 49.7% 改善。随机森林和梯度提升只调分类阈值就能取得更高的两类召回几何平均。",
+      "url": "https://arxiv.org/abs/2611.34511",
+      "pdf": "https://arxiv.org/pdf/2611.34511",
+      "code": "https://github.com/tohnperfect/smote25-deposit",
+      "aliases": [
+        "SMOTE 25 年复核",
+        "SMOTE 25 Years of Magic"
+      ],
+      "keywords": [
+        "类别不平衡",
+        "过采样",
+        "SMOTE",
+        "概率校准",
+        "分类阈值"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2611.34511",
+        "https://arxiv.org/html/2611.34511v3",
+        "https://github.com/tohnperfect/smote25-deposit"
+      ],
+      "addedAt": "2026-12-11"
+    },
+    {
+      "id": "arxiv-2606.20889",
+      "title": "Temporal Causal Prior-Data Fitted Networks for Panel Data with Learned Reliability Signals",
+      "date": "2026-06-18",
+      "updated": "2026-12-08",
+      "category": 3,
+      "section": "causal-discovery",
+      "topicId": "causal-graphs",
+      "related": [
+        5
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "TCPFN 从多变量时序中给可能的因果边打分，再用偏相关检验筛边。在能同时运行各方法的 49 组模拟数据上，纯网络平均 AUROC 为 0.560，加筛选后为 0.667，传统方法 PCMCI+ 为 0.696。五个公开数据集的消融同样显示，单看混合模型的总分会高估网络本身的作用。",
+      "url": "https://arxiv.org/abs/2606.20889",
+      "pdf": "https://arxiv.org/pdf/2606.20889",
+      "code": null,
+      "aliases": [
+        "TCPFN",
+        "Temporal Causal Prior-Data Fitted Networks"
+      ],
+      "keywords": [
+        "时序因果发现",
+        "面板数据",
+        "有向边",
+        "偏相关",
+        "预训练"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2606.20889",
+        "https://arxiv.org/html/2606.20889v2"
+      ],
+      "addedAt": "2026-12-11"
+    },
+    {
+      "id": "arxiv-2610.00817",
+      "title": "TabJoinBench: A Benchmark for Joinable Table Discovery",
+      "date": "2026-09-30",
+      "updated": "2026-09-30",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "semantic-relational-benchmarks",
+      "related": [
+        4
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "TabJoinBench 给一张查询表，从数据湖里找能与它连接的其他表，覆盖三类来源的 773 个查询。在 WikiTables 上，只取第一张表时，LSH Ensemble 的命中率为 96.9%，DeepJoin 为 87.9%。每个查询取与已知相关表数相等的候选时，两者的准确率变为 52.9% 和 76.2%。检索深度会改变方法排序。",
+      "url": "https://arxiv.org/abs/2610.00817",
+      "pdf": "https://arxiv.org/pdf/2610.00817",
+      "code": null,
+      "aliases": [
+        "TabJoinBench",
+        "Joinable Table Discovery"
+      ],
+      "keywords": [
+        "关系数据",
+        "可连接表检索",
+        "数据湖",
+        "连接发现",
+        "基准"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2610.00817",
+        "https://arxiv.org/html/2610.00817v1"
+      ],
+      "addedAt": "2026-12-11"
     }
   ],
   "collectionUpdates": [
@@ -18600,6 +18878,22 @@
       ],
       "updated": [
         "arxiv-2612.09765"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "added": [
+        "arxiv-2606.20889",
+        "arxiv-2609.14299",
+        "arxiv-2610.00817",
+        "arxiv-2611.26598",
+        "arxiv-2611.34511",
+        "arxiv-2612.14618",
+        "arxiv-2612.14820",
+        "arxiv-2612.15816"
+      ],
+      "updated": [
+        "arxiv-2612.13471"
       ]
     }
   ]
