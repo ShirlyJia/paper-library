@@ -20658,5 +20658,365 @@
       "reason": "小样本下速度与概率质量的取舍有匹配实验，可以直接用来设计 CPU 部署评测。"
     },
     "readingValue": "选 CPU 部署方案时，可以用同一标签预算分别比较响应时间、风险排序和概率误差。"
+  },
+  {
+    "id": "arxiv-2612.17238",
+    "title": "TFA: Adapting Tabular Foundation Models for Query Execution Time Prediction",
+    "url": "https://arxiv.org/abs/2612.17238",
+    "sourceUpdated": "2026-12-10",
+    "decision": "included",
+    "reviewedAt": "2026-12-14",
+    "reason": "能用零条、少量和较多实测记录区分工程预测中的直接迁移收益与目标环境的标注成本。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "从执行计划和环境配置预测查询耗时，在目标数据库上用历史实测记录做上下文适配。",
+      "contribution": "在源端训练算子级树模型和耗时残差模型，把算子依赖、配置与实测记录交给冻结的表格基模。目标端只补有标签的查询。",
+      "evidence": "第 7.7.3 节图 13 比较 JOB、CEB、TPC-H、TPC-DS 组成的十个迁移方向，剔除共享 IMDb 数据的 JOB 与 CEB 互转。零条目标标签时 Zero-Shot 在多数方向的平均 Q-error 最低。加入第一批记录，TFA 十个方向的平均误差均下降。用到 80 或 120 条时，TFA 在多数方向的平均误差最低，CEB 到 TPC-DS 仍由 QueryFormer 领先。",
+      "limitations": "结论针对 PostgreSQL 与四个测试负载。源端训练使用历史耗时，外部树模型也经过拟合。不同对照适配新库的方式不同。目标端少样本成绩不能推到无标签或其他数据库引擎。",
+      "value": "能用零条、少量和较多实测记录区分工程预测中的直接迁移收益与目标环境的标注成本。",
+      "reproducibility": "已核对作者公开的 DBXAI/TFA 仓库、论文方法及实验。未独立运行 PostgreSQL 的四组工作负载。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.17238",
+        "https://arxiv.org/html/2612.17238v1",
+        "https://github.com/DBXAI/TFA"
+      ],
+      "readScope": "第 4–6 节执行计划表示、回归与上下文适配，第 7 节表 1、消融及 7.7.3 节图 13。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内《Supporting Time Series and Tabular Foundation Models in BigQuery》讨论数据库如何提供模型推理。TFA 反过来用表格基模估计数据库自身的耗时，并逐档给出可用目标标签数与预测误差。",
+      "reason": "能用零条、少量和较多实测记录区分工程预测中的直接迁移收益与目标环境的标注成本。"
+    },
+    "readingValue": "评估工程预测的冷启动成本时，可以从零条实测记录开始，画出误差随新环境样本数的变化，找出值得采样的区间。"
+  },
+  {
+    "id": "arxiv-2612.17152",
+    "title": "Do LLMs Notice Implausible Tabular Values During Prediction?",
+    "url": "https://arxiv.org/abs/2612.17152",
+    "sourceUpdated": "2026-12-10",
+    "decision": "included",
+    "reviewedAt": "2026-12-14",
+    "reason": "为有文字解释的表格预测建立成对异常测试，并同时算出错误提醒占用的人工复核量。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "预测遇到明显异常字段时，语言模型可能改变答案的概率却未在解释中指出异常，提醒它检查输入后的效果因模型而异。",
+      "contribution": "给每条原始记录构造受控异常版本，同时检查对肯定答案的概率变化、解释中的提示及干净输入误报。",
+      "evidence": "正文第 3–4 节、表 2 与附录 H 表 12。三张临床分类表各均衡抽取 200 条记录，比较八个模型。GPT-4o 加上检查要求后，异常记录的显式提醒率 0.32→0.94，肯定答案概率改动超过 0.10 且没有提醒的比例 0.10→0.01。在未施加扰动的记录上，报异常比例 0.001→0.165。",
+      "limitations": "测试使用人为、预先定义的矛盾或越界值。提醒由文本规则识别。肯定答案的 token 概率不等于经过校准的患病风险，也未评估处理错误后的真实业务或医疗结果。",
+      "value": "为有文字解释的表格预测建立成对异常测试，并同时算出错误提醒占用的人工复核量。",
+      "reproducibility": "原文公开数据集、扰动定义、提示、判读规则和附录逐模型统计；本次核对论文表格，未重跑模型接口。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.17152",
+        "https://arxiv.org/html/2612.17152v1"
+      ],
+      "readScope": "第 3–4 节、表 1–2、原始提示和扰动定义，以及附录 H 表 12 的误报对照。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内《Robustness from the Prior》测训练上下文标签受污染时回归还能有多准。《CCD》测新实体的分布外检测。本文能把同一输入的预测改动、是否主动报错和正常输入误报拆开测。",
+      "reason": "为有文字解释的表格预测建立成对异常测试，并同时算出错误提醒占用的人工复核量。"
+    },
+    "readingValue": "评估表格异常提醒时，可以把同一行改动前后的预测配对，再单列正常行触发了多少次无谓复核。"
+  },
+  {
+    "id": "arxiv-2611.14736",
+    "title": "When Should Semantic Priors Enter Partially-Identified Causal Discovery?",
+    "url": "https://arxiv.org/abs/2611.14736",
+    "sourceUpdated": "2026-12-09",
+    "decision": "included",
+    "reviewedAt": "2026-12-14",
+    "reason": "可以在同一批可逆边上做随机方向对照，另按相同提问预算比较选边方法，避免把补上箭头本身的收益算给语义。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "部分识别时，给定候选边问语义有无信息、应向哪些边索取信息、是否采纳，具有不同的实验答案。",
+      "contribution": "同一批 F1 候选边上比较语言模型建议与随机方向，另将基于不稳定性的请求与相同实际预算下随机选边配对。",
+      "evidence": "第 4 节图 2 和附录跨网络对照：Asia、Sachs、Child、Insurance、Alarm 五张网络等权，有向边 F1 差 0.08263，探索性区间 [0.01917,0.14609]。优先问不稳定边与同预算随机选边的四组主设置，区间均包含零。v3 提供重整后的决策对照与预算分析。",
+      "limitations": "主实验覆盖五个已知网络，模拟设定为线性高斯，外推到新图和其他数据机制仍缺证据。额外家族数量也少，未为每次调用公开全量原始响应。",
+      "value": "可以在同一批可逆边上做随机方向对照，另按相同提问预算比较选边方法，避免把补上箭头本身的收益算给语义。",
+      "reproducibility": "核对 v2、v3、主表和附录区间。已公开的汇总结果可查，未独立重建全部语言模型调用。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.14736",
+        "https://arxiv.org/html/2611.14736v3"
+      ],
+      "readScope": "第 3 节查询、采纳与图集合，第 4 节图 2、表 1，附录 C 等权配对区间及限制，并对照 v2。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内《Use What You Know》测已有部分图能否帮助建模，本文多测了一个决定：拿不到可靠方向时，使用 LLM 判断到底比给相同边随机定向多提供多少信息。",
+      "reason": "可以在同一批可逆边上做随机方向对照，另按相同提问预算比较选边方法，避免把补上箭头本身的收益算给语义。"
+    },
+    "readingValue": "评估因果图里的领域知识时，可以固定要问的边检验答案质量，再固定提问次数检验选边策略，分清收益来自哪里。"
+  },
+  {
+    "id": "arxiv-2612.15818",
+    "title": "Healing Unlocks Deep Cross-Layer KV Cache Compression",
+    "url": "https://arxiv.org/abs/2612.15818",
+    "sourceUpdated": "2026-12-09",
+    "decision": "included",
+    "reviewedAt": "2026-12-14",
+    "reason": "团队在固定训练表上服务多个查询时，可以同时测常驻字节、首次构建峰值、查询延迟与预测精度，检验跨层共享值不值。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "LLM 的相邻层可共用压缩后的 K/V 表示，离线校正可挽回相同存储预算下的部分精度，但逐步生成还需要重建键。",
+      "contribution": "相邻层共享低维表示，用标准缓存的输出和隐藏状态拟合校正模块，冻结模型主体。表中分开报告持久缓存字节、上下文构建峰值与生成耗时。",
+      "evidence": "论文表 2、4、14。在指定的 LongBench 配置，PiedPiperKV-32 的持久缓存为原来的约 1/27。表 4 单卡 Llama-3.1-8B、32,768 个 token，预填充峰值 8.6→4.3 GB，生成每 token 用时中位数 21→33 ms。前向需要从共享表示重建键。",
+      "limitations": "均为自回归语言模型实验。表 4 的峰值只按作者定义报告，不是整机额定显存；硬件具体型号与表格推理的首建、命中后查询和准确率均不能从这些数值推出。",
+      "value": "团队在固定训练表上服务多个查询时，可以同时测常驻字节、首次构建峰值、查询延迟与预测精度，检验跨层共享值不值。",
+      "reproducibility": "核对 arXiv 原始 PDF 与 TabPFN v2 的逐层缓存代码；未在语言或表格模型上独立复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.15818",
+        "https://arxiv.org/pdf/2612.15818",
+        "https://github.com/PriorLabs/TabPFN/blob/417c9877dbfe657afdbe0aee70af2a05ffe4abba/src/tabpfn/architectures/tabpfn_v2.py"
+      ],
+      "readScope": "原始 PDF 第 4 节方法、第 5 节与表 2–4、等字节消融；核对 TabPFN v2 训练行 cached_kv 的保存与读取。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 DCKV 已研究压缩提示缓存；本文把跨层共享本身与同字节逐层编码直接比较，并给出重建变慢的实测。TabPFN v2 源码中跨查询保留的训练行 K/V 提供了可测试的对应环节。",
+      "reason": "团队在固定训练表上服务多个查询时，可以同时测常驻字节、首次构建峰值、查询延迟与预测精度，检验跨层共享值不值。"
+    },
+    "readingValue": "TabPFN 在同一训练表上反复预测时会读取逐层缓存，值得测量省下的显存是否抵得过每次查询多出的重建时间。"
+  },
+  {
+    "id": "doi-10.21203-rs.3.rs-11593497-v1",
+    "title": "Budgeted Tabular Distillation with Feature Group Isolation and Calibration Audits",
+    "url": "https://www.researchsquare.com/article/rs-11593497/v1",
+    "sourceUpdated": "2026-12-11",
+    "decision": "included",
+    "reviewedAt": "2026-12-14",
+    "reason": "为表格基模蒸馏补同预算的硬标签学生和防止重复行跨折的验证设计，并保留独立的概率校准数据。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在固定的树节点预算和分组切分下，将传统集成教师压缩成可单独部署的学生，并检验软标签、验证集校准与缺失字段的影响。",
+      "contribution": "按完整特征向量分组，跨折产生教师概率，留出独立校准组；同预算的硬标签学生作为核心对照。",
+      "evidence": "四张公开表、五组切分。CDC 表在最多 512 个内部节点时，传统集成教师 AUC 为 0.8280，软标签学生为 0.8235，同预算硬标签学生为 0.8237。四表软标签相对硬标签的平均 AUC 差依次为 −0.0002、+0.0028、+0.0057、−0.0001。",
+      "limitations": "教师是极端随机树、直方图梯度提升和逻辑回归的等权集成。特征向量相同的行分在同组，不能据此保证按患者或机构独立。四张现成分类表未验证表格基础模型充当教师时的收益。",
+      "value": "为表格基模蒸馏补同预算的硬标签学生和防止重复行跨折的验证设计，并保留独立的概率校准数据。",
+      "reproducibility": "核对 Research Square 30 页原始 PDF、原始数据及补充材料说明。作者列有实验软件和可机读结果，本文未重新拟合教师或学生。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://www.researchsquare.com/article/rs-11593497/v1",
+        "https://www.researchsquare.com/article/rs-11593497/v1.pdf",
+        "https://doi.org/10.21203/rs.3.rs-11593497/v1",
+        "https://assets-eu.researchsquare.com/files/rs-11593497/v1/4b6621f856311cca4cf240d0.zip"
+      ],
+      "readScope": "方法里的特征分组、跨折教师概率和训练预算，结果表 5 及四个数据集的同预算对照，数据与代码可用性。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内《Pocket Foundation Models》把表格基模蒸馏为 CPU 树。该研究在固定内部节点数的同一种学生上比较硬、软标签，并隔离重复特征行，可单独量出教师监督提供多少额外信息。",
+      "reason": "为表格基模蒸馏补同预算的硬标签学生和防止重复行跨折的验证设计，并保留独立的概率校准数据。"
+    },
+    "readingValue": "给表格基模做蒸馏时，比较两个同样大小的学生，一个只学真实标签，一个额外看教师预测，两者的差距才是教师带来的收益。"
+  },
+  {
+    "id": "arxiv-2603.11090",
+    "title": "Interventional Time Series Priors for Causal Foundation Models",
+    "url": "https://arxiv.org/abs/2603.11090",
+    "sourceUpdated": "2026-12-10",
+    "decision": "included",
+    "reviewedAt": "2026-12-14",
+    "reason": "团队可分别测试直接、下游与无路径查询，暴露只会响应干预变量名或把影响扩散到无关字段的模型。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "给时序结构因果模型施加干预能产生配对的观测与干预样本，支持以查询形式训练原型模型和检查预测条件。",
+      "contribution": "公开生成器可指定干预对象和时间，按与干预节点的关系抽取查询。v3 相对 v2 增加独立留出查询的逐数据集基线比较。",
+      "evidence": "正文第 3–4 节与附录实验表 2–3。1,000 个留出查询分为 573 个直接、270 个下游和 157 个无因果路径。干预后数值的 RMSE 为 SimpleCausalPFN 216.87、截断预测的 VAR-OLS 253.72、逐数据集 PCMCI+ 加回归 174.98；效应方向准确率分别为 73.4%、55.0%、77.5%。",
+      "limitations": "关键比较来自同一生成分布下的模拟系统，模型目标是干预后的数值，效应方向另由干预和观测值之差定义。模拟方程及噪声假设不代表真实业务中的干预能够识别。",
+      "value": "团队可分别测试直接、下游与无路径查询，暴露只会响应干预变量名或把影响扩散到无关字段的模型。",
+      "reproducibility": "作者发布 CausalTimePrior 生成器与示例。核实 arXiv v3 和 v2 的差异与工作坊标注，未独立重训原型。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2603.11090",
+        "https://arxiv.org/html/2603.11090v3",
+        "https://github.com/thummd/CausalTimePrior"
+      ],
+      "readScope": "第 3 节模拟机制、4 节原型、附录的三种查询、表 2–3 和打乱干预对象的实验，对照 v2。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 TCPFN 以找对时序图中的边为主，本工作提供了已知干预和配对轨迹，能独立检验模型对后续数值的预测，并和先学图再预测的传统方案比较。",
+      "reason": "团队可分别测试直接、下游与无路径查询，暴露只会响应干预变量名或把影响扩散到无关字段的模型。"
+    },
+    "readingValue": "评估时序干预预测时，可把被干预变量、下游变量和没有因果路径的变量分开计分，检查模型会不会把一次干预的影响算到无关变量上。"
+  },
+  {
+    "id": "arxiv-2606.09257",
+    "title": "BSTabDiff: Block-Subunit Diffusion Priors for High-Dimensional Tabular Data Generation",
+    "url": "https://arxiv.org/abs/2606.09257",
+    "sourceUpdated": "2026-11-07",
+    "decision": "included",
+    "reviewedAt": "2026-12-14",
+    "reason": "补齐少样本宽表的结构化合成基线，并给出真实数据留出集上可核验的下游对照。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "为高维小样本表格学习块级生成表示，改善合成训练数据的下游可用性。",
+      "contribution": "按特征相关性分块和建潜变量，在生成后复原各列边缘分布，并把仅合成训练的下游任务与真实训练对照。",
+      "evidence": "正文方法与表 2。八个小样本宽表任务用逻辑回归，在真实留出样本上评估。默认无调参方案（§ 行）在八项均超过 TabDiff 和 SMOTE 的平均准确率，每项均低于真实行训练的参照。表中另外给出调参方案和跨折波动。",
+      "limitations": "核心对照是指定宽表上的分类表现，真实与合成行混合训练、其他业务数据、隐私与分布等价性不能从八项均值推出。",
+      "value": "补齐少样本宽表的结构化合成基线，并给出真实数据留出集上可核验的下游对照。",
+      "reproducibility": "核对 arXiv 两版、会议官方海报与作者公开仓库；未独立复算数据集运行结果。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2606.09257",
+        "https://arxiv.org/html/2606.09257v2",
+        "https://neurips.cc/virtual/2026/loc/atlanta/poster/151140",
+        "https://github.com/zadid6pretam/BSTabDiff"
+      ],
+      "readScope": "第 3 节特征分块和生成，第 4 节表 2 的默认设置、真实训练行与其他生成器的默认比较，附录扩展表及官方会议信息。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 PFN-Syn 在八个常规二分类任务验证合成数据，尚不能判断上千列且样本很少时按相关性分块是否有用。BSTabDiff 对这些宽表直接比较通用扩散、过采样和真实训练行。",
+      "reason": "补齐少样本宽表的结构化合成基线，并给出真实数据留出集上可核验的下游对照。"
+    },
+    "readingValue": "比较宽表生成器时，可以固定下游分类器，用同一批真实留出行测试，看生成器保留了多少分类所需的信息。"
+  },
+  {
+    "id": "arxiv-2606.31474",
+    "title": "TabPATE: Differentially Private Tabular In-Context Learning Without Public Data",
+    "url": "https://arxiv.org/abs/2606.31474",
+    "sourceUpdated": "2026-06-30",
+    "decision": "included",
+    "reviewedAt": "2026-12-14",
+    "reason": "对不能携带原始客户行的表格预测，给出了在有无公开样本与不同隐私预算下选择上下文的实验对照。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "给已知范围内的合成示例聚合带噪教师标签，可以构造一套可重复使用、受差分隐私保护的表格上下文。",
+      "contribution": "省去同分布公开样本的要求，直接从有界字段生成示例。论文同时比较有公开数据、无公开数据及不同隐私预算下的预测能力。",
+      "evidence": "正文第 4–5 节、表 2–3。五张 OpenML 分类表、五个随机种子，δ=10⁻⁵。ε=10 时 TabPATE 平均平衡准确率 71.2%，需同分布公开样本的 PromptPATE 为 68.6%；ε=1 时 TabPATE 为 55.6%，非隐私真实上下文为 76.7%。回归实验中有公开样本的 PromptPATE 误差最低。",
+      "limitations": "默认分类实验假定字段类型和范围已知，使用有界且相对低维的数据。结论随预算变化，不能把论文的保护范围或指标当成其他任务的保证，也未与库内 PrivTab 在同一切分上比较。",
+      "value": "对不能携带原始客户行的表格预测，给出了在有无公开样本与不同隐私预算下选择上下文的实验对照。",
+      "reproducibility": "已核对论文第 4–5 节的实验条件和附录指标。论文页面标注为 ICML 工作坊，未独立重跑实验。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2606.31474",
+        "https://arxiv.org/html/2606.31474v1"
+      ],
+      "readScope": "第 4 节训练上下文生成，第 5.1–5.2、5.4 节分类与回归效用，表 2–3 和分数据集附录。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 PrivTab 以加噪摘要做私有预测。TabPATE 交付可复用的带标签合成上下文，直接比较是否有同分布公开样本、隐私预算变严格后分类和回归适用性如何变化。",
+      "reason": "对不能携带原始客户行的表格预测，给出了在有无公开样本与不同隐私预算下选择上下文的实验对照。"
+    },
+    "readingValue": "评估能否用合成示例代替客户原始行时，可以按允许的隐私预算分别报准确率，并核实字段范围是否可以公开。"
+  },
+  {
+    "id": "arxiv-2505.09503",
+    "title": "Towards Fair In-Context Learning with Tabular Foundation Models",
+    "url": "https://arxiv.org/abs/2505.09503",
+    "sourceUpdated": "2026-01-05",
+    "decision": "included",
+    "reviewedAt": "2026-12-14",
+    "reason": "2025 年补录补的是仅改上下文时的公平与准确率代价，可同库内必须改训练目标的工作配对选读。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "固定预训练模型，用敏感属性预测的不确定性选择上下文，可以改变效用与群体公平之间的取舍。",
+      "contribution": "比较组别均衡抽样、去相关和不确定性选样，在 TabPFNv2、TabICL 和 TabDPT 上同时评估任务准确率、人口统计均等差与机会均等差等指标。",
+      "evidence": "正式版第 4.4 节表 2，Adult 表的原始 TabPFN 与按敏感属性预测不确定性选样，准确率 85.72%→82.05%，两组被预测为正的比例差 16.99→5.51 个百分点，机会均等差 8.80→3.86 个百分点。第 4.3 节另按上下文规模作对照；这些是测得的取舍，强度取决于筛选参数。",
+      "limitations": "评估依赖指定敏感属性和群体指标，筛样同时改变样本数量。单一数据集的百分比不适用于其他群体、代理变量或公平要求。",
+      "value": "2025 年补录补的是仅改上下文时的公平与准确率代价，可同库内必须改训练目标的工作配对选读。",
+      "reproducibility": "核对 TMLR 正式 PDF、arXiv 修订史与作者仓库，未重跑各数据集。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2505.09503",
+        "https://arxiv.org/html/2505.09503v4",
+        "https://openreview.net/notes/edits/attachment?id=RgNBUHZ66i&name=pdf",
+        "https://github.com/tisl-lab/FairTabICL"
+      ],
+      "readScope": "正式版第 3 节选样和保形预测集，第 4.2–4.4 节不同模型、样本规模与 Adult 表 2，及附录 B–C。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内《Training Fair Tabular Foundation Models》在预训练时改变目标。本工作用已经冻结的现成模型改变上下文，并把正类预测率差、机会均等差与准确率一起报告，填补团队不能重训时如何比较选样策略的缺口。",
+      "reason": "2025 年补录补的是仅改上下文时的公平与准确率代价，可同库内必须改训练目标的工作配对选读。"
+    },
+    "readingValue": "冻结基模也能通过选样改变群体差距，评估时应固定示例数比较选法，同时报出业务预测损失了多少准确率。"
+  },
+  {
+    "id": "arxiv-2510.18843",
+    "title": "Inference on Variable Importance for Treatment Effect Heterogeneity: Shapley Values and Beyond",
+    "url": "https://arxiv.org/abs/2510.18843",
+    "sourceUpdated": "2026-12-09",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-14",
+    "reason": "v3 的异质处理效应变量显著性检验与预测模型解释不同。相关协变量即使没有独立调节作用，仍可能通过代理关系取得较高 Shapley 值。正文的模拟和分样本试验足以支持这个统计区分，尚未回答目前团队用异质效应挑选干预对象时，重要性检验能否改进人群分层或策略估值。等有对应的选人任务或外部对照时再补这篇 2025 年旧作。"
+  },
+  {
+    "id": "arxiv-2612.12149",
+    "title": "SURE-CP: Support-Driven Calibration Sharing for Grouped Conformal Prediction with Extremely Data-Scarce Classes",
+    "url": "https://arxiv.org/abs/2612.12149",
+    "sourceUpdated": "2026-12-10",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-14",
+    "reason": "表征近邻与混淆信息可帮极少校准样本的类别共享校准数据，但核心实验使用平衡的多类图像任务，辅助验证仍是图像。现有证据不足以判断团队的类别不均衡表格中，用何种表征合并类别并保住小类覆盖率；待有对应表格对照再评。"
+  },
+  {
+    "id": "arxiv-2612.17164",
+    "title": "Analytical Average Treatment Effect Bounds with Outcome-Dependent Instruments",
+    "url": "https://arxiv.org/abs/2612.17164",
+    "sourceUpdated": "2026-12-10",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-14",
+    "reason": "结果给出一组结果相关工具变量条件下的总体效应外界，推导还需潜在阻力与工具独立和统一方向等限制。当前候选未提供团队数据中可据此检查的工具、方向或经验区间覆盖对照，暂不作为干预估计实证进展收录。"
+  },
+  {
+    "id": "arxiv-2612.16945",
+    "title": "DataGEMS - Next Generation Intelligent Dataset Search",
+    "url": "https://arxiv.org/abs/2612.16945",
+    "sourceUpdated": "2026-12-10",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-14",
+    "reason": "系统篇包含多模态数据集检索、目录和问答演示。示范查询混合文本及地理操作，未见可单独说明结构化表间关联、连接键发现相对现有检索基准增量的对照。待有按表类型分列的召回或下游连接证据再评。"
+  },
+  {
+    "id": "arxiv-2612.16243",
+    "title": "KVCC: Compiling KV Cache Optimizations into Production Inference Engines",
+    "url": "https://arxiv.org/abs/2612.16243",
+    "sourceUpdated": "2026-12-10",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-14",
+    "reason": "原文可核实在 vLLM、SGLang 上编译与组合多种缓存策略。其收益依赖生成引擎内阶段及接口，尚未找到一处表格模型实际使用同类编译接口且有可复用对照的服务链路。保留来源，待出现相应表格后端或实测。"
+  },
+  {
+    "id": "arxiv-2608.11156",
+    "title": "Conditional Independence Tests for Constraint-Based Causal Discovery: A Survey",
+    "url": "https://arxiv.org/abs/2608.11156",
+    "sourceUpdated": "2026-08-11",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-14",
+    "reason": "综述梳理约束式因果发现中的条件独立性检验及其选择条件，但本期现有因果建图工作已经比较直接学图与传统基线。尚缺与当前混合表格、样本规模及条件集深度对应、能改变检验选择的同条件实证，保留作查找原始研究的入口。"
+  },
+  {
+    "id": "arxiv-2611.18370",
+    "title": "f-Divergence Self-Play for Tabular Anomaly Detection via Large Language Models",
+    "url": "https://arxiv.org/abs/2611.18370",
+    "sourceUpdated": "2026-11-13",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-14",
+    "reason": "DiSPaT 在只把正常样本放入训练集的设定下比较语言模型自博弈目标。主对照多沿用前作成绩，每个测试样本还要对 21 种列顺序求平均。库内 ZEN/FOCUS 已检验训练集污染；若要判断自博弈是否值得用于这批实际异常筛查数据，还需同一训练污染程度、调参和推理预算下的增量对照。"
+  },
+  {
+    "id": "doi-10.1145-3856341",
+    "title": "PIPE-X: Explaining the Impact of Tabular Data Preprocessing on Learned Models",
+    "url": "https://doi.org/10.1145/3856341",
+    "sourceUpdated": "2026-12-10",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-14",
+    "reason": "已核验 PACMMOD 论文 DOI 与 12 月 10 日上线日期。当前完整论文下载未成功，能读到的是团队较早的短文、演示和项目资料。待取到这篇正式长文，核对预处理步骤归因与既有方法的同条件比较后再决定。"
+  },
+  {
+    "id": "doi-10.64898-2026.12.09.26370043",
+    "title": "Simple linear models match automated machine learning and a tabular foundation model for detecting cognitive impairment from routine clinical data",
+    "url": "https://doi.org/10.64898/2026.12.09.26370043",
+    "sourceUpdated": "2026-12-10",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-14",
+    "reason": "已核验题名、预印本日期与摘要。出版方正文访问受限，现有索引不足以核对重复样本切分、简单线性模型与 TabPFN 的调参预算及差距区间。等能取得正文和结果表时再审。"
   }
 ]

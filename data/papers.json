@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "结构化数据论文库",
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-14",
   "description": "围绕表格基础模型与结构化决策，按研究领域、子方向和具体议题整理模型、方法及应用证据。",
   "categories": [
     {
@@ -17885,6 +17885,316 @@
         "https://arxiv.org/html/2610.00817v1"
       ],
       "addedAt": "2026-12-11"
+    },
+    {
+      "id": "arxiv-2612.17238",
+      "title": "TFA: Adapting Tabular Foundation Models for Query Execution Time Prediction",
+      "date": "2026-12-10",
+      "updated": "2026-12-10",
+      "category": 1,
+      "section": "industry-applications",
+      "topicId": "engineering-applications",
+      "related": [
+        5,
+        6
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "用冻结的 TabICLv2 估计 SQL 查询耗时。作者先用源数据库的运行记录训练树模型，再把执行计划、数据库配置和历史耗时交给表格模型。在 PostgreSQL 的十组迁移实验里，没有新库记录时，专门预训练的成本模型通常更准。加入新库 80 或 120 条实测查询后，TFA 在多数组合上取得最低的平均倍数误差。",
+      "url": "https://arxiv.org/abs/2612.17238",
+      "pdf": "https://arxiv.org/pdf/2612.17238",
+      "code": "https://github.com/DBXAI/TFA",
+      "aliases": [
+        "TFA",
+        "SQL 查询耗时预测"
+      ],
+      "keywords": [
+        "数据库查询计划",
+        "执行时间预测",
+        "少样本迁移",
+        "TabICLv2",
+        "PostgreSQL"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.17238",
+        "https://arxiv.org/html/2612.17238v1",
+        "https://github.com/DBXAI/TFA"
+      ],
+      "addedAt": "2026-12-14"
+    },
+    {
+      "id": "arxiv-2612.17152",
+      "title": "Do LLMs Notice Implausible Tabular Values During Prediction?",
+      "date": "2026-12-10",
+      "updated": "2026-12-10",
+      "category": 2,
+      "section": "prediction-quality",
+      "topicId": "missing-noisy-data",
+      "related": [
+        1
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "作者在三张临床表中人为加入越界数值或自相矛盾的字段，观察八个语言模型的解释和预测。要求 GPT-4o 检查输入后，它对异常记录的提醒率从 32% 升到 94%，对原始记录的误报率也从 0.1% 升到 16.5%。实验区分了预测改变和主动提醒，其他模型对同一提示的反应不一。",
+      "url": "https://arxiv.org/abs/2612.17152",
+      "pdf": "https://arxiv.org/pdf/2612.17152",
+      "code": null,
+      "aliases": [
+        "表格预测中的异常提示",
+        "Do LLMs Notice Implausible Tabular Values"
+      ],
+      "keywords": [
+        "异常输入",
+        "误报",
+        "预测可靠性",
+        "临床表格",
+        "大语言模型"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.17152",
+        "https://arxiv.org/html/2612.17152v1"
+      ],
+      "addedAt": "2026-12-14"
+    },
+    {
+      "id": "arxiv-2611.14736",
+      "title": "When Should Semantic Priors Enter Partially-Identified Causal Discovery?",
+      "date": "2026-11-10",
+      "updated": "2026-12-09",
+      "category": 3,
+      "section": "causal-models",
+      "topicId": "causal-knowledge",
+      "related": [
+        4
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "当观测数据无法区分一条因果边的两个方向时，作者询问语言模型，再在同一批边上随机指定方向作对照。五张基准网络上，语义判断使有向边 F1 平均多出 0.083。另一组同预算实验中，优先问重抽样时方向不稳的边，未显示出比随机选边一致的好处。",
+      "url": "https://arxiv.org/abs/2611.14736",
+      "pdf": "https://arxiv.org/pdf/2611.14736",
+      "code": null,
+      "aliases": [
+        "语言模型辅助因果定向",
+        "Semantic Priors for Causal Discovery"
+      ],
+      "keywords": [
+        "因果图",
+        "边方向",
+        "语义先验",
+        "查询预算",
+        "不可识别性"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2611.14736",
+        "https://arxiv.org/html/2611.14736v3"
+      ],
+      "addedAt": "2026-12-14"
+    },
+    {
+      "id": "arxiv-2612.15818",
+      "title": "Healing Unlocks Deep Cross-Layer KV Cache Compression",
+      "date": "2026-12-09",
+      "updated": "2026-12-09",
+      "category": 5,
+      "section": "inference-efficiency",
+      "topicId": "llm-efficiency-transfer",
+      "related": [],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "多层注意力共享一份压缩后的键值表示，再用原模型输出校正重建误差。在 Llama-3.1-8B 的单卡 32,768 token 测试中，作者报告预填充峰值从 8.6 GB 降至 4.3 GB，每生成一个 token 却从 21 毫秒增至 33 毫秒。表格模型可考察同一训练表上的逐层缓存，首次建缓存与重复查询的效果均待实测。",
+      "url": "https://arxiv.org/abs/2612.15818",
+      "pdf": "https://arxiv.org/pdf/2612.15818",
+      "code": null,
+      "aliases": [
+        "PiedPiperKV",
+        "跨层 KV 缓存压缩"
+      ],
+      "keywords": [
+        "跨层缓存",
+        "KV 压缩",
+        "重复查询",
+        "延迟",
+        "蒸馏校正"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.15818",
+        "https://arxiv.org/pdf/2612.15818"
+      ],
+      "addedAt": "2026-12-14"
+    },
+    {
+      "id": "doi-10.21203-rs.3.rs-11593497-v1",
+      "title": "Budgeted Tabular Distillation with Feature Group Isolation and Calibration Audits",
+      "date": "2026-12-11",
+      "updated": "2026-12-11",
+      "category": 6,
+      "section": "adaptation-distillation",
+      "topicId": "tree-distillation",
+      "related": [
+        2
+      ],
+      "status": "preprint",
+      "venue": "Research Square 预印本",
+      "summary": "作者把传统集成模型蒸馏成不超过 512 个内部节点的树模型，并用相同节点预算直接学习真实标签。在 CDC 糖尿病分类表上，教师、蒸馏学生、只学真实标签的学生的平均 AUC 分别为 0.8280、0.8235、0.8237。相同特征行整组切分后，软标签的额外收益仍随数据集变化。",
+      "url": "https://www.researchsquare.com/article/rs-11593497/v1",
+      "pdf": "https://www.researchsquare.com/article/rs-11593497/v1.pdf",
+      "code": "https://assets-eu.researchsquare.com/files/rs-11593497/v1/4b6621f856311cca4cf240d0.zip",
+      "aliases": [
+        "节点预算下的表格蒸馏",
+        "Budgeted Tabular Distillation"
+      ],
+      "keywords": [
+        "树蒸馏",
+        "硬标签对照",
+        "节点预算",
+        "分组切分",
+        "概率校准"
+      ],
+      "sources": [
+        "https://www.researchsquare.com/article/rs-11593497/v1",
+        "https://www.researchsquare.com/article/rs-11593497/v1.pdf",
+        "https://doi.org/10.21203/rs.3.rs-11593497/v1",
+        "https://assets-eu.researchsquare.com/files/rs-11593497/v1/4b6621f856311cca4cf240d0.zip"
+      ],
+      "addedAt": "2026-12-14"
+    },
+    {
+      "id": "arxiv-2603.11090",
+      "title": "Interventional Time Series Priors for Causal Foundation Models",
+      "date": "2026-03-11",
+      "updated": "2026-12-10",
+      "category": 3,
+      "section": "causal-estimation",
+      "topicId": "treatment-effects",
+      "related": [],
+      "status": "workshop",
+      "venue": "ICLR 2026 TSALM Workshop",
+      "summary": "在同一模拟系统内配对生成观测轨迹与干预轨迹，可以分别检验模型对被干预变量、下游变量和无因果路径变量的预测。12 月修订版在 1,000 个留出查询上比较了简单的预训练模型、逐个数据集拟合的自回归与因果图方法。逐数据集拟合的因果图方法误差最低。",
+      "url": "https://arxiv.org/abs/2603.11090",
+      "pdf": "https://arxiv.org/pdf/2603.11090",
+      "code": "https://github.com/thummd/CausalTimePrior",
+      "aliases": [
+        "CausalTimePrior",
+        "SimpleCausalPFN",
+        "时序干预先验"
+      ],
+      "keywords": [
+        "时序干预",
+        "因果基础模型",
+        "反事实对照",
+        "结构因果模型",
+        "模拟基准"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2603.11090",
+        "https://arxiv.org/html/2603.11090v3",
+        "https://github.com/thummd/CausalTimePrior"
+      ],
+      "addedAt": "2026-12-14"
+    },
+    {
+      "id": "arxiv-2606.09257",
+      "title": "BSTabDiff: Block-Subunit Diffusion Priors for High-Dimensional Tabular Data Generation",
+      "date": "2026-06-08",
+      "updated": "2026-11-07",
+      "category": 2,
+      "section": "prediction-distributions",
+      "topicId": "predictive-distributions",
+      "related": [],
+      "status": "published",
+      "venue": "NeurIPS 2026",
+      "summary": "将相关列分组，在低维空间生成合成行，再还原到原始特征空间。在八个特征远多于样本的分类任务上，用默认配置的合成数据训练逻辑回归、用真实留出数据测试，每项平均准确率都超过 TabDiff 和 SMOTE，仍低于直接用真实训练行。",
+      "url": "https://arxiv.org/abs/2606.09257",
+      "pdf": "https://arxiv.org/pdf/2606.09257",
+      "code": "https://github.com/zadid6pretam/BSTabDiff",
+      "aliases": [
+        "BSTabDiff",
+        "少样本宽表合成"
+      ],
+      "keywords": [
+        "表格合成",
+        "高维小样本",
+        "特征分块",
+        "扩散生成",
+        "合成训练真实测试"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2606.09257",
+        "https://arxiv.org/html/2606.09257v2",
+        "https://neurips.cc/virtual/2026/loc/atlanta/poster/151140",
+        "https://github.com/zadid6pretam/BSTabDiff"
+      ],
+      "addedAt": "2026-12-14"
+    },
+    {
+      "id": "arxiv-2606.31474",
+      "title": "TabPATE: Differentially Private Tabular In-Context Learning Without Public Data",
+      "date": "2026-06-30",
+      "updated": "2026-06-30",
+      "category": 5,
+      "section": "context-selection",
+      "topicId": "representative-context",
+      "related": [
+        1
+      ],
+      "status": "workshop",
+      "venue": "ICML 2026 Workshop on Foundation Models for Structured Data",
+      "summary": "在没有同分布公开数据时，TabPATE 从已知字段范围生成示例，经带噪聚合赋予标签，供 TabPFN 作预测上下文。五张分类表上，隐私预算 ε 从 10 收紧到 1，平均平衡准确率从 71.2% 降至 55.6%；直接使用私有真实行的非隐私基线为 76.7%。",
+      "url": "https://arxiv.org/abs/2606.31474",
+      "pdf": "https://arxiv.org/pdf/2606.31474",
+      "code": null,
+      "aliases": [
+        "TabPATE",
+        "私有表格上下文"
+      ],
+      "keywords": [
+        "差分隐私",
+        "表格上下文",
+        "合成示例",
+        "隐私预算",
+        "TabPFN"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2606.31474",
+        "https://arxiv.org/html/2606.31474v1"
+      ],
+      "addedAt": "2026-12-14"
+    },
+    {
+      "id": "arxiv-2505.09503",
+      "title": "Towards Fair In-Context Learning with Tabular Foundation Models",
+      "date": "2025-05-14",
+      "updated": "2026-01-05",
+      "category": 5,
+      "section": "context-selection",
+      "topicId": "representative-context",
+      "related": [
+        2
+      ],
+      "status": "published",
+      "venue": "TMLR",
+      "summary": "冻结表格基模，优先给它那些难以从其他字段推断敏感属性的示例。Adult 收入分类上，两组得到正类预测的比例差由 16.99 降至 5.51 个百分点，准确率也由 85.72% 降至 82.05%。筛掉示例会改变上下文长度，论文另按样本数量比较了多种选样方式。",
+      "url": "https://arxiv.org/abs/2505.09503",
+      "pdf": "https://arxiv.org/pdf/2505.09503",
+      "code": "https://github.com/tisl-lab/FairTabICL",
+      "aliases": [
+        "公平性与上下文选样",
+        "FairTabICL"
+      ],
+      "keywords": [
+        "上下文示例选择",
+        "群体公平",
+        "人口统计均等",
+        "准确率",
+        "TabPFNv2"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2505.09503",
+        "https://arxiv.org/html/2505.09503v4",
+        "https://openreview.net/notes/edits/attachment?id=RgNBUHZ66i&name=pdf",
+        "https://github.com/tisl-lab/FairTabICL"
+      ],
+      "addedAt": "2026-12-14"
     }
   ],
   "collectionUpdates": [
@@ -18895,6 +19205,21 @@
       "updated": [
         "arxiv-2612.13471"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "added": [
+        "arxiv-2505.09503",
+        "arxiv-2603.11090",
+        "arxiv-2606.09257",
+        "arxiv-2606.31474",
+        "arxiv-2611.14736",
+        "arxiv-2612.15818",
+        "arxiv-2612.17152",
+        "arxiv-2612.17238",
+        "doi-10.21203-rs.3.rs-11593497-v1"
+      ],
+      "updated": []
     }
   ]
 }

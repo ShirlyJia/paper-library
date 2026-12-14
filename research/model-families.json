@@ -1844,6 +1844,33 @@
       "sources": [
         "https://arxiv.org/abs/2606.20889"
       ]
+    },
+    {
+      "name": "SimpleCausalPFN",
+      "paperIds": [
+        "arxiv-2603.11090"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2603.11090"
+      ]
+    },
+    {
+      "name": "BSTabDiff",
+      "paperIds": [
+        "arxiv-2606.09257"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2606.09257"
+      ]
+    },
+    {
+      "name": "TabPATE",
+      "paperIds": [
+        "arxiv-2606.31474"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2606.31474"
+      ]
     }
   ]
 }
