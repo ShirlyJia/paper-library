@@ -20,9 +20,11 @@
 
 ## 2. 紧凑初筛
 
-运行 `npm run queue -- packet --output 本次目录/review-packet.json`，默认先向审核者提供 20 条排序候选及 5 条较早积压条目的题名、摘要、日期和来源。有高价值候选时扩大批次或继续处理，不把初筛包大小当作当天上限。不把整个队列、旧审核全文或搜索原始输出放进模型上下文。
+运行 `npm run queue -- packet --output 本次目录/review-packet.json`。默认提供 20 条排序候选和 5 条较早积压的未初筛线索。另列更新核对项和最近五期有看点且回执与正文相符的已发选题，方便比较同题进展。若 `updateTotal` 大于已列条数，扩大 `--limit` 补齐核对。有价值的线索继续审核，批大小不限制收录或看点数量。
 
-先判断是否有明确技术关联、是否同一论文/新版本、是否值得取正文。初筛写成 JSON 数组（id、verdict、reason），用 `npm run queue -- screen-batch 文件.json` 一次落盘；verdict 为 not-relevant 或 needs-fulltext。前者必须有实际阅读的排除理由，不能仅因缺关键词排除；后者保持待审。积压条目须记录结论，避免每天反复扫同一批。
+先判断是否属于已有论文、是否有明确技术关联、值得核查哪项发现。用 `npm run queue -- screen-batch 文件.json` 记录 JSON 数组（id、verdict、reason）。`not-relevant` 须写实际阅读后的排除理由，不能仅因缺关键词排除。`needs-fulltext` 写明要找的证据。同版待补正文和已入库更新各自跟进，不重复占用初筛位置。新修订会重开。
+
+有明确价值时当日继续找正文。遇到来源恢复、材料补齐或每周补查时，用 `npm run queue -- packet --follow-up --output 本次目录/follow-up.json` 查看待补正文及上次理由。按 `pendingFulltext` 扩大 `--limit` 覆盖需要复核的线索。已有结论只补变化和缺口。
 
 初筛同时记录可能的独立增量，正文优先核对这项增量所需的证据。相关但只是常规应用／重复结论的线索无需为凑更新而继续扩展。写入前按 COLLECTION.md 完成 `valueAssessment`，把“结果有依据”和“值得新增独立条目”分开；不以已花费的检索时间作为收录理由。
 

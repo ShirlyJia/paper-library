@@ -2,12 +2,14 @@
 
   python3 scripts/review_queue.py add REPORT [REPORT ...]   merge collector / Consensus reports
   python3 scripts/review_queue.py top [-n 40]              list open items, highest priority first
+  python3 scripts/review_queue.py packet [--follow-up] --output FILE
   python3 scripts/review_queue.py screen ID --verdict not-relevant|needs-fulltext --reason TEXT
 
 Screening is an abstract-level triage note kept in work/ (not a public decision). A later
 revision of the candidate reopens it, like deferred decisions in research/decisions.json.
 """
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -21,6 +23,32 @@ from collect import ROOT, apply_decisions, family_queries, keys, merge_candidate
 QUEUE = ROOT / "work/collection/queue.json"
 SCREENING = ROOT / "work/collection/screening.json"
 VERDICTS = {"not-relevant", "needs-fulltext"}
+
+# Work-order hints only. Match a subject and a research question together. Overlapping
+# questions, repeated keywords and extra discovery routes never increase this priority.
+QUESTIONS = [
+    (re.compile(subject, re.I), re.compile(question, re.I)) for subject, question in [
+        (r"\b(?:tabular (?:foundation|models?|prediction|learning|benchmarks?|in.context|classification|"
+         r"regression|machine learning|data|imputation)|tab[ -]?arena|tabpfn\w*|tabicl\w*|limix|"
+         r"prior.data.fitted|(?:relational|table).foundation|relational (?:data\w*|learning))\b",
+         r"\b(?:benchmark\w*|model selection|generali[zs]\w*|distribution shift|robustness|leakage|"
+         r"adaptation|distill\w*|calibration|extrapolat\w*|feature (?:engineering|selection|generation)|"
+         r"compar\w*|(?:cross|multi).(?:domain|dataset|task)|out.of.distribution|ablations?|fine.tun\w*)\b"),
+        (r"\b(?:(?:schema|entity).(?:matching|linking|resolution)|relational (?:data\w*|learning)|"
+         r"multi.table|joinable tables?|(?:automated|automatic).feature.engineering|feature (?:search|construction))\b",
+         r"\b(?:candidates?|ranking|retriev\w*|label\w*|cost\w*|baseline\w*|cross.table|context\w*|downstream|compar\w*)\b"),
+        (r"\b(?:tabular|tabpfn\w*|tabicl\w*|decision.focused|decision.foundation|predict.then.optimi\w*|"
+         r"treatment effects?|causal (?:inference|discovery|representation)|counterfactual (?:prediction|estimation)|"
+         r"policy (?:learning|evaluation))\b",
+         r"\b(?:cost.sensitive|regret|intervention\w*|policy (?:value|learning|evaluation)|decision.quality|"
+         r"counterfactual\w*|confound\w*|off.policy|uplift)\b"),
+        (r"\b(?:tabular|in.context learning|kv.cache|prefix cach\w*|context cach\w*)\b",
+         r"\A(?=[\s\S]*\b(?:reuse|repeated|prefix sharing|batch size|shared prefix|context length|"
+         r"in.context learning|prefill)\b)[\s\S]*\b(?:latency|throughput|memory footprint|peak memory)\b"),
+    ]
+]
+SUPPLEMENT = re.compile(r"^\s*(?:(?:fig(?:ure)?\.?|table)\s*\d+\b|(?:supplementary (?:files?|data)|"
+                        r"results archive|replication (?:data|package)|code (?:for|and data for))\b)", re.I)
 
 
 def today():
@@ -45,12 +73,14 @@ def relevance_pattern():
 
 
 def score(item, pattern):
-    """Higher first: topical title, independent channels, recent, has an abstract to screen."""
-    lanes = {"official" if via.startswith("http") else ":".join(via.split(":")[:2]) if ":" in via else "arxiv"
-             for via in item.get("discoveredVia", [])}
-    value = 3 * bool(pattern.search(item.get("title") or "")) + bool(pattern.search(item.get("abstract") or ""))
-    value += 2 * min(len(lanes) - 1, 3) + (item.get("timeClass") == "new")
-    return value - (not item.get("abstract"))
+    """Order reading only. Refresh breaks ties by source date, never by discovery counts."""
+    title, abstract = item.get("title") or "", item.get("abstract") or ""
+    if SUPPLEMENT.search(title):
+        return -1  # keep the lead for locating its parent paper
+    if any(subject.search(title) and question.search(title + "\n" + abstract)
+           for subject, question in QUESTIONS):
+        return 4 if abstract else 3
+    return 2 * bool(pattern.search(title)) + bool(pattern.search(abstract))
 
 
 def needs_update_check(item, papers):
@@ -116,16 +146,94 @@ def top(limit):
     print(f"共 {len(items)} 条待处理。")
 
 
-def review_packet(items, limit=20, backlog=5):
-    """Bound model input, not recall. Reserve slots for old, possibly low-score leads."""
-    opened = [i for i in items if i.get("open")]
-    head = opened[:limit]
-    older = sorted(opened[limit:], key=lambda i: (i.get("firstSeen", ""), i.get("id", "")))[:backlog]
-    fields = ("id", "title", "url", "date", "updated", "firstSeen", "score", "discoveredVia", "reviewState")
-    return {"openTotal": len(opened), "selected": len(head + older), "items": [
+def prior_questions(body):
+    """Pair a headline with the published finding(s) linked from its paragraphs."""
+    sections = re.split(r"^## (.+)$", body, flags=re.M)
+    by_name = dict(zip(sections[1::2], sections[2::2]))
+    highlights = by_name.get("今日看点") or by_name.get("今天的看点", "")
+    rows = by_name.get("按方向浏览", "")
+    findings = {url: note.split("。 ")[0].rstrip("。") + "。"
+                for note, url in re.findall(r"^- (.+?)\s+\[[^\]\n]+\]\((https?://\S+)\)", rows, re.M)}
+    questions = []
+    for block in re.split(r"(?=^(?:\*\*|### ))", highlights, flags=re.M):
+        match = re.match(r"\*\*(.+?)\*\*|### (.+)", block)
+        if match:
+            questions.append({"headline": match[1] or match[2],
+                              "findings": [text for url, text in findings.items() if f"]({url})" in block]})
+    return questions
+
+
+def recent_highlights(daily, limit=5):
+    """Show prior questions for comparison, without bringing private run notes into the packet."""
+    from send_briefing import with_site_link
+    issues = {}
+    for path in sorted(daily.glob("*/*/feishu-delivery.json"), reverse=True):
+        if len(issues) >= limit:
+            break
+        day = path.parent.parent.name
+        if day in issues:
+            continue
+        try:
+            receipt = read(path, {})
+            if not isinstance(receipt, dict) or receipt.get("status") != "verified" or receipt.get("date") != day:
+                continue
+            body = with_site_link((path.parent / "briefing.md").read_text().strip())
+        except (OSError, ValueError):
+            continue
+        if hashlib.sha256(body.encode()).hexdigest() != receipt.get("bodySha256"):
+            continue  # a later edit is not necessarily what readers saw
+        questions = prior_questions(body)
+        if questions:
+            issues[day] = questions
+    return issues
+
+
+def distinct_reads(items):
+    """A venue DOI and preprint DOI can identify the same revision. Keep both source links."""
+    result, positions = [], {}
+    for item in items:
+        key = (item.get("id"), item.get("title"), item.get("updated") or item.get("date"))
+        if not all(key):
+            result.append(item)
+        elif key not in positions:
+            positions[key] = len(result)
+            result.append(item)
+        else:
+            index = positions[key]
+            first, url = result[index], item.get("url")
+            extra = first.get("otherUrls", [])
+            if url and url != first.get("url") and url not in extra:
+                result[index] = {**first, "otherUrls": [*extra, url]}
+    return result
+
+
+def review_packet(items, limit=20, backlog=5, *, follow_up=False):
+    """Keep first reads, unresolved full texts and changes to existing papers separate."""
+    fresh, pending, updates = [], [], []
+    for item in items:
+        if not item.get("open"):
+            continue
+        if item.get("reviewState") == "existing-check-update":
+            updates.append(item)
+        elif (item.get("screen") or {}).get("verdict") == "needs-fulltext":
+            pending.append(item)
+        else:
+            fresh.append(item)
+    open_total = len(fresh) + len(pending) + len(updates)
+    pending = distinct_reads(pending)
+    pool = pending if follow_up else distinct_reads(fresh)
+    head = pool[:limit]
+    older = sorted(pool[limit:], key=lambda i: (i.get("firstSeen") or "", i.get("id") or i.get("url") or ""))[:backlog]
+    fields = ("id", "title", "url", "otherUrls", "date", "updated", "firstSeen", "score", "discoveredVia", "reviewState")
+    changes = ("id", "existingIds", "title", "url", "updated", "venue", "officialDecision")
+    return {"openTotal": open_total, "pendingFulltext": len(pending),
+            "updateTotal": len(updates), "updateChecks": [
+                {k: item[k] for k in changes if item.get(k)} for item in updates[:limit + backlog]],
+            "selected": len(head + older), "items": [
         {**{k: item[k] for k in fields if k in item}, "abstract": (item.get("abstract") or "")[:1600],
          "abstractTruncated": len(item.get("abstract") or "") > 1600,
-         "selection": "backlog" if index >= len(head) else "ranked"}
+         **({"followUpReason": item["screen"].get("reason", "")[:400]} if follow_up else {}),
+         "selection": "follow-up" if follow_up else "backlog" if index >= len(head) else "ranked"}
         for index, item in enumerate(head + older)]}
 
 
@@ -171,6 +279,7 @@ def main():
     p = sub.add_parser("packet", help="Write a bounded abstract triage packet; never removes candidates")
     p.add_argument("--limit", type=int, default=20)
     p.add_argument("--backlog", type=int, default=5)
+    p.add_argument("--follow-up", action="store_true", help="Only previously screened leads awaiting full text")
     p.add_argument("--output", type=Path, required=True)
     s = sub.add_parser("screen")
     s.add_argument("identifier")
@@ -186,9 +295,14 @@ def main():
     elif args.command == "packet":
         if args.limit < 0 or args.backlog < 0 or args.limit + args.backlog < 1:
             cli.error("packet sizes must be nonnegative with a positive total")
-        packet = review_packet(read(QUEUE, {"items": []})["items"], args.limit, args.backlog)
+        packet = review_packet(read(QUEUE, {"items": []})["items"], args.limit, args.backlog,
+                               follow_up=args.follow_up)
+        if not args.follow_up:
+            packet["recentHighlights"] = recent_highlights(QUEUE.parent / "daily")
         write(args.output, packet)
-        print(f"初筛包 {packet['selected']} / 待审 {packet['openTotal']} 条：{args.output}")
+        kind = "待补正文" if args.follow_up else "初筛"
+        print(f"本包{kind} {packet['selected']} 条。队列中共 {packet['pendingFulltext']} 条待补正文、"
+              f"{packet['updateTotal']} 条更新核对。{args.output}")
     else:
         screen(args.identifier, args.verdict, args.reason)
 

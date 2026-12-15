@@ -335,7 +335,7 @@ def write_run_notes(run_dir, plan, channels, applied, queue, published, notes):
              *([f"- [{d['title']}]({d['url']})：{d['reason']}" for d in applied.get("deferred", [])] or ["- 无"]), "",
              "## 状态", "",
              f"- 已完成渠道：{'、'.join(done) or '无'}",
-             f"- 待审队列：{len(open_items)} 条，其中高相关 {sum(1 for i in open_items if i.get('score', 0) >= 5)} 条",
+             f"- 待审队列：{len(open_items)} 条，其中待核对更新 {sum(i.get('reviewState') == 'existing-check-update' for i in open_items)} 条",
              f"- 发布：{'已上线并核对' if published else ('未上线' if changed else '本次无内容变化')}", ""]
     path = run_dir / "run-notes.md"
     path.write_text("\n".join(parts))

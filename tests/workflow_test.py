@@ -58,12 +58,87 @@ class QueueTests(unittest.TestCase):
         self.assertTrue(all(len(i["abstract"]) == 1600 and i["abstractTruncated"] for i in packet["items"]))
         self.assertTrue(all("previousDecision" not in i for i in packet["items"]))
 
-    def test_independent_channels_and_title_hits_rank_first(self):
+    def test_triage_uses_research_question_not_discovery_volume(self):
         pattern = queue.re.compile("tabular", queue.re.I)
         strong = {"title": "Tabular X", "abstract": "a", "discoveredVia": ["models", "openalex:semantic:a", "https://iclr.cc"]}
         weak = {"title": "X", "abstract": "tabular", "discoveredVia": ["models", "methods-and-causal"]}
         self.assertGreater(queue.score(strong, pattern), queue.score(weak, pattern))
         self.assertEqual(queue.score(weak, pattern), 1)
+        repeated = {**weak, "discoveredVia": ["openalex:semantic", "openalex:references", "openalex:fulltext",
+                                             "consensus:models", "consensus:methods"], "timeClass": "new"}
+        self.assertEqual(queue.score(weak, pattern), queue.score(repeated, pattern))
+        topical = {"title": "Tabular Foundation Models", "abstract": "An overview of tabular data."}
+        for title, abstract in [("Tabular Foundation Models", "We test for leakage across datasets."),
+                                ("Schema matching", "We compare the cost of retrieving candidates."),
+                                ("Decision-focused learning", "We measure downstream regret."),
+                                ("KV cache reuse", "Peak memory and latency across batch sizes.")]:
+            with self.subTest(title=title):
+                self.assertGreater(queue.score({"title": title, "abstract": abstract}, pattern),
+                                   queue.score(topical, pattern))
+        self.assertLess(queue.score({"title": "Figure 4. Tabular benchmark", "abstract": "Tabular"}, pattern),
+                        queue.score(weak, pattern))
+
+    def test_fulltext_and_update_checks_do_not_use_first_read_or_backlog_slots(self):
+        note = {"verdict": "needs-fulltext", "reason": "check budget", "sourceUpdated": "2026-10-10"}
+        items = [{"id": "waiting", "open": True, "screen": note},
+                 {"id": "changed", "open": True, "reviewState": "existing-check-update", "screen": note,
+                  "officialDecision": "Accept", "existingIds": ["old-id"]},
+                 {"id": "done", "open": False, "screen": note},
+                 {"id": "new", "open": True}, {"id": "older", "open": True}]
+        packet = queue.review_packet(items, limit=1, backlog=1)
+        self.assertEqual([i["id"] for i in packet["items"]], ["new", "older"])
+        self.assertEqual((packet["openTotal"], packet["pendingFulltext"], packet["updateTotal"]), (4, 1, 1))
+        self.assertEqual(packet["updateChecks"], [{"id": "changed", "officialDecision": "Accept", "existingIds": ["old-id"]}])
+        follow_up = queue.review_packet(items, follow_up=True)
+        self.assertEqual([(i["id"], i["followUpReason"]) for i in follow_up["items"]], [("waiting", "check budget")])
+
+    def test_same_version_needs_one_read_but_keeps_both_sources(self):
+        first = {"open": True, "title": "Same title", "id": "p", "updated": "2026-10-10", "url": "https://a"}
+        leads = [first, {**first, "url": "https://b"}, {**first, "updated": "2026-10-11"},
+                 {**first, "id": "q", "url": "https://c"}]
+        packet = queue.review_packet(leads)
+        self.assertEqual((packet["openTotal"], packet["selected"]), (4, 3))
+        self.assertEqual(packet["items"][0]["otherUrls"], ["https://b"])
+        self.assertNotIn("otherUrls", first)
+
+    def test_new_version_reopens_fulltext_lead(self):
+        from unittest.mock import patch
+        note = {"title": "Example previously screened paper", "url": "https://example.org/p",
+                "verdict": "needs-fulltext", "sourceUpdated": "2026-10-10", "reason": "check budget"}
+        lead = {"title": note["title"], "url": note["url"], "updated": note["sourceUpdated"]}
+        with patch.object(queue, "merge_candidates", side_effect=lambda items, _: [
+                {**i, "reviewState": "needs-review"} for i in items]):
+            pending = queue.refresh([lead], [note])
+            self.assertEqual(queue.review_packet(pending)["pendingFulltext"], 1)
+            newer = queue.refresh([{**pending[0], "updated": "2026-10-11"}], [note])
+            self.assertEqual(queue.review_packet(newer)["selected"], 1)
+            self.assertNotIn("screen", newer[0])
+
+    def test_only_verified_highlights_and_their_linked_findings_are_reused(self):
+        import hashlib
+        import tempfile
+        from send_briefing import with_site_link
+        with tempfile.TemporaryDirectory() as tmp:
+            daily = Path(tmp)
+            self.assertEqual(queue.recent_highlights(daily), {})
+            for day in range(1, 7):
+                date = f"2026-10-{day:02d}"
+                run = daily / date / "run"
+                run.mkdir(parents=True)
+                title = "今日看点" if day % 2 else "今天的看点"
+                body = (f"## {title}\n\n**预算相同时怎么选？** [A](https://a) 和 [B](https://b)\n\n"
+                        "## 按方向浏览\n\n- 发现一。 用途一。 [A](https://a)\n- 发现二。 用途二。 [B](https://b)\n"
+                        "- 其余论文。 [C](https://c)\n\n## 论文更正\n\n**旧标题**")
+                if day == 4:
+                    body = "## 按方向浏览\n\n**无看点**"
+                digest = hashlib.sha256(with_site_link(body).encode()).hexdigest()
+                (run / "briefing.md").write_text(body + ("未发布的修改" if day == 5 else ""))
+                (run / "feishu-delivery.json").write_text(json.dumps({
+                    "status": "pending" if day == 6 else "verified", "date": date, "bodySha256": digest}))
+            history = queue.recent_highlights(daily, limit=2)
+            self.assertEqual(list(history), ["2026-10-03", "2026-10-02"])
+            for topics in history.values():
+                self.assertEqual(topics, [{"headline": "预算相同时怎么选？", "findings": ["发现一。", "发现二。"]}])
 
     def test_existing_papers_reopen_only_on_new_revision_or_venue(self):
         papers = {"p": {"updated": "2026-10-01", "status": "preprint"}}
@@ -197,7 +272,7 @@ class BriefingTests(unittest.TestCase):
                         "fulltext": {"status": "incomplete", "failures": [{"status": "truncated", "error": "needs key"}]}}
             applied = {"included": [{"paper": {**PAPER, "category": 1}, "qualityReview": REVIEW, "brief": "一句话"}],
                        "deferred": [{"title": "D", "url": "https://d", "reason": "需全文"}]}
-            queue_state = {"items": [{"open": True, "score": 7}, {"open": True, "score": 1}]}
+            queue_state = {"items": [{"open": True, "reviewState": "existing-check-update"}, {"open": True}]}
             text = daily.write_briefing(run, plan, applied).read_text()
             cats = json.loads((daily.ROOT / "data/papers.json").read_text())["categories"]
             cat = next(c for c in cats if c["id"] == PAPER["category"])
@@ -210,7 +285,7 @@ class BriefingTests(unittest.TestCase):
                 self.assertNotIn(process, text)
             notes = daily.write_run_notes(run, plan, channels, applied, queue_state, False, ["note"]).read_text()
             for expected in ["OpenAlex 全文：1 项未完成（needs key）", "尚未上线", "- note", "[D](https://d)：需全文",
-                             "待审队列：2 条，其中高相关 1 条"]:
+                             "待审队列：2 条，其中待核对更新 1 条"]:
                 self.assertIn(expected, notes)
             self.assertIsNone(daily.write_briefing(run, plan, {"deferred": applied["deferred"]}))
 

@@ -124,6 +124,13 @@ def check_index(body, groups):
             raise ValueError("方向清单或更正与本期实际收录不一致")
 
 
+def with_site_link(body):
+    """Use the same public footer when preparing and verifying archived messages."""
+    if any(line.startswith("访问站点：") and SITE in line for line in body.splitlines()):
+        return body
+    return body + f"\n\n访问站点：{SITE}"
+
+
 def prepare(run_dir, root=ROOT):
     review = read_json(run_dir / "review.json")
     reviewed = set(review["decisions"]["included"] + review["decisions"]["corrected"])
@@ -176,9 +183,7 @@ def prepare(run_dir, root=ROOT):
     for paper_id in changed:
         if paper_id not in known or known[paper_id]["url"] not in body:
             raise ValueError(f"小报未覆盖已发布论文：{paper_id}")
-    # A user-edited briefing may already have the public footer (plain or linked).
-    if not any(line.startswith("访问站点：") and SITE in line for line in body.splitlines()):
-        body += f"\n\n访问站点：{SITE}"
+    body = with_site_link(body)
     if len(body.encode()) > 28000:
         raise ValueError("小报超过单条消息预算，请缩短文字后重试")
     return {"date": review["date"], "title": title, "body": body, "ids": changed,

@@ -33,16 +33,16 @@
    **计划中 web 到期时执行九项完整补查。** 按 `research/web-sources.json` 用网页搜索与打开工具检查六个方向、正式会议、TabArena 和相关工作；访问官方仓库、作者发布页和会议正文，使用不同术语和摘要／正文中的模型简称，不只查题名。周一检索范围包含周末与周一，并补齐各渠道缺口。将实际检索式、证据链接、已有／待审／无相关结果及失败原因写入本轮 `web-report.json`，候选用 `npm run queue -- add 本次目录/web-report.json` 合并。收尾检查九项记录，缺项不能推进网页检查点。完成清单只代表本轮有限补查，不代表穷尽全网。未到期日按 EFFICIENCY.md 定向补查，保存 web-targeted.json 并导入队列，不推进完整网页检查点。
 
    **失败不终止当天工作。** 自动渠道逐个独立执行；进程崩溃或队列导入失败也保存报告并继续其余渠道。非零退出表示部分缺口，随后仍执行网页补查、待审队列、质量审核与必要发布。OpenAlex 全文、语义和引用共用同一供应商，不算三个独立备用来源。API 失败不代表论文网页不可读；正文可找会议／出版社版本、作者主页和官方仓库，不绕过权限限制。
-3. **初筛。** `npm run queue -- packet --output 本次目录/review-packet.json` 生成紧凑初筛包：题名命中、被多个独立渠道发现、近期首发在前，已有论文只在出现新修订或录用记录时进入"更新核对"。排序不删除候选；语义和引用结果不因缺少关键词被丢弃。先处理高分项；只在摘要命中一次的低分项每周集中扫一遍。摘要级结论用 `npm run queue -- screen-batch 初筛结果.json` 批量记下，次日不再出现，论文有新修订时自动重开。初筛记录不是公开决定。
+3. **初筛。** `npm run queue -- packet --output 本次目录/review-packet.json`。先读 `items` 中能回答当前研究问题的候选及可能改变原有认识的发现。用 `updateChecks` 单独核对已入库论文的新修订或录用记录。每周补查还要扫过低排序、语义检索和引用追踪的线索。按[紧凑初筛](EFFICIENCY.md#2-紧凑初筛)批量记录结论并跟进待补正文。排序只安排阅读顺序。
 4. **审核。** 拟收录或涉及方法／实验结论的更正，用 `npm run fetch:sources -- jobs.json --out 本次目录/primary` 取得正文文本（arXiv 优先用 HTML 版），按规则的"质量与价值审核"阅读并判断；仅摘要不能完成审核。从新论文的相关工作、基线表和参考文献追踪未知家族；TabArena 作为专项线索。
 5. **写入。** 把本次新增、更正、暂缓、排除写进一个 `本次目录/review-input.json`（格式见 `scripts/apply_review.py` 开头；新增和更正各附一句 `brief`）。新增／恢复必须先通过 COLLECTION.md 的价值门槛，附 `valueAssessment` 的对照、收录理由及 include 决定；正文已读不等于自动收录。运行 `npm run apply:review -- 本次目录/review-input.json`。脚本校验质量与新增价值字段，统一写入 `data/papers.json`、`research/decisions.json` 和家族登记表。已有条目撤下用 withdrawn 并保留归档与恢复条件；纯撤下维护不生成上新小报，也不推进检索检查点。不要为这些步骤另写一次性脚本。不得为凑数量添加论文。
 6. **检查并发布。** `npm run record:updates && npm run check`，再在站内按目录、年份和简称搜索新条目。只提交本次相关修改，推送 `origin/main`（先用 `git remote get-url origin` 确认），等待 Pages 发布后核对线上 JSON 与页面；截图核对只在本次确有发布时做。推送冲突、测试或部署失败时保留现场并报告，不重置远端、不强推。没有内容变化时不修改 `updatedAt`，不制造空发布。
-7. **收尾。** 有新增或更正时，先按["今天的看点"撰写提示词](BRIEFING_PROMPT.md)写 `本次目录/briefing-highlights.md`，再运行 `npm run collect:finish -- 本次目录 --review-input 本次目录/review-input.json [--published] [--note 缺口说明]`。脚本生成固定格式的 `review.json`、小报 `briefing.md` 和运行记录 `run-notes.md`，并只推进本次完整完成的渠道检查点。候选已在队列里，所以检索检查点与审核进度分开推进，未审候选不会丢失。发布或核对未完成时不加 `--published`。
+7. **收尾。** 有新增时，对照初筛包的 `recentHighlights` 和本期入库证据，按[看点规则](BRIEFING_PROMPT.md)选出值得展开的问题。有看点才写 `本次目录/briefing-highlights.md`。再运行 `npm run collect:finish -- 本次目录 --review-input 本次目录/review-input.json [--published] [--note 缺口说明]`。脚本生成 `review.json`、小报 `briefing.md` 和运行记录 `run-notes.md`，只推进本次完整完成的渠道检查点。未审候选保留在队列。发布或核对未完成时不加 `--published`。
 8. **群内发布。** 本机已配置飞书发送时，`collect:finish` 自动调用 `lark-cli`，将已上线的小报和站点链接发布到获授权的话题群，并回读核验；同时重试启用日期以来尚未送达的小报。周一的周末合并收集只生成一次本期小报，不按周末逐日补造小报。通知失败保留回执，收录检查点不回退。补发可在允许的工作日独立运行 `npm run briefing:send`，无需重跑检索；周末不补发。
 
 ```sh
 npm run collect:daily
-npm run queue -- top
+npm run queue -- packet --output 本次目录/review-packet.json
 npm run apply:review -- 本次目录/review-input.json
 npm run record:updates && npm run check
 npm run collect:finish -- 本次目录 --review-input 本次目录/review-input.json --published
