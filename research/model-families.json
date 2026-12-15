@@ -1871,6 +1871,42 @@
       "sources": [
         "https://arxiv.org/abs/2606.31474"
       ]
+    },
+    {
+      "name": "GReDI",
+      "paperIds": [
+        "arxiv-2612.18850"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.18850"
+      ]
+    },
+    {
+      "name": "FoMo-0D",
+      "paperIds": [
+        "arxiv-2409.05672"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2409.05672"
+      ]
+    },
+    {
+      "name": "TANI",
+      "paperIds": [
+        "arxiv-2612.18119"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.18119"
+      ]
+    },
+    {
+      "name": "ODD-LGN",
+      "paperIds": [
+        "arxiv-2612.17774"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.17774"
+      ]
     }
   ]
 }

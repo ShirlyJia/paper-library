@@ -100,7 +100,9 @@ test('all papers have exactly one complete path and child counts sum to their pa
 test('topic scope narrows its parent and respects other filters', () => {
   const state = { ...readState(), category: 3, section: 'causal-estimation', topic: 'continuous-iv' };
   const result = filterPapers(papers, state, options);
-  assert.deepEqual(new Set(result.map(p => p.id)), new Set(['arxiv-2605.15133', 'arxiv-2605.05993']));
+  const topicPapers = papers.filter(p => p.topicId === state.topic);
+  assert.ok(topicPapers.length > 0);
+  assert.deepEqual(new Set(result.map(p => p.id)), new Set(topicPapers.map(p => p.id)));
   assert.ok(filterPapers(papers, { ...state, codeOnly: true }, options).every(p => p.code));
   const path = scopePath(categories, state);
   assert.deepEqual(path.map(n => n.name), ['因果分析与决策', '因果效应与干预评估', '连续处理与工具变量']);

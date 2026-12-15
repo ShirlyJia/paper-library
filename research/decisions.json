@@ -21018,5 +21018,380 @@
     "decision": "deferred",
     "reviewedAt": "2026-12-14",
     "reason": "已核验题名、预印本日期与摘要。出版方正文访问受限，现有索引不足以核对重复样本切分、简单线性模型与 TabPFN 的调参预算及差距区间。等能取得正文和结果表时再审。"
+  },
+  {
+    "id": "arxiv-2606.30452",
+    "title": "Exploring Differences Between Tabular Enterprise Data and Public Benchmarks",
+    "url": "https://arxiv.org/abs/2606.30452",
+    "sourceUpdated": "2026-06-29",
+    "decision": "included",
+    "reviewedAt": "2026-12-15",
+    "reason": "给业务表选基线时，可以先按字符串字段占比拆开看，再比较表格基模和随机森林，检验公开榜单的名次能带到哪些业务表。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "作者将 557 项企业分类和回归任务与公开表格基准对照。",
+      "contribution": "从约 2,000 项企业任务筛出 557 项，同公开任务比较特征类型、重复度、分布变化及模型表现。",
+      "evidence": "第 3 节表 1 的企业样本含 491 项分类、66 项回归。公开组 OS-Tabular 共 260 项，包含 TabArena，另有 16 项公开行业任务只做数据特征分析。第 5 节图 2 用相同模型分别评测企业组和公开表格组，TabPFN-2.5 与 TabICLv2 在偏数值的公开组更强，企业组内随机森林与可处理字符串的模型相对靠前。",
+      "limitations": "企业组来自同一来源，预筛去掉轻易可解或几乎无预测信号的任务。字符串包括类别、编码与自由文本，这个跨数据集对照不能单独证明某个字段类型导致名次改变。",
+      "value": "给业务表选基线时，可以先按字符串字段占比拆开看，再比较表格基模和随机森林，检验公开榜单的名次能带到哪些业务表。",
+      "reproducibility": "公开基准、模型配置、评价指标及随机切分规则见正文与附录。企业原始任务未公开，无法独立重测企业端排名。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2606.30452",
+        "https://arxiv.org/html/2606.30452v1",
+        "https://icml-structured-fm-workshop.github.io/accepted-papers/",
+        "https://openreview.net/forum?id=PXSBtjo3Gd"
+      ],
+      "readScope": "第 3–5 节、表 1 和图 1–2，附录模型与公开数据说明，ICML FMSD 接收名单。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "TabArena 在统一公开任务上比较模型，TabReD 追踪时间切分和特征工程的影响。本研究把一组相同的模型带到经过筛选的企业内部任务，直接检查相对名次。",
+      "reason": "给业务表选基线时，可以先按字符串字段占比拆开看，再比较表格基模和随机森林，检验公开榜单的名次能带到哪些业务表。"
+    },
+    "readingValue": "给业务表选基线时，可以先按字符串字段占比拆开看，再比较表格基模和随机森林，检验公开榜单的名次能带到哪些业务表。"
+  },
+  {
+    "id": "arxiv-2612.18850",
+    "title": "GReDI: Relational Database Imputation via Conditional Heterogeneous Graph Diffusion",
+    "url": "https://arxiv.org/abs/2612.18850",
+    "sourceUpdated": "2026-12-11",
+    "decision": "included",
+    "reviewedAt": "2026-12-15",
+    "reason": "做多表缺失补全时，可以在同一批缺失位置分别试逐表补全、外键拼表和图模型，看额外收益来自读到邻表，还是来自模型本身。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "GReDI 沿外键读取关联记录，补回关系数据库中被遮住的值。",
+      "contribution": "把表行作为异质图节点，外键作为边。用可见字段与相邻行作条件，通过图扩散恢复被遮住的值，并建模表内属性依赖。",
+      "evidence": "主实验在四个来自 RelBench 的数据库上设置四种完全随机缺失率。附录 F.2 表 7 在 IM-f1 的 30% 缺失条件中，移除外键边后归一化空间的 MAE 从 0.5148 升至 0.8106。表 8 相同条件下逐表 MissForest 为 0.916，拼表后为 0.705。误差只计算遮住的条目。",
+      "limitations": "最直接的移除外键与拼表消融只在 IM-f1 上做，不能推广到每个数据库。原生业务缺失机制与主动遮值不同。训练与测试共享维度表，切分方式和已知键关系是使用条件。",
+      "value": "做多表缺失补全时，可以在同一批缺失位置分别试逐表补全、外键拼表和图模型，看额外收益来自读到邻表，还是来自模型本身。",
+      "reproducibility": "说明四个数据库的来源、切分、随机掩码、归一化与种子，附录给参数和构图。未独立复跑。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.18850",
+        "https://arxiv.org/html/2612.18850v1"
+      ],
+      "readScope": "方法第 2 节，第 3 节主结果表 2、3，附录 F.2 表 7、8。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 LDI 研究文本丰富的单表补全。GReDI 用同一个关系数据切分同时比较逐表填补、外键拼表和去掉外键边的同构模型，可单独检验邻表记录的价值。",
+      "reason": "做多表缺失补全时，可以在同一批缺失位置分别试逐表补全、外键拼表和图模型，看额外收益来自读到邻表，还是来自模型本身。"
+    },
+    "readingValue": "做多表缺失补全时，可以在同一批缺失位置分别试逐表补全、外键拼表和图模型，看额外收益来自读到邻表，还是来自模型本身。"
+  },
+  {
+    "id": "arxiv-2409.05672",
+    "title": "FoMo-0D: A Foundation Model for Zero-shot Tabular Outlier Detection",
+    "url": "https://arxiv.org/abs/2409.05672",
+    "sourceUpdated": "2025-09-24",
+    "decision": "included",
+    "reviewedAt": "2026-12-15",
+    "reason": "用这种模型给无标签数据打分时，可先在小参考集上建立基线，再测扩大参考集能否改善异常排序，避免把参考行数直接当成教师质量。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "对新表只提供参考样本，预训练模型在没有目标表参数更新的条件下预测测试样本是否异常。",
+      "contribution": "在高斯混合分布上合成训练数据，通过带路由的注意力从参考行推断异常分数。把预训练参考集大小与推理参考集大小分别改变。",
+      "evidence": "第 4 节用 57 组真实 ADBench 数据、每组五次切分。附录 F.4 表 5 固定 D=20、R=500、P=1，分别在 1K、2K、5K 行上预训练，再用四种参考集规模推理。在 5K 预训练设置下，从 1K 增至 10K 参考行，按 AUROC 对 30 个基线比较的平均名次从 13.088 到 13.430；其余两组也是同方向。",
+      "limitations": "名次变化幅度小，是该路由注意力模型在指定设置下的测量。不同参考数据、路由数及异常分布下，最合适的行数会变化。",
+      "value": "用这种模型给无标签数据打分时，可先在小参考集上建立基线，再测扩大参考集能否改善异常排序，避免把参考行数直接当成教师质量。",
+      "reproducibility": "公开代码、数据清单、划分与主要超参数；本文及同日收录的蒸馏论文使用的数据集数量不同。未独立复跑。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2409.05672",
+        "https://arxiv.org/html/2409.05672v4",
+        "https://openreview.net/pdf?id=XCQzwpR9jE",
+        "https://github.com/A-Chicharito-S/FoMo-0D"
+      ],
+      "readScope": "方法第 3 节，实验第 4 节表 1、附录 F.4 表 5，TMLR 正文与作者仓库。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 ZEN/FOCUS 从其他预训练表格模型出发做异常检测。FoMo-0D 专门用合成数据预训练，也是 ODD-LGN 实际使用的教师；原文给出教师在不同训练与推理参考集大小下的配对结果。",
+      "reason": "用这种模型给无标签数据打分时，可先在小参考集上建立基线，再测扩大参考集能否改善异常排序，避免把参考行数直接当成教师质量。"
+    },
+    "readingValue": "用这种模型给无标签数据打分时，可先在小参考集上建立基线，再测扩大参考集能否改善异常排序，避免把参考行数直接当成教师质量。"
+  },
+  {
+    "id": "arxiv-2611.15009",
+    "title": "From Forecasting to World Modeling: Can Temporal Foundation Models Recover Causal Response?",
+    "url": "https://arxiv.org/abs/2611.15009",
+    "sourceUpdated": "2026-11-11",
+    "decision": "included",
+    "reviewedAt": "2026-12-15",
+    "reason": "评估定价模型时，可在同一批商品上分别算历史销量误差和主动调价的反事实误差，再检查模型是否学到了可用于定价的响应。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "作者把零售销量预测拆成两个问题：按历史价格能卖出多少，以及主动调价会改变多少销量。",
+      "contribution": "在根据零售记录校准的配对模拟市场中，切换价格与未观测需求冲击的关联。固定模型与商品周次，比较按历史价格预测和主动调价 10% 后的销量响应。",
+      "evidence": "图 1 增加上下文时，有混杂的市场中，不用工具变量的方法预测误差普遍下降，反事实误差持平或上升。表 2 给出五组模拟数据，在 TabPFN 上不加工具变量、加入第一阶段价格残差、直接加入原始工具变量，反事实加权绝对百分比误差分别为 0.094、0.052、0.193。",
+      "limitations": "真实门店记录只验证涨价后模型预测销量变动的方向，缺乏真实干预销量。模拟工具变量已知有效，迁到业务定价时须另行检验其假设。",
+      "value": "评估定价模型时，可在同一批商品上分别算历史销量误差和主动调价的反事实误差，再检查模型是否学到了可用于定价的响应。",
+      "reproducibility": "附录列出市场生成过程、每个模型接受的输入及扰动方式。比较数值来自作者，不是线上调价实测。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.15009",
+        "https://arxiv.org/html/2611.15009v1"
+      ],
+      "readScope": "任务与模拟市场设定、图 1、表 1–2、附录 A–C 评估与模型设置。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内《Does Predictive Performance Translate to Causal Performance?》用因果估计器比较预测基模。本文固定同一批商品、门店与周次，直接比较历史销量误差和干预价格后的响应误差，并控制定价是否受需求冲击影响。",
+      "reason": "评估定价模型时，可在同一批商品上分别算历史销量误差和主动调价的反事实误差，再检查模型是否学到了可用于定价的响应。"
+    },
+    "readingValue": "评估定价模型时，可在同一批商品上分别算历史销量误差和主动调价的反事实误差，再检查模型是否学到了可用于定价的响应。"
+  },
+  {
+    "id": "arxiv-2612.18119",
+    "title": "TANI: Tabular Foundation Model Adaptation for Causal Inference under Network Interference",
+    "url": "https://arxiv.org/abs/2612.18119",
+    "sourceUpdated": "2026-12-11",
+    "decision": "included",
+    "reviewedAt": "2026-12-15",
+    "reason": "做关系数据的因果估计时，先用邻居接受干预的比例和多跳均值作对照，再判断为每张新图训练编码器能换来多少精度。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "当一个人也受邻居干预影响时，TANI 把本人是否接受干预、接受干预的邻居比例一并交给冻结的 TabPFN-v3。",
+      "contribution": "同一个冻结的 TabPFN-v3 接收个体特征、自身处理、同伴暴露和邻域表示。两个反事实查询分别固定同伴暴露或自身处理。图编码器只读协变量和邻接关系。",
+      "evidence": "实验 2 中，模拟设定给各节点相同的同伴效应，多种邻域表示误差相近。实验 3 让效应还依赖邻居特征的离散程度等信息。附录表 6 的五次模拟里，Flickr 上从固定扩散均值换成 PNA，个体 PEHE 从 0.1577 降到 0.0859，同伴 PEHE 从 0.1244 降到 0.0864。BlogCatalog 的同伴 PEHE 为 0.1167 和 0.1175。表 5 中 Flickr 上分别约需 1 秒和 326 秒拟合。",
+      "limitations": "网络拓扑来自真实数据，逐人效应的数值真值由作者模拟。实际干预的因果解释取决于同伴暴露的定义、可比性和混杂控制；校园干预案例无法验证逐人真值。",
+      "value": "做关系数据的因果估计时，先用邻居接受干预的比例和多跳均值作对照，再判断为每张新图训练编码器能换来多少精度。",
+      "reproducibility": "正文给出两张网络、干预生成式、图适配器、种子数和 PEHE 定义。计时来自一张 H100、每张图固定种子，未独立复跑。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.18119",
+        "https://arxiv.org/html/2612.18119v1"
+      ],
+      "readScope": "方法与反事实查询，实验 2、3 及实地案例，附录 B.4 表 5、6。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内《Does Predictive Performance Translate to Causal Performance?》评估表格基模作为因果估计的辅助模型。TANI 把同伴接受干预的比例显式纳入反事实查询，固定预测头比较手工邻居特征与可学习的图表示。",
+      "reason": "做关系数据的因果估计时，先用邻居接受干预的比例和多跳均值作对照，再判断为每张新图训练编码器能换来多少精度。"
+    },
+    "readingValue": "做关系数据的因果估计时，先用邻居接受干预的比例和多跳均值作对照，再判断为每张新图训练编码器能换来多少精度。"
+  },
+  {
+    "id": "arxiv-2612.18315",
+    "title": "TAILOR: Tailoring Tree Ensembles with LLM-Elicited Tail Priors",
+    "url": "https://arxiv.org/abs/2612.18315",
+    "sourceUpdated": "2026-12-11",
+    "decision": "included",
+    "reviewedAt": "2026-12-15",
+    "reason": "评估字段说明对外推有没有用，可以把语言模型给出的方向换成随机方向，再单独去掉边界检查，分清两者各自的作用。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "树模型遇到超出训练范围的数值，往往沿用边界处的预测。",
+      "contribution": "语言模型只看数据集和字段说明，建议尾部的方向与曲率，也可放弃判断。只在方向与训练边界证据一致时生成范围外样本。范围内沿用原 LightGBM。",
+      "evidence": "表 2、3 在 50 个真实回归数据集进行五折评估。默认对训练折最重要的一个连续特征裁掉两端各 10%，只在测试折越过裁剪后训练范围的行比较误差。TAILOR 与 LightGBM 的 RMSE 比值均值 0.936，中位数 0.988，33 胜、9 平、8 负。取消方向检查后均值 1.001，17 负。",
+      "limitations": "人工裁剪一项重要连续特征是特定的范围外任务。不同数据集收益不均，不能把尾部平均改善推广到整张表。",
+      "value": "评估字段说明对外推有没有用，可以把语言模型给出的方向换成随机方向，再单独去掉边界检查，分清两者各自的作用。",
+      "reproducibility": "作者仓库含源码，正文与技术附录列出提示、数据和消融。结果取自作者实验，未独立复跑。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.18315",
+        "https://arxiv.org/html/2612.18315v1",
+        "https://github.com/tj-zyyyyyyy/TAILOR"
+      ],
+      "readScope": "方法第 3 节，实验第 4 节表 2、3，技术附录数据及边界设置。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 TabularMath 用合成计算任务测外推。TAILOR 在真实回归数据上人为留出特征两端，直接比较字段语义、随机方向与数据内趋势，并单独去掉方向检查。",
+      "reason": "评估字段说明对外推有没有用，可以把语言模型给出的方向换成随机方向，再单独去掉边界检查，分清两者各自的作用。"
+    },
+    "readingValue": "评估字段说明对外推有没有用，可以把语言模型给出的方向换成随机方向，再单独去掉边界检查，分清两者各自的作用。"
+  },
+  {
+    "id": "arxiv-2601.20482",
+    "title": "ConStruM: A Structure-Guided LLM Framework for Context-Aware Schema Matching",
+    "url": "https://arxiv.org/abs/2601.20482",
+    "sourceUpdated": "2026-11-04",
+    "decision": "included",
+    "reviewedAt": "2026-12-15",
+    "reason": "给字段匹配器加上下文前，可以把同名异义字段从普通字段里单列出来，同时记录匹配正确率和调用成本，判断哪些字段值得多查一步。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "面对跨年问卷里措辞相同、指代对象不同的字段，ConStruM 找出字段所属的问卷区块、邻近题目和相似候选的区别，再交给同一个语言模型判断。",
+      "contribution": "从数据字典构造层次树，为每个查询挑选局部上下文，再形成相似字段组、说明候选的区别，供最终匹配决策使用。",
+      "evidence": "表 1 在 HRS-B 的 190 个与 PSID-B 的 225 个字段上，GPT-5.4 三次运行合并平均正确率为 95.4%，整份说明提示为 84.3%。表 2 中完整方法虽省输入 token，总费用仍高于可缓存的整份提示。表 7 在两种 OMOP 映射上对同一匹配器的提升很小。",
+      "limitations": "两套纵向问卷有意挑选高度相似字段并遮去泄露答案的变量名，不能据此推断普通数据库的平均收益。代码和测试集开放，语言模型 API 仍受版本和计价影响。",
+      "value": "给字段匹配器加上下文前，可以把同名异义字段从普通字段里单列出来，同时记录匹配正确率和调用成本，判断哪些字段值得多查一步。",
+      "reproducibility": "作者仓库提供两套测试数据与实现。主实验报告三次运行，测试来源和消融可查。未独立复跑。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2601.20482",
+        "https://arxiv.org/html/2601.20482v3",
+        "https://doi.org/10.1145/3857755",
+        "https://2027.sigmodconf.hosting.acm.org/sigmod_papers.shtml",
+        "https://github.com/HoumingChen/construm"
+      ],
+      "readScope": "第 4–7 节上下文构造、困难字段选择，表 1、2、7，局限及正式出版记录。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 JevNexus 对有歧义的候选重排，SemStruct 用结构改善字段表示。本文专门挑出跨年份容易混淆的字段，用同一语言模型比较整库说明与逐字段选择的证据，还检验了普通任务和调用成本。",
+      "reason": "给字段匹配器加上下文前，可以把同名异义字段从普通字段里单列出来，同时记录匹配正确率和调用成本，判断哪些字段值得多查一步。"
+    },
+    "readingValue": "给字段匹配器加上下文前，可以把同名异义字段从普通字段里单列出来，同时记录匹配正确率和调用成本，判断哪些字段值得多查一步。"
+  },
+  {
+    "id": "arxiv-2612.17774",
+    "title": "Distilling Tabular Outlier Foundation Models into Efficient Logic Circuits",
+    "url": "https://arxiv.org/abs/2612.17774",
+    "sourceUpdated": "2026-12-10",
+    "decision": "included",
+    "reviewedAt": "2026-12-15",
+    "reason": "挑选异常检测学生模型时，除了看它能否找出异常，还要按预计筛查量把一次训练成本和每批 CPU 耗时一起算。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "ODD-LGN 用异常检测基模给无标签数据打分，再把每个数据集的评分规则蒸馏成布尔电路。",
+      "contribution": "用教师对无标签样本的评分训练逻辑门，再编译成每个数据集独立的 C 电路，测试时独立给新样本评分。",
+      "evidence": "47 个 ADBench 数据集、四名教师和两种参考集，表 1 以十个种子评估，八种组合中电路平均 AUROC 均超过 XGBoost 学生，六种超过本身的教师。图 2 单个 i9-10980XE 核心每批 1,024 行，电路与树学生每行中位耗时为 0.24 与 1.38 微秒。学生训练中位数为 16.6 与 0.08 秒。",
+      "limitations": "每个数据集重训学生。训练开销不含教师打分，电路用一张 RTX A5000，XGBoost 用单个 CPU 线程。批量摊到单行的耗时不能当作单请求延迟。",
+      "value": "挑选异常检测学生模型时，除了看它能否找出异常，还要按预计筛查量把一次训练成本和每批 CPU 耗时一起算。",
+      "reproducibility": "论文给出划分、教师和学生目标、十个随机种子与硬件，公开数据集可定位；未独立复跑。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.17774",
+        "https://arxiv.org/html/2612.17774v1"
+      ],
+      "readScope": "蒸馏目标与编译，第 5 节实验设置、表 1、图 2 及速度和资源口径。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "comparison": "库内 Pocket Foundation Models 将分类和回归基模蒸馏成 CPU 树模型。本文直接比较用同一异常评分训练的电路、XGBoost 和神经网络学生，分别测教师一致性、检测质量和推理成本。",
+      "reason": "挑选异常检测学生模型时，除了看它能否找出异常，还要按预计筛查量把一次训练成本和每批 CPU 耗时一起算。"
+    },
+    "readingValue": "挑选异常检测学生模型时，除了看它能否找出异常，还要按预计筛查量把一次训练成本和每批 CPU 耗时一起算。"
+  },
+  {
+    "id": "arxiv-2611.09109",
+    "title": "DARIC: A Position-Independent KV Cache Reuse System with Distribution-Aware Recomputation",
+    "url": "https://arxiv.org/abs/2611.09109",
+    "sourceUpdated": "2026-11-06",
+    "decision": "existing",
+    "reviewedAt": "2026-12-15",
+    "reason": "用 ACM 登记的正式卷期和 DOI 更新既有录用信息。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-11-11",
+      "claim": "在所测LLM暖缓存RAG与智能体负载中，按分布分配重算预算可改善首token延迟与质量折中。",
+      "contribution": "利用标准vLLM子请求执行位置调整和局部重算，避免深改模型执行器；Redis索引、固定主机缓存与分层异步加载配合。",
+      "evidence": "阅读§2–5.4，默认重算比例0.1、32token/块，函数调用8token。4张H20 96GB和256GB主机缓存；5个LongBench RAG任务、1000函数调用与SWE-bench前500题。SWE通过率68.6→68.4%，TTFT2923.03→1417.39ms；函数调用精确匹配86.9→86.4。官方SIGMOD2027录用目录匹配标题作者。",
+      "limitations": "已有离线缓存和主机预算是前提，部分Mistral任务默认预算仍降质；部分对照重新实现且重算预算定义不同。TTFT不等于完整任务时间；跨块近似不是任意注意力结构的无损复用。",
+      "value": "可参考上下文复用、局部依赖修复及搬运重叠。LimiX须先验证行列注意力依赖与数据/预处理/模型版本的缓存有效性。",
+      "reproducibility": "论文方法和实验、SIGMOD录用页、官方README已读；代码提供安装与运行入口，未执行GPU复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.09109",
+        "https://arxiv.org/html/2611.09109v1",
+        "https://2027.sigmodconf.hosting.acm.org/sigmod_papers.shtml",
+        "https://github.com/Lenovo-ICI/DARIC",
+        "https://doi.org/10.1145/3857217"
+      ],
+      "readScope": "work/collection/daily/2026-11-11/090006-048767/primary/daric.txt：§2、3.1–3.3、4、5.1–5.4；work/collection/daily/2026-11-11/090006-048767/supplementary/daric-venue.txt；work/collection/daily/2026-11-11/090006-048767/primary/code-1.md。 本次仅核对出版方登记的卷期与 DOI，方法和实验沿用既有审核。"
+    }
+  },
+  {
+    "id": "arxiv-2612.17369",
+    "title": "Montage: LLM-driven Expert-in-loop Schema-Ontology Mapper",
+    "url": "https://arxiv.org/abs/2612.17369",
+    "sourceUpdated": "2026-09-13",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-15",
+    "reason": "RODI 用查询结果评估从数据库到本体的映射，有别于库里的逐字段准确率。但当前直接研究的是字段配对，在建立可执行本体映射的业务任务前，三组 RODI 结果不足以改变这一步的模型选择。若有可迁移到关系库的查询验收集再审。"
+  },
+  {
+    "id": "arxiv-2612.18227",
+    "title": "Separating Weight-Derived and Activation-Dependent Components of Adjacent-Layer KV Dependencies for KV Cache Compression",
+    "url": "https://arxiv.org/abs/2612.18227",
+    "sourceUpdated": "2026-12-11",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-15",
+    "reason": "正文表 7 直接测到了从权重取得跨层预测器的离线成本，附录表 8 又显示预填充可能变慢。库内已有跨层缓存与重建研究；表格模型的行注意力之间还夹有特征注意力，目前缺少相邻层训练行缓存误差或建表成本对照，有其中一项再复查。"
+  },
+  {
+    "id": "arxiv-2612.18746",
+    "title": "Beyond Multiple Proxies: Bivariate Latent Causal Discovery from Mixed Data",
+    "url": "https://arxiv.org/abs/2612.18746",
+    "sourceUpdated": "2026-12-11",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-15",
+    "reason": "正文和附录用有序代理恢复一对潜在连续变量的方向；两列均为有序变量时缺少逐样本连续秩。待有按有序与名义变量、观测档数分层的结果，再判断对团队混合表因果发现的增量。"
+  },
+  {
+    "id": "arxiv-2405.16924",
+    "title": "Demystifying amortized causal discovery with transformers",
+    "url": "https://arxiv.org/abs/2405.16924",
+    "sourceUpdated": "2026-03-18",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-15",
+    "reason": "控制训练机制的实验可作为双变量摊销因果发现的背景；没有新近修订，也没有多变量关系表上同条件的方向恢复证据。若对比不同预训练机制的工作扩到该设置，再核对增量。"
+  },
+  {
+    "id": "arxiv-2508.01556",
+    "title": "Empowering Tabular Data Preparation with Language Models: Why and How?",
+    "url": "https://arxiv.org/abs/2508.01556",
+    "sourceUpdated": "2025-08-03",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-15",
+    "reason": "ACL 年会的综述系统整理语言模型参与数据准备的步骤，未提供同预算、相同下游任务的受控比较。保作方法索引，待能指出库内现有资源缺失的具体评测协议时再补。"
+  },
+  {
+    "id": "arxiv-2606.30702",
+    "title": "Accelerometry-Derived Digital Biomarkers for Cardiometabolic Risk: A Population-Representative Tabular Benchmark with Uncertainty Quantification",
+    "url": "https://arxiv.org/abs/2606.30702",
+    "sourceUpdated": "2026-06-29",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-15",
+    "reason": "健康调查的测试集只有一次随机切分、276 人。部分人群的预测区间覆盖不足，但分组不确定性与外部人群对照不足；等有重复切分、区间估计或外部验证再判断校准价值。"
+  },
+  {
+    "id": "arxiv-2612.18616",
+    "title": "Treecode Attention: Multipole Far-Field Approximations for Sub-Linear Long-Context LLM Decoding on GPUs",
+    "url": "https://arxiv.org/abs/2612.18616",
+    "sourceUpdated": "2026-12-11",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-15",
+    "reason": "树近似降低自回归解码读取 KV 的带宽，仍保留可回读的原缓存。单请求语言模型实验不足以判断在表格样本轴检索上索引构建能否摊薄，有训练行检索或批量表格查询的配对测量再审。"
+  },
+  {
+    "id": "arxiv-2612.18060",
+    "title": "Downshift: Workload-Adaptive LLM Serving with Dynamic KV Precision",
+    "url": "https://arxiv.org/abs/2612.18060",
+    "sourceUpdated": "2026-12-11",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-15",
+    "reason": "解码中的请求逐步扩张时动态降低缓存精度可减少抢占。当前表格服务主要重用一份固定训练表缓存，没有建立相同逐步增长与抢占负载；有明确的表格服务负载和精度对照再复查。"
+  },
+  {
+    "id": "arxiv-2612.18423",
+    "title": "Illusion of Progress: How a Single Bit of Feedback Can Overfit a Fixed Benchmark",
+    "url": "https://arxiv.org/abs/2612.18423",
+    "sourceUpdated": "2026-12-11",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-15",
+    "reason": "轮换合成验证批次在两张小表上缩小反复择模产生的分差，独立真实测试精度几乎不变。尚不足以量化团队在多数据集基准、真实模型选型中的偏差；留候选等多表和真实候选模型的对照。"
+  },
+  {
+    "id": "arxiv-2507.18442",
+    "title": "AraTable: Benchmarking LLMs' Reasoning and Understanding of Arabic Tabular Data",
+    "url": "https://arxiv.org/abs/2507.18442",
+    "sourceUpdated": "2025-07-24",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-15",
+    "reason": "本研究评测阿拉伯语表格问答与事实核查。团队当前按字段语义对齐数据并做预测，原文没有隔离能迁到这一环节的结构理解或跨语种对齐增量；有可比任务时复查。"
+  },
+  {
+    "id": "arxiv-2501.13905",
+    "title": "On Learning Representations for Tabular Data Distillation",
+    "url": "https://arxiv.org/abs/2501.13905",
+    "sourceUpdated": "2025-01-23",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-15",
+    "reason": "TDBench 在 23 张表上比较压缩出的合成样本能否训练好树模型及神经网络。目标是下游从头拟合，未测同一批合成行放进冻结表格基模的上下文后能保留多少精度；留作数据集压缩基准，待有目标设定的实验证据再收。"
   }
 ]

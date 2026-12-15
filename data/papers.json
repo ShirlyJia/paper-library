@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "结构化数据论文库",
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "description": "围绕表格基础模型与结构化决策，按研究领域、子方向和具体议题整理模型、方法及应用证据。",
   "categories": [
     {
@@ -10479,7 +10479,7 @@
       "topicId": "llm-efficiency-transfer",
       "topic": "LLM 推理优化与迁移",
       "status": "published",
-      "venue": "SIGMOD 2027（已录用）",
+      "venue": "PACMMOD / SIGMOD 2027",
       "url": "https://arxiv.org/abs/2611.09109",
       "pdf": "https://arxiv.org/pdf/2611.09109",
       "code": "https://github.com/Lenovo-ICI/DARIC",
@@ -10499,7 +10499,8 @@
         "https://arxiv.org/abs/2611.09109",
         "https://arxiv.org/html/2611.09109v1",
         "https://2027.sigmodconf.hosting.acm.org/sigmod_papers.shtml",
-        "https://github.com/Lenovo-ICI/DARIC"
+        "https://github.com/Lenovo-ICI/DARIC",
+        "https://doi.org/10.1145/3857217"
       ],
       "addedAt": "2026-11-11"
     },
@@ -18195,6 +18196,289 @@
         "https://github.com/tisl-lab/FairTabICL"
       ],
       "addedAt": "2026-12-14"
+    },
+    {
+      "id": "arxiv-2606.30452",
+      "title": "Exploring Differences Between Tabular Enterprise Data and Public Benchmarks",
+      "date": "2026-06-29",
+      "updated": "2026-06-29",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "general-benchmarks",
+      "related": [
+        4
+      ],
+      "status": "workshop",
+      "venue": "ICML 2026 FMSD Workshop",
+      "summary": "作者将 557 项企业分类和回归任务与公开表格基准对照。企业表里有更多字符串和重复取值。TabPFN-2.5 和 TabICLv2 在以数值为主的公开任务上靠前，换到企业数据后，连未经调参的随机森林也超过了部分领先方法。企业数据未开放。",
+      "url": "https://arxiv.org/abs/2606.30452",
+      "pdf": "https://arxiv.org/pdf/2606.30452",
+      "code": null,
+      "aliases": [
+        "EGI-Bench",
+        "企业表格与公开基准"
+      ],
+      "keywords": [
+        "企业数据",
+        "TabArena",
+        "字符串字段",
+        "模型排名",
+        "评测迁移"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2606.30452",
+        "https://arxiv.org/html/2606.30452v1",
+        "https://icml-structured-fm-workshop.github.io/accepted-papers/",
+        "https://openreview.net/forum?id=PXSBtjo3Gd"
+      ],
+      "addedAt": "2026-12-15"
+    },
+    {
+      "id": "arxiv-2612.18850",
+      "title": "GReDI: Relational Database Imputation via Conditional Heterogeneous Graph Diffusion",
+      "date": "2026-12-11",
+      "updated": "2026-12-11",
+      "category": 2,
+      "section": "prediction-quality",
+      "topicId": "missing-noisy-data",
+      "related": [
+        4
+      ],
+      "status": "published",
+      "venue": "AAAI 2027",
+      "summary": "GReDI 沿外键读取关联记录，补回关系数据库中被遮住的值。在源自 RelBench 的赛车数据库上，随机遮住 30% 的待评估值，去掉外键连接后，同一扩散模型的平均绝对误差从 0.515 升到 0.811。给随机森林补全器先拼接关联表也能减少误差。",
+      "url": "https://arxiv.org/abs/2612.18850",
+      "pdf": "https://arxiv.org/pdf/2612.18850",
+      "code": null,
+      "aliases": [
+        "GReDI",
+        "关系数据库缺失值补全"
+      ],
+      "keywords": [
+        "跨表补全",
+        "外键",
+        "条件图扩散",
+        "RelBench",
+        "缺失机制"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.18850",
+        "https://arxiv.org/html/2612.18850v1"
+      ],
+      "addedAt": "2026-12-15"
+    },
+    {
+      "id": "arxiv-2409.05672",
+      "title": "FoMo-0D: A Foundation Model for Zero-shot Tabular Outlier Detection",
+      "date": "2024-09-09",
+      "updated": "2025-09-24",
+      "category": 2,
+      "section": "prediction-quality",
+      "topicId": "anomaly-detection",
+      "related": [
+        5,
+        6
+      ],
+      "status": "published",
+      "venue": "TMLR 2025",
+      "summary": "FoMo-0D 在合成数据上学习识别异常，新表只需提供一组参考行。作者在 57 个 ADBench 数据集上比较检测效果。固定模型和预训练设置后，把推理时的参考行从 1,000 条增至 10,000 条，三组设置的平均排名都略有下降。",
+      "url": "https://arxiv.org/abs/2409.05672",
+      "pdf": "https://arxiv.org/pdf/2409.05672",
+      "code": "https://github.com/A-Chicharito-S/FoMo-0D",
+      "aliases": [
+        "FoMo-0D",
+        "零样本表格异常检测"
+      ],
+      "keywords": [
+        "异常检测",
+        "合成预训练",
+        "参考集大小",
+        "ADBench",
+        "零样本"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2409.05672",
+        "https://arxiv.org/html/2409.05672v4",
+        "https://openreview.net/pdf?id=XCQzwpR9jE",
+        "https://github.com/A-Chicharito-S/FoMo-0D"
+      ],
+      "addedAt": "2026-12-15"
+    },
+    {
+      "id": "arxiv-2611.15009",
+      "title": "From Forecasting to World Modeling: Can Temporal Foundation Models Recover Causal Response?",
+      "date": "2026-11-11",
+      "updated": "2026-11-11",
+      "category": 3,
+      "section": "causal-estimation",
+      "topicId": "continuous-iv",
+      "related": [
+        1,
+        2
+      ],
+      "status": "workshop",
+      "venue": "NeurIPS 2026 FMTS Workshop",
+      "summary": "能按历史价格预测销量的模型，能否估准主动调价的效果？用真实零售数据校准的模拟市场能给出调价后的真值。在价格也受未记录的需求冲击影响时，增加同一套定价机制下的历史样本通常改善销量预测，调价效应的误差却没有随之下降。",
+      "url": "https://arxiv.org/abs/2611.15009",
+      "pdf": "https://arxiv.org/pdf/2611.15009",
+      "code": null,
+      "aliases": [
+        "调价后的销量",
+        "From Forecasting to World Modeling"
+      ],
+      "keywords": [
+        "反事实预测",
+        "价格弹性",
+        "需求预测",
+        "工具变量",
+        "TabPFN"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2611.15009",
+        "https://arxiv.org/html/2611.15009v1"
+      ],
+      "addedAt": "2026-12-15"
+    },
+    {
+      "id": "arxiv-2612.18119",
+      "title": "TANI: Tabular Foundation Model Adaptation for Causal Inference under Network Interference",
+      "date": "2026-12-11",
+      "updated": "2026-12-11",
+      "category": 3,
+      "section": "causal-estimation",
+      "topicId": "treatment-effects",
+      "related": [
+        6
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "当一个人也受邻居干预影响时，TANI 把本人是否接受干预、接受干预的邻居比例一并交给冻结的 TabPFN-v3。在 Flickr 关系网上模拟干预时，如果干预效果还随邻居之间的差异而变，用图网络学习邻居特征比直接取多跳均值更准。另一张网络上的同伴效应没有同样的改善。",
+      "url": "https://arxiv.org/abs/2612.18119",
+      "pdf": "https://arxiv.org/pdf/2612.18119",
+      "code": null,
+      "aliases": [
+        "TANI",
+        "网络干扰下的因果效应"
+      ],
+      "keywords": [
+        "网络干扰",
+        "同伴效应",
+        "TabPFN-v3",
+        "图适配器",
+        "半合成实验"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.18119",
+        "https://arxiv.org/html/2612.18119v1"
+      ],
+      "addedAt": "2026-12-15"
+    },
+    {
+      "id": "arxiv-2612.18315",
+      "title": "TAILOR: Tailoring Tree Ensembles with LLM-Elicited Tail Priors",
+      "date": "2026-12-11",
+      "updated": "2026-12-11",
+      "category": 4,
+      "section": "semantic-features",
+      "topicId": "knowledge-features",
+      "related": [
+        2
+      ],
+      "status": "published",
+      "venue": "AAAI 2027",
+      "summary": "树模型遇到超出训练范围的数值，往往沿用边界处的预测。TAILOR 用字段说明向语言模型询问走势，再用边界附近的训练样本检验方向。在 50 个回归数据集上，保留这道检查时，范围外预测输给原始 LightGBM 的有 8 组；取消检查后增到 17 组。",
+      "url": "https://arxiv.org/abs/2612.18315",
+      "pdf": "https://arxiv.org/pdf/2612.18315",
+      "code": "https://github.com/tj-zyyyyyyy/TAILOR",
+      "aliases": [
+        "TAILOR",
+        "树模型的范围外预测"
+      ],
+      "keywords": [
+        "范围外预测",
+        "领域知识",
+        "树集成",
+        "LightGBM",
+        "回归外推"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.18315",
+        "https://arxiv.org/html/2612.18315v1",
+        "https://github.com/tj-zyyyyyyy/TAILOR"
+      ],
+      "addedAt": "2026-12-15"
+    },
+    {
+      "id": "arxiv-2601.20482",
+      "title": "ConStruM: A Structure-Guided LLM Framework for Context-Aware Schema Matching",
+      "date": "2026-01-28",
+      "updated": "2026-11-04",
+      "category": 4,
+      "section": "semantic-integration",
+      "topicId": "schema-matching",
+      "related": [
+        1
+      ],
+      "status": "published",
+      "venue": "PACMMOD / SIGMOD 2027",
+      "summary": "面对跨年问卷里措辞相同、指代对象不同的字段，ConStruM 找出字段所属的问卷区块、邻近题目和相似候选的区别，再交给同一个语言模型判断。在两套专门挑选歧义字段的测试上，这比提供整份字段说明更准。在两套常规医疗字段映射任务上，额外收益很小。",
+      "url": "https://arxiv.org/abs/2601.20482",
+      "pdf": "https://arxiv.org/pdf/2601.20482",
+      "code": "https://github.com/HoumingChen/construm",
+      "aliases": [
+        "ConStruM",
+        "用问卷上下文匹配字段"
+      ],
+      "keywords": [
+        "字段匹配",
+        "上下文检索",
+        "同名字段",
+        "纵向调查",
+        "模式匹配"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2601.20482",
+        "https://arxiv.org/html/2601.20482v3",
+        "https://doi.org/10.1145/3857755",
+        "https://2027.sigmodconf.hosting.acm.org/sigmod_papers.shtml",
+        "https://github.com/HoumingChen/construm"
+      ],
+      "addedAt": "2026-12-15"
+    },
+    {
+      "id": "arxiv-2612.17774",
+      "title": "Distilling Tabular Outlier Foundation Models into Efficient Logic Circuits",
+      "date": "2026-12-10",
+      "updated": "2026-12-10",
+      "category": 6,
+      "section": "adaptation-distillation",
+      "topicId": "distillation-recipes",
+      "related": [
+        2,
+        5
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "ODD-LGN 用异常检测基模给无标签数据打分，再把每个数据集的评分规则蒸馏成布尔电路。在 47 个 ADBench 数据集上，电路模仿教师排序的程度低于树模型学生，但在八种教师与参考集设置下，它区分异常与正常样本的平均 AUROC 均优于树模型。",
+      "url": "https://arxiv.org/abs/2612.17774",
+      "pdf": "https://arxiv.org/pdf/2612.17774",
+      "code": null,
+      "aliases": [
+        "ODD-LGN",
+        "表格异常检测逻辑电路蒸馏"
+      ],
+      "keywords": [
+        "异常检测",
+        "逻辑电路",
+        "无标签蒸馏",
+        "ADBench",
+        "CPU 推理"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.17774",
+        "https://arxiv.org/html/2612.17774v1"
+      ],
+      "addedAt": "2026-12-15"
     }
   ],
   "collectionUpdates": [
@@ -19220,6 +19504,22 @@
         "doi-10.21203-rs.3.rs-11593497-v1"
       ],
       "updated": []
+    },
+    {
+      "date": "2026-12-15",
+      "added": [
+        "arxiv-2409.05672",
+        "arxiv-2601.20482",
+        "arxiv-2606.30452",
+        "arxiv-2611.15009",
+        "arxiv-2612.17774",
+        "arxiv-2612.18119",
+        "arxiv-2612.18315",
+        "arxiv-2612.18850"
+      ],
+      "updated": [
+        "arxiv-2611.09109"
+      ]
     }
   ]
 }
