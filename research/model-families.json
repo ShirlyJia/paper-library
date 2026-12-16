@@ -1907,6 +1907,33 @@
       "sources": [
         "https://arxiv.org/abs/2612.17774"
       ]
+    },
+    {
+      "name": "IPFN",
+      "paperIds": [
+        "arxiv-2612.22012"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.22012"
+      ]
+    },
+    {
+      "name": "Shield-Jev",
+      "paperIds": [
+        "arxiv-2612.21442"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.21442"
+      ]
+    },
+    {
+      "name": "FHT-CRPS",
+      "paperIds": [
+        "arxiv-2612.20135"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.20135"
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "结构化数据论文库",
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "description": "围绕表格基础模型与结构化决策，按研究领域、子方向和具体议题整理模型、方法及应用证据。",
   "categories": [
     {
@@ -1754,7 +1754,7 @@
       "topic": "模型与产品动态",
       "status": "published",
       "venue": "ICML 2026",
-      "summary": "TabICLv2 改进特征分组、目标编码和长上下文注意力尺度，并分别支持分类、回归。在 TabArena 与 TALENT 比较，并提供模块消融和训练配置；两套基准采用不同集成规模。TALENT 速度图混用 H100 实测和既有耗时，不能当统一硬件加速比；论文的分布回归验证主要限于玩具数据。 2026-11-16 官方修复 OOM 缩小批次重试时标签嵌入被重复累加的问题；属于预测正确性修复，未证明降低显存或加速。",
+      "summary": "TabICLv2 改进特征分组、目标编码和长上下文注意力尺度，支持分类和回归。TabArena 与 TALENT 使用不同集成规模，后者的速度比较混合了不同来源的耗时。官方已修复显存不足重试时重复累加标签嵌入的问题。论文提到谨慎权重衰减，但作者说明参考训练时该选项未接入 Muon，复现 v2 权重应保持关闭。",
       "url": "https://arxiv.org/abs/2602.11139",
       "pdf": "https://arxiv.org/pdf/2602.11139",
       "code": "https://github.com/soda-inria/tabicl",
@@ -1767,7 +1767,9 @@
       "sources": [
         "https://arxiv.org/abs/2602.11139",
         "https://proceedings.mlr.press/v306/qu26a.html",
-        "https://github.com/soda-inria/tabicl/commit/7ccaddaa45f9d586d90df37126d39a0cb2a964e7"
+        "https://github.com/soda-inria/tabicl/commit/7ccaddaa45f9d586d90df37126d39a0cb2a964e7",
+        "https://github.com/soda-inria/tabicl",
+        "https://raw.githubusercontent.com/soda-inria/tabicl/main/README.md"
       ],
       "aliases": [
         "TabICLv2",
@@ -4568,9 +4570,9 @@
     },
     {
       "id": "arxiv-2610.14998",
-      "title": "Tab-Loop: Recurrent In-Context Learning for Tabular Foundation Models",
+      "title": "Recurrent In-Context Learning for Tabular Foundation Models",
       "date": "2026-10-10",
-      "updated": "2026-11-25",
+      "updated": "2026-12-13",
       "category": 5,
       "section": "inference-strategies",
       "topicId": "test-time-compute",
@@ -4580,7 +4582,7 @@
       "topic": "推理时计算与组合策略",
       "status": "preprint",
       "venue": "预印本",
-      "summary": "Tab-Loop 用 4 个共享块循环执行，替代 12 个独立块。第二版加入回归及两种预算对照。相同预训练计算下，分类与回归结果接近。完整训练、训练表数匹配时，分类表现仍相近，TALENT 回归中独立块基线的胜率更高。论文没有报告与参数缩减比例相应的实测时延收益。",
+      "summary": "Tab-Loop 重复使用 4 个共享的计算块。固定第一阶段权重，在 TabArena 分类任务上把循环次数从 2 次增至 4 次，Elo 从 1370 升到 1424，第 5 次只再增加 3 分。相同预训练计算量下，循环与独立块模型的结果接近。训练表数一致时，独立块模型在 TALENT 回归上胜率更高。参数减少不代表时延同比降低。",
       "url": "https://arxiv.org/abs/2610.14998",
       "pdf": "https://arxiv.org/pdf/2610.14998",
       "code": null,
@@ -4594,13 +4596,15 @@
       ],
       "aliases": [
         "Tab-Loop",
-        "Tab Loop"
+        "Tab Loop",
+        "Tab-Loop: Recurrent In-Context Learning for Tabular Foundation Models"
       ],
       "sources": [
         "https://arxiv.org/abs/2610.14998",
         "https://arxiv.org/pdf/2610.14998",
         "https://arxiv.org/html/2610.14998v2",
-        "https://arxiv.org/pdf/2610.14998v1"
+        "https://arxiv.org/pdf/2610.14998v1",
+        "https://arxiv.org/html/2610.14998v3"
       ],
       "addedAt": "2026-10-14"
     },
@@ -9388,8 +9392,8 @@
       "topicId": "llm-efficiency-transfer",
       "topic": "LLM 推理优化与迁移",
       "related": [],
-      "status": "preprint",
-      "venue": "预印本",
+      "status": "published",
+      "venue": "Findings of EMNLP 2026",
       "summary": "在扩散语言模型逐轮填词时，即使数值精度不变，早先缓存的 Key 和 Value 也可能过时。dLLM-KVQ 用校准轨迹挑选要保留高精度的 Key。作者在两种模型、四项任务上报告平均质量改善。论文报告有效位宽，实际峰值显存与端到端提速仍待测，可借鉴到会反复更新字段的表格推理。",
       "url": "https://arxiv.org/abs/2610.39853",
       "pdf": "https://arxiv.org/pdf/2610.39853",
@@ -9406,7 +9410,8 @@
       ],
       "sources": [
         "https://arxiv.org/abs/2610.39853",
-        "https://arxiv.org/html/2610.39853"
+        "https://arxiv.org/html/2610.39853",
+        "https://aclanthology.org/2026.findings-emnlp.799/"
       ],
       "addedAt": "2026-11-05"
     },
@@ -10441,7 +10446,7 @@
       "id": "arxiv-2611.06138",
       "title": "KVGuard: A KV Cache Safety Checker for LLM Serving Systems",
       "date": "2026-11-04",
-      "updated": "2026-11-04",
+      "updated": "2026-12-11",
       "category": 5,
       "section": "inference-efficiency",
       "topicId": "llm-efficiency-transfer",
@@ -10462,10 +10467,11 @@
         "LLM推理迁移"
       ],
       "related": [],
-      "summary": "在缓存分配、共享、搬运和GPU读取时检查块归属及初始化状态，捕捉跨请求误读、过期映射等错误。作者在vLLM/SGLang中复现29个历史问题并报告8个新问题。适合作为缓存优化后的正确性检查；它不负责加速或降低OOM，小模型长上下文任务的逐token开销最高达到约7.55–10.84倍。",
+      "summary": "KVGuard 检查语言模型服务中缓存块的归属和访问是否一致。第二版在三种引擎上检出了测试集中的全部 67 个故障。在 H100 上，8B 和 14B 模型开启检查后的每个输出词元耗时中位数是原来的 1.02 至 1.42 倍。可用于表格上下文缓存改造后的正确性测试，实际开销仍需在表格模型上测量。",
       "sources": [
         "https://arxiv.org/abs/2611.06138",
-        "https://arxiv.org/html/2611.06138v1"
+        "https://arxiv.org/html/2611.06138v1",
+        "https://arxiv.org/html/2611.06138v2"
       ],
       "addedAt": "2026-11-11"
     },
@@ -12001,13 +12007,13 @@
       "id": "arxiv-2611.15329",
       "title": "TabOmics: A Small, Open Tabular Foundation Model for Wide Omics Data",
       "date": "2026-11-11",
-      "updated": "2026-11-11",
+      "updated": "2026-12-14",
       "category": 1,
       "section": "industry-models",
       "topicId": "tabular-releases",
       "status": "preprint",
-      "venue": "arXiv 预印本",
-      "summary": "面向少样本、多特征组学分类的730万参数模型。融合注意力、分块与低精度激活减少中间显存，同时保留全部特征；作者在46任务上报告与较大模型接近的表现，但宽表依然较慢，且对比固定集成次数而非等特征覆盖。部分任务共享患者或标签来源，不能当作46个独立临床验证。代码、权重和评测记录公开。",
+      "venue": "预印本",
+      "summary": "TabOmics 面向少样本宽表，分块处理并保留全部输入特征。第二版比较 v2.5 与 TabPFN-3.5，均用八个集成成员，46 项任务的平均 AUROC 分别为 0.943 和 0.942。单卡首折含加载的用时中位数分别为 65.2 秒与 3.1 秒。TabPFN-3.5 在其中 29 项任务没有读全特征，部分任务共享样本来源。",
       "url": "https://arxiv.org/abs/2611.15329",
       "pdf": "https://arxiv.org/pdf/2611.15329",
       "code": "https://github.com/lbotecur/tabomics",
@@ -12031,7 +12037,8 @@
         "https://arxiv.org/abs/2611.15329",
         "https://arxiv.org/html/2611.15329v1",
         "https://github.com/lbotecur/tabomics",
-        "https://github.com/lbotecur/tabomics-paper"
+        "https://github.com/lbotecur/tabomics-paper",
+        "https://arxiv.org/html/2611.15329v2"
       ],
       "addedAt": "2026-11-16"
     },
@@ -14484,8 +14491,8 @@
       "category": 3,
       "section": "causal-discovery",
       "topicId": "causal-graphs",
-      "status": "preprint",
-      "venue": "预印本",
+      "status": "published",
+      "venue": "NeurIPS 2026",
       "url": "https://arxiv.org/abs/2605.31156",
       "pdf": "https://arxiv.org/pdf/2605.31156",
       "aliases": [
@@ -14501,7 +14508,8 @@
       "summary": "同一预训练模型读取数值及逐单元格干预标记，一次预测有向边。在 7 个混合干预真实任务上，边级 F1 为 0.42，AVICI 为 0.28，SID 则更高。纯观测情形仍受 Markov 等价类与预训练机制约束。",
       "sources": [
         "https://arxiv.org/abs/2605.31156",
-        "https://arxiv.org/html/2605.31156v2"
+        "https://arxiv.org/html/2605.31156v2",
+        "https://neurips.cc/virtual/2026/poster/150884"
       ],
       "addedAt": "2026-11-26"
     },
@@ -16330,7 +16338,7 @@
       ],
       "status": "preprint",
       "venue": "预印本",
-      "summary": "FirePFN 用冻结的 Kumo-Tabular 编码器把每行压成向量，以线性复杂度汇总带标签的示例，再让每个待预测样本用一层交叉注意力读取上下文。在单张 268 GB B300 上，20 列合成二分类表的 1.2 亿行示例加 1,000 行预测，端到端耗时不到 20 分钟。四个真实数据基准的精度评测最多使用 10 万行示例，当前模型支持分类。",
+      "summary": "FirePFN 用冻结的 Kumo-Tabular 编码器把每行压成向量，汇总带标签的示例，再让待预测样本通过一层交叉注意力读取上下文。在单张 268 GB B300 上，用 20 列合成二分类表的 1.2 亿行作示例、预测 1,000 行，端到端耗时不到 20 分钟。真实数据精度评测最多使用 10 万行示例。论文只验证了分类，回归的规模和精度仍待验证。",
       "url": "https://arxiv.org/abs/2612.05628",
       "pdf": "https://arxiv.org/pdf/2612.05628v1",
       "code": "https://github.com/LUH-AI/FirePFN",
@@ -16350,7 +16358,9 @@
         "https://arxiv.org/abs/2612.05628",
         "https://arxiv.org/html/2612.05628v1",
         "https://arxiv.org/pdf/2612.05628v1",
-        "https://github.com/LUH-AI/FirePFN"
+        "https://github.com/LUH-AI/FirePFN",
+        "https://arxiv.org/html/2612.05628",
+        "https://huggingface.co/LUHAI/FirePFN/tree/main"
       ],
       "addedAt": "2026-12-04"
     },
@@ -18479,6 +18489,378 @@
         "https://arxiv.org/html/2612.17774v1"
       ],
       "addedAt": "2026-12-15"
+    },
+    {
+      "id": "arxiv-2612.21758",
+      "title": "TFM as Policy: Learning to Act in Context with Tabular Foundation Models",
+      "url": "https://arxiv.org/abs/2612.21758",
+      "date": "2026-12-14",
+      "updated": "2026-12-14",
+      "pdf": "https://arxiv.org/pdf/2612.21758",
+      "category": 2,
+      "section": "prediction-decisions",
+      "topicId": "scores-routing",
+      "related": [
+        5
+      ],
+      "topic": "评分、选项与模型路由",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "把操作示范逐行写成状态、目标和动作，冻结的表格基模就能根据相似情境选择下一步。DoorKey 中，TabPFN-3.5 独自操作十次都没完成任务，语言模型规划子目标、它负责执行后十次都成功，平均每局调用语言模型 5.5 次，全程由语言模型操作则要 68.7 次。换到 Slay the Spire 2，分工后的第一幕通关率从 100% 降至 10%。",
+      "code": null,
+      "keywords": [
+        "TabPFN-3.5",
+        "TabICLv2",
+        "行为克隆",
+        "上下文学习",
+        "动作选择",
+        "任务规划"
+      ],
+      "aliases": [
+        "TFM-as-Policy",
+        "TFM as Policy",
+        "表格基模做决策"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.21758",
+        "https://arxiv.org/pdf/2612.21758",
+        "https://arxiv.org/html/2612.21758"
+      ],
+      "addedAt": "2026-12-16"
+    },
+    {
+      "id": "arxiv-2612.22012",
+      "title": "Predict and Intervene: What Interventional Training Adds to a Tabular Foundation Model",
+      "url": "https://arxiv.org/abs/2612.22012",
+      "date": "2026-12-14",
+      "updated": "2026-12-14",
+      "pdf": "https://arxiv.org/pdf/2612.22012",
+      "category": 3,
+      "section": "causal-estimation",
+      "topicId": "experimental-regimes",
+      "related": [
+        1
+      ],
+      "topic": "观测与实验数据整合",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "IPFN 从 TabPFN-3.5 继续训练，显式标出哪些记录来自实验、干预发生在哪一列。在存在隐藏混杂的光学实验中，同样加入 150 条实验记录，标清来源让平均干预效应的绝对误差中位数从 0.366 降至 0.131。普通 TabPFN-3.5 多读一列来源标记，误差为 0.094，只用实验组与对照组的均值差为 0.084。误差均以结果变量的标准差为单位，六种设置下后几种方法的差异未达显著。",
+      "code": "https://github.com/andrijaster/IPFN",
+      "keywords": [
+        "TabPFN-3.5",
+        "观测数据",
+        "干预标记",
+        "混杂",
+        "平均处理效应",
+        "Causal Chambers"
+      ],
+      "aliases": [
+        "IPFN"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.22012",
+        "https://arxiv.org/pdf/2612.22012",
+        "https://arxiv.org/html/2612.22012",
+        "https://github.com/andrijaster/IPFN"
+      ],
+      "addedAt": "2026-12-16"
+    },
+    {
+      "id": "arxiv-2612.20287",
+      "title": "How Much of the Validation Gain of an LLM Machine-Learning Loop Is Real? Evidence from Known Data-Generating Processes",
+      "url": "https://arxiv.org/abs/2612.20287",
+      "date": "2026-12-12",
+      "updated": "2026-12-12",
+      "pdf": "https://arxiv.org/pdf/2612.20287",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "general-benchmarks",
+      "related": [
+        4,
+        5
+      ],
+      "topic": "通用评测与泛化",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "语言模型反复改表格分类脚本，每次只保留能降低验证损失的改动。作者在已知真实标签概率的合成任务上，逐次核算改动的收益。验证集为 200 行时，最终模型的真实总收益相当于验证集所示收益的 88%，但约七成获准保留的改动没有达到预设的最小有效增益。最终模型变好，仍不足以证明每项改动都有用。",
+      "code": "https://github.com/raimondasl/bottomless-tab",
+      "keywords": [
+        "AutoML",
+        "验证集过拟合",
+        "LLM",
+        "训练脚本",
+        "自动搜索",
+        "二分类"
+      ],
+      "aliases": [
+        "Bottomless",
+        "验证集反复搜索",
+        "Bottomless Tab"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.20287",
+        "https://arxiv.org/pdf/2612.20287",
+        "https://github.com/raimondasl/bottomless-tab"
+      ],
+      "addedAt": "2026-12-16"
+    },
+    {
+      "id": "arxiv-2612.21442",
+      "title": "Shield-Jev 1.0: A Calibrated Enterprise Risk Decision Model",
+      "url": "https://arxiv.org/abs/2612.21442",
+      "date": "2026-12-14",
+      "updated": "2026-12-14",
+      "pdf": "https://arxiv.org/pdf/2612.21442",
+      "category": 1,
+      "section": "industry-applications",
+      "topicId": "decision-evaluation",
+      "related": [
+        2,
+        6
+      ],
+      "topic": "文本判断与评分",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "合规审查的备选项里可能根本没有正确答案。Shield-Jev 用成对问题训练模型在选项完整时答对、缺少正确选项时拒答。在 1,200 对测试题上，9B 模型两次都做对的比例从 41.17% 升至 61.58%。把测试题换成训练中没见过的来源，成对成功率只有 30.97%。",
+      "code": null,
+      "keywords": [
+        "Jev",
+        "候选选项",
+        "拒答",
+        "合规审查",
+        "校准",
+        "来源外泛化"
+      ],
+      "aliases": [
+        "Shield-Jev",
+        "Shield-Jev 1.0",
+        "Shield-Jev-1.0-9B"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.21442",
+        "https://arxiv.org/pdf/2612.21442",
+        "https://arxiv.org/html/2612.21442"
+      ],
+      "addedAt": "2026-12-16"
+    },
+    {
+      "id": "arxiv-2612.21724",
+      "title": "Can a model pretrained on synthetic data accurately estimate statistics for places that surveys barely reach?",
+      "url": "https://arxiv.org/abs/2612.21724",
+      "date": "2026-12-14",
+      "updated": "2026-12-14",
+      "pdf": "https://arxiv.org/pdf/2612.21724",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "general-benchmarks",
+      "related": [
+        2
+      ],
+      "topic": "通用评测与泛化",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "一个地区只有少数受访者，怎样估计当地平均水平？作者在 16 个总体上反复抽样。对有样本的地区，直接把地区编号交给 TabPFN-3.5，比另拟合地区随机截距在 15 个总体上有更低的典型相对误差，其中 12 个差异较明确。树模型并不呈现同样规律，完全未采样的地区也要另评。",
+      "code": "https://github.com/NoraWuerz/tabpfn-surveys-barely-reach",
+      "keywords": [
+        "小区域估计",
+        "调查抽样",
+        "随机截距",
+        "TabPFN-3.5",
+        "类别特征",
+        "地区编码"
+      ],
+      "aliases": [
+        "TabPFN-ID",
+        "小区域估计",
+        "TabPFN-EM"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.21724",
+        "https://arxiv.org/pdf/2612.21724",
+        "https://arxiv.org/html/2612.21724",
+        "https://github.com/NoraWuerz/tabpfn-surveys-barely-reach"
+      ],
+      "addedAt": "2026-12-16"
+    },
+    {
+      "id": "arxiv-2612.22130",
+      "title": "Probing the DistPFN methods for mitigating label shift",
+      "url": "https://arxiv.org/abs/2612.22130",
+      "date": "2026-12-14",
+      "updated": "2026-12-14",
+      "pdf": "https://arxiv.org/pdf/2612.22130",
+      "category": 2,
+      "section": "prediction-distributions",
+      "topicId": "probability-calibration",
+      "related": [],
+      "topic": "概率校准与预测一致性",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "当各类别的特征分布不变，只有正例占比改变时，DistPFN 会把预测往正确方向调，但幅度可能不够。在正例从 80% 降到 20% 的二分类模拟中，逻辑回归原始准确率为 53.70%，用 DistPFN 修正后为 70.92%，用极大似然估计新占比再修正为 84.38%。这项实验隔离了校正规则，没有重跑原论文的全部表格基模。",
+      "code": null,
+      "keywords": [
+        "标签偏移",
+        "先验概率",
+        "DistPFN",
+        "极大似然",
+        "EM",
+        "概率修正"
+      ],
+      "aliases": [
+        "DistPFN 复核",
+        "Probing DistPFN",
+        "DistPFN-T"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.22130",
+        "https://arxiv.org/pdf/2612.22130",
+        "https://arxiv.org/html/2612.22130"
+      ],
+      "addedAt": "2026-12-16"
+    },
+    {
+      "id": "doi-10.3390-math14244544",
+      "title": "Synthetic Stress Tests for Tabular Model Selection: Benefits and Limits",
+      "date": "2026-12-08",
+      "updated": "2026-12-08",
+      "url": "https://www.mdpi.com/2227-7390/14/24/4544",
+      "pdf": "https://www.mdpi.com/2227-7390/14/24/4544/pdf",
+      "venue": "Mathematics 2026",
+      "status": "published",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "general-benchmarks",
+      "related": [
+        6
+      ],
+      "topic": "通用评测与泛化",
+      "summary": "选模型时，把人为加噪、改变类别比例等造成的误差增量加到原始验证误差上，能否挑出更适合新环境的模型？在 15 个数据集上模拟分布变化时，按这套办法选出的模型平均少错 0.856 个百分点。用美国人口调查数据预测另六个州的收入类别时，平均错误率却从 21.96% 升至 33.41%。",
+      "code": null,
+      "keywords": [
+        "模型选择",
+        "分布偏移",
+        "跨地区验证",
+        "合成扰动",
+        "ACS"
+      ],
+      "aliases": [
+        "合成压力测试",
+        "Synthetic Stress Tests"
+      ],
+      "sources": [
+        "https://www.mdpi.com/2227-7390/14/24/4544",
+        "https://www.mdpi.com/2227-7390/14/24/4544/pdf",
+        "https://doi.org/10.3390/math14244544"
+      ],
+      "addedAt": "2026-12-16"
+    },
+    {
+      "id": "arxiv-2612.20135",
+      "title": "From Bounded Priors to First-Hitting-Time SDEs: Aligning Survival Foundation Models to Real-World Cohorts",
+      "url": "https://arxiv.org/abs/2612.20135",
+      "date": "2026-12-12",
+      "updated": "2026-12-12",
+      "pdf": "https://arxiv.org/pdf/2612.20135",
+      "category": 1,
+      "section": "industry-applications",
+      "topicId": "biomedical-applications",
+      "related": [
+        2
+      ],
+      "topic": "生命科学与医疗预测",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "用随机过程首次触及阈值的时间模拟事件发生，可以生成长尾甚至永不发生的样本。作者用这一先验训练生存模型，在 63 个队列里单独使用时，平均综合 Brier 分数略逊于 SurvivalPFN。将两者的生存曲线混合再校准，平均分有所改善，但在 42 个主评测队列中只赢了 20 个。",
+      "code": null,
+      "keywords": [
+        "SurvivalPFN",
+        "生存分析",
+        "删失",
+        "首次到达时间",
+        "概率校准",
+        "集成"
+      ],
+      "aliases": [
+        "FHT-CRPS",
+        "首次到达时间生存模型"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.20135",
+        "https://arxiv.org/pdf/2612.20135",
+        "https://arxiv.org/html/2612.20135"
+      ],
+      "addedAt": "2026-12-16"
+    },
+    {
+      "id": "arxiv-2612.21366",
+      "title": "When Predictive Loss Misranks Models: Model Selection and the Geometry of Decision Regret in Contextual Optimization",
+      "url": "https://arxiv.org/abs/2612.21366",
+      "date": "2026-12-14",
+      "updated": "2026-12-14",
+      "pdf": "https://arxiv.org/pdf/2612.21366",
+      "category": 2,
+      "section": "prediction-decisions",
+      "topicId": "scores-routing",
+      "related": [],
+      "topic": "评分、选项与模型路由",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "先预测需求、再决定启用哪些设施时，预测误差和最后多花的钱会给出不同的模型排名。在需求变化的模拟中，选验证均方误差最低的单模型，比预知需求的最优方案平均多花 89.68 个成本单位。把候选预测取平均再优化，多花的成本降到 25.79。换到能源调度，均方误差更常选对模型。",
+      "code": null,
+      "keywords": [
+        "模型选择",
+        "预测后优化",
+        "均方误差",
+        "决策损失",
+        "集成",
+        "需求变化"
+      ],
+      "aliases": [
+        "预测误差与决策损失",
+        "When Predictive Loss Misranks Models",
+        "决策遗憾"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.21366",
+        "https://arxiv.org/pdf/2612.21366",
+        "https://arxiv.org/html/2612.21366"
+      ],
+      "addedAt": "2026-12-16"
+    },
+    {
+      "id": "arxiv-2612.22554",
+      "title": "Preference Alignment for Probabilistic Forecasts: The Decision Rule Matters More Than the Objective",
+      "url": "https://arxiv.org/abs/2612.22554",
+      "date": "2026-12-14",
+      "updated": "2026-12-14",
+      "pdf": "https://arxiv.org/pdf/2612.22554",
+      "category": 2,
+      "section": "prediction-decisions",
+      "topicId": "scores-routing",
+      "related": [],
+      "topic": "评分、选项与模型路由",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "同一组需求分位数能支持不同的订货量。把家庭用电量当作需求，设缺货代价为多订的十倍，把订货依据从中位数换成第 90.9 百分位数，模拟成本从 2.869 降到 1.633。继续按中位数订货，即使把训练预算加倍，成本仍为 2.883。另一条测试期整体偏低的序列上，按成本选分位数反而更贵。",
+      "code": null,
+      "keywords": [
+        "分位数预测",
+        "报童模型",
+        "非对称损失",
+        "成本敏感决策",
+        "偏好对齐",
+        "时序预测"
+      ],
+      "aliases": [
+        "分位数与订货成本",
+        "Preference Alignment for Probabilistic Forecasts"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.22554",
+        "https://arxiv.org/pdf/2612.22554",
+        "https://arxiv.org/html/2612.22554"
+      ],
+      "addedAt": "2026-12-16"
     }
   ],
   "collectionUpdates": [
@@ -19519,6 +19901,30 @@
       ],
       "updated": [
         "arxiv-2611.09109"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "added": [
+        "arxiv-2612.20135",
+        "arxiv-2612.20287",
+        "arxiv-2612.21366",
+        "arxiv-2612.21442",
+        "arxiv-2612.21724",
+        "arxiv-2612.21758",
+        "arxiv-2612.22012",
+        "arxiv-2612.22130",
+        "arxiv-2612.22554",
+        "doi-10.3390-math14244544"
+      ],
+      "updated": [
+        "arxiv-2602.11139",
+        "arxiv-2605.31156",
+        "arxiv-2610.14998",
+        "arxiv-2610.39853",
+        "arxiv-2611.06138",
+        "arxiv-2611.15329",
+        "arxiv-2612.05628"
       ]
     }
   ]
