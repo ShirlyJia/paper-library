@@ -26,6 +26,14 @@ class BriefingDeliveryTests(unittest.TestCase):
         file = self.run / "briefing.md"
         file.write_text(body)
         self.assertEqual(sender.prepare(self.run, self.root)["ids"], ids)
+        self.review["publication"]["briefingSha256"] = sender.hashlib.sha256(file.read_bytes()).hexdigest()
+        sender.save_json(self.run / "review.json", self.review)
+        self.assertEqual(sender.prepare(self.run, self.root)["ids"], ids)
+        file.write_text(body.replace(first, "非审核稿" + first))
+        with self.assertRaisesRegex(ValueError, "正文已变化"):
+            sender.prepare(self.run, self.root)
+        del self.review["publication"]["briefingSha256"]
+        sender.save_json(self.run / "review.json", self.review)
         for bad in [top + first + "\n## 论文更正\n" + last, body + "\n" + last,
                     body.replace(first, last), body.replace(last, "正文见站点")]:
             file.write_text(bad)

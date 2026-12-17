@@ -6,6 +6,7 @@ queue (scripts/review_queue.py); retrieval checkpoints never certify review or p
 """
 import argparse
 import calendar
+import hashlib
 import json
 import os
 import re
@@ -88,7 +89,7 @@ def plan_window(today, state, only=None):
             since = min(six_months_before(today), last - timedelta(days=3))
         groups.setdefault(since, []).append(name)
     return {
-        "requireReadingValue": True, "timezone": "Asia/Shanghai",
+        "requireReadingValue": True, "requireHighlightReason": True, "timezone": "Asia/Shanghai",
         "until": today.isoformat(),
         "groups": [{"since": since.isoformat(), "channels": names} for since, names in sorted(groups.items())],
         "manual": [{"channel": name, "todo": MANUAL[name]} for names in groups.values() for name in names if name in MANUAL],
@@ -224,6 +225,19 @@ def briefing_entries(applied):
             for kind in ("included", "corrected")}
 
 
+def classify_restorations(applied, catalogue, day):
+    """An archived paper keeps its original addedAt. Report the change, not a second debut."""
+    dates = {p["id"]: p.get("addedAt") for p in catalogue["papers"]}
+    fresh, changes = [], list(applied.get("corrected", []))
+    for entry in applied.get("included", []):
+        added = dates.get(entry["paper"]["id"])
+        if added and added < day:
+            changes.append({**entry, "brief": "恢复收录。" + entry["brief"]})
+        else:
+            fresh.append(entry)
+    return {**applied, "included": fresh, "corrected": changes}
+
+
 def complete_day_entries(papers, catalogue, day, day_dir):
     """Use approved entries from other runs; a manual addition has its public catalogue summary."""
     from apply_review import day_additions
@@ -239,7 +253,7 @@ def complete_day_entries(papers, catalogue, day, day_dir):
     if not missing:
         return papers
     decisions = json.loads((ROOT / "research/decisions.json").read_text())
-    previous = {row["id"]: {"readingValue": row["readingValue"]} for row in decisions
+    previous = {row["id"]: {k: row[k] for k in ("brief", "readingValue") if k in row} for row in decisions
                 if row["id"] in missing and row.get("decision") == "included" and row.get("readingValue")}
     for path in sorted(day_dir.glob("*/review-input.json")):
         for entry in json.loads(path.read_text()).get("included", []):
@@ -256,7 +270,35 @@ def complete_day_entries(papers, catalogue, day, day_dir):
                                                 if entry["paper"]["id"] not in additions]}
 
 
-def read_highlights(path, entries):
+def check_highlight_blocks(text, entries, links):
+    """Each question must stand on linked evidence. Keep the editor's rationale private."""
+    if not re.match(r"^## (?:今日看点|今天的看点)\s*$", text, re.M) or re.search(r"\n## ", text):
+        raise ValueError("看点文件只写一个今日看点栏目")
+    intro, *blocks = re.split(r"(?=^(?:\*\*|### ))", text, flags=re.M)
+    if not blocks or "](" in intro:
+        raise ValueError("每项看点用加粗题眼或三级标题开头，原文放在对应看点中")
+    by_url = {e["paper"]["url"]: e for e in entries}
+    seen, headlines = set(), set()
+    for block in blocks:
+        title = re.match(r"\*\*([^\n]+?)\*\*|### ([^\n]+)", block)
+        if not title or not (question := (title[1] or title[2]).strip()) or question in headlines:
+            raise ValueError("看点标题须完整且各自回答独立问题")
+        headlines.add(question)
+        urls = {url for _, url in links.findall(block)}
+        if not urls:
+            raise ValueError(f"看点缺少本期论文链接：{question}")
+        if urls & seen:
+            raise ValueError("同一篇论文请合并在一个看点中展开")
+        seen.update(urls)
+        for url in urls:
+            entry = by_url[url]
+            reason = entry.get("whyNow")
+            if (not isinstance(reason, str) or not reason.strip()
+                    or reason.strip() in (entry.get("brief"), entry.get("readingValue"), question)):
+                raise ValueError(f"{entry['paper']['id']} 缺少独立的 whyNow，说明相对近期结论为什么值得展开")
+
+
+def read_highlights(path, entries, *, require_reason=False):
     if not path.is_file():
         raise ValueError("请先写 briefing-highlights.md，并将重点论文名称链接到原文")
     text = path.read_text().strip()
@@ -266,6 +308,8 @@ def read_highlights(path, entries):
     links = re.compile(r"\[([^\]\n]+)\]\((" + "|".join(re.escape(url) for url in names) + r")\)")
     if not links.search(text):
         raise ValueError("今天的看点缺少本期论文原文链接")
+    if require_reason:
+        check_highlight_blocks(text, entries, links)
     for paragraph in text.split("\n\n"):
         linked = set()
         for label, url in links.findall(paragraph):
@@ -310,8 +354,8 @@ def write_briefing(run_dir, plan, applied, *, papers=None):
     overview = f"本期{'，'.join(changes)}。"
     parts = [f"# 结构化数据研究小报｜{plan['until']}"]
     highlights = run_dir / "briefing-highlights.md"
-    if highlights.is_file() and highlights.read_text().strip():
-        parts.append(read_highlights(highlights, included + corrected))
+    if included and highlights.is_file() and highlights.read_text().strip():
+        parts.append(read_highlights(highlights, included, require_reason=plan.get("requireHighlightReason", False)))
     parts.append(direction_digest(papers, catalogue, SITE, overview, recent=recent))
     path = run_dir / "briefing.md"
     path.write_text("\n\n".join(parts) + "\n")
@@ -355,7 +399,9 @@ def finish(run_dir, review_input, published, notes):
         if missing:
             channels["web"] = {"status": "incomplete", "runs": 0, "failures": [
                 {"source": lane, "status": "missing-evidence", "error": "缺少本轮检索式、证据链接或结果说明"} for lane in missing]}
+    catalogue = json.loads((ROOT / "data/papers.json").read_text())
     applied = json.loads(review_input.read_text()) if review_input else {}
+    applied = classify_restorations(applied, catalogue, plan["until"])
     ids = lambda key: [item["paper"]["id"] if "paper" in item else item["id"] for item in applied.get(key, [])]
     decisions = {key: ids(key) for key in ("included", "corrected", "deferred", "excluded")}
     reviewed = [item["paper"]["id"] for key in ("included", "corrected") for item in applied.get(key, [])
@@ -364,12 +410,14 @@ def finish(run_dir, review_input, published, notes):
     queue = json.loads(queue_path.read_text()) if queue_path.exists() else {"items": []}
     state = json.loads(STATE_PATH.read_text()) if STATE_PATH.exists() else {}
     advanced = [name for name, info in channels.items() if info["status"] == "complete"]
-    catalogue = json.loads((ROOT / "data/papers.json").read_text())
     edition = briefing_entries(applied)
     if any(edition.values()) or not applied.get("withdrawn"):
         edition = complete_day_entries(edition, catalogue, plan["until"], run_dir.parent)
     briefing = write_briefing(run_dir, plan, applied, papers=edition)
     briefing_ids = [e["paper"]["id"] for entries in edition.values() for e in entries]
+    publication = {"published": published, "coverage": "all-papers", "briefingPaperIds": briefing_ids}
+    if briefing:
+        publication["briefingSha256"] = hashlib.sha256(briefing.read_bytes()).hexdigest()
     write_run_notes(run_dir, plan, channels, applied, queue, published, notes)
     review = validate_review({
         "schemaVersion": 2, "date": plan["until"], "runDirectory": str(run_dir.relative_to(ROOT)),
@@ -377,7 +425,7 @@ def finish(run_dir, review_input, published, notes):
         "plan": plan, "channels": channels, "decisions": decisions, "qualityReviewedIds": reviewed,
         "queue": {"open": sum(1 for item in queue["items"] if item.get("open")), "total": len(queue["items"])},
         "briefing": str(briefing.relative_to(ROOT)) if briefing else None,
-        "publication": {"published": published, "coverage": "all-papers", "briefingPaperIds": briefing_ids}, "checkpoint": {"advanced": advanced,
+        "publication": publication, "checkpoint": {"advanced": advanced,
                         "kept": sorted(set(channels) - set(advanced))}, "notes": notes,
     })
     (run_dir / "review.json").write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n")

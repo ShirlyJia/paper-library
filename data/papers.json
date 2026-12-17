@@ -2710,36 +2710,6 @@
       "addedAt": "2026-10-12"
     },
     {
-      "id": "arxiv-2610.12537",
-      "title": "Market Impact Estimation via Causal Foundation Models",
-      "date": "2026-10-08",
-      "updated": "2026-10-08",
-      "category": 3,
-      "section": "causal-estimation",
-      "topicId": "treatment-effects",
-      "related": [
-        1
-      ],
-      "topic": "处理效应与干预分布",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "用连续时间因果 PFN 将市场冲击估计写成干预预测，并分析保形重校准。在三变量合成市场、ABIDES 仿真和加密市场事件上做干预信息消融与迁移检验。真实事件仅可能外生；迁移时原生区间严重欠覆盖，仿真反事实校准不等于真实交易中已验证因果效应。",
-      "url": "https://arxiv.org/abs/2610.12537",
-      "pdf": "https://arxiv.org/pdf/2610.12537",
-      "code": null,
-      "keywords": [
-        "TFM",
-        "表格基础模型"
-      ],
-      "aliases": [
-        "Causal Market Simulator"
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2610.12537"
-      ],
-      "addedAt": "2026-10-12"
-    },
-    {
       "id": "arxiv-2609.39523",
       "title": "CIDER-FM: Foundation Models for Causal Inference from Diverse Experimental Regimes",
       "date": "2026-09-30",
@@ -3223,27 +3193,6 @@
       "addedAt": "2026-10-12"
     },
     {
-      "id": "arxiv-2609.21894",
-      "title": "LLMs as Feature Engineers for Text-and-Tabular Prediction",
-      "date": "2026-09-18",
-      "updated": "2026-09-18",
-      "category": 4,
-      "related": [
-        2
-      ],
-      "topic": "语义信息结构化与任务驱动特征生成",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "LLM 定义有取值约束的语义特征并逐行抽取，利用预测错误反馈迭代特征搜索。在众筹、书评和问答三个英语文本加表格任务上进行交叉验证与特征选择比较。任务范围较窄且依赖闭源 API；迭代搜索的交叉验证收益仍需独立外层测试确认，新增样本也需支付特征抽取成本。",
-      "url": "https://arxiv.org/abs/2609.21894",
-      "pdf": "https://arxiv.org/pdf/2609.21894",
-      "code": null,
-      "keywords": [],
-      "section": "semantic-features",
-      "topicId": "text-structure",
-      "addedAt": "2026-10-12"
-    },
-    {
       "id": "arxiv-2609.03529",
       "title": "KnowFeat: Knowledge-Guided Feature Engineering via LLM Agents",
       "date": "2026-09-03",
@@ -3409,30 +3358,6 @@
       "keywords": [],
       "section": "semantic-features",
       "topicId": "knowledge-features",
-      "addedAt": "2026-10-12"
-    },
-    {
-      "id": "arxiv-2605.12411",
-      "title": "Predicting Decisions of AI Agents from Limited Interaction through Text-Tabular Modeling",
-      "date": "2026-05-12",
-      "updated": "2026-05-12",
-      "category": 4,
-      "related": [
-        2,
-        5
-      ],
-      "topic": "语义、数值与类别特征融合",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "把对话隐藏状态、语义嵌入和游戏数值状态组成表格，用 TabPFN 适配少量交互中的 Agent 行为。从 13 个模型的竞赛群体迁移到未见黑客松 Agent，比较 0–16 局适配及接收／报价预测。结论针对谈判游戏与所测群体；表格模型同时使用来源群体标签，和直接提示 LLM 的信息利用方式不同。",
-      "url": "https://arxiv.org/abs/2605.12411",
-      "pdf": "https://arxiv.org/pdf/2605.12411",
-      "code": null,
-      "keywords": [
-        "TabPFN"
-      ],
-      "section": "semantic-fusion",
-      "topicId": "semantic-embeddings",
       "addedAt": "2026-10-12"
     },
     {
@@ -6288,35 +6213,6 @@
       "addedAt": "2026-10-18"
     },
     {
-      "id": "arxiv-2610.20514",
-      "title": "Bayesian Learning to Select Fair Classifiers",
-      "date": "2026-10-14",
-      "updated": "2026-10-14",
-      "category": 2,
-      "related": [],
-      "topic": "公平分类器选择",
-      "section": "prediction-decisions",
-      "topicId": "scores-routing",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "将固定分类器、LLM 或人工判断者视为候选，用 Thompson Sampling 权衡准确率、公平性差距和查询成本，并处理延迟标签。作者在含 4 个表格任务的 7 个主实验数据集上做离线重采样比较。部分候选阈值及权衡系数网格参考评测总体，不能视为完整部署泛化验证；选择不根据当前样本特征变化，也不提供因果公平保证。",
-      "url": "https://arxiv.org/abs/2610.20514",
-      "pdf": "https://arxiv.org/pdf/2610.20514",
-      "code": null,
-      "keywords": [
-        "Thompson Sampling",
-        "模型选择",
-        "公平性",
-        "延迟反馈",
-        "多臂老虎机"
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2610.20514",
-        "https://arxiv.org/html/2610.20514v1"
-      ],
-      "addedAt": "2026-10-18"
-    },
-    {
       "id": "arxiv-2609.12136",
       "title": "The Anatomy and Boundary of Adaptation under Temporal Tabular Shift",
       "date": "2026-09-10",
@@ -6387,43 +6283,6 @@
         "https://arxiv.org/abs/2610.22770",
         "https://arxiv.org/html/2610.22770v1",
         "https://github.com/gabeschulman-nyu/subset-cate-coverage"
-      ],
-      "addedAt": "2026-10-19"
-    },
-    {
-      "id": "arxiv-2610.23073",
-      "title": "Path to Prior-Data Fitted Relational Models via Learned Latent Multi-table Representations",
-      "date": "2026-10-16",
-      "updated": "2026-10-16",
-      "category": 1,
-      "related": [
-        5
-      ],
-      "topic": "关系编码器与冻结上下文预测器",
-      "section": "industry-models",
-      "topicId": "relational-releases",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "用 Griffin 编码多表关系，再把冻结表征交给冻结 TabICLv2，在目标任务上免梯度更新。作者在 16 项关系分类任务、5 个种子上报告合成训练表征的收益，提供关系编码与上下文预测组合的路线。不同课程的总预算与数据量尚未完全匹配，不能把增益单独归因于课程顺序；尚缺回归和强端到端基线比较。",
-      "url": "https://arxiv.org/abs/2610.23073",
-      "pdf": "https://arxiv.org/pdf/2610.23073",
-      "code": null,
-      "aliases": [
-        "Griffin + TabICL",
-        "Latent Multi-table Representations"
-      ],
-      "keywords": [
-        "Griffin",
-        "TabICLv2",
-        "关系数据",
-        "多表表征",
-        "冻结编码器",
-        "上下文学习",
-        "课程学习"
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2610.23073",
-        "https://arxiv.org/html/2610.23073v1"
       ],
       "addedAt": "2026-10-19"
     },
@@ -7048,43 +6907,6 @@
       "addedAt": "2026-10-27"
     },
     {
-      "id": "https://aclanthology.org/2026.findings-emnlp.1543/",
-      "title": "Agentic Open-Domain Tabular Question Answering with Self-Supervised Multi-Table Retriever",
-      "date": "2026-10",
-      "updated": "2026-10",
-      "category": 4,
-      "section": "semantic-integration",
-      "topicId": "data-integration",
-      "topic": "端到端数据整合",
-      "related": [
-        5
-      ],
-      "status": "published",
-      "venue": "Findings of EMNLP 2026",
-      "summary": "面向不知道答案在哪张表的数据湖问答，用表格生成 SQL 与问题来训练多表检索器，再规划连接或合并并执行 SQL。作者在四套原生或构造的多表任务上报告收益，为检索和跨表整合提供可拆解流程；代价是更多模型调用，部分任务来自表格拆分或翻译，真实业务外推及复现版本仍需核对。",
-      "url": "https://aclanthology.org/2026.findings-emnlp.1543/",
-      "pdf": "https://aclanthology.org/2026.findings-emnlp.1543.pdf",
-      "code": "https://github.com/guaiyoui/ArrTab",
-      "keywords": [
-        "多表问答",
-        "表格检索",
-        "SQL",
-        "数据整合",
-        "LLM Agent"
-      ],
-      "aliases": [
-        "ArrTab",
-        "MuRe"
-      ],
-      "sources": [
-        "https://aclanthology.org/2026.findings-emnlp.1543/",
-        "https://aclanthology.org/2026.findings-emnlp.1543.pdf",
-        "https://github.com/guaiyoui/ArrTab"
-      ],
-      "dateNote": "官方仅核实 2026 年 10 月；未核到精确首发日或更早预印本，不把会议开幕日视为首发日。",
-      "addedAt": "2026-10-27"
-    },
-    {
       "id": "arxiv-2610.34035",
       "title": "Prior-Data Fitted Networks for In-Context Off-Policy Evaluation",
       "date": "2026-10-25",
@@ -7227,41 +7049,6 @@
         "https://arxiv.org/abs/2610.33936",
         "https://arxiv.org/html/2610.33936v1",
         "https://huggingface.co/datasets/trl-lab/KaggleDS"
-      ],
-      "addedAt": "2026-10-28"
-    },
-    {
-      "id": "arxiv-2610.34589",
-      "title": "HARP-LoRA: Hierarchy-Conditioned Rank Projection for Low-Rank Adaptation in Scientific Table Understanding",
-      "date": "2026-10-25",
-      "updated": "2026-10-25",
-      "category": 4,
-      "section": "semantic-fusion",
-      "topicId": "text-tabular-models",
-      "topic": "文本与表格联合建模",
-      "related": [
-        6
-      ],
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "把单元格对应的多层行、列表头用于生成各 token 的 LoRA 投影，让语言模型微调时利用表格层级。作者在药代信息抽取和 WikiTQ 上报告 8B／27B 模型收益且训练参数较少；但依赖已解析表结构，按表划分存在同文献信息重叠风险，逐 token 投影还增加前向计算。",
-      "url": "https://arxiv.org/abs/2610.34589",
-      "pdf": "https://arxiv.org/pdf/2610.34589",
-      "code": null,
-      "keywords": [
-        "表格理解",
-        "科学表格",
-        "层级表头",
-        "LoRA",
-        "参数高效微调",
-        "WikiTQ"
-      ],
-      "aliases": [
-        "HARP-LoRA"
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2610.34589",
-        "https://arxiv.org/html/2610.34589v1"
       ],
       "addedAt": "2026-10-28"
     },
@@ -7409,41 +7196,6 @@
       "sources": [
         "https://arxiv.org/abs/2610.33719",
         "https://arxiv.org/html/2610.33719v1"
-      ],
-      "addedAt": "2026-10-29"
-    },
-    {
-      "id": "arxiv-2610.33501",
-      "title": "DualPace: Decoupled Scheduling and Cooperative GPU–CPU Decoding for LLM Serving",
-      "date": "2026-10-24",
-      "updated": "2026-10-24",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "topic": "LLM 推理优化与迁移",
-      "related": [],
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "将 CPU 变成独立调度的解码引擎，在主存保留 KV，必要时让 GPU 协助稠密计算，减少卸载请求等待。作者在三组 LLM/服务器配置的对话负载上提高固定延迟目标下的承载请求率；但长输入、短输出负载常由纯 GPU 更快，且依赖 AMX。可借鉴缓存准入与异构调度，表格任务效果待验证。",
-      "url": "https://arxiv.org/abs/2610.33501",
-      "pdf": "https://arxiv.org/pdf/2610.33501",
-      "code": null,
-      "aliases": [
-        "DualPace"
-      ],
-      "keywords": [
-        "LLM迁移",
-        "CPU卸载",
-        "异构推理",
-        "独立调度",
-        "批处理",
-        "KV准入",
-        "尾延迟",
-        "AMX"
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2610.33501",
-        "https://arxiv.org/html/2610.33501v1"
       ],
       "addedAt": "2026-10-29"
     },
@@ -8239,77 +7991,6 @@
       "addedAt": "2026-11-03"
     },
     {
-      "id": "arxiv-2611.00015",
-      "title": "Output-Aware Block Influence: Jacobian-Lens Weighting for Depth Pruning",
-      "date": "2026-10-08",
-      "updated": "2026-10-08",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "topic": "LLM 推理优化与迁移",
-      "related": [],
-      "status": "workshop",
-      "venue": "NeurIPS 2026 AXIOM Workshop · Poster",
-      "summary": "删哪一层，既看它怎样改变当前表示，也看这种改变会不会传到最后一层。作者在三种稠密语言模型删去同样 8 层时，用 J-BI 比只看相邻层相似度保留了更多任务准确率。迁移到表格模型要重新估计各层对预测头的影响；表格精度、显存与端到端时延均待测。",
-      "url": "https://arxiv.org/abs/2611.00015",
-      "pdf": "https://arxiv.org/pdf/2611.00015",
-      "code": null,
-      "aliases": [
-        "J-BI",
-        "Jacobian-Lens Block Influence"
-      ],
-      "keywords": [
-        "LLM 迁移",
-        "逐层剪枝",
-        "模型压缩",
-        "雅可比透镜"
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2611.00015",
-        "https://arxiv.org/html/2611.00015",
-        "https://axiom-neurips2026.github.io/",
-        "https://github.com/axiom-neurips2026/axiom-neurips2026.github.io/blob/becac6539300422bde1e1d7ae2d4211fd7158754/index.html",
-        "https://openreview.net/forum?id=4ShlV3KN5b"
-      ],
-      "dateNote": "arXiv 记载 9 月 30 日提交。最早核实的公开论文入口见 10 月 8 日工作坊海报清单，11 月进入 arXiv 编号目录；未将提交时间当作公开时间。",
-      "addedAt": "2026-11-03"
-    },
-    {
-      "id": "doi-10.3389-fonc.2026.1814215",
-      "title": "Information rather than architecture: cross-learner attribution and clinician–model complementarity in CIN2+ risk prediction for women referred for colposcopy",
-      "date": "2026-10-30",
-      "updated": "2026-10-30",
-      "category": 1,
-      "section": "industry-applications",
-      "topicId": "biomedical-applications",
-      "topic": "生命科学与医疗预测",
-      "related": [
-        2
-      ],
-      "status": "published",
-      "venue": "Frontiers in Oncology",
-      "summary": "作者让十类模型用同一组就诊字段预测宫颈病变。在 879 名受检者上，TabPFN 和逻辑回归的 AUROC 分别为 0.761 与 0.757，差异未达到统计显著。删掉病理检查前的医生判断，各模型都比更换架构损失更多。这个比较来自回顾性队列，TabPFN 没有在外部队列中复测。",
-      "url": "https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2026.1814215/full",
-      "pdf": "https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2026.1814215/pdf",
-      "code": "https://github.com/SIMON48623/cin2-information-vs-architecture",
-      "aliases": [
-        "CIN2+ 字段消融",
-        "CIN2+ information versus architecture"
-      ],
-      "keywords": [
-        "TabPFN",
-        "逻辑回归",
-        "字段消融",
-        "临床预测"
-      ],
-      "sources": [
-        "https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2026.1814215/full",
-        "https://doi.org/10.3389/fonc.2026.1814215",
-        "https://github.com/SIMON48623/cin2-information-vs-architecture"
-      ],
-      "addedAt": "2026-11-03"
-    },
-    {
       "id": "doi-10.36922-aih026320111",
       "title": "The calibration and energy cost of tabular foundation models in clinical prediction",
       "date": "2026-08-06",
@@ -8488,38 +8169,6 @@
       "sources": [
         "https://arxiv.org/abs/2610.37598",
         "https://arxiv.org/html/2610.37598v1"
-      ],
-      "addedAt": "2026-11-03"
-    },
-    {
-      "id": "arxiv-2610.41508",
-      "title": "HiState: Hierarchical Prefix Cache Management for Hybrid LLM Serving in Agentic Workloads",
-      "date": "2026-10-30",
-      "updated": "2026-10-30",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "topic": "LLM 推理优化与迁移",
-      "related": [],
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "HiState 将经常整段读取的注意力键值优先放在快内存，将每次只需恢复一个的循环状态检查点存到 SSD。作者在单卡 H100、两组编程助手请求中测得首个词的尾部等待时间缩短。可供混合架构表格服务参考，条件是请求确实复用同一段输入，且模型同时需要这两类状态。",
-      "url": "https://arxiv.org/abs/2610.41508",
-      "pdf": "https://arxiv.org/pdf/2610.41508",
-      "code": null,
-      "aliases": [
-        "HiState"
-      ],
-      "keywords": [
-        "前缀缓存",
-        "递归状态",
-        "SSD 卸载",
-        "尾延迟",
-        "待表格验证"
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2610.41508",
-        "https://arxiv.org/html/2610.41508v1"
       ],
       "addedAt": "2026-11-03"
     },
@@ -9251,41 +8900,6 @@
       "addedAt": "2026-11-05"
     },
     {
-      "id": "acl-2026-emnlp-main-1947",
-      "title": "SIP: Aligning LLM-based TableQA with Table Semantics via SQL Logic",
-      "date": "2026-10-24",
-      "updated": "2026-10-24",
-      "category": 5,
-      "section": "inference-strategies",
-      "topicId": "test-time-compute",
-      "topic": "推理时计算与组合策略",
-      "related": [
-        4
-      ],
-      "status": "published",
-      "venue": "EMNLP 2026",
-      "summary": "SIP 将生成 SQL 中的筛选、排序、聚合等操作转成自然语言步骤，用来指导单表问答。模型直接作答和运行 Python 的两条路径分别检查中间结果，最后投票。作者在 WikiTableQuestions 报告 75.35% 准确率，但采用多次采样，外部基线预算不同，起始 SQL 的错误也会传给后续步骤。",
-      "url": "https://aclanthology.org/2026.emnlp-main.1947/",
-      "pdf": "https://aclanthology.org/2026.emnlp-main.1947.pdf",
-      "code": null,
-      "keywords": [
-        "单表问答",
-        "SQL Logic",
-        "程序执行",
-        "推理校验",
-        "语义分解"
-      ],
-      "aliases": [
-        "SIP"
-      ],
-      "sources": [
-        "https://aclanthology.org/2026.emnlp-main.1947/",
-        "https://aclanthology.org/2026.emnlp-main.1947.pdf"
-      ],
-      "dateNote": "按 ACL 正式会议论文集注明的会议首日记录。",
-      "addedAt": "2026-11-05"
-    },
-    {
       "id": "arxiv-2611.02583",
       "title": "BasisKV: Value Latents for Communication and Key Routing",
       "date": "2026-11-02",
@@ -9380,39 +8994,6 @@
         "https://arxiv.org/html/2611.04382"
       ],
       "dateNote": "11 月 3 日 arXiv 首发，作者在元数据中注明 NPC 2026 录用。",
-      "addedAt": "2026-11-05"
-    },
-    {
-      "id": "arxiv-2610.39853",
-      "title": "KV Cache Quantization for Diffusion Language Models",
-      "date": "2026-10-29",
-      "updated": "2026-10-29",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "topic": "LLM 推理优化与迁移",
-      "related": [],
-      "status": "published",
-      "venue": "Findings of EMNLP 2026",
-      "summary": "在扩散语言模型逐轮填词时，即使数值精度不变，早先缓存的 Key 和 Value 也可能过时。dLLM-KVQ 用校准轨迹挑选要保留高精度的 Key。作者在两种模型、四项任务上报告平均质量改善。论文报告有效位宽，实际峰值显存与端到端提速仍待测，可借鉴到会反复更新字段的表格推理。",
-      "url": "https://arxiv.org/abs/2610.39853",
-      "pdf": "https://arxiv.org/pdf/2610.39853",
-      "code": null,
-      "keywords": [
-        "双向注意力",
-        "缓存复用误差",
-        "量化校准",
-        "迭代填补",
-        "TRACE"
-      ],
-      "aliases": [
-        "dLLM-KVQ"
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2610.39853",
-        "https://arxiv.org/html/2610.39853",
-        "https://aclanthology.org/2026.findings-emnlp.799/"
-      ],
       "addedAt": "2026-11-05"
     },
     {
@@ -9947,76 +9528,6 @@
       "addedAt": "2026-11-10"
     },
     {
-      "pdf": "https://media.sciltp.com/articles/2611005600/2611005600.pdf",
-      "code": null,
-      "aliases": [
-        "AD-Cut",
-        "AD-CUT"
-      ],
-      "keywords": [
-        "缓存复用",
-        "分块",
-        "预填充",
-        "上下文依赖",
-        "LLM 推理迁移"
-      ],
-      "related": [],
-      "id": "doi-10.53941-ijndi.2026.100023",
-      "title": "Attention-Derived Dependency Cut for Independent KV-Cache Reuse in Agent Memory",
-      "date": "2026-11-06",
-      "updated": "2026-11-06",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "topic": "LLM 推理优化与迁移",
-      "status": "published",
-      "venue": "International Journal of Network Dynamics and Intelligence",
-      "url": "https://www.sciltp.com/journals/ijndi/articles/2611005600",
-      "summary": "先用完整上下文的注意力寻找句子间依赖较弱的边界，再分别构建和复用分块KV。作者在2000道问答中把在线首token等待时间从448.8降到27.8毫秒，但评判正确率也从0.744降到0.604，缓存大小不变。可用于研究上下文切分误差；离线构建成本未完整计入，尚不能视为无损加速或OOM解法。",
-      "sources": [
-        "https://www.sciltp.com/journals/ijndi/articles/2611005600",
-        "https://media.sciltp.com/articles/2611005600/2611005600.pdf",
-        "https://doi.org/10.53941/ijndi.2026.100023"
-      ],
-      "addedAt": "2026-11-10"
-    },
-    {
-      "pdf": "https://drive.google.com/file/d/1eKUWn6AwCYsbuJgX5o4kE6um_-6cXqsV/view",
-      "code": "https://github.com/meganelisabethfinch/metamatch",
-      "aliases": [
-        "MetaMatch"
-      ],
-      "keywords": [
-        "实体匹配",
-        "元数据",
-        "数据整合",
-        "LLM",
-        "音乐数据"
-      ],
-      "related": [
-        1
-      ],
-      "id": "ismir-2026-metamatch",
-      "title": "MetaMatch: Reconciling Metadata for Aggregating Music Difficulty Annotations",
-      "date": "2026-10-29",
-      "updated": "2026-11-10",
-      "category": 4,
-      "section": "semantic-integration",
-      "topicId": "entity-matching",
-      "topic": "实体匹配与记录对齐",
-      "status": "published",
-      "venue": "ISMIR 2026",
-      "url": "https://ismir2026program.ismir.net/poster_530.html",
-      "summary": "把考试曲目表里的名称、作者和难度标签，与不同曲库中的作品对齐：先匹配作者并缩小候选，再用LLM区分同一作品、包含和从属关系。作者给出2079组评测配对，并产出2389条预测匹配；代码和数据公开。可借鉴多来源实体整合，但候选筛选会漏配，自动链接尚非逐条核验的真值。",
-      "sources": [
-        "https://ismir2026program.ismir.net/poster_530.html",
-        "https://meganelisabethfinch.github.io/metamatch/",
-        "https://github.com/meganelisabethfinch/metamatch",
-        "https://durham-repository.worktribe.com/output/6099314/metamatch-reconciling-metadata-for-aggregating-music-difficulty-annotations"
-      ],
-      "addedAt": "2026-11-10"
-    },
-    {
       "pdf": "https://arxiv.org/pdf/2603.27385",
       "code": null,
       "aliases": [
@@ -10275,40 +9786,6 @@
       "addedAt": "2026-11-10"
     },
     {
-      "id": "arxiv-2611.09400",
-      "title": "Causal graph fusion across incomplete cohorts and causal steering of tabular foundation models",
-      "date": "2026-11-06",
-      "updated": "2026-11-06",
-      "category": 3,
-      "section": "causal-models",
-      "topicId": "causal-knowledge",
-      "topic": "因果知识与生成约束",
-      "status": "preprint",
-      "venue": "预印本",
-      "url": "https://arxiv.org/abs/2611.09400",
-      "pdf": "https://arxiv.org/pdf/2611.09400",
-      "code": null,
-      "aliases": [
-        "因果图融合与注意力引导",
-        "causal attention steering",
-        "PAG-guided attention steering"
-      ],
-      "keywords": [
-        "因果图融合",
-        "TabPFN",
-        "注意力引导",
-        "缺失数据",
-        "分布偏移"
-      ],
-      "related": [],
-      "summary": "先融合部分字段重叠队列的因果图并迭代填补缺失值，再把图关系转换为冻结TabPFN的注意力偏置。作者在144个合成因果模型上报告，验证与测试漂移类型不一致时平均AUROC提升0.011；临床嵌套选择后收益未显著，同样注入在TabPFN v2.5上失效。可作为因果知识注入与模型版本敏感性的研究线索，不能据此承诺临床收益。",
-      "sources": [
-        "https://arxiv.org/abs/2611.09400",
-        "https://arxiv.org/html/2611.09400v1"
-      ],
-      "addedAt": "2026-11-10"
-    },
-    {
       "id": "arxiv-2611.09598",
       "title": "Transformer-FSQ: Discrete Latents for Extreme KV-Cache Compression",
       "date": "2026-11-06",
@@ -10337,40 +9814,6 @@
       "sources": [
         "https://arxiv.org/abs/2611.09598",
         "https://arxiv.org/html/2611.09598v1"
-      ],
-      "addedAt": "2026-11-10"
-    },
-    {
-      "id": "arxiv-2611.08902",
-      "title": "Inside the Trap: A Renewal Law for Prefix-Cache Collapse in LLM Agent Serving",
-      "date": "2026-11-04",
-      "updated": "2026-11-06",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "topic": "LLM 推理优化与迁移",
-      "status": "preprint",
-      "venue": "预印本",
-      "url": "https://arxiv.org/abs/2611.08902",
-      "pdf": "https://arxiv.org/pdf/2611.08902",
-      "code": "https://github.com/AkshatValse/surviving-llm-stampede",
-      "aliases": [
-        "Inside the Trap",
-        "Surviving an Agentic LLM Stampede"
-      ],
-      "keywords": [
-        "前缀缓存",
-        "缓存淘汰",
-        "并发控制",
-        "服务吞吐",
-        "LLM推理迁移"
-      ],
-      "related": [],
-      "summary": "研究多轮LLM服务在突发请求后缓存被反复淘汰、命中归零并持续排队的问题。作者在SGLang/vLLM的合成会话实验中，以客户端会话并发上限恢复9/9次已形成的拥塞；代价是暂停会话平均等待386–569秒。可借鉴多表上下文缓存的准入与淘汰测试，但不是KV压缩或单张表OOM解法，真实表格服务尚待验证。",
-      "sources": [
-        "https://arxiv.org/abs/2611.08902",
-        "https://arxiv.org/html/2611.08902v1",
-        "https://github.com/AkshatValse/surviving-llm-stampede"
       ],
       "addedAt": "2026-11-10"
     },
@@ -10407,38 +9850,6 @@
         "https://arxiv.org/abs/2611.05966",
         "https://arxiv.org/html/2611.05966v1",
         "https://github.com/omelikechi/varselpfn"
-      ],
-      "addedAt": "2026-11-11"
-    },
-    {
-      "id": "arxiv-2611.08638",
-      "title": "MORTIS: Compiler-Guided KV-Cache Management for LLM Agent Programs",
-      "date": "2026-11-05",
-      "updated": "2026-11-05",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "topic": "LLM 推理优化与迁移",
-      "status": "preprint",
-      "venue": "预印本",
-      "url": "https://arxiv.org/abs/2611.08638",
-      "pdf": "https://arxiv.org/pdf/2611.08638",
-      "code": null,
-      "aliases": [
-        "MORTIS"
-      ],
-      "keywords": [
-        "缓存生命周期",
-        "程序分析",
-        "前缀共享",
-        "缓存淘汰",
-        "LLM推理迁移"
-      ],
-      "related": [],
-      "summary": "分析智能体程序中提示内容的稳定性和后续用途，调整共享前缀布局，并据此决定缓存保留、淘汰与预取。作者在SGLang的四类智能体负载中报告平均任务耗时改善1.45倍；主要收益来自布局与调度配合，单独调度约1.03倍。可借鉴多表缓存生命周期管理，但提示重排可能改变答案，未验证单张表OOM或LimiX推理。",
-      "sources": [
-        "https://arxiv.org/abs/2611.08638",
-        "https://arxiv.org/html/2611.08638v1"
       ],
       "addedAt": "2026-11-11"
     },
@@ -10576,41 +9987,6 @@
       "addedAt": "2026-11-11"
     },
     {
-      "id": "arxiv-2608.20024",
-      "title": "Systematic Evaluation of TabPFN-TS and Chronos-2 for Zero-Shot Heat Load Forecasting in District Heating Networks",
-      "date": "2026-08-20",
-      "updated": "2026-10-06",
-      "category": 1,
-      "section": "industry-applications",
-      "topicId": "engineering-applications",
-      "topic": "工业与工程预测",
-      "status": "published",
-      "venue": "Energy and AI 2026",
-      "url": "https://arxiv.org/abs/2608.20024",
-      "pdf": "https://arxiv.org/pdf/2608.20024",
-      "code": "https://github.com/benspoek/tsfm-heatload",
-      "aliases": [
-        "TabPFN-TS / Chronos-2 供热预测",
-        "MRRC"
-      ],
-      "keywords": [
-        "供热预测",
-        "滚动上下文",
-        "残差修正",
-        "预测成本"
-      ],
-      "related": [],
-      "summary": "在德国两个供热网络中比较TabPFN-TS、Chronos-2与训练型基线，并组合低频长期预测和短期高频残差修正。作者发现更长历史并不总更准；多分辨率修正相对直接高频预测减少记录的预测耗时。主实验使用已知未来气温，配置选择周与全年评估有重叠；真实天气预报和跨地区泛化仍需验证。",
-      "sources": [
-        "https://arxiv.org/abs/2608.20024",
-        "https://arxiv.org/html/2608.20024v2",
-        "https://doi.org/10.1016/j.egyai.2026.100942",
-        "https://api.crossref.org/works/10.1016/j.egyai.2026.100942",
-        "https://github.com/benspoek/tsfm-heatload"
-      ],
-      "addedAt": "2026-11-11"
-    },
-    {
       "id": "arxiv-2607.07756",
       "title": "The Importance of Encoder Choice: A Tabular-Image Study",
       "date": "2026-07-08",
@@ -10680,40 +10056,6 @@
       "addedAt": "2026-11-11"
     },
     {
-      "id": "arxiv-2601.08743",
-      "title": "TableCache: Primary Foreign Key Guided KV Cache Precomputation for Low Latency Text-to-SQL",
-      "date": "2026-01-13",
-      "updated": "2026-01-13",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "context-cache",
-      "topic": "KV 压缩与缓存复用",
-      "status": "published",
-      "venue": "EMNLP 2026",
-      "url": "https://arxiv.org/abs/2601.08743",
-      "pdf": "https://arxiv.org/pdf/2601.08743",
-      "code": "https://github.com/RUCKBReasoning/TableCache",
-      "aliases": [
-        "TableCache"
-      ],
-      "keywords": [
-        "Text-to-SQL",
-        "主外键",
-        "缓存预计算",
-        "查询重排",
-        "首token延迟"
-      ],
-      "related": [],
-      "summary": "把数据库模式按表预计算成KV，以主外键关系保留关键跨表依赖，再按共用表重排查询、流水加载。EMNLP 2026，代码公开。两款7B模型在Spider/BIRD上减少预填充耗时，但部分准确率下降超过文中“1%以内”的表述，免训练设置下降更大。它缓存的是LLM模式文本，迁移LimiX及首次OOM仍需另测。",
-      "sources": [
-        "https://arxiv.org/abs/2601.08743",
-        "https://aclanthology.org/2026.emnlp-main.459/",
-        "https://aclanthology.org/2026.emnlp-main.459.pdf",
-        "https://github.com/RUCKBReasoning/TableCache"
-      ],
-      "addedAt": "2026-11-11"
-    },
-    {
       "id": "arxiv-2602.11700",
       "title": "TabSieve: Explicit In-Table Evidence Selection for Tabular Prediction",
       "date": "2026-02-12",
@@ -10749,141 +10091,6 @@
       "addedAt": "2026-11-11"
     },
     {
-      "id": "arxiv-2611.11319",
-      "title": "Verify Before You Fetch: Reliable KV Cache Compression for LLM Inference",
-      "date": "2026-11-08",
-      "updated": "2026-11-08",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "topic": "LLM 推理优化与迁移",
-      "status": "preprint",
-      "venue": "预印本",
-      "url": "https://arxiv.org/abs/2611.11319",
-      "pdf": "https://arxiv.org/pdf/2611.11319",
-      "code": "https://github.com/epsilon-prime/verifiedKV",
-      "aliases": [
-        "VerKV",
-        "PoissonComp",
-        "KVFetch"
-      ],
-      "keywords": [
-        "缓存采样",
-        "按需回取",
-        "误差界",
-        "KV卸载",
-        "LLM推理迁移"
-      ],
-      "related": [],
-      "summary": "在GPU保留采样缓存，将完整KV放在主机内存；每步先估计误差，再补取必要token。作者在Qwen3-4B上相对全量卸载获得约1.6倍解码速度，但仍慢于完整缓存驻GPU。误差证明依赖精确估计和独立查询，实际2-bit估计在严格容差下会违反目标；先构建完整KV，因此不能直接解决首次编码OOM。",
-      "sources": [
-        "https://arxiv.org/abs/2611.11319",
-        "https://arxiv.org/html/2611.11319v1",
-        "https://github.com/epsilon-prime/verifiedKV"
-      ],
-      "addedAt": "2026-11-11"
-    },
-    {
-      "id": "arxiv-2611.12304",
-      "title": "Evolving Infra: Agent-Adaptive LLM Serving at Scale",
-      "date": "2026-11-09",
-      "updated": "2026-11-09",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "topic": "LLM 推理优化与迁移",
-      "status": "preprint",
-      "venue": "预印本",
-      "url": "https://arxiv.org/abs/2611.12304",
-      "pdf": "https://arxiv.org/pdf/2611.12304",
-      "code": null,
-      "aliases": [
-        "Evolving Infra"
-      ],
-      "keywords": [
-        "预填充解码分离",
-        "动态资源分配",
-        "分布式缓存",
-        "缓存引用计数",
-        "LLM推理迁移"
-      ],
-      "related": [],
-      "summary": "让节点无需重启即可在预填充和解码间切换，并跟踪智能体分支是否还会使用缓存，以调整资源和淘汰策略。作者在36张GB300上报告动态混合负载比最佳固定配置端到端延迟改善1.33倍。依赖分支信息、共享主机缓存与RDMA；部分负载尾延迟变差，未证明单表OOM或单卡表格推理收益。",
-      "sources": [
-        "https://arxiv.org/abs/2611.12304",
-        "https://arxiv.org/html/2611.12304v1"
-      ],
-      "addedAt": "2026-11-11"
-    },
-    {
-      "id": "arxiv-2611.11761",
-      "title": "BridgeKV: Large-Model Prefill and Small-Model Decoding for LLM Inference via KV Cache Translation",
-      "date": "2026-11-09",
-      "updated": "2026-11-09",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "topic": "LLM 推理优化与迁移",
-      "status": "preprint",
-      "venue": "预印本",
-      "url": "https://arxiv.org/abs/2611.11761",
-      "pdf": "https://arxiv.org/pdf/2611.11761",
-      "code": null,
-      "aliases": [
-        "BridgeKV"
-      ],
-      "keywords": [
-        "跨模型KV",
-        "大小模型协作",
-        "缓存翻译",
-        "解码加速",
-        "LLM推理迁移"
-      ],
-      "related": [],
-      "summary": "由大模型编码输入，再把KV转换为同家族小模型的缓存，由小模型继续生成。作者在6组模型、5个任务上报告相对参数预算匹配的小模型更高质量；A40单请求实测约3倍于全程8B模型的速度。需要每组模型及任务训练转换器，大模型首次编码仍保留；33.86倍集群收益来自仿真，非表格或生产实测。",
-      "sources": [
-        "https://arxiv.org/abs/2611.11761",
-        "https://arxiv.org/pdf/2611.11761"
-      ],
-      "addedAt": "2026-11-11"
-    },
-    {
-      "id": "arxiv-2610.26005",
-      "title": "Scenario Generalization and Sector Transfer in Real Surface Irrigation Surrogate Modelling with Tabular Models",
-      "date": "2026-10-19",
-      "updated": "2026-10-19",
-      "category": 1,
-      "section": "industry-applications",
-      "topicId": "engineering-applications",
-      "topic": "工业与工程预测",
-      "status": "preprint",
-      "venue": "预印本；作者标注 MACLEAN 2026 Workshop 录用",
-      "url": "https://arxiv.org/abs/2610.26005",
-      "pdf": "https://arxiv.org/pdf/2610.26005",
-      "code": null,
-      "aliases": [
-        "灌溉跨场景与跨地块泛化"
-      ],
-      "keywords": [
-        "TabPFN",
-        "TabICL",
-        "域偏移",
-        "跨对象泛化",
-        "坐标特征"
-      ],
-      "related": [
-        2,
-        5,
-        6
-      ],
-      "summary": "用真实地块地形和模拟水流标签，比较同一地块的新灌溉工况与跨地块预测。作者发现同地块高分不能保证迁移；利用未标注目标地形建立坐标系能改善相似地块间预测，但跨形状仍失败。可借鉴其按工况、按对象拆分的评测；尚未验证实测水位或生产部署。",
-      "sources": [
-        "https://arxiv.org/abs/2610.26005",
-        "https://arxiv.org/html/2610.26005"
-      ],
-      "addedAt": "2026-11-12"
-    },
-    {
       "id": "arxiv-2609.11838",
       "title": "Target leakage, not model class, explains reported accuracy in survey-based cardiovascular screening: a leakage-tiered audit of glass-box and tabular foundation models",
       "date": "2026-09-10",
@@ -10916,40 +10123,6 @@
         "https://arxiv.org/abs/2609.11838",
         "https://arxiv.org/html/2609.11838",
         "https://github.com/raadbintareaf/cvd-glassbox-screening"
-      ],
-      "addedAt": "2026-11-12"
-    },
-    {
-      "id": "arxiv-2607.17962",
-      "title": "Topological Signatures of Context-Level Reliability in TabPFN",
-      "date": "2026-07-20",
-      "updated": "2026-07-20",
-      "category": 5,
-      "section": "inference-strategies",
-      "topicId": "inference-mechanisms",
-      "topic": "模型机制与行为分析",
-      "status": "preprint",
-      "venue": "预印本",
-      "url": "https://arxiv.org/abs/2607.17962",
-      "pdf": "https://arxiv.org/pdf/2607.17962",
-      "code": null,
-      "aliases": [
-        "TabPFN 拓扑可靠性诊断"
-      ],
-      "keywords": [
-        "TabPFN",
-        "模型机制",
-        "拓扑",
-        "概率误差",
-        "可靠性"
-      ],
-      "related": [
-        2
-      ],
-      "summary": "把 TabPFN 各层查询表征构成近邻图，跟踪连接断裂与环结构，研究上下文整体是否可靠。作者在合成任务上观察到图的碎片化与概率误差相关；它提供机制诊断线索，但尚无真实业务数据上的告警阈值，也未证明改变图结构就能改善预测。",
-      "sources": [
-        "https://arxiv.org/abs/2607.17962",
-        "https://arxiv.org/html/2607.17962"
       ],
       "addedAt": "2026-11-12"
     },
@@ -11542,127 +10715,6 @@
       "addedAt": "2026-11-13"
     },
     {
-      "id": "doi-10-3390-agriculture16202198",
-      "title": "Reliability-Aware Evaluation of TabPFN for Small-Sample Crop Classification in Mountainous Agricultural Regions Using Multi-Temporal Sentinel-2-Derived Features",
-      "date": "2026-10-10",
-      "updated": "2026-10-10",
-      "category": 1,
-      "section": "industry-applications",
-      "topicId": "engineering-applications",
-      "status": "published",
-      "venue": "Agriculture 2026",
-      "url": "https://www.mdpi.com/2077-0472/16/20/2198",
-      "pdf": null,
-      "code": null,
-      "aliases": [
-        "TabPFN Crop Reliability"
-      ],
-      "keywords": [],
-      "related": [
-        2,
-        4
-      ],
-      "summary": "用遥感特征分类作物，比较随机划分和空间分离验证。TabPFN在所比模型中仍领先，但空间验证Macro-F1由0.8632降至0.6559，显示随机结果过于乐观；部分标签借助同类植被指数构造，尚非独立跨地区证据。",
-      "sources": [
-        "https://www.mdpi.com/2077-0472/16/20/2198"
-      ],
-      "addedAt": "2026-11-13"
-    },
-    {
-      "id": "doi-10-3389-fnagi-2026-1905374",
-      "title": "Prediction of cognitive impairment in Parkinson’s disease using TabPFN: an integrative analysis of clinical data, longitudinal trajectories, and lipidomics",
-      "date": "2026-09-30",
-      "updated": "2026-09-30",
-      "category": 1,
-      "section": "industry-applications",
-      "topicId": "biomedical-applications",
-      "status": "published",
-      "venue": "Frontiers in Aging Neuroscience 2026",
-      "url": "https://www.frontiersin.org/journals/aging-neuroscience/articles/10.3389/fnagi.2026.1905374/full",
-      "pdf": null,
-      "code": null,
-      "aliases": [
-        "PD-TabPFN"
-      ],
-      "keywords": [],
-      "related": [
-        2
-      ],
-      "summary": "用91名患者的临床表格作为TabPFN上下文预测后续认知损害，内部AUC为0.822，独立PPMI队列为0.742。外部数据缺少主要脂质指标，不能验证其单独贡献；随访窗口受结局记录影响，尚不足以作为固定时间临床风险工具。",
-      "sources": [
-        "https://www.frontiersin.org/journals/aging-neuroscience/articles/10.3389/fnagi.2026.1905374/full"
-      ],
-      "addedAt": "2026-11-13"
-    },
-    {
-      "id": "arxiv-2610.00968",
-      "title": "Structure-agnostic Causal Representation Learning",
-      "date": "2026-10-01",
-      "updated": "2026-10-01",
-      "category": 3,
-      "section": "causal-models",
-      "topicId": "causal-reliability",
-      "status": "published",
-      "venue": "NeurIPS 2026（已录用，Poster）",
-      "url": "https://arxiv.org/abs/2610.00968",
-      "pdf": "https://arxiv.org/pdf/2610.00968",
-      "code": null,
-      "aliases": [
-        "SaCRL"
-      ],
-      "keywords": [
-        "因果表示",
-        "多环境",
-        "不变性",
-        "域外泛化"
-      ],
-      "related": [
-        2,
-        6
-      ],
-      "summary": "在多环境数据中同时比较三种不变性约束，用软选择与最坏环境风险学习表示。合成和图像域实验显示潜力，但超参数借助测试域成绩选择，真实图像也没有真因果图；不能把选中结构或OOD增益当作部署保证。",
-      "presentation": "Poster",
-      "sources": [
-        "https://arxiv.org/abs/2610.00968",
-        "https://arxiv.org/html/2610.00968",
-        "https://openreview.net/forum?id=8gtLRyYY45",
-        "https://neurips.cc/virtual/2026/poster/155070"
-      ],
-      "addedAt": "2026-11-13"
-    },
-    {
-      "id": "arxiv-2611.14462",
-      "title": "Accurate predictions of properties of energetic materials with tabular foundation models",
-      "date": "2026-11-10",
-      "updated": "2026-11-10",
-      "category": 1,
-      "section": "industry-applications",
-      "topicId": "engineering-applications",
-      "status": "preprint",
-      "venue": "预印本",
-      "url": "https://arxiv.org/abs/2611.14462",
-      "pdf": "https://arxiv.org/pdf/2611.14462",
-      "code": null,
-      "aliases": [
-        "Energetic Materials TabPFN"
-      ],
-      "keywords": [
-        "实体分组",
-        "重复测量",
-        "回归评测"
-      ],
-      "related": [
-        2,
-        4
-      ],
-      "summary": "在三套材料性质数据上比较TabPFN与传统回归器，按材料身份分组，避免重复测量跨训练测试泄漏。作者报告较好预测成绩；手工特征与学习嵌入收益不同，CPU/GPU混合计时不能证明同硬件的速度优势。",
-      "sources": [
-        "https://arxiv.org/abs/2611.14462",
-        "https://arxiv.org/html/2611.14462"
-      ],
-      "addedAt": "2026-11-13"
-    },
-    {
       "id": "arxiv-2611.13219",
       "title": "MediPFN: Amortized In-Context Nuisance Learning and Inference for Causal Mediation Analysis",
       "date": "2026-11-09",
@@ -11768,38 +10820,6 @@
       "addedAt": "2026-11-13"
     },
     {
-      "id": "arxiv-2611.13293",
-      "title": "Decode Token Parallelism: Memory-Efficient Distributed Attention Parallelism for Scalable LLM Decoding",
-      "date": "2026-11-09",
-      "updated": "2026-11-09",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "status": "preprint",
-      "venue": "预印本",
-      "url": "https://arxiv.org/abs/2611.13293",
-      "pdf": "https://arxiv.org/pdf/2611.13293",
-      "code": null,
-      "aliases": [
-        "TKNP",
-        "Decode Token Parallelism"
-      ],
-      "keywords": [
-        "分布式推理",
-        "请求并行",
-        "KV容量",
-        "多GPU",
-        "解码吞吐"
-      ],
-      "related": [],
-      "sources": [
-        "https://arxiv.org/abs/2611.13293",
-        "https://arxiv.org/html/2611.13293"
-      ],
-      "summary": "把模型层权重分布到不同节点，同时让各请求的 KV 留在所属节点，通过交换当前 token 激活执行分布式解码。作者在32/64张 H100 上减少权重复制、提高部分大批量吞吐；单个上下文并未跨节点拆分，不能直接解决单表超出一个节点显存的问题，表格迁移仍待验证。",
-      "addedAt": "2026-11-13"
-    },
-    {
       "id": "arxiv-2611.13412",
       "title": "Bursts That Outlast Themselves: Persistent Degradation in Prefix-Cached Agent Serving",
       "date": "2026-11-10",
@@ -11828,37 +10848,6 @@
         "https://arxiv.org/html/2611.13412"
       ],
       "summary": "研究短时流量突增为何会让前缀缓存长期失效：缓存淘汰后重算变慢，排队又进一步挤占缓存。作者用活动 KV 预算和在回合边界暂停部分已有会话恢复命中率；排队仍可能增长。可借鉴多上下文表格服务的预算控制，尚未验证 TFM，也不解决首次编码的单表 OOM。",
-      "addedAt": "2026-11-13"
-    },
-    {
-      "id": "arxiv-2611.13176",
-      "title": "SHADOWPREFILL: Keeping Your Next Model Warm for Per-Step Model Routing in Agentic LLM Serving",
-      "date": "2026-11-09",
-      "updated": "2026-11-09",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "status": "preprint",
-      "venue": "预印本",
-      "url": "https://arxiv.org/abs/2611.13176",
-      "pdf": "https://arxiv.org/pdf/2611.13176",
-      "code": null,
-      "aliases": [
-        "SHADOWPREFILL"
-      ],
-      "keywords": [
-        "模型路由",
-        "后台预填充",
-        "缓存预热",
-        "KV预算",
-        "首token延迟"
-      ],
-      "related": [],
-      "sources": [
-        "https://arxiv.org/abs/2611.13176",
-        "https://arxiv.org/html/2611.13176"
-      ],
-      "summary": "面向同一任务逐步切换不同 LLM，利用空闲时段提前为可能切换到的模型构建各自缓存，减少切换时重算。作者在16张 H100 的四组模型配对中报告切换首 token 延迟改善，整体模型调用时间平均仅减少7%；依赖空闲算力和额外缓存，不能将不同模型 KV 直接共享。",
       "addedAt": "2026-11-13"
     },
     {
@@ -12186,39 +11175,6 @@
       "addedAt": "2026-11-16"
     },
     {
-      "id": "arxiv-2605.17613",
-      "title": "VeriCache: Turning Lossy KV Cache into Lossless LLM Inference",
-      "date": "2026-05-17",
-      "updated": "2026-05-17",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "status": "preprint",
-      "venue": "arXiv 预印本",
-      "summary": "用压缩 KV 快速生成候选，再调回完整 KV 校验，通过错开不同请求的搬运与校验提高吞吐。作者在长上下文生成和远程前缀缓存中报告接近完整缓存的任务质量及提速，但需额外保存完整缓存并留出校验显存。可参考预算调度；依赖多步自回归生成，不能直接迁移成一次前向的表格预测，也未解决首次构建 OOM。",
-      "url": "https://arxiv.org/abs/2605.17613",
-      "pdf": "https://arxiv.org/pdf/2605.17613",
-      "code": null,
-      "aliases": [
-        "VeriCache"
-      ],
-      "keywords": [
-        "投机解码",
-        "KV缓存校验",
-        "卸载",
-        "资源调度",
-        "LLM迁移"
-      ],
-      "related": [
-        1
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2605.17613",
-        "https://arxiv.org/html/2605.17613"
-      ],
-      "addedAt": "2026-11-16"
-    },
-    {
       "id": "mfmb-2026-banking-icl",
       "title": "When Do In-Context Tabular Foundation Models Help in Banking?",
       "date": "2026-11",
@@ -12358,37 +11314,6 @@
       "sources": [
         "https://arxiv.org/abs/2611.17600",
         "https://arxiv.org/html/2611.17600"
-      ],
-      "addedAt": "2026-11-17"
-    },
-    {
-      "id": "arxiv-2611.12062",
-      "title": "Translating KV Caches Between Hybrid-Attention Language Models: MLA Latents, Linear-Attention States and Sparse-Attention Indexers",
-      "date": "2026-11-09",
-      "updated": "2026-11-09",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "冻结两端语言模型，训练映射把已有上下文缓存转换成另一模型可读的状态，减少切换时重新编码。作者在同 tokenizer 的 Kimi、Qwen 等模型对上测试首字延迟和质量；延迟不含已发生的源模型编码，也有质量损失。缓存仍为目标模型原生规模，尚未验证表格模型或首次输入 OOM。",
-      "url": "https://arxiv.org/abs/2611.12062",
-      "pdf": "https://arxiv.org/pdf/2611.12062",
-      "code": null,
-      "aliases": [
-        "Hybrid KV Translation"
-      ],
-      "keywords": [
-        "Hybrid KV Translation",
-        "结构化数据"
-      ],
-      "related": [
-        6
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2611.12062",
-        "https://arxiv.org/html/2611.12062",
-        "https://www.hostinger.com/blog/kv-cache-translation/"
       ],
       "addedAt": "2026-11-17"
     },
@@ -13017,37 +11942,6 @@
       "addedAt": "2026-11-19"
     },
     {
-      "id": "arxiv-2611.22280",
-      "title": "XM-Sparse: High-Throughput Sparse-Attention LLM Serving over Scale-up Memory Pools",
-      "date": "2026-11-17",
-      "updated": "2026-11-17",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "将稀疏注意力的热点 KV 与全历史索引缓存分别卸载、预取，用融合读取减少搬运停顿。作者在八张 B300 的计算/内存池上测试，同池对照吞吐提高 1.06–1.34 倍；容量实验用虚拟映射模拟 24TB，并固定未命中及专家路由。针对并发解码的常驻缓存压力，不能直接当作单卡表格首次编码 OOM 的解法。",
-      "url": "https://arxiv.org/abs/2611.22280",
-      "pdf": "https://arxiv.org/pdf/2611.22280",
-      "code": null,
-      "aliases": [
-        "XM-Sparse"
-      ],
-      "keywords": [
-        "稀疏注意力",
-        "内存池",
-        "KV卸载",
-        "索引缓存",
-        "在线吞吐"
-      ],
-      "related": [],
-      "sources": [
-        "https://arxiv.org/abs/2611.22280",
-        "https://arxiv.org/html/2611.22280v1"
-      ],
-      "addedAt": "2026-11-19"
-    },
-    {
       "id": "arxiv-2611.19710",
       "title": "Joint Learning of Factual and Counterfactual Worlds for Causal Prior-data Fitted Networks",
       "date": "2026-11-15",
@@ -13076,38 +11970,6 @@
       "sources": [
         "https://arxiv.org/abs/2611.19710",
         "https://arxiv.org/html/2611.19710v1"
-      ],
-      "addedAt": "2026-11-19"
-    },
-    {
-      "id": "arxiv-2611.18972",
-      "title": "NVFP4-MLA: Unified FP4 KV-Cache Storage and Attention Computation for Multi-Head Latent Attention",
-      "date": "2026-11-13",
-      "updated": "2026-11-13",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "用二维分块量化和敏感通道残差，让 MLA 缓存直接以 FP4 存储并参与注意力计算，避免中间重新量化。作者在 Rubin 上测 DeepSeek-R1、Kimi-K3：相对 BF16，MLA 缓存缩小约 3.2/3.05 倍，并测到服务收益；不等于总显存同比下降，Kimi 的其他状态未计入压缩率。依赖 MLA 和硬件核函数，表格迁移仍需验证。",
-      "url": "https://arxiv.org/abs/2611.18972",
-      "pdf": "https://arxiv.org/pdf/2611.18972",
-      "code": null,
-      "aliases": [
-        "NVFP4-MLA"
-      ],
-      "keywords": [
-        "FP4",
-        "MLA",
-        "KV缓存",
-        "量化",
-        "Rubin",
-        "前缀复用"
-      ],
-      "related": [],
-      "sources": [
-        "https://arxiv.org/abs/2611.18972",
-        "https://arxiv.org/html/2611.18972v1"
       ],
       "addedAt": "2026-11-19"
     },
@@ -13252,134 +12114,6 @@
         "https://github.com/lauritsf/icicle"
       ],
       "dateNote": "最早已核实公开版本为 2026-11-18 arXiv v1；AXIOM 官网核实录用及 Poster，未将盲审投稿时间当作公开时间。",
-      "addedAt": "2026-11-20"
-    },
-    {
-      "id": "arxiv-2611.25112",
-      "title": "TripleKV: Predict, Prefetch, Protect -- KV Cache Management for AI Agents",
-      "date": "2026-11-18",
-      "updated": "2026-11-18",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "面向反复调用工具的 LLM，把缓存分层放在显存、主存和 SSD，并预测下次调用时间，提前回载且保护待用缓存。四类代理轨迹回放中，相同主存预算下相对 vLLM+L3 的 P95 首 token 延迟最多降低 49%。解决的是卸载缓存回读和排队，不能扩大单卡上下文容量；用于表格服务需验证查询可预测性、缓存命中与失效条件。",
-      "url": "https://arxiv.org/abs/2611.25112",
-      "pdf": "https://arxiv.org/pdf/2611.25112",
-      "code": null,
-      "aliases": [
-        "TripleKV"
-      ],
-      "keywords": [
-        "SSD卸载",
-        "缓存预取",
-        "三级缓存",
-        "尾延迟",
-        "服务调度",
-        "LLM迁移待验证"
-      ],
-      "related": [],
-      "sources": [
-        "https://arxiv.org/abs/2611.25112",
-        "https://arxiv.org/html/2611.25112v1"
-      ],
-      "addedAt": "2026-11-20"
-    },
-    {
-      "id": "arxiv-2611.25433",
-      "title": "RoCoKV: Accelerating LLM Inference Serving through Uncertainty and Redundancy Aware KV Cache Compression",
-      "date": "2026-11-19",
-      "updated": "2026-11-19",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "根据输出不确定性调整注意力读取预算，并抑制与近期推理内容重复的 token，配合融合 CUDA 核接入 vLLM。A40 上 R1-Llama-8B 的 AIME25 推理耗时缩短到基线的约 1/1.27。其服务实现仍保留完整 KV 页，减少的是读取和计算，并非缓存常驻容量；低预算也有精度损失，LimiX 的选择信号和非自回归查询路径需另验。",
-      "url": "https://arxiv.org/abs/2611.25433",
-      "pdf": "https://arxiv.org/pdf/2611.25433",
-      "code": null,
-      "aliases": [
-        "RoCoKV"
-      ],
-      "keywords": [
-        "动态稀疏注意力",
-        "CUDA融合",
-        "vLLM",
-        "不确定性",
-        "常驻KV未减少",
-        "LLM迁移待验证"
-      ],
-      "related": [],
-      "sources": [
-        "https://arxiv.org/abs/2611.25433",
-        "https://arxiv.org/html/2611.25433v1"
-      ],
-      "addedAt": "2026-11-20"
-    },
-    {
-      "id": "arxiv-2611.15569",
-      "title": "TraceKV: Policy-Preserving Low-Rank KV Cache Compression for Reasoning Vision-Language Models",
-      "date": "2026-11-11",
-      "updated": "2026-11-11",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "用模型自己生成的推理轨迹校准低秩 KV，再结合低比特量化与融合读取核。三种 7–8B 视觉语言模型在 70% 秩、INT4 配置下，缓存缩小 5.64 倍且平均任务分数接近原版；另一个 50% 秩速度配置在 L40S 上将峰值显存从 32.13 降至 18.57GB。两配置不能合并宣传，且预填充仍重建 KV；表格模型需另做校准与质量验证。",
-      "url": "https://arxiv.org/abs/2611.15569",
-      "pdf": "https://arxiv.org/pdf/2611.15569",
-      "code": null,
-      "aliases": [
-        "TraceKV"
-      ],
-      "keywords": [
-        "低秩KV",
-        "Fisher校准",
-        "INT4",
-        "融合注意力",
-        "LLM迁移待验证"
-      ],
-      "related": [],
-      "sources": [
-        "https://arxiv.org/abs/2611.15569",
-        "https://arxiv.org/html/2611.15569v1",
-        "https://github.com/AK-DREAM/TraceKV"
-      ],
-      "addedAt": "2026-11-20"
-    },
-    {
-      "id": "arxiv-2611.25091",
-      "title": "Berth: SLO-Preserving GPU Sharing Without New Preemption",
-      "date": "2026-11-18",
-      "updated": "2026-11-18",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "控制后台任务送入 GPU 的计算量，结合已有时间片机制，让在线推理与训练共享 GPU。A100 的 31 个场景中，平均响应达标率 95.8%，后台任务保留单独运行时 48% 的吞吐，并补测 GH200 和 vLLM。适合研究表格服务的并发干扰；方法不管理显存容量，依赖驱动控制与任务 profiling，混合高负载下仍可能超时。",
-      "url": "https://arxiv.org/abs/2611.25091",
-      "pdf": "https://arxiv.org/pdf/2611.25091",
-      "code": null,
-      "aliases": [
-        "Berth"
-      ],
-      "keywords": [
-        "GPU共享",
-        "SLO",
-        "尾延迟",
-        "MPS",
-        "调度",
-        "LLM迁移待验证"
-      ],
-      "related": [],
-      "sources": [
-        "https://arxiv.org/abs/2611.25091",
-        "https://arxiv.org/html/2611.25091v1"
-      ],
       "addedAt": "2026-11-20"
     },
     {
@@ -13660,38 +12394,6 @@
         "https://api.datacite.org/dois/10.48550/arXiv.2611.27009",
         "https://github.com/ccao-data/model-res-avm/pull/475",
         "https://github.com/ccao-data/lightsnip/pull/21"
-      ],
-      "addedAt": "2026-11-24"
-    },
-    {
-      "id": "arxiv-2611.26980",
-      "title": "Contexture: Runtime Context Eviction for High-Throughput Agent Serving",
-      "date": "2026-11-23",
-      "updated": "2026-11-23",
-      "status": "preprint",
-      "venue": "预印本",
-      "url": "https://arxiv.org/abs/2611.26980",
-      "pdf": "https://arxiv.org/pdf/2611.26980",
-      "code": null,
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "topic": "LLM 推理优化与迁移",
-      "summary": "Contexture 给被后续工具调用替换的旧结果标记，在共享 KV 紧张且重算代价可控时移出后续请求。两种 Qwen、两种 agent 框架及两类长程任务中，相对论文列出的强基线，延迟约束内会话吞吐提高 20–73%。适合参考交互式分析服务的缓存管理，单次表格推理的容量与质量仍需实测。",
-      "keywords": [
-        "KV 缓存",
-        "推理吞吐",
-        "缓存淘汰",
-        "工具输出",
-        "服务端内存"
-      ],
-      "aliases": [
-        "Contexture"
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2611.26980",
-        "https://arxiv.org/html/2611.26980v1",
-        "https://api.datacite.org/dois/10.48550/arXiv.2611.26980"
       ],
       "addedAt": "2026-11-24"
     },
@@ -14986,39 +13688,6 @@
       "addedAt": "2026-11-30"
     },
     {
-      "id": "doi-10.18860-cauchy.v11i2.45897",
-      "title": "Comparing Cost-Sensitive LightGBM and TabPFN for Imbalanced Coronary Heart Disease Risk Prediction",
-      "date": "2026-11-30",
-      "updated": "2026-11-30",
-      "url": "https://doi.org/10.18860/cauchy.v11i2.45897",
-      "category": 1,
-      "section": "industry-applications",
-      "topicId": "biomedical-applications",
-      "related": [
-        2
-      ],
-      "status": "published",
-      "venue": "CAUCHY",
-      "summary": "作者在 Framingham 队列比较不调参的 TabPFN 和经代价加权、调参的 LightGBM，预测十年冠心病风险。在同一留出集、同样使用十个特征时，TabPFN 的 ROC-AUC 为 0.713，LightGBM 为 0.677。结果仅来自同一队列的内部验证，加权模型也未做事后概率校准。",
-      "pdf": "https://ejournal.uin-malang.ac.id/index.php/Math/article/download/45897/pdf",
-      "code": null,
-      "aliases": [],
-      "keywords": [
-        "冠心病风险",
-        "类别不平衡",
-        "代价加权",
-        "概率校准",
-        "LightGBM",
-        "TabPFN"
-      ],
-      "sources": [
-        "https://doi.org/10.18860/cauchy.v11i2.45897",
-        "https://ejournal.uin-malang.ac.id/index.php/Math/article/view/45897",
-        "https://ejournal.uin-malang.ac.id/index.php/Math/article/download/45897/pdf"
-      ],
-      "addedAt": "2026-11-30"
-    },
-    {
       "id": "arxiv-2611.37302",
       "title": "TabDivER: A Diversity-Enhanced Retrieval Framework for Tabular Foundation Models",
       "date": "2026-11-27",
@@ -15831,39 +14500,6 @@
       "addedAt": "2026-12-03"
     },
     {
-      "id": "arxiv-2612.01226",
-      "title": "Foundation models for predicting human responses: When are they useful, and how do they compare with conventional models?",
-      "date": "2026-12-01",
-      "updated": "2026-12-01",
-      "category": 1,
-      "section": "industry-benchmarks",
-      "topicId": "general-benchmarks",
-      "related": [
-        2
-      ],
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "在美国参与者的 10 组行为研究数据上，作者让不同模型使用相同的特征和训练人数来预测个人回答。每次只取 25 人时，三种表格基础模型预测二元结果的平衡错误率比常规机器学习模型的平均值低 1.66 至 2.58 个百分点。连续结果上的优势随样本量增加而收窄。",
-      "url": "https://arxiv.org/abs/2612.01226",
-      "pdf": "https://arxiv.org/pdf/2612.01226v1",
-      "code": "https://github.com/li-zonghan/foundation-model",
-      "keywords": [
-        "表格基础模型",
-        "小样本",
-        "行为科学",
-        "预测评测"
-      ],
-      "aliases": [
-        "人类回答预测"
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2612.01226",
-        "https://arxiv.org/html/2612.01226v1",
-        "https://github.com/li-zonghan/foundation-model"
-      ],
-      "addedAt": "2026-12-03"
-    },
-    {
       "id": "arxiv-2603.23016",
       "title": "A Sobering Look at Tabular Data Generation via Probabilistic Circuits",
       "date": "2026-03-24",
@@ -16003,74 +14639,6 @@
       "addedAt": "2026-12-03"
     },
     {
-      "id": "doi-10.1038-s41598-026-68541-3",
-      "title": "Combining BulkFormer and TabPFN to predict post-transplant function from kidney biopsies during normothermic machine perfusion or cold storage",
-      "date": "2026-04-06",
-      "updated": "2026-08-27",
-      "category": 1,
-      "section": "industry-applications",
-      "topicId": "biomedical-applications",
-      "related": [
-        2
-      ],
-      "status": "published",
-      "venue": "Scientific Reports",
-      "summary": "作者用冻结的 BulkFormer 表征和 TabPFN 2.5，从不同来源的既有测量预测移植肾功能延迟恢复。同一种聚合方式在 34 例灌注队列和 263 例冷保存队列的区分度分别为 0.82 和 0.59。两组患者和采集条件不同，结果体现对数据来源的敏感性。",
-      "url": "https://www.nature.com/articles/s41598-026-68541-3",
-      "pdf": "https://www.nature.com/articles/s41598-026-68541-3.pdf",
-      "code": "https://github.com/TxDataIncubator/BulkFormer_with_TabPFN_RNA-Seq_Kidney_Transcriptomics",
-      "keywords": [
-        "外部评估",
-        "冻结表征",
-        "TabPFN",
-        "队列差异"
-      ],
-      "aliases": [
-        "移植肾功能预测",
-        "BulkFormer–TabPFN"
-      ],
-      "sources": [
-        "https://www.nature.com/articles/s41598-026-68541-3",
-        "https://www.nature.com/articles/s41598-026-68541-3.pdf",
-        "https://github.com/TxDataIncubator/BulkFormer_with_TabPFN_RNA-Seq_Kidney_Transcriptomics",
-        "https://doi.org/10.21203/rs.3.rs-9242336/v1"
-      ],
-      "addedAt": "2026-12-03"
-    },
-    {
-      "id": "arxiv-2612.00115",
-      "title": "Personalization of Machine Learning Fear Predictions for Exposure Therapy",
-      "date": "2026-11-30",
-      "updated": "2026-11-30",
-      "category": 1,
-      "section": "industry-applications",
-      "topicId": "biomedical-applications",
-      "related": [
-        5
-      ],
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "在 241 名对蜘蛛感到恐惧的参与者中，作者按人留出 121 人检验 TabICL。预测新参与者对图片的主观评分时，给模型加入此人 5 条低强度图片评分，个人平均绝对误差的中位数由 22.92 分降至 19.54 分，评分范围为 0–100。研究检验的是评分预测。",
-      "url": "https://arxiv.org/abs/2612.00115",
-      "pdf": "https://arxiv.org/pdf/2612.00115v1",
-      "code": null,
-      "keywords": [
-        "个体校准",
-        "TabICL",
-        "少样本",
-        "主观评分"
-      ],
-      "aliases": [
-        "个人恐惧评分预测"
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2612.00115",
-        "https://arxiv.org/pdf/2612.00115v1",
-        "https://osf.io/qgmvr/"
-      ],
-      "addedAt": "2026-12-03"
-    },
-    {
       "id": "arxiv-2612.00649",
       "title": "Verifiable Tabular Foundation Models",
       "date": "2026-12-01",
@@ -16136,41 +14704,6 @@
       ],
       "dateNote": "首发日期按作者预印本，期刊 DOI 登记于 2026 年 11 月，已编入 2027 年 3 月卷期。实验依据 2026 年 6 月 25 日的作者版本。",
       "doi": "10.1016/j.ipm.2026.105294",
-      "addedAt": "2026-12-03"
-    },
-    {
-      "id": "arxiv-2611.38583",
-      "title": "Fitting Bayesian stable isotope mixing models in under a second with prior-data fitted networks",
-      "date": "2026-11-28",
-      "updated": "2026-11-28",
-      "category": 2,
-      "section": "prediction-distributions",
-      "topicId": "predictive-distributions",
-      "related": [
-        1,
-        5
-      ],
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "MixSIARPFN 学习近似生态混合模型的后验分布，估计动物食物的来源比例。400 组独立模拟数据上，在常用误差结构下，其概率评分比 MCMC 差约 3%–4%，95% 区间覆盖率为 96%–97%。报告的单核拟合不到一秒，重尾等偏离训练假设的情况会拉大误差。",
-      "url": "https://arxiv.org/abs/2611.38583",
-      "pdf": "https://arxiv.org/pdf/2611.38583",
-      "code": "https://github.com/andrewcparnell/MixSIARPFN",
-      "aliases": [
-        "MixSIARPFN"
-      ],
-      "keywords": [
-        "先验数据拟合网络",
-        "后验分布",
-        "概率预测",
-        "稳定同位素"
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2611.38583",
-        "https://arxiv.org/html/2611.38583",
-        "https://github.com/andrewcparnell/MixSIARPFN",
-        "https://doi.org/10.5281/zenodo.24002247"
-      ],
       "addedAt": "2026-12-03"
     },
     {
@@ -17934,40 +16467,6 @@
       "addedAt": "2026-12-14"
     },
     {
-      "id": "arxiv-2612.17152",
-      "title": "Do LLMs Notice Implausible Tabular Values During Prediction?",
-      "date": "2026-12-10",
-      "updated": "2026-12-10",
-      "category": 2,
-      "section": "prediction-quality",
-      "topicId": "missing-noisy-data",
-      "related": [
-        1
-      ],
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "作者在三张临床表中人为加入越界数值或自相矛盾的字段，观察八个语言模型的解释和预测。要求 GPT-4o 检查输入后，它对异常记录的提醒率从 32% 升到 94%，对原始记录的误报率也从 0.1% 升到 16.5%。实验区分了预测改变和主动提醒，其他模型对同一提示的反应不一。",
-      "url": "https://arxiv.org/abs/2612.17152",
-      "pdf": "https://arxiv.org/pdf/2612.17152",
-      "code": null,
-      "aliases": [
-        "表格预测中的异常提示",
-        "Do LLMs Notice Implausible Tabular Values"
-      ],
-      "keywords": [
-        "异常输入",
-        "误报",
-        "预测可靠性",
-        "临床表格",
-        "大语言模型"
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2612.17152",
-        "https://arxiv.org/html/2612.17152v1"
-      ],
-      "addedAt": "2026-12-14"
-    },
-    {
       "id": "arxiv-2611.14736",
       "title": "When Should Semantic Priors Enter Partially-Identified Causal Discovery?",
       "date": "2026-11-10",
@@ -18979,42 +17478,6 @@
       "addedAt": "2026-12-17"
     },
     {
-      "id": "arxiv-2612.25112",
-      "title": "NeoGFM: A Prior-Fitted Graph Foundation Model for Node and Link Tasks",
-      "date": "2026-12-15",
-      "updated": "2026-12-15",
-      "url": "https://arxiv.org/abs/2612.25112",
-      "pdf": "https://arxiv.org/pdf/2612.25112",
-      "category": 1,
-      "section": "industry-models",
-      "topicId": "relational-releases",
-      "related": [],
-      "topic": "多表关系模型",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "两个实体之间是否漏记了一条关系？NeoGFM 在合成图上预训练，先汇总邻居信息，再用已知的正负节点对示范如何判别链接。在九个带属性的图上，作者报告其链接预测 AUC 均居参评方法首位。测试主要随机隐藏已有连接并随机配负例，能说明补全能力，预测未来新增关系还需按时间另测。",
-      "code": "https://github.com/neo4j/graph-foundation-models",
-      "keywords": [
-        "图基础模型",
-        "链接预测",
-        "上下文学习",
-        "合成图",
-        "节点分类",
-        "负采样"
-      ],
-      "aliases": [
-        "NeoGFM"
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2612.25112",
-        "https://arxiv.org/pdf/2612.25112",
-        "https://arxiv.org/html/2612.25112",
-        "https://huggingface.co/neo4j/NeoGFM",
-        "https://github.com/neo4j/graph-foundation-models"
-      ],
-      "addedAt": "2026-12-17"
-    },
-    {
       "id": "arxiv-2605.30188",
       "title": "CalArena: A Large-Scale Post-Hoc Calibration Benchmark",
       "date": "2026-05-28",
@@ -19056,79 +17519,6 @@
       "addedAt": "2026-12-17"
     },
     {
-      "id": "arxiv-2612.23997",
-      "title": "Bootstrap Localized Conformal Prediction: Decoupling Response Noise from Sample-Induced Uncertainty",
-      "date": "2026-12-15",
-      "updated": "2026-12-15",
-      "url": "https://arxiv.org/abs/2612.23997",
-      "pdf": "https://arxiv.org/pdf/2612.23997",
-      "category": 2,
-      "section": "prediction-distributions",
-      "topicId": "prediction-intervals",
-      "related": [],
-      "topic": "预测区间与覆盖率",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "总体覆盖率达到 90%，样本稀少的区域还能覆盖多少？在噪声更大的两端，作者的模拟实验只覆盖了 62.7% 的真实值。换用独立重训估出的局部波动，覆盖率仍只有 63.0%。保留原估计、去掉区间宽度里的公共偏移项后，两端覆盖率升到 79.0%，代价是平均区间变宽。排查欠覆盖时需要同时看宽度规则与估计方法。",
-      "code": null,
-      "keywords": [
-        "保形预测",
-        "局部覆盖",
-        "异方差",
-        "自助法",
-        "回归区间",
-        "宽度选择"
-      ],
-      "aliases": [
-        "BLCP",
-        "Bootstrap Localized Conformal Prediction",
-        "局部覆盖率诊断"
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2612.23997",
-        "https://arxiv.org/pdf/2612.23997",
-        "https://arxiv.org/html/2612.23997"
-      ],
-      "addedAt": "2026-12-17"
-    },
-    {
-      "id": "arxiv-2612.24683",
-      "title": "Learning Output Partitions for Interpretable and Efficient Multivariate Conformal Prediction",
-      "date": "2026-12-15",
-      "updated": "2026-12-15",
-      "url": "https://arxiv.org/abs/2612.24683",
-      "pdf": "https://arxiv.org/pdf/2612.24683",
-      "category": 2,
-      "section": "prediction-distributions",
-      "topicId": "prediction-intervals",
-      "related": [],
-      "topic": "预测区间与覆盖率",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "要让多个预测值同时落在可信范围里，哪些目标该放在一组？FMCP 按留一法估计不同分组下预测区域的体积，给每组构造低维区域，再组合成联合预测集。对 RF1 的八个输出，固定分组大小后，学出的分组比随机分组少占约 52% 的平均体积。比较的是整组可能取值的范围，不能理解为每一列的区间都缩短了一半。",
-      "code": "https://github.com/Nabil-Ala/Factorized-Multivariate-CP",
-      "keywords": [
-        "多输出回归",
-        "联合覆盖率",
-        "保形预测",
-        "输出分组",
-        "联合预测集",
-        "留一法"
-      ],
-      "aliases": [
-        "FMCP",
-        "Factorized Multivariate Conformal Prediction",
-        "分组保形预测"
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2612.24683",
-        "https://arxiv.org/pdf/2612.24683",
-        "https://arxiv.org/html/2612.24683",
-        "https://github.com/Nabil-Ala/Factorized-Multivariate-CP"
-      ],
-      "addedAt": "2026-12-17"
-    },
-    {
       "id": "arxiv-2612.23517",
       "title": "CoRE: An Agentic Framework for Relational Schema Evolution",
       "date": "2026-12-15",
@@ -19162,85 +17552,6 @@
         "https://arxiv.org/pdf/2612.23517",
         "https://arxiv.org/html/2612.23517",
         "https://github.com/RazeenLI/CoRE"
-      ],
-      "addedAt": "2026-12-17"
-    },
-    {
-      "id": "doi-10.5281-zenodo.25206256",
-      "title": "Read-Only Adapters: Exact Plug-and-Play Adaptation on a Shared KV Cache",
-      "url": "https://zenodo.org/records/25206257",
-      "pdf": "https://zenodo.org/api/records/25206257/files/Read-Only-Adapters.pdf/content",
-      "date": "2026-12-14",
-      "updated": "2026-12-14",
-      "sources": [
-        "https://zenodo.org/records/25206257",
-        "https://zenodo.org/api/records/25206257/files/Read-Only-Adapters.pdf/content",
-        "https://doi.org/10.5281/zenodo.25206257",
-        "https://doi.org/10.5281/zenodo.25206256"
-      ],
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "related": [
-        6
-      ],
-      "topic": "LLM 推理方法借鉴",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "多个适配器轮流处理同一段历史时，前一个适配器可能改写后一个要用的缓存。LAST1 只调整最后一层读取缓存后的计算，保留基座写入的键和值。在 Mistral-7B 的连续分类实验中，复用旧缓存与基座重算得到的标签完全一致，但连续作答的准确率只有 71.2%，低于全层 LoRA 的 83.7%。共享训练表的预测也要先确认适配器不改写缓存，表格任务效果待验证。",
-      "code": null,
-      "keywords": [
-        "KV Cache",
-        "LoRA",
-        "缓存共享",
-        "适配器切换",
-        "多任务服务",
-        "Mistral-7B"
-      ],
-      "aliases": [
-        "LAST1",
-        "Read-Only Adapters",
-        "只读适配器"
-      ],
-      "addedAt": "2026-12-17"
-    },
-    {
-      "id": "doi-10.5281-zenodo.23506853",
-      "title": "Prior Mismatch in Tabular Foundation Models and How to Fix It",
-      "url": "https://zenodo.org/records/23506854",
-      "pdf": "https://zenodo.org/api/records/23506854/files/Kultyshev_2026_Prior_Mismatch_TabPFN.pdf/content",
-      "date": "2026-10-20",
-      "updated": "2026-10-20",
-      "sources": [
-        "https://zenodo.org/records/23506854",
-        "https://zenodo.org/api/records/23506854/files/Kultyshev_2026_Prior_Mismatch_TabPFN.pdf/content",
-        "https://doi.org/10.5281/zenodo.23506854",
-        "https://doi.org/10.5281/zenodo.23506853",
-        "https://github.com/endreamz/prior-mismatch-tabpfn"
-      ],
-      "category": 6,
-      "section": "adaptation-target",
-      "topicId": "parameter-finetuning",
-      "related": [
-        1
-      ],
-      "topic": "参数微调",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "作者用 20 只股票的历史统计量生成模拟任务，继续训练 TabPFN，再到另外 20 只股票上判断未来五天的平均波动是否超过过去 126 天的中位数。波动突变期，TabPFN-3.5 的 AUC 从 0.622 提高到 0.756，同样输入下用真实数据训练的梯度提升树达到 0.743。两组股票覆盖的年份有重叠，尚不能据此判断未来行情中的效果。",
-      "code": "https://github.com/endreamz/prior-mismatch-tabpfn",
-      "keywords": [
-        "TabPFN-3.5",
-        "合成先验",
-        "跨标的验证",
-        "波动率",
-        "分布变化",
-        "继续训练"
-      ],
-      "aliases": [
-        "TabPFN 领域先验",
-        "Prior Mismatch",
-        "领域合成数据微调"
       ],
       "addedAt": "2026-12-17"
     },
@@ -19281,42 +17592,6 @@
         "https://arxiv.org/html/2411.10634",
         "https://proceedings.neurips.cc/paper_files/paper/2024/hash/b2e2774c8e76afe191b5bf518f5cb727-Abstract-Conference.html",
         "https://github.com/automl/Drift-Resilient_TabPFN"
-      ],
-      "addedAt": "2026-12-17"
-    },
-    {
-      "id": "doi-10-3390-math14234480",
-      "title": "Cross-Cell Iterative Semantic Propagation with Order-Invariant Regularization for Table Entity Linking",
-      "url": "https://www.mdpi.com/2227-7390/14/23/4480",
-      "pdf": "https://www.mdpi.com/2227-7390/14/23/4480/pdf",
-      "date": "2026-12-04",
-      "updated": "2026-12-04",
-      "category": 4,
-      "section": "semantic-integration",
-      "topicId": "entity-matching",
-      "related": [],
-      "topic": "实体与记录匹配",
-      "status": "published",
-      "venue": "Mathematics 2026",
-      "summary": "同一个名字可能对应多个实体，CIPEL 让单元格反复交换同行、同列的信息，再用打乱行列的副本训练模型保持判断一致。在 OTT-QA 上，邻格多为空白、标点、数字或日期的 1,000 处待链接文本，实体链接 F1 为 79.3%，这类邻格最少的一组为 91.2%。两组文本本身可能有难度差异，适合用来检查哪些表格需要额外文字线索。",
-      "code": null,
-      "keywords": [
-        "表格实体链接",
-        "知识库",
-        "行列置换",
-        "实体消歧",
-        "OTT-QA",
-        "邻域传播"
-      ],
-      "aliases": [
-        "CIPEL",
-        "Cross-Cell Iterative Semantic Propagation",
-        "表格实体消歧"
-      ],
-      "sources": [
-        "https://www.mdpi.com/2227-7390/14/23/4480",
-        "https://www.mdpi.com/2227-7390/14/23/4480/pdf",
-        "https://doi.org/10.3390/math14234480"
       ],
       "addedAt": "2026-12-17"
     }
@@ -19371,7 +17646,6 @@
         "arxiv-2605.06047",
         "arxiv-2605.06510",
         "arxiv-2605.12292",
-        "arxiv-2605.12411",
         "arxiv-2605.12904",
         "arxiv-2605.13986",
         "arxiv-2605.15133",
@@ -19411,7 +17685,6 @@
         "arxiv-2609.13031",
         "arxiv-2609.17488",
         "arxiv-2609.17895",
-        "arxiv-2609.21894",
         "arxiv-2609.22866",
         "arxiv-2609.23574",
         "arxiv-2609.27679",
@@ -19440,7 +17713,6 @@
         "arxiv-2610.10321",
         "arxiv-2610.11784",
         "arxiv-2610.12005",
-        "arxiv-2610.12537",
         "arxiv-2610.13253",
         "arxiv-2610.13654",
         "arxiv-2610.13818",
@@ -19566,7 +17838,6 @@
         "arxiv-2605.06047",
         "arxiv-2605.06510",
         "arxiv-2605.12292",
-        "arxiv-2605.12411",
         "arxiv-2605.12904",
         "arxiv-2605.13986",
         "arxiv-2605.15133",
@@ -19610,7 +17881,6 @@
         "arxiv-2609.13031",
         "arxiv-2609.17488",
         "arxiv-2609.17895",
-        "arxiv-2609.21894",
         "arxiv-2609.22866",
         "arxiv-2609.23574",
         "arxiv-2609.27679",
@@ -19642,7 +17912,6 @@
         "arxiv-2610.11784",
         "arxiv-2610.12005",
         "arxiv-2610.12390",
-        "arxiv-2610.12537",
         "arxiv-2610.12904",
         "arxiv-2610.13253",
         "arxiv-2610.13644",
@@ -19696,8 +17965,7 @@
       "date": "2026-10-18",
       "added": [
         "arxiv-2609.12136",
-        "arxiv-2610.00907",
-        "arxiv-2610.20514"
+        "arxiv-2610.00907"
       ],
       "updated": [
         "arxiv-2606.11473"
@@ -19707,7 +17975,6 @@
       "date": "2026-10-19",
       "added": [
         "arxiv-2610.22770",
-        "arxiv-2610.23073",
         "arxiv-2610.23272"
       ],
       "updated": []
@@ -19761,7 +18028,6 @@
         "arxiv-2610.29530",
         "arxiv-2610.32487",
         "https://aclanthology.org/2026.emnlp-main.1103/",
-        "https://aclanthology.org/2026.findings-emnlp.1543/",
         "lead-5a5cc8230b8c",
         "zenodo-23157404"
       ],
@@ -19777,8 +18043,7 @@
         "arxiv-2609.02766",
         "arxiv-2610.32863",
         "arxiv-2610.33936",
-        "arxiv-2610.34035",
-        "arxiv-2610.34589"
+        "arxiv-2610.34035"
       ],
       "updated": [
         "arxiv-2607.27546",
@@ -19789,7 +18054,6 @@
     {
       "date": "2026-10-29",
       "added": [
-        "arxiv-2610.33501",
         "arxiv-2610.33719",
         "arxiv-2610.34626",
         "arxiv-2610.36585"
@@ -19835,11 +18099,8 @@
         "arxiv-2610.38335",
         "arxiv-2610.38355",
         "arxiv-2610.38445",
-        "arxiv-2610.41508",
         "arxiv-2610.41819",
-        "arxiv-2611.00015",
         "doi-10.1145-3770855.3818030",
-        "doi-10.3389-fonc.2026.1814215",
         "doi-10.36922-aih026320111",
         "doi-10.5281-zenodo.23841456"
       ],
@@ -19866,12 +18127,10 @@
     {
       "date": "2026-11-05",
       "added": [
-        "acl-2026-emnlp-main-1947",
         "acl-2026-emnlp-main-661",
         "arxiv-2509.04632",
         "arxiv-2605.07204",
         "arxiv-2608.06137",
-        "arxiv-2610.39853",
         "arxiv-2611.00562",
         "arxiv-2611.00944",
         "arxiv-2611.02583",
@@ -19924,32 +18183,22 @@
         "arxiv-2609.06912",
         "arxiv-2609.30789",
         "arxiv-2611.07217",
-        "arxiv-2611.08902",
         "arxiv-2611.09052",
-        "arxiv-2611.09400",
         "arxiv-2611.09598",
-        "doi-10.1186-s12911-026-03654-3",
-        "doi-10.53941-ijndi.2026.100023",
-        "ismir-2026-metamatch"
+        "doi-10.1186-s12911-026-03654-3"
       ],
       "updated": []
     },
     {
       "date": "2026-11-11",
       "added": [
-        "arxiv-2601.08743",
         "arxiv-2602.11700",
         "arxiv-2607.07756",
-        "arxiv-2608.20024",
         "arxiv-2611.05966",
         "arxiv-2611.06138",
-        "arxiv-2611.08638",
         "arxiv-2611.09109",
         "arxiv-2611.09474",
         "arxiv-2611.09825",
-        "arxiv-2611.11319",
-        "arxiv-2611.11761",
-        "arxiv-2611.12304",
         "doi-10.5281-zenodo.24091866"
       ],
       "updated": []
@@ -19959,10 +18208,8 @@
       "added": [
         "arxiv-2512.17452",
         "arxiv-2606.31126",
-        "arxiv-2607.17962",
         "arxiv-2608.06842",
         "arxiv-2609.11838",
-        "arxiv-2610.26005",
         "doi-10.3390-electronics15194397",
         "doi-10.5281-zenodo.24115801",
         "usenix-fast26-solidattention"
@@ -19981,7 +18228,6 @@
         "arxiv-2606.00872",
         "arxiv-2606.03347",
         "arxiv-2606.04876",
-        "arxiv-2610.00968",
         "arxiv-2611.09722",
         "arxiv-2611.10178",
         "arxiv-2611.10230",
@@ -19989,14 +18235,9 @@
         "arxiv-2611.11504",
         "arxiv-2611.11921",
         "arxiv-2611.12491",
-        "arxiv-2611.13176",
         "arxiv-2611.13219",
-        "arxiv-2611.13293",
         "arxiv-2611.13412",
         "arxiv-2611.13550",
-        "arxiv-2611.14462",
-        "doi-10-3389-fnagi-2026-1905374",
-        "doi-10-3390-agriculture16202198",
         "lightpfn-1-5-technical-report"
       ],
       "updated": []
@@ -20006,7 +18247,6 @@
       "added": [
         "arxiv-2605.04911",
         "arxiv-2605.13734",
-        "arxiv-2605.17613",
         "arxiv-2611.15130",
         "arxiv-2611.15329",
         "arxiv-2611.15607",
@@ -20027,7 +18267,6 @@
         "arxiv-2606.09323",
         "arxiv-2608.30337",
         "arxiv-2611.08918",
-        "arxiv-2611.12062",
         "arxiv-2611.12942",
         "arxiv-2611.14697",
         "arxiv-2611.17600",
@@ -20057,10 +18296,8 @@
       "date": "2026-11-19",
       "added": [
         "arxiv-2611.18914",
-        "arxiv-2611.18972",
         "arxiv-2611.19710",
         "arxiv-2611.22019",
-        "arxiv-2611.22280",
         "arxiv-2611.22308",
         "arxiv-2611.22828"
       ],
@@ -20075,13 +18312,9 @@
         "arxiv-2506.02006",
         "arxiv-2607.05380",
         "arxiv-2611.14051",
-        "arxiv-2611.15569",
         "arxiv-2611.23779",
         "arxiv-2611.24214",
-        "arxiv-2611.24469",
-        "arxiv-2611.25091",
-        "arxiv-2611.25112",
-        "arxiv-2611.25433"
+        "arxiv-2611.24469"
       ],
       "updated": [
         "arxiv-2609.17895",
@@ -20101,7 +18334,6 @@
       "date": "2026-11-24",
       "added": [
         "arxiv-2602.02523",
-        "arxiv-2611.26980",
         "arxiv-2611.27009"
       ],
       "updated": []
@@ -20176,8 +18408,7 @@
         "arxiv-2606.29241",
         "arxiv-2608.19463",
         "arxiv-2609.01292",
-        "arxiv-2611.01851",
-        "doi-10.18860-cauchy.v11i2.45897"
+        "arxiv-2611.01851"
       ],
       "updated": []
     },
@@ -20225,18 +18456,14 @@
         "arxiv-2509.09960",
         "arxiv-2603.23016",
         "arxiv-2607.11508",
-        "arxiv-2611.38583",
-        "arxiv-2612.00115",
         "arxiv-2612.00511",
         "arxiv-2612.00649",
         "arxiv-2612.00821",
         "arxiv-2612.00911",
         "arxiv-2612.01168",
-        "arxiv-2612.01226",
         "arxiv-2612.01629",
         "arxiv-2612.02222",
-        "doi-10.1038-s41467-026-75163-w",
-        "doi-10.1038-s41598-026-68541-3"
+        "doi-10.1038-s41467-026-75163-w"
       ],
       "updated": [
         "report-lattice"
@@ -20339,7 +18566,6 @@
         "arxiv-2606.31474",
         "arxiv-2611.14736",
         "arxiv-2612.15818",
-        "arxiv-2612.17152",
         "arxiv-2612.17238",
         "doi-10.21203-rs.3.rs-11593497-v1"
       ],
@@ -20379,7 +18605,6 @@
         "arxiv-2602.11139",
         "arxiv-2605.31156",
         "arxiv-2610.14998",
-        "arxiv-2610.39853",
         "arxiv-2611.06138",
         "arxiv-2611.15329",
         "arxiv-2612.05628"
@@ -20393,13 +18618,7 @@
         "arxiv-2612.07148",
         "arxiv-2612.23023",
         "arxiv-2612.23206",
-        "arxiv-2612.23517",
-        "arxiv-2612.23997",
-        "arxiv-2612.24683",
-        "arxiv-2612.25112",
-        "doi-10-3390-math14234480",
-        "doi-10.5281-zenodo.23506853",
-        "doi-10.5281-zenodo.25206256"
+        "arxiv-2612.23517"
       ],
       "updated": []
     }

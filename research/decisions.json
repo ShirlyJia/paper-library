@@ -22863,5 +22863,1738 @@
       "evidence": "短历史下，固定逐步分位数和采样器，峰值 CRPS 比沿用历史相关性低 15.5%，总量仅低 1.0%，历史 2,048 步时峰值改善区间跨零。与库内 From Tables to Time、HAT-GPT-S 的任务仍有距离。",
       "limitations": "对照覆盖专门的时间序列模型。表格模型需要同时预测原值与相邻差分的分位数，两次预测能否提供一致的依赖信息尚未验证。待有表格预测器或可复用的分位数接口验证时重审。"
     }
+  },
+  {
+    "id": "arxiv-2610.12537",
+    "title": "Market Impact Estimation via Causal Foundation Models",
+    "url": "https://arxiv.org/abs/2610.12537",
+    "sourceUpdated": "2026-10-08",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "真实市场事件的外生性未确立，迁移时原生区间欠覆盖。模拟反事实的校准结果不足以判断真实冲击效应。",
+    "qualityReview": {
+      "reviewedAt": "2026-10-15",
+      "reviewStatus": "completed",
+      "claim": "真实市场上的因果冲击与区间覆盖已得到可靠验证。",
+      "contribution": "用连续时间因果 PFN 将市场冲击估计写成干预预测，并分析保形重校准。",
+      "evidence": "在三变量合成市场、ABIDES 仿真和加密市场事件上做干预信息消融与迁移检验。",
+      "limitations": "真实事件仅可能外生；迁移时原生区间严重欠覆盖，仿真反事实校准不等于真实交易中已验证因果效应。",
+      "value": "作为金融干预模型的概念验证保留，未达到实盘可用性的证明。",
+      "conclusion": "有迹象但证据不足",
+      "reproducibility": "本次核对公开原文中的相关方法和评测材料；结果归属于作者，未运行模型或独立复现实验。",
+      "sources": [
+        "https://arxiv.org/html/2610.12537"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　相关方法／模型设计、实验设置与结果、讨论或局限部分；理论工作核对定理假设和结论范围，未逐行验算全部证明。",
+      "auditReport": "research/QUALITY_AUDIT_2026-10-15.md",
+      "sourceSnapshot": {
+        "url": "https://arxiv.org/html/2610.12537",
+        "retrievedAt": "2026-10-15T03:03:36.994395+00:00",
+        "textSha256": "aad37c477a1e39169ccddcc0e45233f1936ccee84f787c5608a1050c5b79d465"
+      }
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2605.28880",
+      "comparison": "连续时间因果 PFN 已研究不规则测量下的干预预测。市场实例进一步尝试事件迁移。",
+      "reason": "真实市场事件的外生性未确立，迁移时原生区间欠覆盖。模拟反事实的校准结果不足以判断真实冲击效应。"
+    },
+    "restoreWhen": "提供可核对的外生识别设计或跨市场独立的反事实校准对照。"
+  },
+  {
+    "id": "arxiv-2609.21894",
+    "title": "LLMs as Feature Engineers for Text-and-Tabular Prediction",
+    "url": "https://arxiv.org/abs/2609.21894",
+    "sourceUpdated": "2026-09-18",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "三项文本任务的搜索反馈与收益评估缺少独立外层验证，难以确认额外抽取成本是否值得。",
+    "qualityReview": {
+      "reviewedAt": "2026-10-15",
+      "reviewStatus": "completed",
+      "claim": "特征迭代搜索的收益已通过独立外层测试确证。",
+      "contribution": "LLM 定义有取值约束的语义特征并逐行抽取，利用预测错误反馈迭代特征搜索。",
+      "evidence": "在众筹、书评和问答三个英语文本加表格任务上进行交叉验证与特征选择比较。",
+      "limitations": "任务范围较窄且依赖闭源 API；迭代搜索的交叉验证收益仍需独立外层测试确认，新增样本也需支付特征抽取成本。",
+      "value": "连接非结构化语义、可读表格字段和下游预测优化。",
+      "conclusion": "有迹象但证据不足",
+      "reproducibility": "本次核对公开原文中的相关方法和评测材料；结果归属于作者，未运行模型或独立复现实验。",
+      "sources": [
+        "https://arxiv.org/html/2609.21894"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　相关方法／模型设计、实验设置与结果、讨论或局限部分；理论工作核对定理假设和结论范围，未逐行验算全部证明。",
+      "auditReport": "research/QUALITY_AUDIT_2026-10-15.md",
+      "sourceSnapshot": {
+        "url": "https://arxiv.org/html/2609.21894",
+        "retrievedAt": "2026-10-15T03:04:39.222697+00:00",
+        "textSha256": "aacabd57730b536df9fef68acfd51be022e5ddaa592fd1c86b3c6c4e96082025"
+      }
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2503.14434",
+      "comparison": "LLM-FE 已覆盖用验证反馈搜索特征程序。此项增量是从原文逐行抽取语义特征。",
+      "reason": "三项文本任务的搜索反馈与收益评估缺少独立外层验证，难以确认额外抽取成本是否值得。"
+    },
+    "restoreWhen": "固定搜索预算，留出未参加特征迭代的外层测试集，并报告逐行抽取成本。"
+  },
+  {
+    "id": "arxiv-2605.12411",
+    "title": "Predicting Decisions of AI Agents from Limited Interaction through Text-Tabular Modeling",
+    "url": "https://arxiv.org/abs/2605.12411",
+    "sourceUpdated": "2026-05-12",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "表格侧另用群体标签和隐藏状态，与直接提示的可见信息不同。无法判断收益有多少来自表示选择。",
+    "qualityReview": {
+      "reviewedAt": "2026-10-15",
+      "reviewStatus": "completed",
+      "claim": "把对话隐藏状态、语义嵌入和游戏数值状态组成表格，用 TabPFN 适配少量交互中的 Agent 行为；在文中所测任务及条件内具有研究依据。",
+      "contribution": "把对话隐藏状态、语义嵌入和游戏数值状态组成表格，用 TabPFN 适配少量交互中的 Agent 行为。",
+      "evidence": "从 13 个模型的竞赛群体迁移到未见黑客松 Agent，比较 0–16 局适配及接收／报价预测。",
+      "limitations": "结论针对谈判游戏与所测群体；表格模型同时使用来源群体标签，和直接提示 LLM 的信息利用方式不同。",
+      "value": "提供 Agent 日志转结构化行为预测的具体案例。",
+      "conclusion": "证据已支持",
+      "reproducibility": "本次核对公开原文中的相关方法和评测材料；结果归属于作者，未运行模型或独立复现实验。",
+      "sources": [
+        "https://arxiv.org/html/2605.12411"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　相关方法／模型设计、实验设置与结果、讨论或局限部分；理论工作核对定理假设和结论范围，未逐行验算全部证明。",
+      "auditReport": "research/QUALITY_AUDIT_2026-10-15.md",
+      "sourceSnapshot": {
+        "url": "https://arxiv.org/html/2605.12411",
+        "retrievedAt": "2026-10-15T03:04:56.798717+00:00",
+        "textSha256": "39cb1a19bb566aa8931eadf20ae61941511b9905cf1e6df1cd5375682e78bb2a"
+      }
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2608.06842",
+      "comparison": "跨领域行为预测给出了带历史样本的冻结表格模型对照。此项关注谈判游戏中的智能体。",
+      "reason": "表格侧另用群体标签和隐藏状态，与直接提示的可见信息不同。无法判断收益有多少来自表示选择。"
+    },
+    "restoreWhen": "对齐双方可用信息和适配局数，独立消融隐藏状态及群体标签。"
+  },
+  {
+    "id": "arxiv-2610.20514",
+    "title": "Bayesian Learning to Select Fair Classifiers",
+    "url": "https://arxiv.org/abs/2610.20514",
+    "sourceUpdated": "2026-10-14",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "候选阈值与权衡网格参考了评测总体或理想结果，无法据此选择面对未知流量的路由策略。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在固定候选分类器与给定公平性权重的离线模拟中，贝叶斯采样有较好的效用遗憾表现；真实部署中的泛化公平收益仍缺少独立验证。",
+      "contribution": "把准确率、人口统计公平差距与成本组合为效用，分别维护标签准确率及各敏感组预测率的后验，标签延迟时只更新已经可见的统计量。属于非上下文多臂老虎机，选模型不依赖当前个体特征。",
+      "evidence": "已读 §3–7 和附录 B：主实验包括 Bank、Adult、Credit、ACSIncome 四个表格任务与 Toxicity、Bios、Twitter，共 7 个数据集；表格模型在 60% 数据训练、40% 作为流总体；10,000 次 Monte Carlo 运行，每次从同一流总体有放回采样 50,000 轮，与 UCB1、Bayes-UCB、epsilon-greedy 比较。作者报告 14 个只重准确率或只重公平的端点中 12 个最低遗憾；主实验等成本、无延迟，附录再模拟几何分布延迟。",
+      "limitations": "附录 B.1.1 的 GBM 操作阈值在流总体上选择，权衡参数网格也参考 oracle 转折点，因此只支持给定候选族的选择实验，不能当作完整独立测试。流由有限离线样本反复重采样；长延迟、短预算、多类别时优势减弱。理论依赖平稳 IID、组别有正概率等条件；本文公平指标非因果公平或硬约束，权重由使用者指定。未逐行验证全部理论证明。",
+      "value": "为结构化预测系统选择模型、设置公平性与费用取舍、利用延迟反馈提供算法参考；可据其评测限制设计独立的候选构造、调参和测试数据划分。",
+      "reproducibility": "正文给出算法、数据及模拟协议；作者表示最终版本将发布代码，当前未核实可用仓库。未独立或本地复现，不把作者模拟结果当作实地运行证据。",
+      "conclusion": "有迹象但证据不足",
+      "sources": [
+        "https://arxiv.org/html/2610.20514v1",
+        "https://arxiv.org/abs/2610.20514"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　§3–4 问题与算法、§5 定理条件及证明提要、§6–7 实验与讨论；附录 B.1/B.1.1 数据和候选构造、B.5 延迟标签实验及 B.4 部分敏感性实验。未完成附录 A 的逐行证明复核。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2612.07865",
+      "comparison": "分级复核研究直接比较哪些记录交给第二个模型。本项选择的是整批共用的判断者。",
+      "reason": "候选阈值与权衡网格参考了评测总体或理想结果，无法据此选择面对未知流量的路由策略。"
+    },
+    "restoreWhen": "预先锁定阈值和网格，在新数据流上按相同标注延迟与查询成本比较。"
+  },
+  {
+    "id": "arxiv-2610.23073",
+    "title": "Path to Prior-Data Fitted Relational Models via Learned Latent Multi-table Representations",
+    "url": "https://arxiv.org/abs/2610.23073",
+    "sourceUpdated": "2026-10-16",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "早期分类实验中课程次序和训练投入同时变化。保留较完整的后作即可回答现有的多表预训练选择。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "Griffin 的关系表示可接入冻结 TabICLv2 完成未见关系任务分类；所测课程配置显示收益，但现有对照尚不足以证明收益由课程顺序本身引起，或优于强关系模型。",
+      "contribution": "在消息传递关系编码器后接通用冻结 ICL 预测器，以 schema-guided 与 schema-agnostic 合成数据库探索 PFN 式数据路线。区别于将多表展平的路线，使用外键反向边及局部子图表征；目标任务仍需有标签上下文，免梯度不等于无目标数据。",
+      "evidence": [
+        "§2–4、附录 B/G/H：16 项真实关系分类任务、5 个种子；4 层、512 隐维 Griffin，2 跳子图，冻结后接 8 估计器的 TabICLv2。主结果使用 1024 条训练划分中的标注行作上下文，在留出行上计 AUROC。",
+        "合成库包括 500 个共享 rel-salt 模式的数据库，以及 9143 个变化模式的数据库。全合成 sg→sa 在全部 16 任务平均 AUROC 为 0.648，随机编码器为 0.590，目标表原始特征为 0.539；这些数值为作者五种子报告。",
+        "不同真实预训练家族使用不同留出任务，附录 B 提供匹配任务子集的比较；不能直接比较主表中任务集合不同的平均值。合成验证集选检查点，目标任务不做梯度更新。",
+        "附录 H 给出每阶段 100k 步上限、5k 步下限及早停条件；有序课程包含多个阶段，而无序对照仅单阶段，且无序对照只使用 1400 个 sa 数据库，未使用全部 9143 个。"
+      ],
+      "limitations": [
+        "课程顺序、训练阶段数、总训练预算和合成库覆盖同时变化；论文承认完整混合库及额外 sa 阶段控制仍待补充，因此不能仅凭当前表格证明课程机制。",
+        "只测分类与一个编码器/ICL 组合，缺回归、RDB-PFN 等直接基线、常规目标任务训练强基线及完整延迟比较。上下文 1024 根据所测课程总体表现选定，未见独立的上下文预算选型集说明。",
+        "五个种子改变初始化、批次和上下文，但数据库池排序和验证划分固定；误差条不覆盖新的数据库生成池不确定性。",
+        "arXiv Comments 自报 LoG 2026。已查官方主页和 CFP：存在正式 Proceedings 与非存档 Extended Abstract 两轨；OpenReview 目录触发浏览器验证，未取得该论文官方决定或更早公开时间。本次保留预印本状态与最早已核实日期，不推定主会、Spotlight 或录用日期。"
+      ],
+      "value": "提供将关系图表征作为表格 ICL 输入的可研究组合，可用于比较结构编码、上下文预算与目标任务适配；保留包含预训练的相关模型研究，同时明确算法收益尚需更严格对照。",
+      "reproducibility": "正文附录提供生成规模、固定随机种子、训练参数、2×H100 环境及评测设置；已读材料未找到本论文可访问代码/检查点链接。未本地复现，公开复现入口 needs supplement。",
+      "conclusion": "有迹象但证据不足",
+      "sources": [
+        "https://arxiv.org/abs/2610.23073",
+        "https://arxiv.org/html/2610.23073v1",
+        "https://logconference.org/",
+        "https://logconference.org/cfp/"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　arXiv 元数据；正文 §1–5 的机制、实验、结论与限制；附录 B 的匹配家族对照、D 的无序控制、G/H 数据生成与执行细节；LoG 官网及 CFP。未获该论文 OpenReview 决定，未运行实验。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2611.39205",
+      "comparison": "同为 Griffin 编码后接冻结 TabICL，后作覆盖分类、回归和仅目标行的对照。",
+      "reason": "早期分类实验中课程次序和训练投入同时变化。保留较完整的后作即可回答现有的多表预训练选择。"
+    },
+    "restoreWhen": "固定训练量及生成分布，单独比较课程顺序并给出后作未覆盖的结论。"
+  },
+  {
+    "id": "https://aclanthology.org/2026.findings-emnlp.1543/",
+    "title": "Agentic Open-Domain Tabular Question Answering with Self-Supervised Multi-Table Retriever",
+    "url": "https://aclanthology.org/2026.findings-emnlp.1543/",
+    "sourceUpdated": "2026-10",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "拆表、翻译与额外调用同时改变，生成问题与评测题的近重复排查不清楚，无法按相同成本决定是否采用。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "所测多表问答条件下，自监督多表检索和显式整合、SQL 反馈组合具有研究价值；所报收益不能直接外推到企业数据湖。",
+      "contribution": "MuRe 从候选表对生成 SQL 再转自然语言问题，用双编码器学习所需表的排序；四代理依次检索、规划 Join/Union、执行 SQL、核查证据充分性，最多三轮重检索。惰性执行将整合计划推迟到抽取时执行。",
+      "evidence": "WikiTables、RETQA 为原生多表，FeTaQA、TabFact 由单表拆分并注入缺失或字段改写，RETQA 经中译英。开放域基线用同语料与问题；闭域参考获得金标准表，不能视为相同检索条件。默认 DeepSeek-V3、top-10 检索。移除检索训练、规划、反思和充分性核查的消融显示下降。自监督训练使用目标表语料，附录承认 66.2% 生成问题退化为单表。",
+      "limitations": "部分场景人为拆分或翻译；未充分说明全部生成问题与评测问题的近重复排查，不能证明无污染。更多调用和时间意味着总预算不配平，无完整重复运行置信区间。主文最多 4,000 与附录 4,420 训练样本口径不一致；当前仓库描述学生检索器/教师重排/融合，与正文双编码器不完全一致，不能宣称已忠实复现论文数值。这些限制不抹去可拆解的方法贡献。",
+      "value": "从异构表检索证据、生成整合计划、执行查询和核查回答的链路有直接参考价值，可分别评估检索、整合及反馈模块。",
+      "reproducibility": "官方仓库有实现和部分 FeTaQA 样例/检查点，但基础编码器与全部索引未完整分发，版本需对齐。未运行代码或独立复现实验。",
+      "conclusion": "有迹象但证据不足",
+      "sources": [
+        "https://aclanthology.org/2026.findings-emnlp.1543.pdf",
+        "https://github.com/guaiyoui/ArrTab",
+        "https://jianwei-cse.github.io/"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　正文第 3–6 节、局限；附录 A.6 通信机制、B 数据构造、C.1–C.4 实现及样本审计；代码 README。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2610.25131",
+      "comparison": "Data.Readme 也面向跨表检索。ArrTab 新增了从表格生成问题再检索的步骤。",
+      "reason": "拆表、翻译与额外调用同时改变，生成问题与评测题的近重复排查不清楚，无法按相同成本决定是否采用。"
+    },
+    "restoreWhen": "在原生多表问题上先查重，再配平调用与延迟，分开报告召回和最终回答。"
+  },
+  {
+    "id": "arxiv-2610.34589",
+    "title": "HARP-LoRA: Hierarchy-Conditioned Rank Projection for Low-Rank Adaptation in Scientific Table Understanding",
+    "url": "https://arxiv.org/abs/2610.34589",
+    "sourceUpdated": "2026-10-25",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "在关键领域实验中，同一文章的表可能跨集合，模型还可读取标题和摘要。现有对照不足以判断对新文章的表头建模收益。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-10-28",
+      "claim": "在给定已解析表结构的两个任务上，层级条件化的投影 LoRA 为部分主干带来效果与可训练参数量的折中；尚不能证明减少整体推理成本或具有普遍泛化收益。",
+      "contribution": "在 projected LoRA 的冻结高维随机投影与可训练低维向量基础上，以单元格所在的多级行/列表头路径生成各 token 的低维向量，再构造 token-specific 的 A 投影；B 投影共享。层级池化与 RMS 归一化保留不同表头层级并控制尺度。不是 OCR 或自动恢复表结构，也不是新 TFM。",
+      "evidence": "已读 III–VII 节机制、实验及局限。PK 任务有 587 篇文章中的 950 张表，570/95/285 张表作训练/验证/测试；WikiTQ 使用标准按表区分的划分。比较 LoRA、TableLoRA 的公开二维组件、projected LoRA 与 HARP，使用相同输入和各自固定适配设置。8B 上 PK F1 从 projected LoRA 的 56.78 到 57.64，WikiTQ 从 48.97 到 53.15；27B 也有提升。3B 上 PK 比普通 LoRA 略低，WikiTQ 也不及 projected LoRA，不能称所有设置最好。8B PK 移除行、列、层级池化或归一化的消融均下降。作者报告 3B/8B/27B 可训练参数分别为 172K/197K/547K，但不计冻结随机投影。PK 重复三次，未报告对应标准差；本次未独立复现。",
+      "limitations": "PK 随机按表划分而非按文章划分，且输入含文章标题/摘要、表注，可能存在同一文章的信息跨集合，未确认已发生泄漏。抽取指标含模糊字符串与领域嵌入匹配，不等同严格单元格精确率或临床正确性。依赖 XML 单元格/表头关系，不覆盖 OCR 噪声。每 token 构造投影额外增加 O(N*r*d*k) 计算；论文未测端到端显存/延迟，因此训练参数少不代表运行成本低。只有两个基准、部分较小增益、缺少完整不确定性与全部学习率/批量细节。",
+      "value": "提供在微调入口直接加入行列层级的可解释设计选项，可用于科学文献表格抽取与表格问答；实际采用需先验证文章级拆分、表结构解析误差及长表延迟。",
+      "reproducibility": "公开正文给出 rank=8、alpha=16、k=1024、K/V 模块、三轮训练与单 GH200 等条件。作者声明的 https://github.com/hosseinsholehrasa/HARP-LoRA 本次网页与 HTTP 请求均返回 404，故不标注有代码；404 不作为低质量或排除依据。未运行实现、训练或独立复现实验。",
+      "conclusion": "有迹象但证据不足",
+      "sources": [
+        "https://arxiv.org/html/2610.34589v1",
+        "https://arxiv.org/abs/2610.34589",
+        "https://github.com/hosseinsholehrasa/HARP-LoRA"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　v1 III–IV 的 projected LoRA 与层级条件投影、V 数据/任务/实现、VI 主结果/参数量/消融、VII 计算局限；核对 submission history 与作者代码链接"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "paper-62f5871d79",
+      "comparison": "Text-to-Table 给出结构化抽取的基础方法。HARP-LoRA 进一步使用多层表头。",
+      "reason": "在关键领域实验中，同一文章的表可能跨集合，模型还可读取标题和摘要。现有对照不足以判断对新文章的表头建模收益。"
+    },
+    "restoreWhen": "按文章隔离训练和测试，固定文章上下文，消融表头并报告严格匹配。"
+  },
+  {
+    "id": "arxiv-2610.33501",
+    "title": "DualPace: Decoupled Scheduling and Cooperative GPU–CPU Decoding for LLM Serving",
+    "url": "https://arxiv.org/abs/2610.33501",
+    "sourceUpdated": "2026-10-24",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "CPU 独立解码依赖持续生成和特定硬件，冷启动或单次前向没有同样的等待链。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "当GPU KV容量紧张且有持续解码工作时，独立CPU调度比GPU控制的CPU卸载更能持续服务请求；不是所有负载均快于纯GPU。",
+      "contribution": "GPU与CPU分别拥有队列/调度时钟，联合预留主存已用、计划、增长和迁移KV；CPU在阶段边界请求GPU Dense Assist，离线剖析决定路由和批大小，避免CPU推进受GPU调度机会限制。",
+      "evidence": "§6：Llama3.1-8B/RTX4090/12核Xeon，Qwen3-14B/2H20/24核，Qwen3-32B/4H20/48核。Azure Conversation/Code各前2000条长度轨迹，固定种子指数到达，合成token输入关闭前缀缓存。对照vLLM0.22.1及NEO（Qwen兼容补丁保留其策略）。Conversation在1秒/token平均归一化延迟目标、相邻实测点插值下，相对NEO承载请求率+6.9–43.2%；报告P99 TTFT/ITL、主存容量和CPU并行度敏感性。",
+      "limitations": "Azure-Code平均输出22token，长prefill占主导时Qwen配置GPU-only较优，CPU不是普遍加速器；主存增大也非单调改善ITL，vLLM GPU-resident的P99 ITL本身更低。依赖Intel AMX/BF16、NUMA与离线剖析，合成内容只保留长度，未评任务质量；无表格工作负载验证。NEO移植补丁和未披露完整重复试验不确定性限制独立复查。",
+      "value": "提供多请求显存压力下的KV准入、缓存驻留和CPU独立调度参考；表格系统应先确认有可复用状态与足够重复前向计算，不能直接把LLM长decode收益套到一次性预测。",
+      "reproducibility": "已读运行时结构、kernel类型及硬件/负载协议；本轮未发现可核验的作者代码仓库，未独立复现或本地实测。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2610.33501",
+        "https://arxiv.org/html/2610.33501v1"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　v1正文§3动机、§4.1–4.3调度/协作/剖析、§5实现、§6.1–6.4实验和边界。未逐项验证附录调度伪代码和全部图像曲线，数值采用正文明确条件。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2612.12029",
+      "comparison": "TileKV 实测多个查询共读同一段缓存，DualPace 主要分配逐词解码工作。",
+      "reason": "CPU 独立解码依赖持续生成和特定硬件，冷启动或单次前向没有同样的等待链。"
+    },
+    "restoreWhen": "在固定上下文、短输出或并行表格查询下证明卸载比纯 GPU 与简单批处理更划算。"
+  },
+  {
+    "id": "arxiv-2611.00015",
+    "title": "Output-Aware Block Influence: Jacobian-Lens Weighting for Depth Pruning",
+    "url": "https://arxiv.org/abs/2611.00015",
+    "sourceUpdated": "2026-10-08",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "未建立文本末层偏移与表格预测头误差的对应关系，不能据此改变表格模型的裁层选择。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在相同删层数下，用最终残差空间的影响加权，可以减少所测稠密语言模型的质量损失。",
+      "contribution": "利用预拟合的雅可比透镜把块输入与输出投到末端表示空间，在此计算相似度并排序，之后静态移除所选层。",
+      "evidence": "Qwen3-8B、Llama-3.1-8B-IT、Gemma-3-12B-IT 共用校准文本；比较移除相同数量块后的零样本任务筛选宏平均与 C4 困惑度。表 1 删 8 块时三个模型的 J-BI 幅值版优于 BI，未剪枝基线通常仍更高。",
+      "limitations": "只在有现成透镜的三种稠密 LLM 上做实验。任务平均排除原模型已处于地板的任务；无表格试验或端到端延迟测量。用于双轴表格注意力必须按自身预测头拟合映射，另测质量和资源。",
+      "value": "给前向阶段静态减层提供可对比的排序法，可与表格原生的弹性深度研究对照。",
+      "reproducibility": "正文、官方 Workshop 海报名单与透镜来源已核对，未把通用透镜仓库当作本研究实现，未本地验证或迁移。",
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　§2 评分、§3 对比、表 1–2 与附录 B、D/E；官方海报名单和含论文入口的 10 月 8 日版本。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.00015",
+        "https://arxiv.org/html/2611.00015",
+        "https://axiom-neurips2026.github.io/",
+        "https://github.com/axiom-neurips2026/axiom-neurips2026.github.io/blob/becac6539300422bde1e1d7ae2d4211fd7158754/index.html",
+        "https://openreview.net/forum?id=4ShlV3KN5b"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2605.06510",
+      "comparison": "表格逐层探测已有 TFM 干预实验。J-BI 以语言模型最终层变化指导删层。",
+      "reason": "未建立文本末层偏移与表格预测头误差的对应关系，不能据此改变表格模型的裁层选择。"
+    },
+    "restoreWhen": "在表格预测头上验证评分与删层损失的关系，并与既有逐层干预比较。"
+  },
+  {
+    "id": "doi-10.3389-fonc.2026.1814215",
+    "title": "Information rather than architecture: cross-learner attribution and clinician–model complementarity in CIN2+ risk prediction for women referred for colposcopy",
+    "url": "https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2026.1814215/full",
+    "sourceUpdated": "2026-10-30",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "另一队列没有复测 TabPFN，无法判断医生判断字段相对更换模型的价值能否跨中心复现。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在这组任务、预先固定的超参数与字段下，换模型带来的区分度差异小于移除医生评估的影响。",
+      "contribution": "按五组信息源做跨模型的组合消融与分组 Shapley 归因，同时比较候选模型与逻辑回归的配对折外预测。",
+      "evidence": "第 2–3 节及表 2：879 人/242 例阳性，15 个预测变量；共享分层五折，预处理、早停及校准限训练折。TabPFN−逻辑回归 AUC 差 0.004（95% 区间 −0.008 至 0.016）；删掉医生判断的损失范围 0.041–0.072。",
+      "limitations": "固定而非逐模型调参，不能推出模型等效。医生判断是接近决策的字段，病理申请单可见临床初诊意见。另 103 人只做冻结逻辑回归和 Tab-MFM 的描述性验证。",
+      "value": "可用于设计业务字段的先验分组、同预算的模型对比与人工判断增益分析。",
+      "reproducibility": "作者提供分析代码和合成演示数据；原始临床数据的复现受限，未本地复现。",
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　期刊正文 §2.1–2.9、§3.2–3.9、表 2–3、局限、数据与代码声明，核对仓库。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2026.1814215/full",
+        "https://doi.org/10.3389/fonc.2026.1814215",
+        "https://github.com/SIMON48623/cin2-information-vs-architecture"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2609.11838",
+      "comparison": "诊断信息泄漏分层审计已逐层移除诊断相关字段。此处新增的是单一病种中的医生判断字段。",
+      "reason": "另一队列没有复测 TabPFN，无法判断医生判断字段相对更换模型的价值能否跨中心复现。"
+    },
+    "restoreWhen": "用一致的可见字段和模型，在独立队列复测字段消融。"
+  },
+  {
+    "id": "arxiv-2610.41508",
+    "title": "HiState: Hierarchical Prefix Cache Management for Hybrid LLM Serving in Agentic Workloads",
+    "url": "https://arxiv.org/abs/2610.41508",
+    "sourceUpdated": "2026-10-30",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "混合架构需要同时恢复两类状态且访问方式不同。当前可核的表格请求没有对应的双状态访问证据。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "注意力缓存和循环状态检查点的读取量不同，分开管理可减少混合 LLM 在历史上下文上重复计算。",
+      "contribution": "KV 优先用主存，历史检查点下沉 SSD；根据上下文和容量调节检查点间隔，结合重算开销和活跃度淘汰状态。",
+      "evidence": "§4 在单张 H100 80 GB、Qwen3.5-9B 上回放 Weka 3,784 个请求及 TraceLab 4,791 个请求，最多 24 个活跃会话。P99 首词等待相对 vLLM-Marconi 最多缩短至约 1/5.73；与扩展的主存、磁盘 offload 及固定检查点策略比较。",
+      "limitations": "主结果为单模型、两组编程助手流量。Marconi 对照仅 GPU，资源并不相同，额外对照做了卸载与策略消融。中位等待提升有限，Weka 相对 vLLM-Disk* 略有退化。",
+      "value": "对应多请求的上下文恢复和服务调度；需要可复用前缀以及非可逆循环状态，普通纯注意力表格模型不能直接套用。这些速度未在表格上实测。",
+      "reproducibility": "论文列出引擎版本、服务器和公共回放轨迹；分层配置及结果为作者实测，未本地复现。",
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　§3.1–3.3 缓存放置、间隔与淘汰，§4.1–4.3 硬件、四个对照、图 8–10 与请求样本范围。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2610.41508",
+        "https://arxiv.org/html/2610.41508v1"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2606.02964",
+      "comparison": "AsymCache 已结合重用概率和重算成本决策。HiState 的额外收益依赖分离循环检查点与注意力缓存。",
+      "reason": "混合架构需要同时恢复两类状态且访问方式不同。当前可核的表格请求没有对应的双状态访问证据。"
+    },
+    "restoreWhen": "提供混合表格架构的实际读写轨迹，验证两类状态分层的收益。"
+  },
+  {
+    "id": "acl-2026-emnlp-main-1947",
+    "title": "SIP: Aligning LLM-based TableQA with Table Semantics via SQL Logic",
+    "url": "https://aclanthology.org/2026.emnlp-main.1947/",
+    "sourceUpdated": "2026-10-24",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "对照的采样预算不统一，投票组合的选择与评测隔离不清。无法分清收益来自中间校验还是额外调用。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-11-05",
+      "claim": "语义分解和逐步校验在所测单表问答中显示收益，额外计算相同条件下的普遍优势还需验证。",
+      "contribution": "解析生成 SQL 并映射为自然语言算子，用算子检查子问题和中间答案，直接推理与执行 Python 的样本一起投票。",
+      "evidence": "WikiTableQuestions 4344 题、TabFact 2024 条判断、FetaQA 2003 题。表 6 中默认 GPT-3.5 配置，5 次 Python 与 3 次直接采样的组合在三套测试分别为 75.35、89.33（准确率百分数）、31.33 BLEU。表 7 消融显示去掉分解或校验后效果下降。",
+      "limitations": "比较器结果多取自原论文，算力与采样次数不统一，投票组合的选择与评估集隔离未充分交代。流程依赖上游生成 SQL，缺失筛选条件等语义错误可被后续校验继承。数据为单表，未建立多表关联任务收益。",
+      "value": "可将具体 SQL 算子作为问答中间步骤的核对对象，同时测量多次调用和执行成本。",
+      "reproducibility": "作者报告。正文提供算法与默认模型、温度、推理设置和提示设计。本轮未找到经核实的官方实现，未本地复现。",
+      "conclusion": "有迹象但证据不足",
+      "sources": [
+        "https://aclanthology.org/2026.emnlp-main.1947/",
+        "https://aclanthology.org/2026.emnlp-main.1947.pdf"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　正式论文 §§3.1–3.6、4.1–4.3、5.1–5.4、Limitations，表 3–9 与附录算法 1。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2612.11688",
+      "comparison": "GEX 能检查生成 SQL 是否用了检索到的表。SIP 依赖同一上游 SQL 再生成多个投票分支。",
+      "reason": "对照的采样预算不统一，投票组合的选择与评测隔离不清。无法分清收益来自中间校验还是额外调用。"
+    },
+    "restoreWhen": "在独立测试上固定模型和调用数，比较直接执行、逐步校验和投票。"
+  },
+  {
+    "id": "arxiv-2610.39853",
+    "title": "KV Cache Quantization for Diffusion Language Models",
+    "url": "https://arxiv.org/abs/2610.39853",
+    "sourceUpdated": "2026-10-29",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "有效位宽无法反映峰值显存。扩散解码中反复改写位置的路径没有对应到固定训练表的读取。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-11-05",
+      "claim": "在所测扩散语言模型复用旧缓存的场景，按轨迹校准保护部分 Key，能够改善量化后的平均任务质量。",
+      "contribution": "把相对完全重算的误差分成缓存复用误差和量化误差，用 TRACE 重建去噪轨迹，按注意力行为选择 K 的高精度部分，V 采用简单低位量化回读。",
+      "evidence": "LLaDA-Instruct、Dream-Base 两种模型，prefix/dual 两种缓存模式，2/4 bit，H200 140GB；四项任务为 GSM8K、HumanEval、MATH、MBPP。训练校准语料与正式测试任务区分。LLaDA 的 4 bit prefix 模式下均分 45.34，对照为 44.50 与 44.21。",
+      "limitations": "保护少量高精度 K 后实际平均位宽大于名义位宽，并非严格同字节预算。四项平均掩盖单项退化，只报告任务分数与有效位宽，未给融合低位算子后的真实峰值显存、延迟或吞吐结果。",
+      "value": "适用于研究迭代式表格填补：只有其他字段更新后仍复用先前双向注意力状态时，才会有对应的旧缓存误差。固定上下文模型需按自己的掩码与依赖另作判断。",
+      "reproducibility": "作者报告，附录交代检查点、校准语料与评测配置，本轮没有确认论文的独立可运行实现或执行本地复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2610.39853",
+        "https://arxiv.org/html/2610.39853",
+        "https://aclanthology.org/2026.findings-emnlp.799/"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　arXiv v1 §§3.1–3.3、4.1–4.3、5.1–5.2、8，表 1/2/4、附录 A.1 的语料与测试协议。 本次只核对官方发表记录，原有方法与实验审核沿用。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2609.13031",
+      "comparison": "已有表格注意力量化对照，dLLM-KVQ 额外解决迭代填词造成的旧缓存。",
+      "reason": "有效位宽无法反映峰值显存。扩散解码中反复改写位置的路径没有对应到固定训练表的读取。"
+    },
+    "restoreWhen": "在会反复更新单元格的模型上比较缓存失效、实际显存和预测误差。"
+  },
+  {
+    "id": "doi-10.53941-ijndi.2026.100023",
+    "title": "Attention-Derived Dependency Cut for Independent KV-Cache Reuse in Agent Memory",
+    "url": "https://www.sciltp.com/journals/ijndi/articles/2611005600",
+    "sourceUpdated": "2026-11-06",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "离线先运行完整注意力，句间边界也不能直接对应双向表格的行列依赖。无法据此决定首次编码的分块方案。",
+    "qualityReview": {
+      "reviewedAt": "2026-11-10",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "claim": "在作者固定的8B语言模型与上下文实验中，依赖感知切分比逐句缓存保留更多问答质量，并减少重复预填充的在线等待；不能宣称质量无损或缓存省显存。",
+      "contribution": "把分块边界本身作为优化对象。完整预填充提取句子级入向/出向注意力，按双阈值与结构守卫切分，块独立预填充后拼接；不删除token也不压缩KV，区别于事后修补或重计算已有块。",
+      "evidence": "读PDF pp2–13，§2全部方法，§3协议，§4表1–6、§5限制和附录A–D。Q1 100个LongMemEval上下文，相关系数0.615–0.868；Q2 1000开发/2000外部测试，阈值(0.5,0.4)。Q3 Tulu3-Block-FT在4套RAG问答各500题：TTFT448.8→27.8ms，Judge Correct0.7440→0.6035，逐句0.5690；缓存均1218.7MB。受控记忆1000变体来自433父题，按父题聚类分析。均为作者报告。",
+      "limitations": "开发/测试仍共享1553个原始记忆单元，不能称严格无泄漏独立拆分。16.17倍仅从已拼好缓存开始计时，排除了注意力提取、切分和构建；Offline856.1ms仍不含提取/切分。回答质量明显低于完整计算；Quality Retention是排除原方法0分样本后的逐题比值均值，不能当准确率。使用已做块注意力微调的模型，没覆盖普通表格双轴注意力。硬件/部署资源细节 needs supplement。",
+      "value": "用于诊断复用不同上下文块时的语义依赖损失，覆盖重复上下文编码/服务阶段。迁移到表格应先验证行块边界、标签依赖、位置与注意力结构；不能承诺解决首次编码OOM或减少KV占用。",
+      "reproducibility": "期刊完整PDF公开，数据声明为按合理请求提供；未找到论文中公开实现链接。仅正文核验，没有独立或本地复现。",
+      "sources": [
+        "https://media.sciltp.com/articles/2611005600/2611005600.pdf",
+        "https://www.sciltp.com/journals/ijndi/articles/2611005600"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　PDF第2–13页方法、评测构造、主要表1–6、质量保持定义、离线/在线计时、限制及附录A–D拆分审计；本轮primary-recent/ad-cut.txt。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2509.00326",
+      "comparison": "已有表格分块注意力对照。AD-Cut 的切分依据是语言模型在句子间的依赖。",
+      "reason": "离线先运行完整注意力，句间边界也不能直接对应双向表格的行列依赖。无法据此决定首次编码的分块方案。"
+    },
+    "restoreWhen": "给出可测的行列切分准则，并核算离线构建、峰值显存和分块预测偏差。"
+  },
+  {
+    "id": "ismir-2026-metamatch",
+    "title": "MetaMatch: Reconciling Metadata for Aggregating Music Difficulty Annotations",
+    "url": "https://ismir2026program.ismir.net/poster_530.html",
+    "sourceUpdated": "2026-11-10",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "人工样本排除了无法判别的配对，且缺独立的端到端召回。不能据此选择普通跨表对齐的候选截断点。",
+    "qualityReview": {
+      "reviewedAt": "2026-11-10",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "claim": "多元数据骨干、候选检索与关系分类可形成可复查的跨库曲目匹配数据，并在限定人工标注集合上达到有用的匹配检测表现；不主张完整自动链接都正确或端到端召回已验证。",
+      "contribution": "从二元同实体扩展到exact/part-of/contains/no-match。OpenRefine先把作曲家对齐Wikidata与MusicBrainz，MiniLM按标题等检索top30，少样本LLM识别作品关系，并用骨干已有链接做一致性检查。",
+      "evidence": "正文§2–4、表1–6：五个考试机构PDF抽取58104条、20余种乐器；钢琴7737条中5057条通过作者匹配，Qwen3.5-9B预测2389条IMSLP匹配，对应1210作品。450条困难样本人工标注及层级扩展形成MB1600/IMSLP479配对，比较5模型和2投票组。Qwen3.5-4B匹配检测F1为0.87/0.88，四类关系准确率0.55/0.79；检测与精确关系不可混同。均为作者报告。",
+      "limitations": "筛掉无法确定的人工样本，测试集偏向可标注困难例而非总体随机样本；检索模型与k用formative评测集选定，未报告独立端到端召回。骨干一致性只覆盖已有人工链接的较知名作品，非独立真值。作者过滤和top30会引入漏配，2389只是预测配对；乐谱改编/版本级一致性未验证，未证明难度预测性能提升。",
+      "value": "为结构化语义整合提供候选生成→关系分类→弱监督核验的具体流程，展示同名不同粒度实体与标签归属问题；跨行业迁移仍需领域关系与独立人工验证。",
+      "reproducibility": "ISMIR官方页面直接链接完整论文，作者公开代码/数据；核对项目页与仓库，未运行匹配或复核全部链接。Durham记录Publicly Available 2026-10-29、在线出版2026-11-10，因此首发保留10-29。",
+      "sources": [
+        "https://drive.google.com/file/d/1eKUWn6AwCYsbuJgX5o4kE6um_-6cXqsV/view",
+        "https://ismir2026program.ismir.net/poster_530.html",
+        "https://meganelisabethfinch.github.io/metamatch/",
+        "https://github.com/meganelisabethfinch/metamatch",
+        "https://durham-repository.worktribe.com/output/6099314/metamatch-reconciling-metadata-for-aggregating-music-difficulty-annotations"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　官方会议PDF第1–6页§2方法/构造、§3表1–6和限制、§4；官方项目页/仓库元信息；Durham日期字段经搜索索引读取（直接页面403）。文本primary-metamatch/metamatch.txt。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2612.06806",
+      "comparison": "CohesER 在多表中处理候选实体。MetaMatch 新增曲目包含和从属关系。",
+      "reason": "人工样本排除了无法判别的配对，且缺独立的端到端召回。不能据此选择普通跨表对齐的候选截断点。"
+    },
+    "restoreWhen": "在包含未匹配和歧义记录的独立样本上，分开报告召回及关系识别。"
+  },
+  {
+    "id": "arxiv-2611.09400",
+    "title": "Causal graph fusion across incomplete cohorts and causal steering of tabular foundation models",
+    "url": "https://arxiv.org/abs/2611.09400",
+    "sourceUpdated": "2026-11-06",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "临床主结果的构图和选模用到全队列，分组或局部嵌套后结果回落。还不能从主结果确定是否值得引入融合步骤。",
+    "qualityReview": {
+      "reviewedAt": "2026-11-10",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "claim": "在所测合成机制与TabPFN v2中，图驱动的目标到特征注意力偏置配合不看测试标签的强度选择，可改善特定非因果特征漂移下的判别；不主张临床收益或跨版本通用。",
+      "contribution": "共享变量PAG为逐队列FCI施加边/方向与时间层级约束，用Markov blanket迭代填补。模型侧冻结参数，在Y到X注意力logits引入gamma，按机制漂移选祖先、协变量漂移选blanket；区别于学习新attention bias与单纯删列。",
+      "evidence": "读实际方法、预测协议和附录C表S2–S9。144个SCM中，独立于测试的内层漂移验证选择gamma：匹配漂移+0.029AUROC，解耦漂移+0.011、44%胜率并40%选择gamma=0。临床HAPI250例、PPIS266次手术/174患者；患者分组及嵌套gamma后PPIS住院时长R²差+0.009不显著。72SCM相同注入，v2 gamma2提升0.021，v2.5仅0.003。作者报告，未独立复现。",
+      "limitations": "主要临床图发现/最佳模型选择使用全队列，主表含信息泄漏及重复患者风险，完整fusion嵌套未完成；分组与局部嵌套检验后结果下降。部分Sachs/合成表用测试集oracle调gamma，只可作上界。因果图依赖发现假设和时间知识，无真实干预识别保证；v2.5无同等收益。所列代码仓库本次404，资料访问 needs supplement。",
+      "value": "把因果图注入冻结TFM的机制、与非因果随机偏置的对照，以及明确跨版本失败，均有助于设计LimiX知识注入实验。需先区分注意力路径、真实漂移和验证选择，不应把作者临床观察当干预决策证据。",
+      "reproducibility": "已读arXiv v1方法及实验证据，论文称SCAI-Lab/pi-fusion-steering公开，但GitHub内容接口本次404；code保留null。临床数据受控且存储库待定；未做本地或独立复现。",
+      "sources": [
+        "https://arxiv.org/html/2611.09400v1"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　v1图融合流程、From causal graph to attention mask、Synthetic and benchmark experiments、Downstream prediction setup、Statistics and reproducibility；附录C Sachs/oracle与嵌套选择、S7–S9跨版本失败；未宣称完整核证附录A全部证明。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2606.30258",
+      "comparison": "KnowsTFM 用随机图对照核查图关系带来的增益。此项关心因果图融合后如何引导注意力。",
+      "reason": "临床主结果的构图和选模用到全队列，分组或局部嵌套后结果回落。还不能从主结果确定是否值得引入融合步骤。"
+    },
+    "restoreWhen": "按患者分组，在训练折内完成发现、融合、插补与调参，独立比较真实图、随机图和不用图。"
+  },
+  {
+    "id": "arxiv-2611.08902",
+    "title": "Inside the Trap: A Renewal Law for Prefix-Cache Collapse in LLM Agent Serving",
+    "url": "https://arxiv.org/abs/2611.08902",
+    "sourceUpdated": "2026-11-06",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "同类合成多轮会话的失效观察，没有再区分固定训练表复用、单次查询与回合增长各自的作用。",
+    "qualityReview": {
+      "reviewedAt": "2026-11-10",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "claim": "在作者合成多轮会话与单GPU服务条件下，突发负载可触发持续缓存未命中；限制同时活跃会话可恢复复用与吞吐。队列解析规律仅在明示FIFO全未命中理想模型中成立。",
+      "contribution": "将已拥塞全未命中状态建模为更新递推，区分观察到的完成吞吐与实际恢复负载阈值；实机配对突发/无突发/会话限流，对既成拥塞另做恢复实验，区别于仅按请求数或总缓存大小调参。",
+      "evidence": "读§2负载协议、§3模型定义、§5恢复、§7局限及官方README。SGLang0.5.22/vLLM0.32.0，Qwen2.5-7B/Llama3.1-8B，A10080GB/H200NVL；每个种子三个臂共享到达计划。30次BURST命中皆归零，但23次满足注册拥塞斜率判据，9/10测试速率整体通过。后续9/9拥塞被会话上限恢复，无丢弃，暂停会话平均386–569秒等待。57次模型对照主要为回顾性，不等同独立预注册验证。",
+      "limitations": "随机token、几何轮数、指数工具等待，无跨会话共享前缀，客户端不重试/放弃；未测多卡、卸载、解耦或真实表格请求。并发阈值与触发时刻固定，公平评价必须包含客户端等待。共享种子限制跨实验独立性；未证明实际引擎收敛到FIFO理想模型；不改变单个上下文容量。",
+      "value": "覆盖在线服务因缓存竞争导致重算和尾延迟的阶段。可据此测试LimiX多表/多租户上下文准入、活跃会话预算与缓存命中反馈，但推断的表格适用性未实测。",
+      "reproducibility": "官方仓库可读，含负载生成器、会话门控、配置、结果与注册溯源目录，已核对README和目录，未运行Slurm/GPU实验或全部理论证明。README证实早期草稿2026-11-04在GitHub公开，当前arXiv v1为11-06；合并为同一条并保留旧名别名。",
+      "sources": [
+        "https://arxiv.org/html/2611.08902v1",
+        "https://github.com/AkshatValse/surviving-llm-stampede"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　v1 §2负载与配对协议、§3模型定义、§5干预/恢复及限制、§7局限、代码/数据声明；官方README与目录；未声称审完66页或证明附录。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2611.13412",
+      "comparison": "Prefix Cache Collapse 已覆盖突发流量、缓存驱逐、排队和预算干预。",
+      "reason": "同类合成多轮会话的失效观察，没有再区分固定训练表复用、单次查询与回合增长各自的作用。"
+    },
+    "restoreWhen": "在可复用的固定上下文负载上给出会改变准入或淘汰选择的新边界。"
+  },
+  {
+    "id": "arxiv-2611.08638",
+    "title": "MORTIS: Compiler-Guided KV-Cache Management for LLM Agent Programs",
+    "url": "https://arxiv.org/abs/2611.08638",
+    "sourceUpdated": "2026-11-05",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "重排提示的语义风险和程序分支的可见性都未对应到训练表服务。缺少可直接采用的复用条件。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-11-11",
+      "claim": "在所测结构化智能体程序中，编译期前缀布局与运行时缓存策略的组合能降低重复预填充和任务时间。",
+      "contribution": "按CONST/COPY/RESP/EXTEND/VOLATILE及生命周期分析提示，运行时区分计划复用、未知、临时和退休缓存；预取仅占空闲容量。",
+      "evidence": "阅读§3.1、3.2相关布局、3.3、3.4、4.1–4.6和§5。在A40、Qwen3-32B-AWQ、15GB GPU/25GB主机缓存、SGLang0.5.10.post1下，对HoVer/HumanEval/BFCL/FinanceBench及混合负载，与同fork内重实现基线比较。平均JCT改善1.45倍、吞吐1.49倍；无重排调度1.03倍、仅重排1.30倍，预取增益最高2.6%。",
+      "limitations": "依赖类型化程序和可识别提示组件；重排不是严格语义等价，代码任务质量55.3降至54.8。只有所测负载，未给表格任务、单表峰值显存或泛化到任意程序的保证。",
+      "value": "用于服务阶段识别仍会复用的上下文、减少淘汰抖动；不能当作缓存压缩或首次上下文OOM解法。",
+      "reproducibility": "核验论文实验和消融；未找到并核实独立官方代码仓库，code留空。均为作者报告，无本地复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.08638",
+        "https://arxiv.org/html/2611.08638v1"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　work/collection/daily/2026-11-11/090006-048767/primary/mortis.txt：§3.1、3.2布局部分、3.3–3.4、4.1–4.6、表2–3、§5。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2606.02964",
+      "comparison": "缓存淘汰已有按重算代价的对照。MORTIS 依赖智能体程序对未来用途的标注。",
+      "reason": "重排提示的语义风险和程序分支的可见性都未对应到训练表服务。缺少可直接采用的复用条件。"
+    },
+    "restoreWhen": "在不改动训练表语义的前提下比较可观测的表级生命周期与朴素淘汰。"
+  },
+  {
+    "id": "arxiv-2608.20024",
+    "title": "Systematic Evaluation of TabPFN-TS and Chronos-2 for Zero-Shot Heat Load Forecasting in District Heating Networks",
+    "url": "https://arxiv.org/abs/2608.20024",
+    "sourceUpdated": "2026-10-06",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "评估用事后气温，调参周又计入全年成绩，无法据此选定实际预测方案。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-11-11",
+      "claim": "在所测网络中，滚动上下文预测有竞争力；分开慢变化与快速残差更新可改善指定指标及记录的预测成本。",
+      "contribution": "比较上下文、分辨率、协变量、预测周期和漂移适应；MRRC较少更新长上下文小时级基线，频繁做短上下文15分钟残差修正。",
+      "evidence": "两德国网络，2024年24h预测Chronos-2/TabPFN-TS的CVRMSE12.48%/13.07%；MRRC相对直接高频预测耗时低30%/18%，但比低频Base仍贵12/11倍。天气hindcast使CVRMSE相对上升7.4%/10.1%。Crossref与arXiv确认Energy and AI文章100942，Crossref列2026年12月卷期，首发仍为8月20日。",
+      "limitations": "使用实现后的未来气温；hindcast不是当时真实发出的预报。调参选定周也在2024全年评估内，不是完全独立测试。基线2023全年训练与PFN12周滚动输入不等预算。两网络均在德国，计时不含全部初始化。",
+      "value": "提供工业预测的上下文长度、更新频率与残差修正证据，不能概括为TFM普遍优于时序基线。",
+      "reproducibility": "Flensburg数据与代码公开，Munich专有未公开；已读官方README。publisher403，Crossref与arXiv期刊信息一致。作者报告，无本地复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2608.20024",
+        "https://arxiv.org/html/2608.20024v2",
+        "https://doi.org/10.1016/j.egyai.2026.100942",
+        "https://api.crossref.org/works/10.1016/j.egyai.2026.100942",
+        "https://github.com/benspoek/tsfm-heatload"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　work/collection/daily/2026-11-11/090006-048767/supplementary/heatload.txt：§3.1–3.5、4.1/4.2/4.4–4.6、5.1/5.3/5.8、6、表6/9；followup/heatload-meta.txt、heatload-crossref.json与官方README。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2501.02945",
+      "comparison": "TabPFN-TS 已说明如何编码未来已知协变量。供热实例要回答的是运行时实际可用的天气数据能带来多少收益。",
+      "reason": "评估用事后气温，调参周又计入全年成绩，无法据此选定实际预测方案。"
+    },
+    "restoreWhen": "用当时发出的天气预报，在排除调参期的时间窗中对齐历史输入。"
+  },
+  {
+    "id": "arxiv-2601.08743",
+    "title": "TableCache: Primary Foreign Key Guided KV Cache Precomputation for Low Latency Text-to-SQL",
+    "url": "https://arxiv.org/abs/2601.08743",
+    "sourceUpdated": "2026-01-13",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "精度表与正文存在不一致，累计首词时间也无法衡量按表复用时的单请求等待。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-11-11",
+      "claim": "表级KV复用降低所测Text-to-SQL预填充耗时；现有证据不支持无条件近乎无损的精度主张。",
+      "contribution": "主外键依赖KV与Table Trie，结合查询重排、淘汰及计算/加载流水，并以块注意力适配训练。",
+      "evidence": "A800单卡，两款7B、BIRDtrain3轮。表1 OmniSQL BIRD总TTFT296.42→90.39秒，准确率61.5→59.9%；表3免训练BIRD61.2→58.1，Qwen51.0→42.9。支持耗时下降；正文“lossless/1%以内”和部分表值冲突，主结果最高倍数与表1也不完全对应，不复述宣传倍数。",
+      "limitations": "总测试集TTFT不是单请求尾延迟，重排等待和离线成本另算。拓扑排序隐含无环前提；表1/3与正文精度表述冲突，未用代码复现核解。TFM行列注意力与LLM模式文本不同。",
+      "value": "可参考结构化模式共享和关系约束缓存，但须验证缓存有效性、跨块依赖与冷构建成本。",
+      "reproducibility": "ACL出版和arXiv首发核对；原仓库重定向RUCKBReasoning/TableCache，缓存生成与测试代码可访问；无本地复现。",
+      "conclusion": "有迹象但证据不足",
+      "sources": [
+        "https://arxiv.org/abs/2601.08743",
+        "https://aclanthology.org/2026.emnlp-main.459/",
+        "https://aclanthology.org/2026.emnlp-main.459.pdf",
+        "https://github.com/RUCKBReasoning/TableCache"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　work/collection/daily/2026-11-11/090006-048767/pdfs/tablecache.txt：§4–5、7、附录B/D、表1–6；followup/tablecache-meta.txt、last/tablecache-meta.txt与官方README。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2612.03125",
+      "comparison": "BigQuery 直接复用表格示例行。TableCache 缓存的是 SQL 模式文本。",
+      "reason": "精度表与正文存在不一致，累计首词时间也无法衡量按表复用时的单请求等待。"
+    },
+    "restoreWhen": "核清精度差异，给出含重排与缓存构建的延迟分布，并验证可对应的表格依赖。"
+  },
+  {
+    "id": "arxiv-2611.11319",
+    "title": "Verify Before You Fetch: Reliable KV Cache Compression for LLM Inference",
+    "url": "https://arxiv.org/abs/2611.11319",
+    "sourceUpdated": "2026-11-08",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "证明只覆盖注意力分母，严格容差下低位估计仍可能越界。也要先生成完整缓存，无法提供表格预测误差或首轮容量保证。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-11-11",
+      "claim": "采样加按需回取改善所测LLM压缩/卸载折中；实际2-bit实现不具有所宣称理论保证的全部前提。",
+      "contribution": "PoissonComp按分数独立采样；KVFetch结合收缩估计与Bernstein误差证书，选择回取集合。实现将存活token紧凑放置以释放vLLM页块。",
+      "evidence": "三模型、RULER/LOFT、32K/128K和8/16/32倍GPU KV预算；比较同预算KVzip/Fast KVzip。Qwen3-4B vLLM默认相对全量CPU卸载解码1.6倍、评分86.7对Dense88.0；容差放宽时36.6ms/token仍远慢于全GPU的5.8ms。实际2-bit sketch在epsilon0.01/0.05/0.1时违反目标失败率；精确sketch满足，但不是廉价生产前提。",
+      "limitations": "证明只针对注意力分母，假定固定查询独立于抽样、精确sketch及固定选择系数，不是端到端预测保证。完整KV先生成后卸载，首次峰值不消失。主机仍存完整缓存，排序/选择内核和同步调度限制批量吞吐。",
+      "value": "可用于缓存后查询的GPU容量与搬运折中实验；表格须重新验证查询依赖、误差传播、行列注意力及冷构建成本。",
+      "reproducibility": "官方Apache2.0代码、KVPress评测与vLLM原型可访问，press入口batch1；本文为作者报告，未本地复现。",
+      "conclusion": "有迹象但证据不足",
+      "sources": [
+        "https://arxiv.org/abs/2611.11319",
+        "https://arxiv.org/html/2611.11319v1",
+        "https://github.com/epsilon-prime/verifiedKV"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　work/collection/daily/2026-11-11/090006-048767/new-arrivals/verify-fetch.txt：§4/4.2、5.1–5.5、A.3，实际实现/保证差异；last/verify-fetch-meta.txt；code-latest-3.md。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2610.11784",
+      "comparison": "QCOC 可直接检查上下文压缩后的表格预测偏差。VerKV 只界定部分注意力计算误差。",
+      "reason": "证明只覆盖注意力分母，严格容差下低位估计仍可能越界。也要先生成完整缓存，无法提供表格预测误差或首轮容量保证。"
+    },
+    "restoreWhen": "给出输出误差控制或表格预测的实测精度曲线，含主机传输和首次构建成本。"
+  },
+  {
+    "id": "arxiv-2611.12304",
+    "title": "Evolving Infra: Agent-Adaptive LLM Serving at Scale",
+    "url": "https://arxiv.org/abs/2611.12304",
+    "sourceUpdated": "2026-11-09",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "核心信号依赖智能体分支和分离式解码资源，两者在表格单次前向中没有对应调度步骤。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-11-11",
+      "claim": "在所测大型LLM智能体集群中，节点角色切换与分支感知缓存管理改善吞吐及平均延迟，非所有尾延迟都改善。",
+      "contribution": "对称执行引擎、可跨角色读取的共享L2 KV池、分支/版本引用计数；在线迭代耗时模型驱动阶段分配与请求路由。",
+      "evidence": "阅读§4–6。36GB300，9节点TP4，GLM5.2/KimiK2.6、NVFP4/FP8 KV，CC/OSWorld/Putnam，30分钟暖机后测量；与Dynamo1.5.1及最佳静态SGLang比较。动态组合平均E2E相对Dynamo2.15倍、最佳静态1.33倍；同静态分配时基础设施/路由贡献1.37倍吞吐。平均角色切换6.2秒对重启754秒。",
+      "limitations": "CC回放固定输出长度/工具时长，不是所有任务在线闭环质量验证。部分Putnam并发下P95 TTFT反而增加；最佳静态某些设定吞吐接近或略优。额外大规模含3072GPU模拟须与实际测量区分；不是KV量化或单表容量解法。",
+      "value": "多上下文服务可参考引用计数、在途搬运、缓存失效和负载预测；表格不具备自回归解码阶段时不能照搬节点分工。",
+      "reproducibility": "论文方法、设置、消融已读，未核实该系统独立开源入口，code留空。未本地集群复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.12304",
+        "https://arxiv.org/html/2611.12304v1"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　work/collection/daily/2026-11-11/090006-048767/new-arrivals/evolving-infra.txt：§4.1–4.3、5.2–5.3、6.1–6.4；last/evolving-infra-meta.txt。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2611.09474",
+      "comparison": "Nebula 给出了缓存路由与排队的短输出对照。此项研究节点在预填充与解码之间切换。",
+      "reason": "核心信号依赖智能体分支和分离式解码资源，两者在表格单次前向中没有对应调度步骤。"
+    },
+    "restoreWhen": "提供上下文构建与多批查询分离的负载，隔离动态切换对尾延迟的影响。"
+  },
+  {
+    "id": "arxiv-2611.11761",
+    "title": "BridgeKV: Large-Model Prefill and Small-Model Decoding for LLM Inference via KV Cache Translation",
+    "url": "https://arxiv.org/abs/2611.11761",
+    "sourceUpdated": "2026-11-09",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "需另训转换器且保留大模型首次编码，集群收益依赖仿真。缺表格双轴状态可转换的证据。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-11-11",
+      "claim": "所测同家族模型对的学习型KV转换可提高小模型任务质量，并在长输出场景加速；不是无需训练的通用模型缓存共享。",
+      "contribution": "窗口化层混合、独立K/V非线性映射，先去源RoPE再加目标RoPE；冻结两模型训练转换器，部分任务再加LoRA。",
+      "evidence": "阅读§3.1–3.5、4.1–4.4和G。6组Llama/Qwen对、5任务，验证集选配置、一次测试，基线LoRA匹配可训练参数。30设定均报告优于小模型，其中12仅训练转换器；不等于匹配全部大模型推理资源。A40、batch1、20次中位数：1K输入256输出8B→1B为2.96秒，小模型2.80秒、大模型8.83秒。大70B→1B的33.86倍与能耗27.5倍来自离散事件仿真。",
+      "limitations": "每模型对/任务训练一个转换器，必须共享tokenizer；仍运行大模型prefill，不能直接消除首次编码OOM。主模型质量尚低于大模型，额外转换器/双权重有成本。TFM通常一次预测而非逐token解码，速度收益不能直接迁移。",
+      "value": "可作为大小TFM间表征或缓存蒸馏的研究线索；须先证明重复查询阶段能被小模型替代，再谈速度收益。",
+      "reproducibility": "arXiv HTML不存在，成功读取官方PDF。未找到并核实官方代码地址，code留空。所有质量/硬件结果为作者报告，仿真另标，未本地复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.11761",
+        "https://arxiv.org/pdf/2611.11761"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　work/collection/daily/2026-11-11/090006-048767/last/bridgekv.txt：§3.1–3.5、4.1–4.4、表3、图3/4、G；arXiv首发页。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2611.14051",
+      "comparison": "跨版本缓存研究能检验新旧模型是否可以直接重用。BridgeKV 把大模型缓存翻译给同族小模型。",
+      "reason": "需另训转换器且保留大模型首次编码，集群收益依赖仿真。缺表格双轴状态可转换的证据。"
+    },
+    "restoreWhen": "验证表格大小模型之间的映射，配平首次构建、训练和查询总成本。"
+  },
+  {
+    "id": "arxiv-2610.26005",
+    "title": "Scenario Generalization and Sector Transfer in Real Surface Irrigation Surrogate Modelling with Tabular Models",
+    "url": "https://arxiv.org/abs/2610.26005",
+    "sourceUpdated": "2026-10-19",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "效果依赖相似地块，跨形状仍失败，标签为水流模拟值。从这个例子还提炼不出可迁移的坐标处理规则。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-11-12",
+      "claim": "在所测灌溉模拟代理任务中，同地块工况泛化与跨地块迁移差别明显；地块坐标适配的收益具有形状条件。",
+      "contribution": "以真实地形上的浅水方程模拟构建按工况及按地块留出的对比，区分空间位置记忆、目标地形信息与迁移性能。",
+      "evidence": "正文§§3–6：三个地块各40工况，同地块固定8个训练/32个测试工况；跨地块去坐标最佳R²分别0.5885/0.4625/0.6836。匹配300k训练样本的坐标消融中，梯度提升模型平均R²由0.5319升至0.7526；换成三角形地块并改变运行条件后仍差。",
+      "limitations": "标签是模拟最大水深而非实测水位；主同地块实验使用512k训练样本并按模型容量选择可行预算，未统一计算量；坐标适配使用未标注目标地形。跨形状同时改变运行条件，不能单独归因形状；单一固定工况划分。录用信息只见作者arXiv备注，未核实正式Workshop节目单。",
+      "value": "用于设计跨井、跨设备等对象迁移评测，先区分已知对象的新条件与新对象；不把高同对象分数外推到实际迁移。",
+      "reproducibility": "核验作者正文；未独立或本地复现实验，未核实到可运行的官方代码。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2610.26005",
+        "https://arxiv.org/html/2610.26005"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　正文§§1–7，重点为数据构造、工况/地块划分、预算、坐标消融与跨形状测试。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2606.05481",
+      "comparison": "设备健康基准已区分新工况和新对象。这里增加了地形坐标变换。",
+      "reason": "效果依赖相似地块，跨形状仍失败，标签为水流模拟值。从这个例子还提炼不出可迁移的坐标处理规则。"
+    },
+    "restoreWhen": "在独立地形和实测标签下复核坐标变换，或提供可迁移的跨对象特征对齐对照。"
+  },
+  {
+    "id": "arxiv-2607.17962",
+    "title": "Topological Signatures of Context-Level Reliability in TabPFN",
+    "url": "https://arxiv.org/abs/2607.17962",
+    "sourceUpdated": "2026-07-20",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "相关性混合了多种任务难度，缺真实表格或独立阈值测试，还不能把图断裂用作拒答或校准依据。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-11-12",
+      "claim": "TabPFNv2表征图的拓扑统计量在所测合成任务中与上下文层面的概率误差相关；实用可靠性指标仍待验证。",
+      "contribution": "将相邻层近邻复形连接为zigzag persistence，区分连通分量碎片化与环结构，分析整体上下文而非单行置信分数。",
+      "evidence": "§§3–5：6种合成拓扑×6难度×5种子，400训练/300测试；另有warped-circle 45组较大样本实验。H0计数在六类任务合并时与MAR相关0.51、与观测错误0.25；大样本warped-circle合并难度后相关0.92/0.94。微调对照未显示显著可靠性改善。",
+      "limitations": "相关系数混合多个难度，不能解释为拓扑导致误差；近邻参数和样本量会影响统计量。无真实表格评测、部署阈值或因果干预，不能直接用来拒绝单个预测，微调结果也不能外推所有适配方案。",
+      "value": "为上下文质量诊断提供可研究的内部表征指标，适合与校准、误差和分布偏移一起验证。",
+      "reproducibility": "核验作者正文；未独立或本地复现实验，未核实到可运行的官方代码。",
+      "conclusion": "有迹象但证据不足",
+      "sources": [
+        "https://arxiv.org/abs/2607.17962",
+        "https://arxiv.org/html/2607.17962"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　正文§§3–4、5.1–5.3、5.9及6、结论；未逐项复核所有补充敏感性实验。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2605.21288",
+      "comparison": "已有逐层干预研究能检验哪些表征影响预测。这里将合成任务的拓扑统计与误差相关联。",
+      "reason": "相关性混合了多种任务难度，缺真实表格或独立阈值测试，还不能把图断裂用作拒答或校准依据。"
+    },
+    "restoreWhen": "固定任务难度后，在未见表格上检验相对概率置信度的新增诊断能力。"
+  },
+  {
+    "id": "doi-10-3390-agriculture16202198",
+    "title": "Reliability-Aware Evaluation of TabPFN for Small-Sample Crop Classification in Mountainous Agricultural Regions Using Multi-Temporal Sentinel-2-Derived Features",
+    "url": "https://www.mdpi.com/2077-0472/16/20/2198",
+    "sourceUpdated": "2026-10-10",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "作物标签部分来自与输入同类的植被指数，不能分开空间近邻和标签构造带来的收益。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/16/20/2198"
+      ],
+      "claim": "在该遥感样本集内，空间隔离会明显降低模型成绩，TabPFN仍优于所测表格基线。",
+      "contribution": "对既有作物数据补入空间验证、概率可靠性与拒答分析，区分平均识别率和可迁移性。",
+      "evidence": "出版正文§2.1–2.5与§3.6–3.9：2857样本/66特征/8类；五个70/30划分，传统基线各40配置三折内调参；另做同特征八模型匹配随机/空间五折，TabPFN pooled Macro-F1 .8632→.6559。空间测试最近训练点均>300m。",
+      "limitations": "单地单年；976标签依赖EVI判读，与输入有信息关联，去掉4个EVI特征不能消除该依赖。空间折类别组成变化；拒答阈值是该数据上的模拟，不是线上保证。",
+      "value": "提供表格预测中空间泄漏与置信分流的具体诊断案例。",
+      "reproducibility": "论文与补充设置公开，数据需作者批准；未本地复现。",
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　出版社全文§2.1–2.5模型与划分相关段，§3.6–3.9、表15、数据可用性；未读无关遥感公式细节。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2612.06662",
+      "comparison": "COIN 已比较分离区域和特征消融，能支撑空间泛化的评测设计。",
+      "reason": "作物标签部分来自与输入同类的植被指数，不能分开空间近邻和标签构造带来的收益。"
+    },
+    "restoreWhen": "用独立标注和未见地区复测，分开标签来源与空间切分。"
+  },
+  {
+    "id": "doi-10-3389-fnagi-2026-1905374",
+    "title": "Prediction of cognitive impairment in Parkinson’s disease using TabPFN: an integrative analysis of clinical data, longitudinal trajectories, and lipidomics",
+    "url": "https://www.frontiersin.org/journals/aging-neuroscience/articles/10.3389/fnagi.2026.1905374/full",
+    "sourceUpdated": "2026-09-30",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "患者是否出现结局会影响评测窗口，无法用此结果判断固定时点的风险预测能力。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://www.frontiersin.org/journals/aging-neuroscience/articles/10.3389/fnagi.2026.1905374/full"
+      ],
+      "claim": "TabPFN在该小样本回顾性预测中显示外部区分能力；不能据此建立脂质因果机制或临床可用性。",
+      "contribution": "按患者组织预测与外部队列验证，将预测、纵向关联和横截面脂质组分析分开。",
+      "evidence": "§2.1–2.6与§3.1–3.2：91患者每人一个T/T1对、45事件；组内五折，特征选择在折内，TabPFN2.5默认。内部AUC .822(95%CI .709–.889)，PPMI .742(.695–.783)，移除外部缺失TG后.740。独立30人脂质组不用于模型训练或验证。",
+      "limitations": "单中心重住院选择样本、复合MCI/PDD结局；事件组用首次结局访视、非事件组末次访视构造时间窗，未显式生存/删失建模。不能把指定窗口输出直接当固定时点风险。外部缺TG，SHAP及横截面脂质关联非因果；未公平多模型大规模确认。",
+      "value": "保留小样本TFM的独立队列证据，同时标注事件时间、缺失特征和小样本泛化限制。",
+      "reproducibility": "方法、版本、数据来源可查；临床数据不能自由取得，未本地复现。",
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　出版社§2.1–2.6、§3.1–3.2、§4–5及发表日期；脂质组仅核验用途边界。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2607.09577",
+      "comparison": "SurvFM 显式处理固定时间窗与删失，可用来设计随访预测。",
+      "reason": "患者是否出现结局会影响评测窗口，无法用此结果判断固定时点的风险预测能力。"
+    },
+    "restoreWhen": "预先固定预测时点和随访长度，处理删失后在独立队列验证。"
+  },
+  {
+    "id": "arxiv-2610.00968",
+    "title": "Structure-agnostic Causal Representation Learning",
+    "url": "https://arxiv.org/abs/2610.00968",
+    "sourceUpdated": "2026-10-01",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "利用测试域结果选择约束强度，尚不能回答面对未知表格环境时如何选择不变性约束。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "conclusion": "有迹象但证据不足",
+      "sources": [
+        "https://arxiv.org/abs/2610.00968",
+        "https://arxiv.org/html/2610.00968",
+        "https://openreview.net/forum?id=8gtLRyYY45",
+        "https://neurips.cc/virtual/2026/poster/155070"
+      ],
+      "claim": "软选择不变性在限定三类结构和oracle选参实验中有迹象改善泛化，尚未证明真实数据因果图识别或无目标域信息的优势。",
+      "contribution": "HSIC约束违反度的SoftMin选择配合CVaR风险，不预先固定一种不变性。",
+      "evidence": "§2–5和§7：合成3结构、多环境样本500–5000；五个ASIA/SACHS/ALARM半合成设定识别75–95%。DomainBed冻结ResNet18，SaCRL相对ERM在PACS/VLCS/OfficeHome平均高2.1/4.4/3.1点(按表5差计算)；测试域准确率选择λ。PACS所有split拒绝精确候选不变性，仅选最近结构。",
+      "limitations": "理论需限定结构、环境多样性和faithfulness，未审核完整附录证明，不能推广所有DAG。选择测试域λ不是无泄漏部署协议；训练骨干后PACS Photo与ERM无优势。主要真实实验是视觉任务，表格FM迁移待验证。公式和实验处RFF复杂度表述不同，采用明确O(nD²)时间/O(nD)内存，不主张无代价线性加速。",
+      "value": "提供多环境表格鲁棒表示的可研究路线，也提示应单独验证结构选择、模型选择和OOD预测。",
+      "reproducibility": "作者给出代码地址但arXiv与会议摘要链接不一致，暂不指定代码入口；未本地复现。",
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　v1 §2.2–3、§5方法/假设、§7实验/表1–7；§6仅看定理范围，不宣称完整证明核验。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "doi-10.1145-3770855.3818030",
+      "comparison": "StablePFN 可直接检验表格中跨环境变化的字段。SaCRL 的真实迁移实验来自图像域。",
+      "reason": "利用测试域结果选择约束强度，尚不能回答面对未知表格环境时如何选择不变性约束。"
+    },
+    "restoreWhen": "仅在源环境选参，在未参与选择的表格环境上比较相同预测主干。"
+  },
+  {
+    "id": "arxiv-2611.14462",
+    "title": "Accurate predictions of properties of energetic materials with tabular foundation models",
+    "url": "https://arxiv.org/abs/2611.14462",
+    "sourceUpdated": "2026-11-10",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "本项增加了按材料身份分组的应用。随机分组不能验证未见结构的外推，混合硬件计时也不足以选定部署方案。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.14462",
+        "https://arxiv.org/html/2611.14462"
+      ],
+      "claim": "在所测材料数据及分组划分中，TabPFN显示预测价值；不证明未知材料外推或统一硬件性能优势。",
+      "contribution": "以材料为组处理重复观测，并对不同输入表示和模型版本作对照，避免频繁测量材料主导评价。",
+      "evidence": "§3.4–3.5、§4.1及其他结果范围、§6：相同材料不跨折，十折重复十次；重复观测平衡RMSE；学习嵌入每折仅训练部分拟合。所读表1TabPFN误差低于线性、RF、XGB、GP，论文总结其他两性质类似趋势。TabPFNv3/v3.5并非稳定一个版本更好。",
+      "limitations": "特定小样本材料集合，随机材料分组不等同结构或时间外推；计时包含不同CPU/GPU执行路径。分布可视化只是有限材料检查，不证明校准；特征归因非因果。此收录仅用于通用评测协议与误差分析，不提供材料配方或优化步骤。",
+      "value": "补充按实体分组、防重复测量泄漏及表示对照的表格评测案例。",
+      "reproducibility": "论文说明数据来源、交叉验证、软件与硬件；未核实专属代码，未本地复现。",
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　v1 §3.4评估、§3.5表示构建、§4.1表1、§4其他结果范围及§6；不评价具体材料设计或实验操作。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2611.23779",
+      "comparison": "TabBioMed 已给出跨数据集的对象和分子骨架分组评估。",
+      "reason": "本项增加了按材料身份分组的应用。随机分组不能验证未见结构的外推，混合硬件计时也不足以选定部署方案。"
+    },
+    "restoreWhen": "按未见结构或时间外推复测，或在相同硬件上给出可复用的成本对照。"
+  },
+  {
+    "id": "arxiv-2611.13293",
+    "title": "Decode Token Parallelism: Memory-Efficient Distributed Attention Parallelism for Scalable LLM Decoding",
+    "url": "https://arxiv.org/abs/2611.13293",
+    "sourceUpdated": "2026-11-09",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "单个请求的 KV 仍驻留一台节点，且收益依赖连续解码，不能回答单表上下文超过节点容量的问题。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.13293",
+        "https://arxiv.org/html/2611.13293"
+      ],
+      "claim": "在所测大模型、多请求解码中，层权重分区和请求本地KV可以减少权重复制并改善内存容量及吞吐。",
+      "contribution": "每层由active root执行稠密投影/MLP，将token激活scatter到请求所属节点计算本地attention后gather；capacity-aware sticky assignment。双active-root微批变体复制两份权重。",
+      "evidence": "方法、部署及实验：4/8节点即32/64张H10080GB、节点内NVLink、每节点8×400Gb/s IB；Llama3.1-405B/Nemotron340B，32/64/96k输入+1k输出和混合8k–126k，另用两相同预填充节点，prefix sharing关闭、KV BF16。作者报告最高2.06倍DP、单权重1.53倍DCP，双权重变体最高1.7倍DCP；低batch DP更好。匹配精度贪心输出与DP一致，延伸RoPE的Nemotron仅性能测试。",
+      "limitations": "端到端完成吞吐与active ITL分开；两额外prefill节点不在解码节点数里。每个请求完整KV仍在一个节点的TP组内，未实现单上下文跨节点划分。需要足够模型规模/并发摊销通信；多份权重变体额外耗显存；未测TFM或单表上下文构建OOM。",
+      "value": "迁移到多TFM服务时可参考权重放置与请求归属，但应先确认查询独立性、缓存布局、网络和实际并发；不是单表扩容的直接方案。",
+      "reproducibility": "正文给出vLLM实现、设备网络、模型精度及工作负载；未核实独立公开实现，未复现。",
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　arXiv v1方法与路由、执行协议、全部主要实验及实现/数值一致性说明；不把运行性能当作长上下文质量验证。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2611.04401",
+      "comparison": "LiquidCP 讨论单个长上下文计算的拆分。TKNP 将跨节点对象换成当前解码步的激活。",
+      "reason": "单个请求的 KV 仍驻留一台节点，且收益依赖连续解码，不能回答单表上下文超过节点容量的问题。"
+    },
+    "restoreWhen": "在超出单节点容量或共享训练表多查询条件下核算通信、显存和延迟。"
+  },
+  {
+    "id": "arxiv-2611.13176",
+    "title": "SHADOWPREFILL: Keeping Your Next Model Warm for Per-Step Model Routing in Agentic LLM Serving",
+    "url": "https://arxiv.org/abs/2611.13176",
+    "sourceUpdated": "2026-11-09",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "优势依赖智能体切换路径、空闲算力和额外常驻缓存。没有相同成本下训练表查询的切换负载。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.13176",
+        "https://arxiv.org/html/2611.13176"
+      ],
+      "claim": "在有空闲预算的多模型agent服务中，预测性后台prefill可降低切换时的冷缓存延迟，但端到端收益受解码与排队占比限制。",
+      "contribution": "候选模型增量tail预填充、sticky实例与切换概率优先级；仅前台队列空且内存准入允许时执行，可抢占shadow，限制shadow占25%KV，先淘汰并可退回冷/部分缓存路径。",
+      "evidence": "方法§3及§5–6：Vidur22模型对、H100 profile、3seed×3窗口，ρ=.7；实际16H100 vLLM四模型对、Fusion/SWE，ρ=.3，测得切换TTFT平均减少61.9%，每任务总LLM时间平均减少7.0%（Fusion12.1%）。S7/Q72切换占13%，即便切换TTFT降65.9%总LLM时间几乎不变；硬件每达标请求能耗增加1.4%。SWE质量只抽50/500任务，性能为记录调用重放。",
+      "limitations": "不是跨模型共享KV，而是提前额外计算和保存另一模型KV；需要空闲预算，额外内存/算力可与前台竞争，不能普遍保证SLO。模拟价格将cache输入按10%计费，不代表实际GPU成本；不把模拟+.4%能耗与实测+1.4%混用。未测TFM单表编码OOM。",
+      "value": "表格多模型路由可参考预热与限额驱逐；需验证切换概率、上下文稳定性、各模型预处理/缓存独立性，以及额外预热是否值得。",
+      "reproducibility": "正文给出Vidur/vLLM实验设置与模型对，未核实专属可运行代码，未复现。",
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　arXiv v1 §3核心预热/调度、§5.1实验设定、§6硬件实验及局限；模拟结果只按已读协议标注，不推为生产保证。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2611.14051",
+      "comparison": "跨版本 KV 复用直接检查兼容性。SHADOWPREFILL 为可能使用的每个模型另建缓存。",
+      "reason": "优势依赖智能体切换路径、空闲算力和额外常驻缓存。没有相同成本下训练表查询的切换负载。"
+    },
+    "restoreWhen": "给出真实模型切换频率，按显存和算力对齐后报告包括误预取在内的总时延。"
+  },
+  {
+    "id": "arxiv-2605.17613",
+    "title": "VeriCache: Turning Lossy KV Cache into Lossless LLM Inference",
+    "url": "https://arxiv.org/abs/2605.17613",
+    "sourceUpdated": "2026-05-17",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "单次表格前向没有多步自回归草稿可校验，关键吞吐收益缺少对应环节。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2605.17613",
+        "https://arxiv.org/html/2605.17613"
+      ],
+      "claim": "用完整KV校验有损KV生成，在所测自回归任务中兼顾质量与吞吐。",
+      "contribution": "同一模型压缩KV作draft、完整KV作verify；CPU/存储保留完整副本，带宽与HBM双资源预约错开请求验证，依靠较长接受片段摊薄搬运。",
+      "evidence": "读§4.1–4.3算法/两部署路径、§5.1–5.2资源模型与准入、§8.1–8.3实验及§10。Mistral24B/Qwen32B on PRO6000，Llama70B on2H100NVL；LMCache900样本、其余任务50–150。长上下文较FullKV1.92–2.73倍，远端1.33–2.11倍；质量KL<.01归因为数值非确定。压缩率/硬件/带宽扫描说明条件，均作者报告。",
+      "limitations": "需完整缓存副本及校验瞬时GPU容量，不能无中生有避开首次大表OOM；PCIe/远端比例、接受率与固定draft长度影响收益。代码可用性未核实；理论greedy输出一致不等于硬件逐位一致，采样扩展是算法讨论而非全部实验覆盖。",
+      "value": "与LLM缓存压缩/卸载阶段相关；表格模型可参考资源预约，但无自回归草稿序列时没有相同校验摊销收益，迁移待验证。",
+      "reproducibility": "正文提供硬件/数据/压缩策略；未核实本方法公开实现，未本地复现。",
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　v1 §4.1–4.3、5.1–5.2、8.1–8.3、10；未复核全部理论附录。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2611.09722",
+      "comparison": "FOSCAR 可直接核查低位缓存读取的计算代价。VeriCache 的增量来自候选生成和精确校验的重叠。",
+      "reason": "单次表格前向没有多步自回归草稿可校验，关键吞吐收益缺少对应环节。"
+    },
+    "restoreWhen": "给出批量预测中可并行校验的候选和精确回退路径，计入完整缓存回读。"
+  },
+  {
+    "id": "arxiv-2611.12062",
+    "title": "Translating KV Caches Between Hybrid-Attention Language Models: MLA Latents, Linear-Attention States and Sparse-Attention Indexers",
+    "url": "https://arxiv.org/abs/2611.12062",
+    "sourceUpdated": "2026-11-09",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "共享分词器的假设无法保证表格编码器相容。目标模型仍要原生缓存规模，映射误差没有表格预测对照。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-11-17",
+      "claim": "在所测同tokenizer模型对和已存在源缓存的切换场景，缓存转换能降低目标模型重新编码的延迟，但不保证无损或解决首次编码OOM。",
+      "contribution": "针对MLA潜变量、GDN/KDA递归状态及稀疏索引分别设计映射或状态重放；冻结模型，蒸馏转换器，多轮只转换新片段。",
+      "evidence": "§3–8、表8与附录A。4000/950训练前缀、63/64留出前缀，含聊天/ARC/CoQA/长检索；主要正向实验3种子，部分反向、125B稀疏模型和多轮单种子。RTX PRO6000 96GB（1或2卡），中位10次、预热2次；Qwen对64k切换TTFT 14911→319ms，包含捕获/转移/转换/首字，不含此前源prefill；引擎调整后某32k收益3.3倍低于原始3.8倍。",
+      "limitations": "同tokenizer且特定模型对；部分任务质量下降，Kimi正向GSM8K下降7.5点，某64k方向仍OOM。目标缓存未压缩，源缓存成本必须计入端到端；转换器构建约2.1–8 GPU小时。无公开权重/代码包、无TFM或LimiX验证。",
+      "value": "适合评估多模型路由/切换阶段能否复用编码；移植表格模型需核对行列位置、掩码和缓存几何，不能直接套用LLM加速比。",
+      "reproducibility": "本次未核实可直接复现该研究的公开代码包；结果为作者报告；未运行模型或进行本地独立复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.12062",
+        "https://arxiv.org/html/2611.12062",
+        "https://www.hostinger.com/blog/kv-cache-translation/"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　2611.12062v1：§3捕获/映射/蒸馏、§4协议、§6结果、§7表8、§8多轮、§11局限、附录A构建成本；primary/Hybrid Cache Translation.txt；作者发布页核对。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2611.14051",
+      "comparison": "跨版本缓存研究已有新旧模型直接交换的逐例测试。此工作训练语言模型之间的映射。",
+      "reason": "共享分词器的假设无法保证表格编码器相容。目标模型仍要原生缓存规模，映射误差没有表格预测对照。"
+    },
+    "restoreWhen": "给出表格行列编码可对齐的检查点，比较映射、直接复用和完全重算。"
+  },
+  {
+    "id": "arxiv-2611.22280",
+    "title": "XM-Sparse: High-Throughput Sparse-Attention LLM Serving over Scale-up Memory Pools",
+    "url": "https://arxiv.org/abs/2611.22280",
+    "sourceUpdated": "2026-11-17",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "独立索引缓存、专家路由和跨卡预取没有被对应到当前表格注意力访问，缺少相同瓶颈证据。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-11-19",
+      "claim": "分离处理热点KV与索引缓存，在论文NVLink内存池上提升所测稀疏注意力服务吞吐。",
+      "contribution": "相对朴素XMem/通用卸载，动态热点融合TMA读取与attention，可预测索引使用GPU DMA预取及优先调度。",
+      "evidence": [
+        "4张B300计算+4张内存，物理约1TB通过重复虚拟映射模拟24TB；DeepSeek-V3.2/GLM-5.3，16K–1M上下文，128输出token，每GPU60GiB缓存。",
+        "同池朴素基线提升1.06–1.34倍；GLM128K batch109→209、1437.9→1849.3 token/s。PCIe大倍率混有互联/容量变化。",
+        "等batch用实际轨迹；最大容量吞吐固定15%未命中与轮转专家路由。"
+      ],
+      "limitations": "作者报告，无独立/本地复现。依赖扩展内存与GPU搬运原语，非普通单卡；不解决所有首次prefill激活OOM，未测试表格模型；模拟容量/路由不等于真实在线负载。",
+      "value": "针对两种缓存访问规律分别设计卸载和预取，为服务阶段提供具体迁移机制。",
+      "reproducibility": "文中基于SGLang，未核实独立实现公开地址；未运行硬件实验。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.22280",
+        "https://arxiv.org/html/2611.22280v1"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　v1 §3–5及相关工作/限制，缓存划分、搬运、同硬件与容量实验。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2611.03200",
+      "comparison": "CISA 能比较分块筛选和读取。XM-Sparse 还依赖稀疏解码中分离的索引与热点缓存。",
+      "reason": "独立索引缓存、专家路由和跨卡预取没有被对应到当前表格注意力访问，缺少相同瓶颈证据。"
+    },
+    "restoreWhen": "给出相同索引和稀疏查询路径的表格或短输出负载，并单独测量预取收益。"
+  },
+  {
+    "id": "arxiv-2611.18972",
+    "title": "NVFP4-MLA: Unified FP4 KV-Cache Storage and Attention Computation for Multi-Head Latent Attention",
+    "url": "https://arxiv.org/abs/2611.18972",
+    "sourceUpdated": "2026-11-13",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "没有对应的表格 MLA 路径及完整状态成本，无法把专用硬件核的压缩率换算为表格可用容量。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-11-19",
+      "claim": "所测MLA模型的缓存与注意力协同量化在Rubin上缩减缓存、改善服务性能并保持九任务平均指标。",
+      "contribution": "相对仅量化存储的MiSTiQ或GaugeRoPE潜在投影，16×16缩放块同时适配两注意力矩阵乘方向；敏感RoPE通道加残差，并管理BF16尾块与推测回退。",
+      "evidence": [
+        "DeepSeek-R1全部61个MLA层，Kimi-K3 22/24层FP4、末两层FP8；相对BF16缓存3.20/3.05倍压缩，相对FP8 1.60/1.52倍；不含Kimi69个KDA层状态。",
+        "九任务平均59.82 vs59.80、80.28 vs80.27，只是平均保持；含128K检查。",
+        "Rubin39种batch/上下文，核对FP8最高2.82/2.71倍；DeepSeek端到端每GPU最高2.30倍。393会话重放同缓存预算，测前缀命中和首token尾延迟收益。"
+      ],
+      "limitations": "作者报告，无独立/本地复现。依赖Rubin FP4核与MLA，不可推其他GPU/表格注意力收益；缓存倍率不是总显存，Kimi混合状态需单计，没有LimiX等TFM实验。",
+      "value": "独立增量是低比特缓存可直接参与两次矩阵乘且给出服务实验，可指导缓存格式/算子/管理的联合设计。",
+      "reproducibility": "称已集成TensorRT-LLM，但未核实具体公开实现版本，代码链接留空；未运行Rubin。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.18972",
+        "https://arxiv.org/html/2611.18972v1"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　v1 §3、§4.1–4.4，量化布局、Table1、压缩口径、核/端到端/重放评测；未全面复核代码。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2609.13031",
+      "comparison": "表格注意力量化已经测试低精度读写。NVFP4-MLA 的具体增量依赖潜在注意力布局。",
+      "reason": "没有对应的表格 MLA 路径及完整状态成本，无法把专用硬件核的压缩率换算为表格可用容量。"
+    },
+    "restoreWhen": "验证匹配的表格注意力布局，给出完整状态的峰值显存、时延和精度。"
+  },
+  {
+    "id": "arxiv-2611.25112",
+    "title": "TripleKV: Predict, Prefetch, Protect -- KV Cache Management for AI Agents",
+    "url": "https://arxiv.org/abs/2611.25112",
+    "sourceUpdated": "2026-11-18",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "多步工具调用的空闲间隔和可预测性尚未在独立表格查询中建立，无法判断预取是否减少等待。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-11-20",
+      "conclusion": "证据已支持",
+      "claim": "在作者指定的工具代理回放和相同主存预算下，预测/保护/预取联合策略降低缓存回载尾延迟。",
+      "contribution": "相对三级缓存和朴素预取，加入工具感知的重用时间预测、非包含式主存管理和预取保护，避免已预取块再次被逐出。",
+      "evidence": [
+        "Qwen3-30B-A3B BF16，H100 NVL 94GB，32GiB GPU KV、64GiB 主存缓存、1TiB SSD；四套代理任务各 50 条真实轨迹后固定 token/工具延迟回放。",
+        "12/16/20 并发，在同 64GiB 主存下对比 vLLM+L3、TokenCake、ContinuumLMCache 等；相对 vLLM+L3 四任务最高 P95 TTFT 降幅 35%/49%/23%/33%。",
+        "GAIA/BC+ 20 并发保护集合超容量时，仍有 13%/38% 预取块被逐出；DRAM→GPU 约 200ms 仍在关键路径。",
+        "预取、预测与保护消融显示朴素预取仍有 21–45% 请求遭遇 SSD 读取；收益不是只增大缓存。"
+      ],
+      "limitations": "作者轨迹回放，非独立/本地复现；吞吐统计含缓存命中的输入 token，不等于新增计算吞吐。不能推断单上下文 OOM、首次 prefill 或任意无工具工作负载改善。",
+      "value": "给表格跨查询服务提供分层缓存、回载调度和保护策略的可检验设计，迁移前需建立上下文版本键及请求复用数据。",
+      "reproducibility": "正文交代 vLLM 0.24、PyTorch 2.11、CUDA 13 和实现规模；未核实公开可运行实现。",
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　v1 §§4–6.4、§7 相关工作，系统预算、回放协议、主实验与组件消融。",
+      "sources": [
+        "https://arxiv.org/abs/2611.25112",
+        "https://arxiv.org/html/2611.25112v1"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2606.02964",
+      "comparison": "AsymCache 已处理缓存重用概率与重算代价。TripleKV 的提前回载依赖工具再次被调用的时间。",
+      "reason": "多步工具调用的空闲间隔和可预测性尚未在独立表格查询中建立，无法判断预取是否减少等待。"
+    },
+    "restoreWhen": "在表级访问轨迹上比较不预取和预测预取，同时报告误预取与等待代价。"
+  },
+  {
+    "id": "arxiv-2611.25433",
+    "title": "RoCoKV: Accelerating LLM Inference Serving through Uncertainty and Redundancy Aware KV Cache Compression",
+    "url": "https://arxiv.org/abs/2611.25433",
+    "sourceUpdated": "2026-11-19",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "单次预测没有可供下一词使用的近期推理轨迹，读取量下降也不能说明常驻容量改变。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-11-20",
+      "conclusion": "证据已支持",
+      "claim": "相同平均注意力 token 预算下，动态不确定性/冗余选择和定制 CUDA 核可改善所测推理模型的速度–准确率取舍。",
+      "contribution": "相对 RocketKV/R-KV，联合使用上一解码步熵的平滑反馈、近期 key 冗余以及保留 vLLM 页布局和 CUDA Graph 的三阶段核。",
+      "evidence": [
+        "R1-Llama-8B/R1-Qwen-7B，GSM8K/MATH500/AIME25；AIME 每题八次生成取平均 pass@1，其他一次。比较匹配平均 top-k 而非每步相同预算。",
+        "512 预算的 A40 Llama-8B AIME batch16：Full-KV 196.2s/247.3 token/s，RoCoKV 154.5s/341.3；合成 batch6 延迟 864.9→604.8s。",
+        "AIME 表中最高所测 RoCoKV 得分 23.75/35，Full-KV 为 31.25/40；加速不表示无损。",
+        "附录 C 明确 vLLM 保留所有分页 KV，只稀疏读取；§3.4 不确定性、冗余、反向选择及阈值消融支持组件作用。"
+      ],
+      "limitations": "作者报告，未独立或本地复现。参数阈值的独立验证划分未清楚交代；平均 token 预算不限制峰值，生成长度也影响耗时。未减少物理常驻 KV，未测表格或首次编码 OOM。",
+      "value": "可以借鉴稀疏访问与算子实现，但必须把带宽优化、常驻容量和首轮构建分开，避免按标题错误选型。",
+      "reproducibility": "作者称录用后放出代码，目前未核实可用仓库；正文有 kernel/图捕获和布局实现说明。",
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　v1 §§2.2–2.4、3.1–3.4；附录 C 系统实现、D 限制。",
+      "sources": [
+        "https://arxiv.org/abs/2611.25433",
+        "https://arxiv.org/html/2611.25433v1"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2610.11784",
+      "comparison": "QCOC 可复用固定训练上下文。RoCoKV 按最近生成的内容和输出不确定性控制下一步读取。",
+      "reason": "单次预测没有可供下一词使用的近期推理轨迹，读取量下降也不能说明常驻容量改变。"
+    },
+    "restoreWhen": "验证不依赖历史输出的查询前选择信号，给出质量和实际读取成本。"
+  },
+  {
+    "id": "arxiv-2611.15569",
+    "title": "TraceKV: Policy-Preserving Low-Rank KV Cache Compression for Reasoning Vision-Language Models",
+    "url": "https://arxiv.org/abs/2611.15569",
+    "sourceUpdated": "2026-11-11",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "表格前向没有对应的生成轨迹，现有质量和显存数字又来自不同配置，难以确定可操作的精度预算。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-11-20",
+      "conclusion": "证据已支持",
+      "claim": "生成轨迹驱动的敏感度校准、低秩分配与低比特实现可改善所测推理 VLM 的 KV 质量–存储取舍。",
+      "contribution": "相对静态样本 SVD/Palu，使用 on-policy 轨迹与 Fisher 敏感度分配秩；在潜在 V 聚合后重构，并在核内逐块恢复 K。",
+      "evidence": [
+        "256 个 ScienceQA train 校准样本，greedy 512 tokens、8 次 Monte Carlo backward；单 L40S 校准 7–8B 约 30min，不能把 training-free 写成零准备成本。",
+        "四模型、ScienceQA test2017/MathVista testmini1000/MMMU val900，greedy4096；含 token 匹配和真值轨迹校准对照。",
+        "三种 7–8B 在 70% 秩+INT4 时含元数据缓存缩小 5.64×，均分 73.41 对稠密 73.58；50% 秩质量均分为 69.93。",
+        "速度使用 50% 秩+INT4、Qwen2.5VL7B、16K、batch16、L40S，相对 HF+FlashAttention2 解码 1.83×，峰值 32.13→18.57GB；32K 对照 OOM 的时间为外推。"
+      ],
+      "limitations": "作者报告，无独立/本地复现。prefill 仍走标准注意力并重建 KV，不能证明首次上下文构建 OOM 解决。稠密模型校准轨迹未覆盖压缩后的全部分布变化，视觉语言实验不等于 TFM 验证。",
+      "value": "提供真正的缓存存储压缩路线以及区分校准、构建和暖查询成本的具体证据，适合作为 LimiX 压缩实验参考。",
+      "reproducibility": "已读取官方 GitHub README，仅项目页，明确代码和评测脚本待发布；code 字段留空。",
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　v1 §§4–5.4；附录 B、C.1、D、E；官方仓库 README。未声称完成全部理论证明复核。",
+      "sources": [
+        "https://arxiv.org/abs/2611.15569",
+        "https://arxiv.org/html/2611.15569v1",
+        "https://github.com/AK-DREAM/TraceKV"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2609.13031",
+      "comparison": "表格注意力已有精度与量化对照。TraceKV 依靠视觉语言模型自己的推理轨迹校准低秩缓存。",
+      "reason": "表格前向没有对应的生成轨迹，现有质量和显存数字又来自不同配置，难以确定可操作的精度预算。"
+    },
+    "restoreWhen": "给出可用于表格查询的校准分布，在同一配置下报告精度、峰值和真实耗时。"
+  },
+  {
+    "id": "arxiv-2611.25091",
+    "title": "Berth: SLO-Preserving GPU Sharing Without New Preemption",
+    "url": "https://arxiv.org/abs/2611.25091",
+    "sourceUpdated": "2026-11-18",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "调度依赖驱动控制和后台任务剖析，未建立与当前表格缓存、批处理或上下文计算负载的具体对应。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-11-20",
+      "conclusion": "证据已支持",
+      "claim": "在单一运营者管理、已剖析任务和指定驱动条件下，送入量控制配合时间片可改善延迟关键服务与后台任务的取舍。",
+      "contribution": "相对仅静态分区/MPS优先级或逐命令调度，联合限制排队工作、感知请求/迭代截止时间、共享预算及既有时间片。",
+      "evidence": [
+        "A100 PCIe40GB，31 场景覆盖视觉/BERT、负载突变、多个租户/后台任务，13 对照；一般三次运行，未能运行的对照计零须单独看可运行子集。",
+        "平均达标 95.8%（独占97.9%），后台48%；可共同运行的27点对 XSched，Berth95.5%、XSched81.9%，后台都48%。",
+        "vLLM0.11 Qwen2.5 0.5/1.5B、180s轨迹，纯LLM服务场景最差服务99.8–100%；混合ResNet场景仅79.6/91.5%，不存在普遍SLO保证。",
+        "GH200 补测包括7B；限制章节明确所有任务显存本来就能放下，不管理内存容量、复制引擎/PCIe与带宽。"
+      ],
+      "limitations": "作者报告，无独立或本地复现。LD_PRELOAD及驱动非特权控制接口具有版本依赖；新模型/批次/GPU需重新剖析。部分对照使用简化复现或不同驱动，不应宣称压倒所有完整系统。",
+      "value": "为表格在线查询与后台训练共卡提供可检验调度思路，清楚限定其改善计算干扰而非单表 OOM。",
+      "reproducibility": "正文给出驱动580.178.04、CUDA12.8、PyTorch2.8与profiling控制；未核实可运行官方仓库。",
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　v1 §§3–4、5.1–5.9、§6限制；阅读对照可运行性、统计协议、消融、LLM和跨GPU实验。",
+      "sources": [
+        "https://arxiv.org/abs/2611.25091",
+        "https://arxiv.org/html/2611.25091v1"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "report-vector-tabctx",
+      "comparison": "tabctx 处理共享表格上下文的资源预算。Berth 主要研究训练任务与在线推理争用 GPU 时间。",
+      "reason": "调度依赖驱动控制和后台任务剖析，未建立与当前表格缓存、批处理或上下文计算负载的具体对应。"
+    },
+    "restoreWhen": "用含上下文构建和重复查询的并发服务验证时间片控制相对普通限流的独立收益。"
+  },
+  {
+    "id": "arxiv-2611.26980",
+    "title": "Contexture: Runtime Context Eviction for High-Throughput Agent Serving",
+    "url": "https://arxiv.org/abs/2611.26980",
+    "sourceUpdated": "2026-11-23",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "固定训练表没有工具返回内容被语义替代的信号，不能将这个删除规则用于判定哪些历史行可以省去。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "reviewedAt": "2026-11-24",
+      "conclusion": "证据已支持",
+      "claim": "在助手工具历史存在可丢弃的旧结果时，联合辨识旧上下文与判断共享 KV 压力，可在所测 LLM 并发服务中提高约束内吞吐。",
+      "contribution": "追踪同文件、命令等工具结果的替换关系，先标为可移除候选并保留短宽限期。结合全局 KV 占用和缓存前缀在位长度，估算将旧文本真正移出时省下的缓存和需要重算的 token。",
+      "evidence": [
+        "§6.1 在两种 Qwen、Hermes/OpenClaw、两种长程基准的 8 种配置上进行真实 GPU 服务测量，用固定轨迹回放控制到达、输出长度和工具延迟。按作者的延迟约束，与无淘汰、压缩、AgentDiet、Continuum 中所选最强基线相比，吞吐提高 20–73%。",
+        "§6.2.3 另在至少曾完成的任务子集上做在线正确率试验。§6.3 的增量消融显示，选择旧历史减少大量预占，利用前缀驻留状态可避免部分额外重算。"
+      ],
+      "limitations": "回放测容量和延迟，正确率是另行抽取任务的实时实验。该结果依赖识别可替换工具内容，固定表格支持集和新旧上下文不一定具有相同的可移除性。单张大表 OOM、固定表格任务精度均未验证。",
+      "value": "针对多会话、会重复执行数据分析的服务，可借鉴按依赖关系标记旧中间产物，再按缓存占用与重算代价驱逐的策略。",
+      "reproducibility": "作者写明 GPU、vLLM、模型与默认参数，并给出回放设计。本次未核实公开的端到端实现或独立复现。",
+      "sources": [
+        "https://arxiv.org/abs/2611.26980",
+        "https://arxiv.org/html/2611.26980v1",
+        "https://api.datacite.org/dois/10.48550/arXiv.2611.26980"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　§3 缓存与历史压缩对比、§5.1–5.6 候选选择、淘汰时机与驻留核对、§6.1–6.3 配置、吞吐、准确率与消融、§6.5–6.6 卸载与开销"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2606.02964",
+      "comparison": "按复用概率和重算代价管理缓存已有对照。Contexture 依靠后续工具调用替换旧结果。",
+      "reason": "固定训练表没有工具返回内容被语义替代的信号，不能将这个删除规则用于判定哪些历史行可以省去。"
+    },
+    "restoreWhen": "建立表版本更新或增量失效的等价条件，检查淘汰后预测一致性和实际重算成本。"
+  },
+  {
+    "id": "doi-10.18860-cauchy.v11i2.45897",
+    "title": "Comparing Cost-Sensitive LightGBM and TabPFN for Imbalanced Coronary Heart Disease Risk Prediction",
+    "url": "https://doi.org/10.18860/cauchy.v11i2.45897",
+    "sourceUpdated": "2026-11-30",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "单队列里对照模型的权重与校准设置不同，难以确定应优先更换模型、加权还是校准。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在单一 Framingham 队列内，免调参 TabPFN 在同一留出集上的排序及概率误差优于本研究调参后的加权 LightGBM。",
+      "contribution": "在同一拆分中对照特征集、类别权重和决策阈值，另报告概率误差与多次划分的排序结果。",
+      "evidence": "原始队列 4,240 条记录。在主划分十特征模型中，TabPFN 和最终版 LightGBM 的 ROC-AUC 为 0.713 和 0.677，Brier 分数为 0.120 和 0.199。五个随机划分沿用主实验选定的特征与参数。",
+      "limitations": "单队列内部验证。LightGBM 的类别权重改变概率尺度，未对两边进行事后重校准。重复划分不等于多个外部队列。",
+      "value": "可在比较免调参和按代价训练的模型时分别评估排序、阈值与概率可靠性。",
+      "reproducibility": "原文提供消融、重抽样设定与各方法结果，本次未独立复算。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://doi.org/10.18860/cauchy.v11i2.45897",
+        "https://ejournal.uin-malang.ac.id/index.php/Math/article/view/45897",
+        "https://ejournal.uin-malang.ac.id/index.php/Math/article/download/45897/pdf"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　论文第 2–4 节，八种设置、留出集结果、可靠性图、多次划分与局限。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2610.18037",
+      "comparison": "类别加权与阈值研究已拆分学习器和决策线的作用。",
+      "reason": "单队列里对照模型的权重与校准设置不同，难以确定应优先更换模型、加权还是校准。"
+    },
+    "restoreWhen": "对同一模型依次增加加权、校准和代价阈值，在独立数据评估实际损失。"
+  },
+  {
+    "id": "arxiv-2612.01226",
+    "title": "Foundation models for predicting human responses: When are they useful, and how do they compare with conventional models?",
+    "url": "https://arxiv.org/abs/2612.01226",
+    "sourceUpdated": "2026-12-01",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "核心结论针对美国行为任务上的模型家族平均值，不能据此判断同一标注预算下相对经验证集选择的强基线是否有收益。",
+    "qualityReview": {
+      "claim": "在这组行为科学任务里，小样本时表格基础模型比常规机器学习模型的平均表现好，差异随结果类型和样本量变化。",
+      "contribution": "比较同一批被试和预测变量上的传统统计、常规机器学习、TabPFN、TabDPT、TabFM 和文本模型。按数据集等权汇总，并用嵌套的训练样本量画学习曲线。",
+      "evidence": "主文图 4、图 6、补充图 S1。9 项研究、10 组数据、22,622 名美国参与者。25 人条件下，三种表格模型在二元任务上的平衡错误率比常规机器学习平均值低 1.66–2.58 个百分点。",
+      "limitations": "比较对象是模型家族的平均值。结果限于这些美国样本和预测任务，不能推出干预效果或所有个体的行为。",
+      "value": "把训练样本量、结果类型、共同的预测变量和参与者固定下来，能比较少样本时各类模型到底差多少。",
+      "reproducibility": "作者公开相关实现。可按文中划分、指标和对照复核以上实验。",
+      "conclusion": "证据已支持",
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　主文预测任务和样本、图 4–6、补充方法的模型版本、抽样、指标和个体模型对照。",
+      "reviewStatus": "completed",
+      "sources": [
+        "https://arxiv.org/abs/2612.01226",
+        "https://arxiv.org/html/2612.01226v1",
+        "https://github.com/li-zonghan/foundation-model"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "doi-10.5281-zenodo.24091866",
+      "comparison": "少样本分层抽样审计已区分标注量、类别覆盖和抽样的作用。",
+      "reason": "核心结论针对美国行为任务上的模型家族平均值，不能据此判断同一标注预算下相对经验证集选择的强基线是否有收益。"
+    },
+    "restoreWhen": "按任务比较在训练折选定的强基线，并报告抽样方式和配对不确定性。"
+  },
+  {
+    "id": "doi-10.1038-s41598-026-68541-3",
+    "title": "Combining BulkFormer and TabPFN to predict post-transplant function from kidney biopsies during normothermic machine perfusion or cold storage",
+    "url": "https://www.nature.com/articles/s41598-026-68541-3",
+    "sourceUpdated": "2026-08-27",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "两个肾移植队列同时改变患者构成、采集条件与样本量，不能据此确定应更换表征还是调整采集。",
+    "qualityReview": {
+      "claim": "同一表征和表格预测方案在两个来源队列的区分度有明显差异。",
+      "contribution": "在分开的队列上，使用冻结表征、相同的表格预测与聚合方案，根据后续结局评估排序。",
+      "evidence": "正文结果与 ROC/置信区间。灌注一小时的 34 例队列 c-statistic 0.82（95% CI 0.67–0.97），冷保存 QUOD 263 例为 0.59（0.52–0.67），均为最大绝对值聚合。",
+      "limitations": "回顾性研究，小队列区间较宽，队列人群和样本采集不同；不能将两组差异解释为保存方式的因果效应。",
+      "value": "将相同预测流程按数据来源单列成绩，可看清混合队列的总体指标会掩盖多少差异。",
+      "reproducibility": "作者公开相关实现。可按文中划分、指标和对照复核以上实验。",
+      "conclusion": "证据已支持",
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　期刊正式论文的队列、冻结特征、预测聚合和结果、图表与局限，Crossref 同一研究预印本关联。",
+      "reviewStatus": "completed",
+      "sources": [
+        "https://www.nature.com/articles/s41598-026-68541-3",
+        "https://www.nature.com/articles/s41598-026-68541-3.pdf",
+        "https://github.com/TxDataIncubator/BulkFormer_with_TabPFN_RNA-Seq_Kidney_Transcriptomics",
+        "https://doi.org/10.21203/rs.3.rs-9242336/v1"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "doi-10.5281-zenodo.23841456",
+      "comparison": "跨医院留一评测直接比较训练与外部来源差异。",
+      "reason": "两个肾移植队列同时改变患者构成、采集条件与样本量，不能据此确定应更换表征还是调整采集。"
+    },
+    "restoreWhen": "在相同人群或配对采集条件下隔离来源差异，并单独检验聚合方式。"
+  },
+  {
+    "id": "arxiv-2612.00115",
+    "title": "Personalization of Machine Learning Fear Predictions for Exposure Therapy",
+    "url": "https://arxiv.org/abs/2612.00115",
+    "sourceUpdated": "2026-11-30",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "仅验证同一种恐惧刺激下增加个人评分能降低误差，尚不能据此选择跨任务的上下文构建方法。",
+    "qualityReview": {
+      "claim": "在相同刺激集合中，少量个人校准数据可以改善对先前未见过的参与者的评分预测。",
+      "contribution": "按参与者划分探索和验证样本；比较不给新参与者的评分，以及加入 5 至 20 条个人评分后，能否预测其余熟悉刺激的评分。",
+      "evidence": "§3.4、图 1、补充表 1；独立留出 121 人，0、5、10、20 条低强度评分对应 MAE 中位数为 22.92、19.54、18.35、16.77 分。",
+      "limitations": "测试面对新人和已知刺激，两组来自相同的既有数据来源。研究未检验新刺激、治疗效果或实际临床决策。",
+      "value": "可用按人留出的评测区别跨人泛化与少量个人标签的作用。",
+      "reproducibility": "正文载明数据、划分、对照和指标。以上为作者实验，本次未复跑。",
+      "conclusion": "证据已支持",
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　预印本 PDF 的样本和划分、§2.4–3.4、图 1、补充表 1 与讨论。",
+      "reviewStatus": "completed",
+      "sources": [
+        "https://arxiv.org/abs/2612.00115",
+        "https://arxiv.org/pdf/2612.00115v1",
+        "https://osf.io/qgmvr/"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2608.06842",
+      "comparison": "跨领域行为预测已比较使用其他人和本人历史记录的价值。",
+      "reason": "仅验证同一种恐惧刺激下增加个人评分能降低误差，尚不能据此选择跨任务的上下文构建方法。"
+    },
+    "restoreWhen": "对齐个人标注量，比较不同选样策略或在独立刺激类型上验证迁移。"
+  },
+  {
+    "id": "arxiv-2611.38583",
+    "title": "Fitting Bayesian stable isotope mixing models in under a second with prior-data fitted networks",
+    "url": "https://arxiv.org/abs/2611.38583",
+    "sourceUpdated": "2026-11-28",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "最强对照是在给定生态生成机制下复现 MCMC。它不能直接回答表格预测区间或一般子群校准该采用什么方法。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "MixSIARPFN 学习近似生态混合模型的后验分布，估计动物食物的来源比例。400 组独立模拟数据上，在常用误差结构下，其概率评分比 MCMC 差约 3%–4%，95% 区间覆盖率为 96%–97%。报告的单核拟合不到一秒，重尾等偏离训练假设的情况会拉大误差。",
+      "contribution": "用既有贝叶斯模型和先验模拟训练样本，把重复的后验拟合移到预训练阶段，之后在相同观测和已知模拟真值下与采样比较。",
+      "evidence": "400 组独立留出，常用误差结构下，连续分级概率评分（CRPS）比 MCMC 差约 3%–4%，95% 区间覆盖 96%–97%，单核模型拟合不足一秒。",
+      "limitations": "结论限于所覆盖的模型和先验。部分重尾与偏态误差使差距扩大；真实资料没有食物组成真值。",
+      "value": "可用相同的模拟真值比较快速后验推断的计时、误差、区间覆盖和模型假设偏离后的表现。",
+      "reproducibility": "正文提供数据划分、基线和指标。本次核对作者结果，未复跑。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2611.38583",
+        "https://arxiv.org/html/2611.38583",
+        "https://github.com/andrewcparnell/MixSIARPFN",
+        "https://doi.org/10.5281/zenodo.24002247"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　模型与三种误差结构、预先留出模拟、分布错设、九组真实例子、论文时间分析和作者软件。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2612.04473",
+      "comparison": "EpICL 区分表格多行预测中的不确定性。MixSIARPFN 面向特定生态混合模型的参数后验。",
+      "reason": "最强对照是在给定生态生成机制下复现 MCMC。它不能直接回答表格预测区间或一般子群校准该采用什么方法。"
+    },
+    "restoreWhen": "提供跨生成机制可复用的后验校准实验，或在表格预测任务上验证这套近似。"
+  },
+  {
+    "id": "arxiv-2612.17152",
+    "title": "Do LLMs Notice Implausible Tabular Values During Prediction?",
+    "url": "https://arxiv.org/abs/2612.17152",
+    "sourceUpdated": "2026-12-10",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "提示收益来自三张临床表上的人为异常，同时大幅增加误报，尚无实际修复或下游预测净收益的对照。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "预测遇到明显异常字段时，语言模型可能改变答案的概率却未在解释中指出异常，提醒它检查输入后的效果因模型而异。",
+      "contribution": "给每条原始记录构造受控异常版本，同时检查对肯定答案的概率变化、解释中的提示及干净输入误报。",
+      "evidence": "正文第 3–4 节、表 2 与附录 H 表 12。三张临床分类表各均衡抽取 200 条记录，比较八个模型。GPT-4o 加上检查要求后，异常记录的显式提醒率 0.32→0.94，肯定答案概率改动超过 0.10 且没有提醒的比例 0.10→0.01。在未施加扰动的记录上，报异常比例 0.001→0.165。",
+      "limitations": "测试使用人为、预先定义的矛盾或越界值。提醒由文本规则识别。肯定答案的 token 概率不等于经过校准的患病风险，也未评估处理错误后的真实业务或医疗结果。",
+      "value": "为有文字解释的表格预测建立成对异常测试，并同时算出错误提醒占用的人工复核量。",
+      "reproducibility": "原文公开数据集、扰动定义、提示、判读规则和附录逐模型统计；本次核对论文表格，未重跑模型接口。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.17152",
+        "https://arxiv.org/html/2612.17152v1"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　第 3–4 节、表 1–2、原始提示和扰动定义，以及附录 H 表 12 的误报对照。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2606.25388",
+      "comparison": "TabClean 直接检查修复程序能否用于新记录。此处仅评估通用语言模型会不会主动提示异常。",
+      "reason": "提示收益来自三张临床表上的人为异常，同时大幅增加误报，尚无实际修复或下游预测净收益的对照。"
+    },
+    "restoreWhen": "在真实脏表上固定误报或复核预算，比较提示、规则校验及修复后预测。"
+  },
+  {
+    "id": "arxiv-2612.25112",
+    "title": "NeoGFM: A Prior-Fitted Graph Foundation Model for Node and Link Tasks",
+    "url": "https://arxiv.org/abs/2612.25112",
+    "sourceUpdated": "2026-12-15",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "九张图主要随机隐藏已有边并随机配负例，无法判断未来关系预测中，示例节点对比已有时序特征多提供了多少信息。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "通过合成图先验和节点对上下文，可以在未见过的属性图上补全链接。",
+      "contribution": "节点邻域注意力之后编码正负节点对，链接任务与节点预测都能以示例给出条件，报告有属性和无属性图的分项结果。",
+      "evidence": "§4 表 6，九张属性图上的 AUC 平均排名 1.00，MRR 平均排名 1.11。一般随机留出 15% 边，其中 5% 用作正例上下文，上限 2,048 条，10% 为正例测试，负例等量且不重叠。除 ogbl-collab 外采用 10 次划分。",
+      "limitations": "随机缺边和随机负样本通常比时间外推、现实候选集检索容易，不据此推断真实交易的转化率、方向或时序关系。",
+      "value": "迁到交易表时，补全过去的购买记录和预测下一次购买要分开测，后者还可用浏览过却没买的商品作难负例。",
+      "reproducibility": "论文提供代码入口，未在本地独立复现实验。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.25112",
+        "https://arxiv.org/pdf/2612.25112",
+        "https://arxiv.org/html/2612.25112",
+        "https://huggingface.co/neo4j/NeoGFM",
+        "https://github.com/neo4j/graph-foundation-models"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　§2.3 合成先验，§3 节点及节点对编码器，§§4–5 表 6、7、划分与限制。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2611.09052",
+      "comparison": "StreamTab 按历史交互组织图上的预测。NeoGFM 的亮点是合成图预训练后恢复已有连接。",
+      "reason": "九张图主要随机隐藏已有边并随机配负例，无法判断未来关系预测中，示例节点对比已有时序特征多提供了多少信息。"
+    },
+    "restoreWhen": "在按时间留出的关系任务或真实候选池中，与相同可见历史的基线比较示例节点对的贡献。"
+  },
+  {
+    "id": "arxiv-2612.23997",
+    "title": "Bootstrap Localized Conformal Prediction: Decoupling Response Noise from Sample-Induced Uncertainty",
+    "url": "https://arxiv.org/abs/2612.23997",
+    "sourceUpdated": "2026-12-15",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "最有区分力的反例来自刻意设置的单变量异方差曲线，尚不足以决定真实表格子群应如何调区间。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "即使局部训练敏感度估计接近独立重训参照，在满足总体覆盖时偏好短区间的选择规则仍可能导致局部严重欠覆盖。",
+      "contribution": "固定预测中心和数据划分，分别替换波动估计、变化范围和区间选择规则，再独立校准，区分各环节对局部覆盖的影响。",
+      "evidence": "表 2 异方差三次函数，样本量 1,000，40 次配对实验，目标覆盖率 90%。原规则总体 90.5%、中心 97.4%、两端 62.7%。独立重训参照为 63.0%。保留 MAD 并设公共偏移为零，两端 79.0%，总体 89.5%，平均宽度 0.688→0.771。",
+      "limitations": "控制实验专门设置了输入集中的低噪声中心，尾部指输入位置。去掉偏移后仍未达到每组 90%，这组数值不能外推到真实业务或所有保形方法。",
+      "value": "换成多次独立重训的波动估计，两端覆盖率也只有 63.0%，排查时还得看压缩平均区间宽度牺牲了哪些样本。",
+      "reproducibility": "结果取自论文，未独立复现实验。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.23997",
+        "https://arxiv.org/pdf/2612.23997",
+        "https://arxiv.org/html/2612.23997"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　§§2–5，表 2 配对替换及宽度代价，附录表 16 重复实验说明。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2610.39558",
+      "comparison": "TabCUQ 直接检验少样本上下文里的区间。BLCP 补充了宽度规则和局部波动估计的模拟拆分。",
+      "reason": "最有区分力的反例来自刻意设置的单变量异方差曲线，尚不足以决定真实表格子群应如何调区间。"
+    },
+    "restoreWhen": "在真实表格或可复用的多维压力测试中，固定校准预算并验证子群覆盖和区间宽度的取舍。"
+  },
+  {
+    "id": "arxiv-2612.24683",
+    "title": "Learning Output Partitions for Interpretable and Efficient Multivariate Conformal Prediction",
+    "url": "https://arxiv.org/abs/2612.24683",
+    "sourceUpdated": "2026-12-15",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "关键对照是 RF1 上学习分组与随机分组的联合体积。该指标不能回答现有多目标模型各列区间是否可用，也没有和实际采用的分组方案比较。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在给定分组规格和校准规则时，按留一法选择输出的组合可以缩小联合预测集。",
+      "contribution": "把全维联合区域拆成几个可以单独观察的低维区域，用同一分组大小下的随机划分作对照，区分划分本身与维度的影响。",
+      "evidence": "§7、图 11 与附录 C。标准化数据按 50%/35%/15% 训练、校准、测试，共用分布随机森林、马氏子分数和 Bonferroni 规则。RF1 有 8 个输出，图 11 报告平均体积比同候选族的随机划分小约 52%。表 6 目标 90%，四组两列时 B-FMCP 和随机分组的平均联合覆盖分别为 91.77% 与 91.94%。",
+      "limitations": "该比例针对 RF1 的联合体积，逐列宽度和条件覆盖不能由此推出。更灵活的全维集合可更小，高维枚举成本随分组增长。",
+      "value": "先检查八个真值同时落入预测区域的比例，再看区域缩小了多少，能避免把漏掉更多样本误当成精度改善。",
+      "reproducibility": "论文提供代码入口，未在本地独立复现实验。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.24683",
+        "https://arxiv.org/pdf/2612.24683",
+        "https://arxiv.org/html/2612.24683",
+        "https://github.com/Nabil-Ala/Factorized-Multivariate-CP"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　分组和留一法算法 1、2，§7 真实数据，图 9–11，附录 C 表 5、6。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "report-lattice",
+      "comparison": "Lattice-MT 已比较多目标合批的误差和耗时。FMCP 改为优化联合预测区域的体积。",
+      "reason": "关键对照是 RF1 上学习分组与随机分组的联合体积。该指标不能回答现有多目标模型各列区间是否可用，也没有和实际采用的分组方案比较。"
+    },
+    "restoreWhen": "用多输出表格预测器，与相关性分组等可用方案在相同联合覆盖下比较逐列宽度或计算成本。"
+  },
+  {
+    "id": "doi-10.5281-zenodo.25206256",
+    "title": "Read-Only Adapters: Exact Plug-and-Play Adaptation on a Shared KV Cache",
+    "url": "https://zenodo.org/records/25206257",
+    "sourceUpdated": "2026-12-14",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "实测是 Mistral 的连续文本分类。没有证明表格适配器能保持相同的缓存写入路径，且计时不含前缀，无法据此选择训练表复用方案。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在写入 KV 的计算保持不变时，可以精确复用基座历史。这个约束本身可能限制适配能力。",
+      "contribution": "在末层保留相同的键和值，只训练查询、输出与前馈分支，用连续切换适配器的实验把缓存残留、晚插入和适配精度分开。",
+      "evidence": "表 2 的 Mistral-7B-v0.1 实验有 100 条链，每条 6 段。对相同词元历史比较实际复用与基座重算，全层 LoRA 和 LAST1 因残留改变答案的比例为 10.3% 与 0%，链上准确率 83.7% 与 71.2%。表 3 对比重训和截断，逐位对照覆盖 6 个分类任务。",
+      "limitations": "一次训练种子，LAST1 秩 32 与全层 Q/V 秩 8 可调参数位置不同。历史文本本身仍能干扰答案。解码耗时不含前缀计算，不据此声称表格端更快。表格模型需要固定输入、行间依赖和缓存上游全部参数。",
+      "value": "若多个任务共用一张训练表，先查微调会不会改写缓存，再分别测复用引起的答案变化和各任务精度。",
+      "reproducibility": "结果取自论文，未独立复现实验。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://zenodo.org/records/25206257",
+        "https://zenodo.org/api/records/25206257/files/Read-Only-Adapters.pdf/content",
+        "https://doi.org/10.5281/zenodo.25206257",
+        "https://doi.org/10.5281/zenodo.25206256"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　§§3–5、8、8.7、9，表 2、3、9、11，核对历史重算、秩、训练和硬件计时范围。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2611.15130",
+      "comparison": "Read Once, Answer Many 直接处理固定前缀下的并行查询。LAST1 依赖只改最后一层读取结果的适配器。",
+      "reason": "实测是 Mistral 的连续文本分类。没有证明表格适配器能保持相同的缓存写入路径，且计时不含前缀，无法据此选择训练表复用方案。"
+    },
+    "restoreWhen": "给出表格写入不变的结构对应，并在固定训练集和多次查询下核对精度、重算时间及显存。"
+  },
+  {
+    "id": "doi-10.5281-zenodo.23506853",
+    "title": "Prior Mismatch in Tabular Foundation Models and How to Fix It",
+    "url": "https://zenodo.org/records/23506854",
+    "sourceUpdated": "2026-10-20",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "拟合先验的年份和测试年份重叠，又缺同预算通用先验续训对照。无法区分领域先验、额外训练和日历信息各自的作用。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "用领域统计量生成任务继续训练后，TabPFN 在未参与拟合的股票上识别高波动的能力改善。",
+      "contribution": "分别比较直接调用、领域合成任务微调、真实数据梯度提升及温度校准，按正常期和突变期单列结果。",
+      "evidence": "§§3、7–9.1 表 5–7。另 20 只股票拟合先验，4,000 步，三个种子。20 只测试股票按过去 10 日与 60 日波动比标记突变及随后五天。TabPFN-3.5 突变期 AUC 0.622→0.756，匹配输入的真实数据提升树 0.743。",
+      "limitations": "拟合先验用 2010–2026 年数据，测试为 1994–2026 年，时间部分重叠。缺同预算通用先验继续训练对照，不能把增益全归因于先验。未评估交易回报。",
+      "value": "两组股票的年份有重叠，要判断能否适应新行情，还需只用测试期之前的数据拟合生成器。",
+      "reproducibility": "论文提供代码入口，未在本地独立复现实验。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://zenodo.org/records/23506854",
+        "https://zenodo.org/api/records/23506854/files/Kultyshev_2026_Prior_Mismatch_TabPFN.pdf/content",
+        "https://doi.org/10.5281/zenodo.23506854",
+        "https://doi.org/10.5281/zenodo.23506853",
+        "https://github.com/endreamz/prior-mismatch-tabpfn"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　§3 时间定义和数据集，§§7–9.1 先验拟合、微调、表 5–7、日历重叠和局限。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2411.10634",
+      "comparison": "Drift-Resilient TabPFN 在相同轮数下比较时间索引和漂移训练。这里拟合金融先验再继续训练。",
+      "reason": "拟合先验的年份和测试年份重叠，又缺同预算通用先验续训对照。无法区分领域先验、额外训练和日历信息各自的作用。"
+    },
+    "restoreWhen": "只用截止日前数据拟合先验，在后续时间窗对照相同预算的通用先验续训。"
+  },
+  {
+    "id": "doi-10-3390-math14234480",
+    "title": "Cross-Cell Iterative Semantic Propagation with Order-Invariant Regularization for Table Entity Linking",
+    "url": "https://www.mdpi.com/2227-7390/14/23/4480",
+    "sourceUpdated": "2026-12-04",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-17",
+    "reason": "按邻格文字多少分组时，样本难度也可能改变。不能据此判断给同一条待匹配记录增加文字是否值得。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "当行列邻域内可用的文本很少时，依赖邻格传播的实体链接方法在测试子集上表现较弱。",
+      "contribution": "结合行列间多轮传播与置换一致性训练，在统一候选下做去组件对照，并把候选召回、邻格内容和行列扰动分开评估。",
+      "evidence": "§§5.1–5.8，OTT-QA 域内 500 张测试表，表 3 正确实体进入候选集的比例为 94.5%。表 10 按同行和同列其他位置为空、仅标点、数字或日期的占比取两端各 1,000 处，报告 F1 高占比组 79.3、低占比组 91.2。",
+      "limitations": "按邻格组成分组，未随机遮挡同一单元格，差异不能作为遮蔽的因果效应。数据主要是规整网页表，未验证合并单元格和层级表头。与提示式 LLM 的对比候选不同，不用于排名。",
+      "value": "排查同名实体配错时，先确认正确实体进了候选集，再按周围可用的文字多少，检查哪些单元格需要补充描述。",
+      "reproducibility": "结果取自论文，未独立复现实验。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://www.mdpi.com/2227-7390/14/23/4480",
+        "https://www.mdpi.com/2227-7390/14/23/4480/pdf",
+        "https://doi.org/10.3390/math14234480"
+      ],
+      "readScope": "本次根据已有正文审核记录复核收录价值。原核对范围　§§4–5，重点核对 §5.1 候选与拆分、§§5.4–5.8 置换和错误、表 3、10 对应正文及 §5.11 局限。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2607.24688",
+      "comparison": "Beyond Scale and Generation 比较固定模型家族的记录匹配方式。CIPEL 关注网页表格中单元格与知识库实体的链接。",
+      "reason": "按邻格文字多少分组时，样本难度也可能改变。不能据此判断给同一条待匹配记录增加文字是否值得。"
+    },
+    "restoreWhen": "固定候选和样本，配对遮蔽上下文，或在业务表上给出能分离检索与匹配的增量。"
   }
 ]

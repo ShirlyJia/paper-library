@@ -35,7 +35,7 @@
    **失败不终止当天工作。** 自动渠道逐个独立执行；进程崩溃或队列导入失败也保存报告并继续其余渠道。非零退出表示部分缺口，随后仍执行网页补查、待审队列、质量审核与必要发布。OpenAlex 全文、语义和引用共用同一供应商，不算三个独立备用来源。API 失败不代表论文网页不可读；正文可找会议／出版社版本、作者主页和官方仓库，不绕过权限限制。
 3. **初筛。** `npm run queue -- packet --output 本次目录/review-packet.json`。先读 `items` 中能回答当前研究问题的候选及可能改变原有认识的发现。用 `updateChecks` 单独核对已入库论文的新修订或录用记录。每周补查还要扫过低排序、语义检索和引用追踪的线索。按[紧凑初筛](EFFICIENCY.md#2-紧凑初筛)批量记录结论并跟进待补正文。排序只安排阅读顺序。
 4. **审核。** 拟收录或涉及方法／实验结论的更正，用 `npm run fetch:sources -- jobs.json --out 本次目录/primary` 取得正文文本（arXiv 优先用 HTML 版），按规则的"质量与价值审核"阅读并判断；仅摘要不能完成审核。从新论文的相关工作、基线表和参考文献追踪未知家族；TabArena 作为专项线索。
-5. **写入。** 把本次新增、更正、暂缓、排除写进一个 `本次目录/review-input.json`（格式见 `scripts/apply_review.py` 开头；新增和更正各附一句 `brief`）。新增／恢复必须先通过 COLLECTION.md 的价值门槛，附 `valueAssessment` 的对照、收录理由及 include 决定；正文已读不等于自动收录。运行 `npm run apply:review -- 本次目录/review-input.json`。脚本校验质量与新增价值字段，统一写入 `data/papers.json`、`research/decisions.json` 和家族登记表。已有条目撤下用 withdrawn 并保留归档与恢复条件；纯撤下维护不生成上新小报，也不推进检索检查点。不要为这些步骤另写一次性脚本。不得为凑数量添加论文。
+5. **写入。** 按研究问题比较整批候选，先剔除只有场景重合、不能隔离关键差异或已被更强证据覆盖的工作。把新增、更正、暂缓、排除写进 `本次目录/review-input.json`。新增和恢复逐项按[价值门槛](COLLECTION.md#新增价值门槛)填写 `valueAssessment`，含 `closestId` 或 `coverageGap`、`comparison`、`countercheck`、`reason` 和 `decision`。跨域迁移与恢复另补对应证据。用 `npm run apply:review -- 本次目录/review-input.json --dry-run` 预检，去掉 `--dry-run` 正式写入。撤下使用 withdrawn 并保留恢复条件。纯清理不发上新小报，也不推进检索检查点。不要为这些步骤另写一次性脚本。
 6. **检查并发布。** `npm run record:updates && npm run check`，再在站内按目录、年份和简称搜索新条目。只提交本次相关修改，推送 `origin/main`（先用 `git remote get-url origin` 确认），等待 Pages 发布后核对线上 JSON 与页面；截图核对只在本次确有发布时做。推送冲突、测试或部署失败时保留现场并报告，不重置远端、不强推。没有内容变化时不修改 `updatedAt`，不制造空发布。
 7. **收尾。** 有新增时，对照初筛包的 `recentHighlights` 和本期入库证据，按[看点规则](BRIEFING_PROMPT.md)选出值得展开的问题。有看点才写 `本次目录/briefing-highlights.md`。再运行 `npm run collect:finish -- 本次目录 --review-input 本次目录/review-input.json [--published] [--note 缺口说明]`。脚本生成 `review.json`、小报 `briefing.md` 和运行记录 `run-notes.md`，只推进本次完整完成的渠道检查点。未审候选保留在队列。发布或核对未完成时不加 `--published`。
 8. **群内发布。** 本机已配置飞书发送时，`collect:finish` 自动调用 `lark-cli`，将已上线的小报和站点链接发布到获授权的话题群，并回读核验；同时重试启用日期以来尚未送达的小报。周一的周末合并收集只生成一次本期小报，不按周末逐日补造小报。通知失败保留回执，收录检查点不回退。补发可在允许的工作日独立运行 `npm run briefing:send`，无需重跑检索；周末不补发。
@@ -75,7 +75,9 @@ npm run collect:finish -- 本次目录 --review-input 本次目录/review-input.
 - 按群、北京时间日期和论文 ID 清单去重；回执保存在 `work/notifications/receipts/`，成功回读后也保存到运行目录的 `feishu-delivery.json`。修改同一期的正文或论文清单时，核对并编辑原消息，回读后更新原话题的投递回执。CLI 请求使用固定幂等键；网络结果不明时先回查群历史，超过安全重试窗口不盲目重发。
 - `npm run briefing:send -- --run 本次目录 --dry-run` 预览；去掉 `--dry-run` 发送该次小报；不传 `--run` 重试启用日期以来尚未发送的已发布小报。换机器时需迁移本机配置和回执，或设置新的启用日期，避免补发历史内容。
 
-每篇新增论文在 `review-input.json` 中写 `brief` 和 `readingValue`，分别说明主要发现和这条证据可以支持的研究判断。两段均供公开发布，程序检查漏项，审核者核实价值是否成立。更正只写明改了什么。`brief` 不超过 80 字，可用 `name` 指定简称。有值得展开的问题时写入 `briefing-highlights.md`，数量按内容决定。没有看点时直接列全部新增，有实质更正时在末尾列全。生成器将本轮审核记录与北京时间当天的站内新增记录对齐，同日较早批次和人工补录一并列入。发送前逐篇核对原文在对应栏目的位置。同日追加时沿用原话题。已发历史稿件按当时冻结的清单验回执。`apply:review` 会检查 `brief`。
+每篇新增论文在 `review-input.json` 中写 `brief` 和 `readingValue`，分别说明主要发现和这条证据可以支持的研究判断。两段均供公开发布，审核者核实价值是否成立。`brief` 不超过 80 字，可用 `name` 指定简称。更正只写改动，历史条目恢复后归入更正。
+
+按[看点规则](BRIEFING_PROMPT.md)选稿，入选项在本机审核稿里填写独立的 `whyNow`。看点文件中每个标题下要有对应论文的原文链接。没有值得展开的问题时不写看点，方向清单仍列全当天新增，包括同日早批次、人工补录和已在看点展开的论文。发送前核对成稿与生成时的摘要值、方向清单和原文链接。需要改稿时先改审核稿或看点再生成。同日追加沿用原话题，已发稿按冻结的清单验回执。
 
 ## 检查点格式
 

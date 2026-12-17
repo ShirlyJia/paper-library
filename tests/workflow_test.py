@@ -22,7 +22,8 @@ apply_review = load("apply_review")
 
 REVIEW = {"reviewStatus": "completed", "claim": "c", "contribution": "c", "evidence": "e", "limitations": "l",
           "value": "v", "reproducibility": "r", "conclusion": "证据已支持", "sources": ["https://a"], "readScope": "方法与实验"}
-VALUE = {"decision": "include", "comparison": "相对直接前作增加受控评测", "reason": "提供新的可复用证据"}
+VALUE = {"decision": "include", "closestId": "old", "comparison": "相对直接前作增加受控评测",
+         "countercheck": "调参后优势缩小，固定样本量后仍可比较两种阈值。", "reason": "在固定复核量下比较召回率。"}
 PAPER = {"id": "arxiv-2610.00001", "title": "New", "date": "2026-10-10", "updated": "2026-10-10", "category": 1,
          "section": "industry-models", "topicId": "tabular-releases", "status": "preprint", "venue": "预印本", "summary": "s",
          "url": "https://arxiv.org/abs/2610.00001", "pdf": None, "code": None}
@@ -114,6 +115,23 @@ class QueueTests(unittest.TestCase):
             self.assertEqual(queue.review_packet(newer)["selected"], 1)
             self.assertNotIn("screen", newer[0])
 
+    def test_priority_keeps_indirect_leads_below_a_direct_comparison(self):
+        pattern = queue.re.compile("tabular|KV.cache", queue.re.I)
+        direct = queue.score({"title": "TabPFN calibration", "abstract": "We compare held-out tasks."}, pattern)
+        for item in [
+            {"title": "Tabular reinforcement learning", "abstract": "We bound regret."},
+            {"title": "KV cache in autoregressive decoding", "abstract": "Latency and peak memory after prefill."},
+            {"title": "Pretrained tabular foundation models predictions", "url": "https://doi.org/10.5281/zenodo.123",
+             "abstract": "The archive covers three benchmarks."},
+        ]:
+            self.assertLess(queue.score(item, pattern), direct)
+        self.assertEqual(queue.score({"title": "Prompt optimization for decision models"}, pattern), direct)
+        self.assertGreater(queue.score({"title": "TabPFN calibration", "abstract": "External validation."}, pattern), direct)
+        reopened = {"open": True, "previousDecision": {"restoreWhen": "增加等预算对照", "reason": "内部记录"}}
+        packet = queue.review_packet([reopened])["items"][0]
+        self.assertEqual(packet["restoreWhen"], "增加等预算对照")
+        self.assertNotIn("previousDecision", packet)
+
     def test_only_verified_highlights_and_their_linked_findings_are_reused(self):
         import hashlib
         import tempfile
@@ -127,7 +145,7 @@ class QueueTests(unittest.TestCase):
                 run.mkdir(parents=True)
                 title = "今日看点" if day % 2 else "今天的看点"
                 body = (f"## {title}\n\n**预算相同时怎么选？** [A](https://a) 和 [B](https://b)\n\n"
-                        "## 按方向浏览\n\n- 发现一。 用途一。 [A](https://a)\n- 发现二。 用途二。 [B](https://b)\n"
+                        "## 按方向浏览\n\n- **议题**　发现一。 用途一。 [A](https://a)\n- 发现二。 用途二。 [B](https://b)\n"
                         "- 其余论文。 [C](https://c)\n\n## 论文更正\n\n**旧标题**")
                 if day == 4:
                     body = "## 按方向浏览\n\n**无看点**"
@@ -136,6 +154,8 @@ class QueueTests(unittest.TestCase):
                 (run / "feishu-delivery.json").write_text(json.dumps({
                     "status": "pending" if day == 6 else "verified", "date": date, "bodySha256": digest}))
             history = queue.recent_highlights(daily, limit=2)
+            self.assertEqual(queue.recent_highlights(daily, public_urls={"https://a", "https://c"}), {})
+            self.assertEqual(queue.recent_highlights(daily, limit=2, public_urls={"https://a", "https://b"}), history)
             self.assertEqual(list(history), ["2026-10-03", "2026-10-02"])
             for topics in history.values():
                 self.assertEqual(topics, [{"headline": "预算相同时怎么选？", "findings": ["发现一。", "发现二。"]}])
@@ -189,13 +209,46 @@ class ApplyReviewTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, "readingValue"):
                 self.run_apply({"date": "2026-12-10", "included": [{**entry, "readingValue": value}]})
 
+    def test_increment_needs_a_real_comparator_or_an_explicit_gap(self):
+        entry = {"paper": PAPER, "qualityReview": REVIEW, "valueAssessment": VALUE,
+                 "brief": "独立测试召回更高。", "readingValue": "固定复核量再比较。"}
+        gap = {k: v for k, v in VALUE.items() if k != "closestId"}
+        for update in (gap, {**gap, "coverageGap": " "}, {**VALUE, "coverageGap": "重复"},
+                       {**VALUE, "closestId": "missing"}, {**VALUE, "closestId": PAPER["id"]},
+                       {**VALUE, "countercheck": ""}, {**VALUE, "countercheck": VALUE["reason"]}):
+            with self.subTest(update=update), self.assertRaises(ValueError):
+                self.run_apply({"date": "2026-12-17", "included": [{**entry, "valueAssessment": update}]})
+        with self.assertRaisesRegex(ValueError, "closestId"):
+            self.run_apply({"date": "2026-12-17", "included": [entry], "withdrawn": [{"id": "old"}]})
+        with self.assertRaisesRegex(ValueError, "证据已支持"):
+            self.run_apply({"date": "2026-12-17", "included": [
+                {**entry, "qualityReview": {**REVIEW, "conclusion": "有迹象但证据不足"}}]})
+        self.assertEqual(len(self.catalogue["papers"]), 1)
+        self.run_apply({"date": "2026-12-17", "included": [
+            {**entry, "valueAssessment": {**gap, "coverageGap": "现有三种方法都没拆分标注成本。"}}]})
+        self.assertEqual(self.decisions[0]["brief"], entry["brief"])
+
+    def test_transfer_and_restoration_need_specific_evidence(self):
+        entry = {"paper": {**PAPER, "topicId": "llm-efficiency-transfer"}, "qualityReview": REVIEW,
+                 "valueAssessment": VALUE, "brief": "比较静态缓存。", "readingValue": "测量多次查询的成本。"}
+        with self.assertRaisesRegex(ValueError, "transferEvidence"):
+            apply_review.check_increment(entry, {"old"})
+        value = {**VALUE, "transferEvidence": "不可变命中块供一组查询共享，已度量物理读流量。"}
+        entry["valueAssessment"] = value
+        archive = {"papers": [{"paper": entry["paper"]}]}
+        with self.assertRaisesRegex(ValueError, "restorationEvidence"):
+            apply_review.apply({"date": "2026-12-17", "included": [entry]}, self.catalogue,
+                               self.decisions, self.registry, archive)
+        value["restorationEvidence"] = "新版补齐同硬件下的静态缓存重读对照。"
+        apply_review.check_increment(entry, {"old"}, restoring=True)
+
     def test_direction_headings_link_to_catalogue_and_corrections_stand_alone(self):
         edition = {"included": [{"paper": {**PAPER, "aliases": ["NewFM"]}, "brief": "一句话。", "readingValue": "可据此选对照。"}],
                    "corrected": [{"paper": self.catalogue["papers"][0], "brief": "补记录用。"}]}
         digest = apply_review.direction_digest(edition, self.catalogue, daily.SITE, "本期收录。")
         headings = [line for line in digest.splitlines() if line.startswith("#")]
         self.assertEqual(headings, ["## 按方向浏览", f"### [改名后的方向]({daily.SITE}?category=1&sort=added)", "## 论文更正"])
-        self.assertIn("- 一句话。 可据此选对照。 [NewFM](https://arxiv.org/abs/2610.00001)", digest)
+        self.assertIn("- **议题**　一句话。 可据此选对照。 [NewFM](https://arxiv.org/abs/2610.00001)", digest)
         self.assertIn("## 论文更正\n\n- [New](https://x/old) 补记录用。", digest)
         only_corrections = apply_review.direction_digest({"corrected": edition["corrected"]}, self.catalogue, daily.SITE, "更正 1 篇。")
         self.assertEqual(only_corrections, "## 论文更正\n\n更正 1 篇。\n\n- [New](https://x/old) 补记录用。")
@@ -262,6 +315,46 @@ class ApplyReviewTests(unittest.TestCase):
 
 
 class BriefingTests(unittest.TestCase):
+    def test_each_highlight_needs_originals_and_a_private_reason(self):
+        import tempfile
+        first = {"paper": PAPER, "brief": "先比较。", "readingValue": "再选择。", "whyNow": "与上期相反的独立对照"}
+        second = {"paper": {**PAPER, "id": "b", "title": "Other", "url": "https://example.org/b"},
+                  "whyNow": "首次验证按人留出"}
+        a, b = f"[New]({PAPER['url']})", "[Other](https://example.org/b)"
+        plan = daily.plan_window(daily.date(2026, 12, 17), {})
+        self.assertTrue(plan["requireHighlightReason"])
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "briefing-highlights.md"
+            def read(body, entries):
+                path.write_text("## 今日看点\n\n" + body)
+                return daily.read_highlights(path, entries, require_reason=True)
+            same = f"**两个方法的差异来自哪里？** {a} 与 {b} 的对照。"
+            other = f"**换医院后呢？** {b} 的对照。"
+            self.assertIn(same, read(same, [first, second]))
+            for bad in (same + "\n\n**缺链接** 只有文字。", same + "\n\n" + other, a, "## 其他\n" + same):
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    read(bad, [first, second])
+            for value in (" ", None, first["brief"], first["readingValue"]):
+                with self.assertRaisesRegex(ValueError, "whyNow"):
+                    read(same, [{**first, "whyNow": value}, second])
+            body = read(f"**怎样选？** {a}\n\n{other}", [first, second])
+            self.assertNotIn(first["whyNow"], body)
+            self.assertIn(other, body)
+
+    def test_restored_paper_goes_to_corrections_without_a_stale_highlight(self):
+        import tempfile
+        paper = {**PAPER, "addedAt": "2026-10-16"}
+        applied = daily.classify_restorations({"included": [{"paper": PAPER, "brief": "补齐独立留出对照。"}]},
+                                             {"papers": [paper]}, "2026-12-17")
+        self.assertFalse(applied["included"])
+        with tempfile.TemporaryDirectory() as folder:
+            run = Path(folder)
+            (run / "briefing-highlights.md").write_text("旧稿")
+            body = daily.write_briefing(run, {"until": "2026-12-17"}, applied).read_text()
+            self.assertIn("恢复收录。补齐独立留出对照。", body)
+            self.assertNotIn("旧稿", body)
+            self.assertNotIn("新收", body)
+
     def test_briefing_holds_conclusions_and_run_notes_hold_process(self):
         import tempfile
         with tempfile.TemporaryDirectory() as folder:
@@ -294,6 +387,8 @@ class BriefingTests(unittest.TestCase):
             return {"paper": {**PAPER, "status": "report", "venue": venue, "url": url, "pdf": pdf}}
         model = report("官方模型说明", "https://huggingface.co/org/model", "https://example.org/model-card.pdf")
         project = report("开源项目 · 官方文档", "https://github.com/org/project")
+        for label in ("官方文档", "模型权重", "榜单", "Leaderboard", "Release Notes"):
+            self.assertFalse(apply_review.is_briefing_paper(report(label, "https://x", "https://x/file.pdf")["paper"]))
         html = report("研究技术报告", "https://example.org/research/report")
         paper = {"paper": PAPER}
         selected = daily.briefing_entries({"included": [model, html], "corrected": [project, paper]})

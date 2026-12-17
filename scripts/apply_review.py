@@ -2,12 +2,18 @@
 
 Input (JSON), each list optional:
   {"date": "YYYY-MM-DD",
-   "included":  [{"paper": {...}, "qualityReview": {...}, "valueAssessment": {"decision": "include", "comparison": "相对前作/已有条目的增量", "reason": "得到证据支持的独立收录价值"}, "brief": "主要发现及适用条件", "readingValue": "这项证据能帮助读者判断什么", "name": "简称（可选）", "family": "Name"}],
+   "included":  [{"paper": {...}, "qualityReview": {...},
+                  "valueAssessment": {"decision": "include", "closestId": "库内对照 ID，无对照时改填 coverageGap",
+                    "comparison": "比已有证据多回答什么", "countercheck": "最强反证及缩小后仍成立的结论",
+                    "reason": "哪项选择因此改变"},
+                  "brief": "主要发现及适用条件", "readingValue": "这项证据能帮助读者判断什么",
+                  "whyNow": "进入看点才填，本期为什么值得展开", "name": "简称（可选）", "family": "Name"}],
    "corrected": [{"paper": {...}, "qualityReview": {...}, "brief": "一句话：改了什么", "reason": "..."}],
    "deferred":  [{"id", "title", "url", "sourceUpdated", "reason", "qualityReview"?}],
    "excluded":  [{"id", "title", "url", "sourceUpdated", "reason"}],
    "withdrawn": [{"id", "decision": "deferred|excluded", "reason", "restoreWhen", "qualityReview": {...}, "valueAssessment": {...}}]}
 
+See research/COLLECTION.md for transferEvidence and restorationEvidence.
 Afterwards run `npm run record:updates` and `npm run check`. `npm run collect:finish` later builds the
 run briefing from the same file.
 """
@@ -45,6 +51,34 @@ def check_value(assessment, paper_id, expected):
             raise ValueError(f"{paper_id} 价值筛选缺少 {field}")
 
 
+def check_increment(entry, retained_ids, *, restoring=False):
+    """Check the reviewer's evidence trail. Never rank papers by metadata or a numeric score."""
+    paper = entry["paper"]
+    key = paper["id"]
+    value = entry.get("valueAssessment")
+    check_value(value, key, "include")
+    ref = value.get("closestId")
+    if ("closestId" in value) == ("coverageGap" in value):
+        raise ValueError(f"{key} 请在 closestId 和 coverageGap 中选填一项")
+    if "closestId" in value and (not isinstance(ref, str) or ref == key or ref not in retained_ids):
+        raise ValueError(f"{key} 的 closestId 须指向本轮后仍公开的库内前作")
+    fields = ["comparison", "reason", "countercheck"]
+    if "coverageGap" in value:
+        fields.append("coverageGap")
+    if paper["topicId"] == "llm-efficiency-transfer" or "transferEvidence" in value:
+        fields.append("transferEvidence")
+    if restoring:
+        fields.append("restorationEvidence")
+    for field in fields:
+        if not isinstance(value.get(field), str) or not value[field].strip():
+            raise ValueError(f"{key} 价值筛选缺少 {field}")
+    if len({value[field].strip() for field in fields}) != len(fields):
+        raise ValueError(f"{key} 对照、反证、研究用途及补充依据不能重复")
+    # A failed replication and a measured counterexample can both be supported findings.
+    if entry["qualityReview"]["conclusion"] != "证据已支持":
+        raise ValueError(f"{key} 请限定到证据已支持的独立发现，仍缺关键证据则暂缓")
+
+
 def check_reading_value(entry):
     value = entry.get("readingValue")
     if not isinstance(value, str) or not value.strip() or value.strip() == (entry.get("brief") or "").strip():
@@ -64,6 +98,8 @@ def decision(entry, kind, date, reason):
         record["valueAssessment"] = entry["valueAssessment"]
     if entry.get("readingValue"):
         record["readingValue"] = entry["readingValue"].strip()
+    if kind == "included" and entry.get("brief"):
+        record["brief"] = entry["brief"].strip()
     if entry.get("restoreWhen"):
         record["restoreWhen"] = entry["restoreWhen"]
     return record
@@ -72,6 +108,8 @@ def decision(entry, kind, date, reason):
 def apply(bundle, catalogue, decisions, registry, archive=None):
     date = bundle["date"]
     papers = {p["id"]: p for p in catalogue["papers"]}
+    retained_ids = papers.keys() - {row["id"] for row in bundle.get("withdrawn", [])}
+    archived_ids = {row["paper"]["id"] for row in (archive or {}).get("papers", [])}
     families = {f["name"]: f for f in registry["families"]}
     records = []
     entry_ids = [e.get("paper", e)["id"] for kind in ("included", "corrected", "deferred", "excluded", "withdrawn")
@@ -86,7 +124,7 @@ def apply(bundle, catalogue, decisions, registry, archive=None):
                 raise ValueError(f"{paper.get('id')} 缺少论文字段：{', '.join(missing)}")
             check_review(entry.get("qualityReview"), paper["id"])
             if kind == "included":
-                check_value(entry.get("valueAssessment"), paper["id"], "include")
+                check_increment(entry, retained_ids, restoring=paper["id"] in archived_ids)
                 if is_briefing_paper(paper):
                     check_reading_value(entry)
             if not 0 < len(entry.get("brief") or "") <= 80:
@@ -164,7 +202,8 @@ def is_briefing_paper(paper):
     if paper["status"] != "report":
         return paper["status"] in {"preprint", "workshop", "published"}
     venue = paper["venue"].casefold()
-    if any(label in venue for label in ("模型说明", "模型卡", "项目文档", "架构说明", "model card", "readme")):
+    if any(label in venue for label in ("模型说明", "模型卡", "项目文档", "架构说明", "官方文档", "模型权重", "榜单",
+                                        "model card", "model weights", "leaderboard", "readme", "release notes")):
         return False
     # A research report can be published in HTML without a separate PDF.
     return bool(paper.get("pdf") or "技术报告" in venue or "technical report" in venue)
@@ -201,7 +240,7 @@ def direction_digest(bundle, catalogue, site, overview, recent=None):
                         venue = "" if p["status"] == "preprint" or p["venue"] in entry["brief"] else f" · {p['venue']}"
                         first_date = f"（{p['date'][:7]} 首发）" if recent and p["date"] < recent else ""
                         reading_note = " ".join(filter(None, [entry["brief"], entry.get("readingValue")]))
-                        additions.append(f"- {reading_note} {link}{venue}{first_date}")
+                        additions.append(f"- **{topic['name']}**　{reading_note} {link}{venue}{first_date}")
         if additions:
             heading = f"### [{category['name']}]({site}?category={category['id']}&sort=added)"
             directions.extend([heading, "", *additions, ""])

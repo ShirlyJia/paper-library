@@ -37,10 +37,10 @@ QUESTIONS = [
         (r"\b(?:(?:schema|entity).(?:matching|linking|resolution)|relational (?:data\w*|learning)|"
          r"multi.table|joinable tables?|(?:automated|automatic).feature.engineering|feature (?:search|construction))\b",
          r"\b(?:candidates?|ranking|retriev\w*|label\w*|cost\w*|baseline\w*|cross.table|context\w*|downstream|compar\w*)\b"),
-        (r"\b(?:tabular|tabpfn\w*|tabicl\w*|decision.focused|decision.foundation|predict.then.optimi\w*|"
+        (r"\b(?:tabular|tabpfn\w*|tabicl\w*|(?:fin)?jev|decision.models?|decision.focused|decision.foundation|predict.then.optimi\w*|"
          r"treatment effects?|causal (?:inference|discovery|representation)|counterfactual (?:prediction|estimation)|"
          r"policy (?:learning|evaluation))\b",
-         r"\b(?:cost.sensitive|regret|intervention\w*|policy (?:value|learning|evaluation)|decision.quality|"
+         r"\b(?:cost.sensitive|regret|intervention\w*|policy (?:value|learning|evaluation)|decision.quality|risk scoring|prompt optim\w*|"
          r"counterfactual\w*|confound\w*|off.policy|uplift)\b"),
         (r"\b(?:tabular|in.context learning|kv.cache|prefix cach\w*|context cach\w*)\b",
          r"\A(?=[\s\S]*\b(?:reuse|repeated|prefix sharing|batch size|shared prefix|context length|"
@@ -49,6 +49,17 @@ QUESTIONS = [
 ]
 SUPPLEMENT = re.compile(r"^\s*(?:(?:fig(?:ure)?\.?|table)\s*\d+\b|(?:supplementary (?:files?|data)|"
                         r"results archive|replication (?:data|package)|code (?:for|and data for))\b)", re.I)
+ARCHIVE = re.compile(r"^\s*(?:the |this )?(?:archive|repository|dataset|data set|package) "
+                     r"(?:contains|covers|includes|provides|accompanies)\b", re.I)
+FINITE_STATE = re.compile(r"\btabular (?:reinforcement learning|RL|MDPs?|Q.learning)\b", re.I)
+DIRECT = re.compile(r"\b(?:tabpfn\w*|tabicl\w*|limix|(?:fin)?jev|tab[ -]?arena|prior.data.fitted|"
+                    r"(?:tabular|relational|table) foundation|decision models?)\b", re.I)
+GENERATION = re.compile(r"\b(?:decoding|video understanding|tool calling|autoregressive|agentic)\b", re.I)
+CACHE = re.compile(r"\b(?:kv.cache|prefix cach\w*|context cach\w*)\b", re.I)
+REUSE = re.compile(r"\b(?:shared (?:context|prefix)|multi.query|prefix (?:reuse|sharing)|repeated queries)\b", re.I)
+COMPARABLE = re.compile(r"\b(?:external validation|independent cohort|cross.(?:dataset|cohort|site)|"
+                        r"time.based split|held.out (?:sites?|hospitals?)|matched budget|ablations?|"
+                        r"out.of.time|negative transfer|data leakage|distribution shift|tab[ -]?arena)\b", re.I)
 
 
 def today():
@@ -75,11 +86,23 @@ def relevance_pattern():
 def score(item, pattern):
     """Order reading only. Refresh breaks ties by source date, never by discovery counts."""
     title, abstract = item.get("title") or "", item.get("abstract") or ""
-    if SUPPLEMENT.search(title):
+    if SUPPLEMENT.search(title) or (ARCHIVE.search(abstract) and re.search(
+            r"(?:zenodo\.|figshare\.|dataverse\.)", item.get("url") or "", re.I)):
         return -1  # keep the lead for locating its parent paper
-    if any(subject.search(title) and question.search(title + "\n" + abstract)
-           for subject, question in QUESTIONS):
+    direct = DIRECT.search(title)
+    if FINITE_STATE.search(title) and not direct:
+        return 0  # "tabular" can mean a finite state-action lookup table
+    content = title + "\n" + abstract
+    if direct and COMPARABLE.search(content):
+        return 6
+    if GENERATION.search(title) and CACHE.search(title) and not direct and not REUSE.search(content):
+        return 2 * bool(pattern.search(title)) + bool(pattern.search(abstract))
+    if any(subject.search(title) and question.search(content) for subject, question in QUESTIONS):
+        if direct:
+            return 5
         return 4 if abstract else 3
+    if direct:
+        return 3
     return 2 * bool(pattern.search(title)) + bool(pattern.search(abstract))
 
 
@@ -146,24 +169,26 @@ def top(limit):
     print(f"共 {len(items)} 条待处理。")
 
 
-def prior_questions(body):
+def prior_questions(body, public_urls=None):
     """Pair a headline with the published finding(s) linked from its paragraphs."""
     sections = re.split(r"^## (.+)$", body, flags=re.M)
     by_name = dict(zip(sections[1::2], sections[2::2]))
     highlights = by_name.get("今日看点") or by_name.get("今天的看点", "")
     rows = by_name.get("按方向浏览", "")
-    findings = {url: note.split("。 ")[0].rstrip("。") + "。"
+    findings = {url: re.sub(r"^\*\*.+?\*\*\s*", "", note).split("。 ")[0].rstrip("。") + "。"
                 for note, url in re.findall(r"^- (.+?)\s+\[[^\]\n]+\]\((https?://\S+)\)", rows, re.M)}
     questions = []
     for block in re.split(r"(?=^(?:\*\*|### ))", highlights, flags=re.M):
         match = re.match(r"\*\*(.+?)\*\*|### (.+)", block)
         if match:
-            questions.append({"headline": match[1] or match[2],
-                              "findings": [text for url, text in findings.items() if f"]({url})" in block]})
+            linked = {url: note for url, note in findings.items() if f"]({url})" in block}
+            if public_urls is not None and (not linked or not linked.keys() <= public_urls):
+                continue  # preserve the receipt, but do not reuse a withdrawn comparison
+            questions.append({"headline": match[1] or match[2], "findings": list(linked.values())})
     return questions
 
 
-def recent_highlights(daily, limit=5):
+def recent_highlights(daily, limit=5, *, public_urls=None):
     """Show prior questions for comparison, without bringing private run notes into the packet."""
     from send_briefing import with_site_link
     issues = {}
@@ -182,7 +207,7 @@ def recent_highlights(daily, limit=5):
             continue
         if hashlib.sha256(body.encode()).hexdigest() != receipt.get("bodySha256"):
             continue  # a later edit is not necessarily what readers saw
-        questions = prior_questions(body)
+        questions = prior_questions(body, public_urls)
         if questions:
             issues[day] = questions
     return issues
@@ -232,6 +257,8 @@ def review_packet(items, limit=20, backlog=5, *, follow_up=False):
             "selected": len(head + older), "items": [
         {**{k: item[k] for k in fields if k in item}, "abstract": (item.get("abstract") or "")[:1600],
          "abstractTruncated": len(item.get("abstract") or "") > 1600,
+         **({"restoreWhen": item["previousDecision"]["restoreWhen"]}
+            if (item.get("previousDecision") or {}).get("restoreWhen") else {}),
          **({"followUpReason": item["screen"].get("reason", "")[:400]} if follow_up else {}),
          "selection": "follow-up" if follow_up else "backlog" if index >= len(head) else "ranked"}
         for index, item in enumerate(head + older)]}
@@ -298,7 +325,9 @@ def main():
         packet = review_packet(read(QUEUE, {"items": []})["items"], args.limit, args.backlog,
                                follow_up=args.follow_up)
         if not args.follow_up:
-            packet["recentHighlights"] = recent_highlights(QUEUE.parent / "daily")
+            current = read(ROOT / "data/papers.json", {})["papers"]
+            packet["recentHighlights"] = recent_highlights(QUEUE.parent / "daily",
+                                                           public_urls={p["url"] for p in current})
         write(args.output, packet)
         kind = "待补正文" if args.follow_up else "初筛"
         print(f"本包{kind} {packet['selected']} 条。队列中共 {packet['pendingFulltext']} 条待补正文、"

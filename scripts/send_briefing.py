@@ -171,7 +171,11 @@ def prepare(run_dir, root=ROOT):
     path = (root / review["briefing"]).resolve()
     if path.parent != run_dir.resolve() or path.name != "briefing.md":
         raise ValueError("只允许发送本次运行目录的 briefing.md")
-    body = path.read_text().strip()
+    content = path.read_bytes()
+    expected = review.get("publication", {}).get("briefingSha256")
+    if expected and hashlib.sha256(content).hexdigest() != expected:
+        raise ValueError("小报生成后正文已变化，请从审核稿重新生成并核对，不投递改写稿")
+    body = content.decode().strip()
     title = f"结构化数据研究小报｜{review['date']}"
     if not body.startswith(f"# {title}\n"):
         raise ValueError("小报标题日期与运行记录不一致")

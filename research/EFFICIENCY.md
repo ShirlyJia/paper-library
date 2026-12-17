@@ -22,6 +22,8 @@
 
 运行 `npm run queue -- packet --output 本次目录/review-packet.json`。默认提供 20 条排序候选和 5 条较早积压的未初筛线索。另列更新核对项和最近五期有看点且回执与正文相符的已发选题，方便比较同题进展。若 `updateTotal` 大于已列条数，扩大 `--limit` 补齐核对。有价值的线索继续审核，批大小不限制收录或看点数量。
 
+优先读有直接模型或任务、能比较实验条件的线索。有限状态强化学习里的 tabular、独立结果包、依赖连续解码的缓存研究仍留在队列，核实关联后再考虑。排序只安排先读什么。重开条目有 `restoreWhen` 时先查当初缺的证据，最近看点跳过含已撤下条目的比较。
+
 先判断是否属于已有论文、是否有明确技术关联、值得核查哪项发现。用 `npm run queue -- screen-batch 文件.json` 记录 JSON 数组（id、verdict、reason）。`not-relevant` 须写实际阅读后的排除理由，不能仅因缺关键词排除。`needs-fulltext` 写明要找的证据。同版待补正文和已入库更新各自跟进，不重复占用初筛位置。新修订会重开。
 
 有明确价值时当日继续找正文。遇到来源恢复、材料补齐或每周补查时，用 `npm run queue -- packet --follow-up --output 本次目录/follow-up.json` 查看待补正文及上次理由。按 `pendingFulltext` 扩大 `--limit` 覆盖需要复核的线索。已有结论只补变化和缺口。
