@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "结构化数据论文库",
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "description": "围绕表格基础模型与结构化决策，按研究领域、子方向和具体议题整理模型、方法及应用证据。",
   "categories": [
     {
@@ -18861,6 +18861,464 @@
         "https://arxiv.org/html/2612.22554"
       ],
       "addedAt": "2026-12-16"
+    },
+    {
+      "id": "arxiv-2612.07148",
+      "url": "https://arxiv.org/abs/2612.07148",
+      "pdf": "https://arxiv.org/pdf/2612.07148",
+      "title": "FinJev: A System One Model for Multi-Task Financial Risk Scoring",
+      "date": "2026-12-04",
+      "updated": "2026-12-04",
+      "category": 1,
+      "section": "industry-applications",
+      "topicId": "credit-risk",
+      "related": [
+        2,
+        6
+      ],
+      "topic": "金融风控与信用评估",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "贷款违约、保险理赔等任务共用同一个风险评分模型，能帮审核员多找出多少问题案例？作者把金融记录写成带问题的文本，用二元和有序标签联合微调 Clef-Flash。30 个二分类任务上，复核各来源得分最高的 5% 时，FinJev 与 TabPFN v2 的平均召回率分别为 26.33% 和 26.57%。复核比例放宽到 10% 后，两者分别为 38.49% 和 36.34%。两者用到的监督信息量不同。",
+      "code": null,
+      "keywords": [
+        "多任务微调",
+        "金融风控",
+        "复核预算",
+        "概率评分",
+        "TabPFN v2",
+        "Clef-Flash",
+        "Jev"
+      ],
+      "aliases": [
+        "FinJev",
+        "JevFinBench",
+        "Clef-Flash 风险评分"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.07148",
+        "https://arxiv.org/pdf/2612.07148",
+        "https://arxiv.org/html/2612.07148"
+      ],
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "arxiv-2612.23206",
+      "title": "Prompt Optimization for Decision Models",
+      "date": "2026-12-14",
+      "updated": "2026-12-14",
+      "url": "https://arxiv.org/abs/2612.23206",
+      "pdf": "https://arxiv.org/pdf/2612.23206",
+      "category": 1,
+      "section": "industry-applications",
+      "topicId": "decision-evaluation",
+      "related": [
+        2
+      ],
+      "topic": "文本判断与评分",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "让 Jev 从 199 个工具中选一个，哪些提示值得改？在 MetaTool 额外留出的 1,000 条请求上，每个工具配一句简介，准确率为 58.0%。只允许优化指令的方法保留了原文，允许同时改写指令和选项的 FAPO 达到 69.1%。合同条款经常直接包含标签用词，只给标签名反而更准。后者只在开发时反复用过的测试集上观察到。",
+      "code": "https://github.com/BjBodner/decision-model-prompt-optimizers",
+      "keywords": [
+        "决策模型",
+        "工具选择",
+        "标签描述",
+        "提示优化",
+        "MetaTool",
+        "LEDGAR"
+      ],
+      "aliases": [
+        "Jev 提示优化",
+        "FAPO",
+        "Jev 1.14",
+        "ReAPO"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.23206",
+        "https://arxiv.org/pdf/2612.23206",
+        "https://arxiv.org/html/2612.23206",
+        "https://github.com/BjBodner/decision-model-prompt-optimizers"
+      ],
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "arxiv-2612.23023",
+      "title": "Synthetic Relational Priors (SRP) for Enhancing Relational Foundation Model Pretraining",
+      "date": "2026-10-07",
+      "updated": "2026-10-07",
+      "url": "https://arxiv.org/abs/2612.23023",
+      "pdf": "https://arxiv.org/pdf/2612.23023",
+      "category": 1,
+      "section": "industry-models",
+      "topicId": "relational-releases",
+      "related": [],
+      "topic": "多表关系模型",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "合成交易库里，少数客户会反复下单，订单也会在短时间内扎堆。SRP 在合成外键、事件时间和缺失值时模拟这些规律。按表 2 列出的八项回归任务，在相同关系模型上以 SRP 替换 PluRel，只用合成库预训练时平均 R² 从 0.144 提至 0.172，混入真实库后从 0.242 提至 0.247。广告点击率预测则出现退步。",
+      "code": null,
+      "keywords": [
+        "合成关系数据库",
+        "RelBench",
+        "PluRel",
+        "外键分布",
+        "缺失机制",
+        "时间间隔"
+      ],
+      "aliases": [
+        "SRP",
+        "Synthetic Relational Priors",
+        "合成关系先验"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.23023",
+        "https://arxiv.org/pdf/2612.23023",
+        "https://arxiv.org/html/2612.23023"
+      ],
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "arxiv-2612.25112",
+      "title": "NeoGFM: A Prior-Fitted Graph Foundation Model for Node and Link Tasks",
+      "date": "2026-12-15",
+      "updated": "2026-12-15",
+      "url": "https://arxiv.org/abs/2612.25112",
+      "pdf": "https://arxiv.org/pdf/2612.25112",
+      "category": 1,
+      "section": "industry-models",
+      "topicId": "relational-releases",
+      "related": [],
+      "topic": "多表关系模型",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "两个实体之间是否漏记了一条关系？NeoGFM 在合成图上预训练，先汇总邻居信息，再用已知的正负节点对示范如何判别链接。在九个带属性的图上，作者报告其链接预测 AUC 均居参评方法首位。测试主要随机隐藏已有连接并随机配负例，能说明补全能力，预测未来新增关系还需按时间另测。",
+      "code": "https://github.com/neo4j/graph-foundation-models",
+      "keywords": [
+        "图基础模型",
+        "链接预测",
+        "上下文学习",
+        "合成图",
+        "节点分类",
+        "负采样"
+      ],
+      "aliases": [
+        "NeoGFM"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.25112",
+        "https://arxiv.org/pdf/2612.25112",
+        "https://arxiv.org/html/2612.25112",
+        "https://huggingface.co/neo4j/NeoGFM",
+        "https://github.com/neo4j/graph-foundation-models"
+      ],
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "arxiv-2605.30188",
+      "title": "CalArena: A Large-Scale Post-Hoc Calibration Benchmark",
+      "date": "2026-05-28",
+      "updated": "2026-10-27",
+      "url": "https://arxiv.org/abs/2605.30188",
+      "pdf": "https://arxiv.org/pdf/2605.30188",
+      "category": 2,
+      "section": "prediction-distributions",
+      "topicId": "probability-calibration",
+      "related": [
+        1
+      ],
+      "topic": "概率校准与预测一致性",
+      "status": "published",
+      "venue": "NeurIPS 2026 · Evaluations and Datasets Track",
+      "summary": "给二分类模型校准概率，按分箱误差和按逐条概率误差选方案，结论可能差得很远。作者汇总了 TabArena 上包括 LimiX 在内的 11 个模型。在含未校准基线的 20 种方案中，先缩放再分箱的平均校准误差改善最多，按 Brier 分数改善却排第 19。后者的变化区间跨零，结果反映的是评估标准的分歧，不能据此断定某个模型会退步。",
+      "code": "https://github.com/probkit/CalArena",
+      "keywords": [
+        "TabArena",
+        "后校准",
+        "LimiX",
+        "Brier",
+        "ECE",
+        "二分类",
+        "概率校准"
+      ],
+      "aliases": [
+        "CalArena"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2605.30188",
+        "https://arxiv.org/pdf/2605.30188",
+        "https://arxiv.org/html/2605.30188",
+        "https://neurips.cc/virtual/2026/poster/139709",
+        "https://huggingface.co/datasets/probkit/CalArena",
+        "https://github.com/probkit/CalArena",
+        "https://openreview.net/forum?id=97NdFtMyZ3"
+      ],
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "arxiv-2612.23997",
+      "title": "Bootstrap Localized Conformal Prediction: Decoupling Response Noise from Sample-Induced Uncertainty",
+      "date": "2026-12-15",
+      "updated": "2026-12-15",
+      "url": "https://arxiv.org/abs/2612.23997",
+      "pdf": "https://arxiv.org/pdf/2612.23997",
+      "category": 2,
+      "section": "prediction-distributions",
+      "topicId": "prediction-intervals",
+      "related": [],
+      "topic": "预测区间与覆盖率",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "总体覆盖率达到 90%，样本稀少的区域还能覆盖多少？在噪声更大的两端，作者的模拟实验只覆盖了 62.7% 的真实值。换用独立重训估出的局部波动，覆盖率仍只有 63.0%。保留原估计、去掉区间宽度里的公共偏移项后，两端覆盖率升到 79.0%，代价是平均区间变宽。排查欠覆盖时需要同时看宽度规则与估计方法。",
+      "code": null,
+      "keywords": [
+        "保形预测",
+        "局部覆盖",
+        "异方差",
+        "自助法",
+        "回归区间",
+        "宽度选择"
+      ],
+      "aliases": [
+        "BLCP",
+        "Bootstrap Localized Conformal Prediction",
+        "局部覆盖率诊断"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.23997",
+        "https://arxiv.org/pdf/2612.23997",
+        "https://arxiv.org/html/2612.23997"
+      ],
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "arxiv-2612.24683",
+      "title": "Learning Output Partitions for Interpretable and Efficient Multivariate Conformal Prediction",
+      "date": "2026-12-15",
+      "updated": "2026-12-15",
+      "url": "https://arxiv.org/abs/2612.24683",
+      "pdf": "https://arxiv.org/pdf/2612.24683",
+      "category": 2,
+      "section": "prediction-distributions",
+      "topicId": "prediction-intervals",
+      "related": [],
+      "topic": "预测区间与覆盖率",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "要让多个预测值同时落在可信范围里，哪些目标该放在一组？FMCP 按留一法估计不同分组下预测区域的体积，给每组构造低维区域，再组合成联合预测集。对 RF1 的八个输出，固定分组大小后，学出的分组比随机分组少占约 52% 的平均体积。比较的是整组可能取值的范围，不能理解为每一列的区间都缩短了一半。",
+      "code": "https://github.com/Nabil-Ala/Factorized-Multivariate-CP",
+      "keywords": [
+        "多输出回归",
+        "联合覆盖率",
+        "保形预测",
+        "输出分组",
+        "联合预测集",
+        "留一法"
+      ],
+      "aliases": [
+        "FMCP",
+        "Factorized Multivariate Conformal Prediction",
+        "分组保形预测"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.24683",
+        "https://arxiv.org/pdf/2612.24683",
+        "https://arxiv.org/html/2612.24683",
+        "https://github.com/Nabil-Ala/Factorized-Multivariate-CP"
+      ],
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "arxiv-2612.23517",
+      "title": "CoRE: An Agentic Framework for Relational Schema Evolution",
+      "date": "2026-12-15",
+      "updated": "2026-12-15",
+      "url": "https://arxiv.org/abs/2612.23517",
+      "pdf": "https://arxiv.org/pdf/2612.23517",
+      "category": 4,
+      "section": "semantic-integration",
+      "topicId": "data-integration",
+      "related": [],
+      "topic": "全流程数据整合",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "一张新表送进数据库，该把记录追加到旧表、补上几列，还是另建一张表？CoRE 先检索可能相关的表，再让模型选择操作并试执行。在 TPC-DS 构造的任务里，相较同一模型直接作答，操作选择的宏平均 F1 从 0.590 提到 0.869。不过即使操作类型选对，仍有超过四成的执行方案与参考答案不完全一致。",
+      "code": "https://github.com/RazeenLI/CoRE",
+      "keywords": [
+        "模式演化",
+        "关系数据库",
+        "数据整合",
+        "操作选择",
+        "执行校验",
+        "TPC-DS"
+      ],
+      "aliases": [
+        "CoRE",
+        "CoRE 关系表整合",
+        "Relational Schema Evolution"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.23517",
+        "https://arxiv.org/pdf/2612.23517",
+        "https://arxiv.org/html/2612.23517",
+        "https://github.com/RazeenLI/CoRE"
+      ],
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "doi-10.5281-zenodo.25206256",
+      "title": "Read-Only Adapters: Exact Plug-and-Play Adaptation on a Shared KV Cache",
+      "url": "https://zenodo.org/records/25206257",
+      "pdf": "https://zenodo.org/api/records/25206257/files/Read-Only-Adapters.pdf/content",
+      "date": "2026-12-14",
+      "updated": "2026-12-14",
+      "sources": [
+        "https://zenodo.org/records/25206257",
+        "https://zenodo.org/api/records/25206257/files/Read-Only-Adapters.pdf/content",
+        "https://doi.org/10.5281/zenodo.25206257",
+        "https://doi.org/10.5281/zenodo.25206256"
+      ],
+      "category": 5,
+      "section": "inference-efficiency",
+      "topicId": "llm-efficiency-transfer",
+      "related": [
+        6
+      ],
+      "topic": "LLM 推理方法借鉴",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "多个适配器轮流处理同一段历史时，前一个适配器可能改写后一个要用的缓存。LAST1 只调整最后一层读取缓存后的计算，保留基座写入的键和值。在 Mistral-7B 的连续分类实验中，复用旧缓存与基座重算得到的标签完全一致，但连续作答的准确率只有 71.2%，低于全层 LoRA 的 83.7%。共享训练表的预测也要先确认适配器不改写缓存，表格任务效果待验证。",
+      "code": null,
+      "keywords": [
+        "KV Cache",
+        "LoRA",
+        "缓存共享",
+        "适配器切换",
+        "多任务服务",
+        "Mistral-7B"
+      ],
+      "aliases": [
+        "LAST1",
+        "Read-Only Adapters",
+        "只读适配器"
+      ],
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "doi-10.5281-zenodo.23506853",
+      "title": "Prior Mismatch in Tabular Foundation Models and How to Fix It",
+      "url": "https://zenodo.org/records/23506854",
+      "pdf": "https://zenodo.org/api/records/23506854/files/Kultyshev_2026_Prior_Mismatch_TabPFN.pdf/content",
+      "date": "2026-10-20",
+      "updated": "2026-10-20",
+      "sources": [
+        "https://zenodo.org/records/23506854",
+        "https://zenodo.org/api/records/23506854/files/Kultyshev_2026_Prior_Mismatch_TabPFN.pdf/content",
+        "https://doi.org/10.5281/zenodo.23506854",
+        "https://doi.org/10.5281/zenodo.23506853",
+        "https://github.com/endreamz/prior-mismatch-tabpfn"
+      ],
+      "category": 6,
+      "section": "adaptation-target",
+      "topicId": "parameter-finetuning",
+      "related": [
+        1
+      ],
+      "topic": "参数微调",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "作者用 20 只股票的历史统计量生成模拟任务，继续训练 TabPFN，再到另外 20 只股票上判断未来五天的平均波动是否超过过去 126 天的中位数。波动突变期，TabPFN-3.5 的 AUC 从 0.622 提高到 0.756，同样输入下用真实数据训练的梯度提升树达到 0.743。两组股票覆盖的年份有重叠，尚不能据此判断未来行情中的效果。",
+      "code": "https://github.com/endreamz/prior-mismatch-tabpfn",
+      "keywords": [
+        "TabPFN-3.5",
+        "合成先验",
+        "跨标的验证",
+        "波动率",
+        "分布变化",
+        "继续训练"
+      ],
+      "aliases": [
+        "TabPFN 领域先验",
+        "Prior Mismatch",
+        "领域合成数据微调"
+      ],
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "arxiv-2411.10634",
+      "title": "Drift-Resilient TabPFN: In-Context Learning Temporal Distribution Shifts on Tabular Data",
+      "url": "https://arxiv.org/abs/2411.10634",
+      "pdf": "https://arxiv.org/pdf/2411.10634",
+      "date": "2024-11-15",
+      "updated": "2024-11-15",
+      "category": 6,
+      "section": "adaptation-distribution",
+      "topicId": "subpopulation-shift",
+      "related": [
+        1
+      ],
+      "topic": "子群变化与稳健性",
+      "status": "published",
+      "venue": "NeurIPS 2024",
+      "summary": "模型预测下一时期的样本，只加一列时间够吗？作者让合成训练表里一部分变量间的关系随时间改变。十个真实分类数据集上，两种模型都能看到时间索引，按时间留出后，原版 TabPFN 平均准确率为 71.2%，用漂移任务预训练的版本为 73.6%。在包含模拟任务的消融里，去掉专用时间编码影响很小。这组结果来自早期 TabPFN 和小表。",
+      "code": "https://github.com/automl/Drift-Resilient_TabPFN",
+      "keywords": [
+        "时间漂移",
+        "时间外推",
+        "分布变化",
+        "合成先验",
+        "Time2Vec",
+        "结构因果模型"
+      ],
+      "aliases": [
+        "Drift-Resilient TabPFN",
+        "TabPFN-dist",
+        "漂移鲁棒 TabPFN"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2411.10634",
+        "https://arxiv.org/pdf/2411.10634",
+        "https://arxiv.org/html/2411.10634",
+        "https://proceedings.neurips.cc/paper_files/paper/2024/hash/b2e2774c8e76afe191b5bf518f5cb727-Abstract-Conference.html",
+        "https://github.com/automl/Drift-Resilient_TabPFN"
+      ],
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "doi-10-3390-math14234480",
+      "title": "Cross-Cell Iterative Semantic Propagation with Order-Invariant Regularization for Table Entity Linking",
+      "url": "https://www.mdpi.com/2227-7390/14/23/4480",
+      "pdf": "https://www.mdpi.com/2227-7390/14/23/4480/pdf",
+      "date": "2026-12-04",
+      "updated": "2026-12-04",
+      "category": 4,
+      "section": "semantic-integration",
+      "topicId": "entity-matching",
+      "related": [],
+      "topic": "实体与记录匹配",
+      "status": "published",
+      "venue": "Mathematics 2026",
+      "summary": "同一个名字可能对应多个实体，CIPEL 让单元格反复交换同行、同列的信息，再用打乱行列的副本训练模型保持判断一致。在 OTT-QA 上，邻格多为空白、标点、数字或日期的 1,000 处待链接文本，实体链接 F1 为 79.3%，这类邻格最少的一组为 91.2%。两组文本本身可能有难度差异，适合用来检查哪些表格需要额外文字线索。",
+      "code": null,
+      "keywords": [
+        "表格实体链接",
+        "知识库",
+        "行列置换",
+        "实体消歧",
+        "OTT-QA",
+        "邻域传播"
+      ],
+      "aliases": [
+        "CIPEL",
+        "Cross-Cell Iterative Semantic Propagation",
+        "表格实体消歧"
+      ],
+      "sources": [
+        "https://www.mdpi.com/2227-7390/14/23/4480",
+        "https://www.mdpi.com/2227-7390/14/23/4480/pdf",
+        "https://doi.org/10.3390/math14234480"
+      ],
+      "addedAt": "2026-12-17"
     }
   ],
   "collectionUpdates": [
@@ -19926,6 +20384,24 @@
         "arxiv-2611.15329",
         "arxiv-2612.05628"
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "added": [
+        "arxiv-2411.10634",
+        "arxiv-2605.30188",
+        "arxiv-2612.07148",
+        "arxiv-2612.23023",
+        "arxiv-2612.23206",
+        "arxiv-2612.23517",
+        "arxiv-2612.23997",
+        "arxiv-2612.24683",
+        "arxiv-2612.25112",
+        "doi-10-3390-math14234480",
+        "doi-10.5281-zenodo.23506853",
+        "doi-10.5281-zenodo.25206256"
+      ],
+      "updated": []
     }
   ]
 }

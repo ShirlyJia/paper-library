@@ -10,7 +10,8 @@
         "arxiv-2511.08667",
         "arxiv-2605.13986",
         "arxiv-2609.17895",
-        "arxiv-2509.00326"
+        "arxiv-2509.00326",
+        "arxiv-2411.10634"
       ],
       "sources": [
         "https://arxiv.org/abs/2207.01848",
@@ -19,7 +20,8 @@
         "https://arxiv.org/abs/2605.13986",
         "https://arxiv.org/abs/2609.17895",
         "https://github.com/PriorLabs/TabPFN",
-        "https://arxiv.org/abs/2509.00326"
+        "https://arxiv.org/abs/2509.00326",
+        "https://arxiv.org/abs/2411.10634"
       ]
     },
     {
@@ -1933,6 +1935,24 @@
       ],
       "sources": [
         "https://arxiv.org/abs/2612.20135"
+      ]
+    },
+    {
+      "name": "FinJev",
+      "paperIds": [
+        "arxiv-2612.07148"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.07148"
+      ]
+    },
+    {
+      "name": "NeoGFM",
+      "paperIds": [
+        "arxiv-2612.25112"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.25112"
       ]
     }
   ]
