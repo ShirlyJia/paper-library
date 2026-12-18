@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "结构化数据论文库",
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-18",
   "description": "围绕表格基础模型与结构化决策，按研究领域、子方向和具体议题整理模型、方法及应用证据。",
   "categories": [
     {
@@ -17594,6 +17594,225 @@
         "https://github.com/automl/Drift-Resilient_TabPFN"
       ],
       "addedAt": "2026-12-17"
+    },
+    {
+      "id": "arxiv-2612.26375",
+      "url": "https://arxiv.org/abs/2612.26375",
+      "pdf": "https://arxiv.org/pdf/2612.26375",
+      "title": "Looking One Row Ahead: Posterior Uncertainty within Tabular Foundation Models",
+      "date": "2026-12-16",
+      "updated": "2026-12-16",
+      "category": 2,
+      "section": "prediction-distributions",
+      "topicId": "predictive-distributions",
+      "related": [
+        5
+      ],
+      "topic": "条件分布与不确定性分解",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "用小表估计回归系数，怎样判断结果有多稳？作者复制一行特征，配上一个可能的新标签，追加到表里，观察其他行的预测如何随之变化。逐行独立试算，再用删去部分样本后的波动校正可信范围。在 28 组小表实验中，TabPFN 3.5 每次估计系数后验的中位耗时从逐行模拟的 269 秒缩短到 1.2 秒。另用包括 TabArena 在内的数据检验更宽的表，10 组回归实验只有 6 组达到参考覆盖率。",
+      "code": null,
+      "keywords": [
+        "TabPFN 3.5",
+        "Kumo-L",
+        "鞅后验",
+        "回归系数",
+        "不确定性",
+        "覆盖率",
+        "删行校正",
+        "预测重采样",
+        "TabMGP",
+        "TabArena"
+      ],
+      "aliases": [
+        "Looking One Row Ahead",
+        "One-Step Look-Ahead",
+        "单步前瞻"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.26375",
+        "https://arxiv.org/pdf/2612.26375",
+        "https://arxiv.org/html/2612.26375"
+      ],
+      "addedAt": "2026-12-18"
+    },
+    {
+      "id": "arxiv-2612.17970",
+      "url": "https://arxiv.org/abs/2612.17970",
+      "pdf": "https://arxiv.org/pdf/2612.17970",
+      "title": "Removing Position Bias in Decision Models",
+      "date": "2026-12-11",
+      "updated": "2026-12-11",
+      "category": 2,
+      "section": "prediction-decisions",
+      "topicId": "scores-routing",
+      "related": [
+        1,
+        5
+      ],
+      "topic": "评分、选项与模型路由",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "只把选项换个位置，决策模型为什么会改答案？混合架构中，即使注意力看不到其他选项，卷积和递归状态仍会带来前一个选项的信息。作者固定 Rev-gen1-mini 的权重，在 400 道题上只换本题的选项顺序。仅用注意力掩码时，189 道题至少改答一次。让各选项都从共同前缀的状态开始计算后，只剩 1 道。这个对照衡量顺序敏感性，不能据此推断其他模型改答的原因。",
+      "code": null,
+      "keywords": [
+        "选项顺序",
+        "位置偏差",
+        "决策模型",
+        "Jev",
+        "Gated DeltaNet",
+        "递归状态",
+        "选项隔离",
+        "混合架构",
+        "Qwen3.5",
+        "typed-decisions"
+      ],
+      "aliases": [
+        "Rev",
+        "Rev-gen1",
+        "Rev-gen1-mini",
+        "Rev-gen1-midi"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.17970",
+        "https://arxiv.org/pdf/2612.17970",
+        "https://arxiv.org/html/2612.17970",
+        "https://huggingface.co/delip/Rev-gen1-mini"
+      ],
+      "addedAt": "2026-12-18"
+    },
+    {
+      "id": "arxiv-2612.09163",
+      "url": "https://arxiv.org/abs/2612.09163",
+      "pdf": "https://arxiv.org/pdf/2612.09163",
+      "title": "Auditing Privacy Leakage in Tabular Foundation Model Embeddings",
+      "date": "2026-12-05",
+      "updated": "2026-12-05",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "semantic-relational-benchmarks",
+      "related": [
+        4,
+        5
+      ],
+      "topic": "表格表示与多表评测",
+      "status": "published",
+      "venue": "NeurIPS 2026",
+      "summary": "把一条记录压成向量交给下游，原来的字段还能被推断出来吗？作者在 Adult 数据上审计 TabPFN v2.5 的行向量。审计方可调用同一接口，有同分布参考数据，但拿不到目标行其他字段。将向量从 192 维压到 4 个主成分后，敏感类别属性的平均恢复准确率仍有 73.4%，近邻分类准确率为 86.0%。实验衡量这条记录自身的信息暴露，未证明能还原上下文中的其他人。",
+      "code": "https://github.com/sprintml/PrivacyCliff",
+      "keywords": [
+        "TabPFN v2.5",
+        "行嵌入",
+        "属性隐私",
+        "隐私审计",
+        "主成分分析",
+        "降维",
+        "近邻分类",
+        "表示评测"
+      ],
+      "aliases": [
+        "PrivacyCliff",
+        "Cascade Probing",
+        "TabFM 嵌入隐私审计"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.09163",
+        "https://arxiv.org/pdf/2612.09163",
+        "https://arxiv.org/html/2612.09163",
+        "https://neurips.cc/virtual/2026/poster/149397",
+        "https://github.com/sprintml/PrivacyCliff"
+      ],
+      "addedAt": "2026-12-18"
+    },
+    {
+      "id": "arxiv-2603.03805",
+      "url": "https://arxiv.org/abs/2603.03805",
+      "pdf": "https://arxiv.org/pdf/2603.03805",
+      "title": "Relational In-Context Learning via Synthetic Pre-training with Structural Prior",
+      "date": "2026-03-04",
+      "updated": "2026-05-28",
+      "category": 1,
+      "section": "industry-models",
+      "topicId": "relational-releases",
+      "related": [
+        4,
+        6
+      ],
+      "topic": "多表关系模型",
+      "status": "published",
+      "venue": "ICML 2026",
+      "summary": "多表数据先按外键聚合成一张宽表，还值得在合成数据库上继续预训练吗？RDB-PFN 先用合成单表训练，再学习由合成关系库聚合出的特征。固定模型结构和下游聚合方法，在 19 项真实多表二分类任务上，每项给 64 个有标签样本时，续训前后的平均 ROC-AUC 分别为 0.6145 和 0.6517。给 1,024 个样本时分别为 0.6963 和 0.7245。实验没有给单表版本补上同等预算的续训。",
+      "code": "https://github.com/MuLabPKU/RDBPFN",
+      "keywords": [
+        "多表关系",
+        "合成预训练",
+        "深度特征合成",
+        "DFS",
+        "外键",
+        "RelBench",
+        "4DBInfer",
+        "少样本分类",
+        "LimiX16M",
+        "关系先验"
+      ],
+      "aliases": [
+        "RDB-PFN",
+        "RDBPFN",
+        "RDB-PFN-Single"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2603.03805",
+        "https://arxiv.org/pdf/2603.03805",
+        "https://arxiv.org/html/2603.03805",
+        "https://proceedings.mlr.press/v306/wang26jz.html",
+        "https://github.com/MuLabPKU/RDBPFN"
+      ],
+      "addedAt": "2026-12-18"
+    },
+    {
+      "id": "doi-10.5281-zenodo.22999138",
+      "url": "https://zenodo.org/records/23277712",
+      "pdf": "https://zenodo.org/records/23277712/files/main-r22.pdf?download=1",
+      "title": "Out of Time: Calibration and Stability of Tabular Foundation Models on Credit Default Vintages",
+      "date": "2026-09-27",
+      "updated": "2026-10-10",
+      "category": 1,
+      "section": "industry-applications",
+      "topicId": "credit-risk",
+      "related": [
+        2
+      ],
+      "topic": "金融风控与信用评估",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "模型低估了后来发放的贷款会有多少笔违约，偏差从什么时候开始？作者以不同时点的历史贷款为上下文，用 TabPFN-3 和 TabICLv2 预测后续批次。两者在 Lending Club 上用默认温度 0.9 给历史样本打分时就已经低估了违约数。用历史违约率统一校正后，后续批次的偏差缩小。换到 Freddie Mac，TabPFN-3 的平均绝对对数误差没有减小。校正结果来自事后分析。",
+      "code": "https://github.com/primaryaesthetics/out-of-time-tfm-credit",
+      "keywords": [
+        "TabPFN-3",
+        "TabICLv2",
+        "Lending Club",
+        "Freddie Mac",
+        "违约概率",
+        "跨期验证",
+        "温度缩放",
+        "截距校准",
+        "Brier 分数"
+      ],
+      "aliases": [
+        "Out of Time",
+        "Out of Time: A Pre-Registered Vintage, Calibration and Stability Evaluation of Tabular Foundation Models for Credit Default",
+        "信贷跨期校准"
+      ],
+      "sources": [
+        "https://zenodo.org/records/23277712",
+        "https://zenodo.org/records/23277712/files/main-r22.pdf?download=1",
+        "https://zenodo.org/records/22999139",
+        "https://doi.org/10.5281/zenodo.22999138",
+        "https://doi.org/10.5281/zenodo.23277712",
+        "https://github.com/primaryaesthetics/out-of-time-tfm-credit"
+      ],
+      "addedAt": "2026-12-18"
     }
   ],
   "collectionUpdates": [
@@ -18619,6 +18838,17 @@
         "arxiv-2612.23023",
         "arxiv-2612.23206",
         "arxiv-2612.23517"
+      ],
+      "updated": []
+    },
+    {
+      "date": "2026-12-18",
+      "added": [
+        "arxiv-2603.03805",
+        "arxiv-2612.09163",
+        "arxiv-2612.17970",
+        "arxiv-2612.26375",
+        "doi-10.5281-zenodo.22999138"
       ],
       "updated": []
     }

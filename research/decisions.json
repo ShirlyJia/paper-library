@@ -24596,5 +24596,335 @@
       "reason": "按邻格文字多少分组时，样本难度也可能改变。不能据此判断给同一条待匹配记录增加文字是否值得。"
     },
     "restoreWhen": "固定候选和样本，配对遮蔽上下文，或在业务表上给出能分离检索与匹配的增量。"
+  },
+  {
+    "id": "arxiv-2612.26375",
+    "title": "Looking One Row Ahead: Posterior Uncertainty within Tabular Foundation Models",
+    "url": "https://arxiv.org/abs/2612.26375",
+    "sourceUpdated": "2026-12-16",
+    "decision": "included",
+    "reviewedAt": "2026-12-18",
+    "reason": "在小样本系数估计中，先测单步前瞻能否代替长序列模拟，再根据删行后的覆盖率和区域大小决定是否校正。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在小样本回归和二分类中，用单步前瞻配合删行校正，可以比同一 TabPFN 逐行模拟更快地估计系数后验，覆盖率仍取决于表的宽度和任务。",
+      "contribution": "在已有特征处追加一个可能的新观测，由标签偏差和其他行预测的联动推算协方差。对来自一致贝叶斯模型的预测规则，协方差恒等式成立。实际用高斯近似，另以删组重估的离散程度修正过窄的区域。",
+      "evidence": "§3、§5、表 1、§6.2–6.3。同一 TabPFN 3.5、无集成，每组 100 张样本表，每张取 100 个后验样本。单张 RTX A6000 上，28 组、每表 20 至 100 行，逐行补 500 行、仅前瞻、含删行校正的中位耗时分别为 269、0.70、1.2 秒。9 组真实回归中，前瞻、校正、逐行法分别有 5、9、7 组达到作者的参考覆盖率，校正后区域更大。8 组真实二分类从 6 组达标变为 8 组。另测的 22 张宽表中 7 张来自 TabArena，10 项回归的汇总覆盖结果包含其他来源。",
+      "limitations": "参考覆盖率由作者的参照后验定义，不能解释为保证达到 95%。回归前瞻需 1+3n 次模型调用，二分类需 1+2n 次，成本随行数近似二次增长。宽表回归校正后两个模型各 6/10 达标，Vₙ 为 9/10。模型若直接复制重复行的标签，方法不适用。",
+      "value": "检验表格基模能否为小样本统计分析提供系数区间，同时对照区域宽度、覆盖率和总计算时间。",
+      "reproducibility": "论文给出基准设置、抽样与校正算法及计时配置。未核实到配套代码，未独立复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.26375",
+        "https://arxiv.org/pdf/2612.26375",
+        "https://arxiv.org/html/2612.26375"
+      ],
+      "readScope": "§1、§3.1–3.4、§5、表 1–2、§6.1–6.4，附录 C.2 扩展样本、计时及漂移对照。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2510.25154",
+      "comparison": "TabMGP 逐行续写并检查路径稳定性。本文把模拟长度固定在 500 行，用同版模型和相同样本比较一次前瞻、附加删行校正与逐行抽样，能单独看校正换来了多少覆盖率。",
+      "countercheck": "宽表回归和大样本上其他估计器可更好。保留小表、相同基模下的耗时与可信区域对照，不能据此称一种方法普遍最快或最准确。",
+      "reason": "在小样本系数估计中，先测单步前瞻能否代替长序列模拟，再根据删行后的覆盖率和区域大小决定是否校正。"
+    },
+    "readingValue": "校正也会放宽区间，比较估计方法时可以先对齐覆盖率，再看谁给的范围更窄。",
+    "brief": "在 9 组真实回归实验中，用 TabPFN 3.5 向前看一行来估计系数的可信范围，5 组达到参考覆盖率，加入删行校正后 9 组都达标。"
+  },
+  {
+    "id": "arxiv-2612.17970",
+    "title": "Removing Position Bias in Decision Models",
+    "url": "https://arxiv.org/abs/2612.17970",
+    "sourceUpdated": "2026-12-11",
+    "decision": "included",
+    "reviewedAt": "2026-12-18",
+    "reason": "在优化候选描述前先测重复请求与换序各造成多少改答。若自研混合模型共用前缀，可逐项检查卷积和递归状态有没有跨选项传递。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在 Rev 的混合架构上，要让候选得分不受排列顺序影响，必须同时处理注意力之外的跨选项状态传递。",
+      "contribution": "Rev 共享题干的计算，给各选项相同的起始位置，分支独立评分。在混合层中，短卷积和递归状态都从共同前缀分叉。作者分别放开两条通路检查改答来源。",
+      "evidence": "§3–5、表 7 和表 9。对 typed-decisions 中前面没有其他选择题的 400 题，固定前序内容，比较每题约一半排列。在相同 Rev-gen1-mini 权重及 bf16 执行条件下，卷积和递归都隔离、仅卷积串入、仅递归串入、两者都串入时，至少改答一次的题数分别为 1、17、186、189。另在 600 题上循环移位并做重复请求对照。",
+      "limitations": "模型按隔离执行方式训练。只加注意力掩码是推理消融，不能代表另行训练的联合输入模型。Jev 1.13.0 原请求重复时也有 28 题改答，轮换选项时的 77 题无法全归因于位置。实测有近似平局和浮点误差，稳定也可能稳定地答错。",
+      "value": "把重复请求波动、选项顺序和同批其他问题对结果的干扰分开，给结构化标签排序及混合架构的批处理实现提供测试方法。",
+      "reproducibility": "论文列出 typed-decisions 测试划分、排列和执行方式，作者公开 Rev-gen1-mini 权重。未复跑权重，也未独立调用商用模型。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.17970",
+        "https://arxiv.org/pdf/2612.17970",
+        "https://arxiv.org/html/2612.17970",
+        "https://huggingface.co/delip/Rev-gen1-mini"
+      ],
+      "readScope": "§3.1–3.6 的评分、掩码与混合层，§4 路径执行，§5.1–5.3、表 7–9 和 §6 数值校正及表 16，核对作者模型卡。另核对附录表 18 的原样重放对照。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2610.19536",
+      "comparison": "此前表格改写评测已发现单条决策会翻转，提示优化还会改变选项文字。这里保持文字不变，用原样重放区分随机波动，再固定同一套混合模型的权重，逐项隔离卷积和递归通路。Drex 的一致性训练对照无法代替这组执行消融。",
+      "countercheck": "同一请求也会改答，且改动执行方式偏离训练条件。因而只把状态串扰的证据限定于 Rev 固定权重的对照，不给闭源模型归因。结果在控制前面问题不变的子集仍成立。",
+      "reason": "在优化候选描述前先测重复请求与换序各造成多少改答。若自研混合模型共用前缀，可逐项检查卷积和递归状态有没有跨选项传递。"
+    },
+    "readingValue": "排查这类混合模型时，可以先检查递归状态，单让它跨选项传递就有 186 道题改答。",
+    "brief": "只靠注意力掩码隔开选项时，换序让模型在 400 道题中改答了 189 道，连同卷积和递归状态一起隔离后只剩 1 道。"
+  },
+  {
+    "id": "arxiv-2612.09163",
+    "title": "Auditing Privacy Leakage in Tabular Foundation Model Embeddings",
+    "url": "https://arxiv.org/abs/2612.09163",
+    "sourceUpdated": "2026-12-05",
+    "decision": "included",
+    "reviewedAt": "2026-12-18",
+    "reason": "为行向量共享的评审补上可测的隐私代价。保留同一测试集上压缩前后的属性恢复率和下游分类表现，明确参考数据可得性。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在能访问同一嵌入接口并持有同分布参考集时，保留近邻分类效用的低维表示仍可暴露目标行自身的类别信息。",
+      "contribution": "把行向量的可用性与属性暴露放进同一组实验，区分已知字段、参考数据条件和表示变换，分别评估共享查询行及下游任务。",
+      "evidence": "§3、§5.1、表 5。TabPFN v2.5 主模型，真实样本按支持集、参考集、测试集互斥划分。Shadow 条件、K=0、全部目标属性，Adult 上原始 192 维与 PCA 保留 4 维的类别属性平均恢复准确率为 93.2% 和 73.4%，下游近邻分类为 87.0% 和 86.0%。German、Heart 的恢复率分别降到 63.7% 和 66.6%。",
+      "limitations": "审计方有同分布参考记录并能调用同一嵌入接口。表 5 的恢复率取特定目标属性集合，不与表 4 的另一设置拼接。结果既不代表无辅助数据时的成功率，也没有给出训练集泄露或形式化隐私保证。",
+      "value": "在考虑向下游共享行向量时，先明确接收方具备的参考数据和接口权限，比较压缩前后的业务指标和属性暴露。",
+      "reproducibility": "已核对 NeurIPS 2026 官方海报、论文和作者代码入口。按论文表格记录，未独立复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.09163",
+        "https://arxiv.org/pdf/2612.09163",
+        "https://arxiv.org/html/2612.09163",
+        "https://neurips.cc/virtual/2026/poster/149397",
+        "https://github.com/sprintml/PrivacyCliff"
+      ],
+      "readScope": "§3 审计对象与可用信息，§5.1 数据划分与模型，§5.3–5.6、表 2–5、§6 及附录数据说明。核对海报和项目页。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2604.21696",
+      "comparison": "TEmBed 比较各粒度表示在检索、匹配和预测中的效用，TabPATE 保护支持数据。这里的对象是实际交给下游的查询行表示，同时测压缩后的任务表现和属性暴露。",
+      "countercheck": "少量或无同分布参考数据时不能沿用这一恢复率。即使限定到参考集充分的内部共享场景，PCA 仍能保留大部分任务效用及相当多可识别的属性信息，单看维度无法作出共享决定。",
+      "reason": "为行向量共享的评审补上可测的隐私代价。保留同一测试集上压缩前后的属性恢复率和下游分类表现，明确参考数据可得性。"
+    },
+    "readingValue": "共享向量前，可以对照压缩前后的属性恢复率和下游分类准确率，判断降维到底保护了哪些信息。",
+    "brief": "在 Adult 上，TabPFN 的行向量压到 4 维后，有同分布参考数据和接口权限的审计方仍能以 73.4% 的平均准确率推断敏感类别属性。"
+  },
+  {
+    "id": "arxiv-2603.03805",
+    "title": "Relational In-Context Learning via Synthetic Pre-training with Structural Prior",
+    "url": "https://arxiv.org/abs/2603.03805",
+    "sourceUpdated": "2026-05-28",
+    "decision": "included",
+    "reviewedAt": "2026-12-18",
+    "reason": "复用已有单表模型时，可固定跨表特征和上下文，增加等步数的单表续训组，区分额外训练与学习关系结构的贡献。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "下游统一使用深度特征合成展开多表时，在合成关系库上增加预训练阶段的模型，在五档样本量上平均 ROC-AUC 均高于单表训练阶段的模型。",
+      "contribution": "先生成表结构和行级外键，再用双向图传播生成相关列。把合成库与真实库按同一规则展开，模型可复用单表行列注意力。RDB-PFN-Single 提供同架构、同推理方式的对照。",
+      "evidence": "§5.1–5.3、§6.1、附录表 6–10。在 4DBInfer、RelBench 的 19 项二分类任务上，每个样本量使用 10 个随机种子。在 64、128、256、512、1024 行上下文下，单表版和关系版的平均 ROC-AUC 依次为 0.6145/0.6517、0.6339/0.6688、0.6645/0.6942、0.6868/0.7102、0.6963/0.7245。按表 10 的各任务重算，1024 行时有 16 项提高。",
+      "limitations": "两阶段总训练量不同，不能把差异全归因于外键先验。仅测共享全局上下文的二分类任务。默认集成与单模型执行开销不同，不用其速度比推断其他模型的端到端提速。",
+      "value": "区分跨表聚合特征与模型续训的贡献，为已有单表模型评估关系数据训练提供对照组。",
+      "reproducibility": "已核对 ICML 2026 论文集、arXiv v5 和作者预训练及评测仓库。按附录重算五档 19 项均值，未复跑训练。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2603.03805",
+        "https://arxiv.org/pdf/2603.03805",
+        "https://arxiv.org/html/2603.03805",
+        "https://proceedings.mlr.press/v306/wang26jz.html",
+        "https://github.com/MuLabPKU/RDBPFN"
+      ],
+      "readScope": "§4–5 的合成、DFS 展开和训练阶段，§6–7、评测协议、附录表 6–10 的各任务 ROC-AUC，PMLR 论文与代码说明。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2612.23023",
+      "comparison": "SRP 比较两种构造合成库的先验，PluRel 研究合成库规模。这里补的对照是已把多表展开为同一批特征后，在不改模型结构时，关系续训相对停在单表阶段还能带来多少差异。",
+      "countercheck": "1,024 行时相对单表版仍有 3 项未提升，且没有等步数的继续单表训练。只保留增加一个关系训练阶段的观测，不能证明关系数据优于同等预算单表数据。",
+      "reason": "复用已有单表模型时，可固定跨表特征和上下文，增加等步数的单表续训组，区分额外训练与学习关系结构的贡献。"
+    },
+    "readingValue": "加一组用相同步数继续训练单表的对照，就能检验收益有多少来自表间关系。",
+    "brief": "每项给 64 个标注样本，固定跨表聚合特征，模型在合成关系库上续训后，19 项二分类任务的平均 ROC-AUC 从 0.6145 升至 0.6517。"
+  },
+  {
+    "id": "doi-10.5281-zenodo.22999138",
+    "title": "Out of Time: Calibration and Stability of Tabular Foundation Models on Credit Default Vintages",
+    "url": "https://zenodo.org/records/23277712",
+    "sourceUpdated": "2026-10-10",
+    "decision": "included",
+    "reviewedAt": "2026-12-18",
+    "reason": "比较信贷概率校准方案时，保留校正量固定不变的时间外测试，防止不同批次的高估和低估在总量中互相抵消。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "两组信贷数据上，用相同的历史样本校正总体违约水平，后续放款批次的误差变化不同。总体预测数量接近实际，仍可能掩盖批次间偏差。",
+      "contribution": "将每个历史截点与后续放款批次配对。除区分度和总 Brier 分数外，核对实际与预期违约数之比，并区分模型温度与历史基准率校正。",
+      "evidence": "§3–4.2。9 个历史截点，每次从历史池抽 5 万行作上下文、3 个抽样种子。TabPFN-3 使用 tabpfn 8.5.0，TabICLv2 使用 tabicl 2.1.1。仅用上下文标签拟合固定的 logit 截距，按批次计算实际与预期违约数之比的对数绝对值再取均值。TabPFN-3 在 Lending Club 从 0.595 降至 0.274，在 Freddie Mac 前后均为 0.534。TabICLv2 依次为 0.454 到 0.203 和 0.508 到 0.530。",
+      "limitations": "截距分析是在主要结果揭晓后增加的，报告的是点估计。用于校正的样本同时用作上下文，没有独立校准集，也无法按借款人去重。只覆盖两套美国信贷数据和指定版本。",
+      "value": "将按时间留出的批次误差与汇总违约量分开验证，判断旧样本上定下的校正量是否能带到新时期。",
+      "reproducibility": "核对 Zenodo 首版、第四版、版本关系和作者代码及主张记录入口。未独立下载两套信贷原始数据复跑。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://zenodo.org/records/23277712",
+        "https://zenodo.org/records/23277712/files/main-r22.pdf?download=1",
+        "https://zenodo.org/records/22999139",
+        "https://doi.org/10.5281/zenodo.22999138",
+        "https://doi.org/10.5281/zenodo.23277712",
+        "https://github.com/primaryaesthetics/out-of-time-tfm-credit"
+      ],
+      "readScope": "v4 §3 样本与时间截点、温度和指标，§4.1–4.2、§6–7，附录的跨期误差说明。另核对 Zenodo v1 和项目说明。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2605.18147",
+      "comparison": "库内信贷基准比较多种模型的分类与损失率，CalArena 比较校准方法的平均指标。这里补充同一历史校正量跨放款批次沿用时的成败对照，并回查误差是否在历史样本上已出现。",
+      "countercheck": "Freddie Mac 校正后 TabPFN-3 的实际与预期比值均值接近 1，分批次的绝对对数误差仍为 0.534。这项分析事后追加，只能作为检验校准漂移的反例，不能据此推荐一个通用温度或校正量。",
+      "reason": "比较信贷概率校准方案时，保留校正量固定不变的时间外测试，防止不同批次的高估和低估在总量中互相抵消。"
+    },
+    "readingValue": "检验校准效果时，逐批核对实际与预计违约数，能发现汇总时相互抵消的高估和低估。",
+    "brief": "用历史违约率校正 TabPFN-3 后，后续各批贷款的违约数在 Lending Club 上估得更准，在 Freddie Mac 上却没改善。"
+  },
+  {
+    "id": "arxiv-2612.26234",
+    "title": "Knowledge or Memorisation? Weight-Space Programming on Post-Cutoff Tabular Data",
+    "url": "https://arxiv.org/abs/2612.26234",
+    "sourceUpdated": "2026-12-16",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-18",
+    "reason": "匿名处理同时改变列名、顺序、数值尺度、类别名和任务说明。已有固定数值只改列名的对照。待分开这些干预，并在更多独立来源检验直接写权重相对简单规则的收益。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "sources": [
+        "https://arxiv.org/abs/2612.26234",
+        "https://arxiv.org/html/2612.26234"
+      ],
+      "readScope": "§3–4，表 2、3、6 和 §8。",
+      "evidence": "32 个标注样本下，9 项二分类任务的具名版相对匿名版平均 AUC 高 0.046，Holm 校正后 p=0.086。具名版均值 0.783，规则特征加逻辑回归为 0.779。",
+      "limitations": "匿名处理同时改变列名、顺序、数值尺度、类别名和任务说明。已有固定数值只改列名的对照。待分开这些干预，并在更多独立来源检验直接写权重相对简单规则的收益。"
+    }
+  },
+  {
+    "id": "arxiv-2612.25964",
+    "title": "Tabular Foundation Models Across Data Regimes: A Multi-Dimensional Comparison with Traditional Learners",
+    "url": "https://arxiv.org/abs/2612.25964",
+    "sourceUpdated": "2026-12-16",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-18",
+    "reason": "样本量曲线只保留选出的一个基模，不能据此判断当前主力基模与调参树模型的交叉点。待在同一批新任务上对齐版本、训练样本与预算。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "sources": [
+        "https://arxiv.org/abs/2612.25964",
+        "https://arxiv.org/pdf/2612.25964"
+      ],
+      "readScope": "PDF 两阶段实验设计、表 I 和局限。",
+      "evidence": "先在 15 个 OpenML 二分类任务上比较，再将 TabPFN v2 带入 8 个任务、多个标注规模的分析。",
+      "limitations": "样本量曲线只保留选出的一个基模，不能据此判断当前主力基模与调参树模型的交叉点。待在同一批新任务上对齐版本、训练样本与预算。"
+    }
+  },
+  {
+    "id": "arxiv-2612.26255",
+    "title": "JevAgent: Bringing Decision Models into Agent Systems",
+    "url": "https://arxiv.org/abs/2612.26255",
+    "sourceUpdated": "2026-12-16",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-18",
+    "reason": "游戏进度的比较同时改变了强化学习采样和输出方式。待固定训练协议，补充表格决策中候选构造、相同选项数量及整次请求的代价。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "sources": [
+        "https://arxiv.org/abs/2612.26255",
+        "https://arxiv.org/html/2612.26255"
+      ],
+      "readScope": "§3、§4.3、表 4。",
+      "evidence": "相同 Qwen3.8-27B 骨干、同一张 A800、单请求下，Crafter 和 TextWorld 的候选动作打分比生成动作文字用时更短。",
+      "limitations": "游戏进度的比较同时改变了强化学习采样和输出方式。待固定训练协议，补充表格决策中候选构造、相同选项数量及整次请求的代价。"
+    }
+  },
+  {
+    "id": "arxiv-2612.15884",
+    "title": "Question-Bottleneck Scoring: Decomposing Expert Judgment into Questions for Decision Models",
+    "url": "https://arxiv.org/abs/2612.15884",
+    "sourceUpdated": "2026-12-09",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-18",
+    "reason": "问答模型使用的复核记录可能晚于注册时的基线输入，且按基线分数分层会限制其区分度。待固定信息时点、单列触发规则的贡献并按相同复核预算验证净增量。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "sources": [
+        "https://arxiv.org/abs/2612.15884",
+        "https://arxiv.org/pdf/2612.15884"
+      ],
+      "readScope": "PDF §3、§4、§5.1–5.5、§8，表 1。",
+      "evidence": "在曾被拦下又放行的约 1.6 万个留出账户中，将 6 项问答得分和触发规则与线上树模型分数组合，AUC 从 0.814 升至 0.819。在按原分数划出的复核区间内差距更大。",
+      "limitations": "问答模型使用的复核记录可能晚于注册时的基线输入，且按基线分数分层会限制其区分度。待固定信息时点、单列触发规则的贡献并按相同复核预算验证净增量。"
+    }
+  },
+  {
+    "id": "arxiv-2612.16699",
+    "title": "Under Insufficient Evidence, Decision Models Become Confidently Wrong, and a Decision Sink Fixes It",
+    "url": "https://arxiv.org/abs/2612.16699",
+    "sourceUpdated": "2026-12-10",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-18",
+    "reason": "拒答改变了原选项概率的分配。待在相同自动处理覆盖率下，联合报告有证据时的错拒与证据不足时的错答，再比较是否优于按置信度拒答。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "sources": [
+        "https://arxiv.org/abs/2612.16699",
+        "https://arxiv.org/html/2612.16699"
+      ],
+      "readScope": "§2、图 2–3、§5 和局限。",
+      "evidence": "三种开放模型在作者构造的证据不足任务中加入明确拒答项后，高置信错答的比例下降。原选项准确率的比较忽略了拒答项。",
+      "limitations": "拒答改变了原选项概率的分配。待在相同自动处理覆盖率下，联合报告有证据时的错拒与证据不足时的错答，再比较是否优于按置信度拒答。"
+    }
+  },
+  {
+    "id": "arxiv-2612.26357",
+    "title": "LingDT-Decision-Extract: Unified Multi-granularity Learning for Direct Decision Models",
+    "url": "https://arxiv.org/abs/2612.26357",
+    "sourceUpdated": "2026-12-16",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-18",
+    "reason": "已测增量是抽取跨度与单选得分，未知会否改善重复实体、空字段和跨列约束下的完整记录。待核对表格落列和记录级评价。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "sources": [
+        "https://arxiv.org/abs/2612.26357",
+        "https://arxiv.org/html/2612.26357"
+      ],
+      "readScope": "表 1–2、§5。",
+      "evidence": "动态抽取把候选从一组给定选项扩展到原文位置。单做抽取与同时做整段判断时，两种结构的相对排名发生变化。",
+      "limitations": "已测增量是抽取跨度与单选得分，未知会否改善重复实体、空字段和跨列约束下的完整记录。待核对表格落列和记录级评价。"
+    }
+  },
+  {
+    "id": "arxiv-2612.10105",
+    "title": "GALA: Global Amortized Latent Attention for KV Cache Compression",
+    "url": "https://arxiv.org/abs/2612.10105",
+    "sourceUpdated": "2026-12-06",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-18",
+    "reason": "所需的跨轮循环结构尚未在待比较的表格模型中确认。待给出可对应的实际循环模块，并把首次构建峰值、常驻缓存及重复查询代价分开验证。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "sources": [
+        "https://arxiv.org/abs/2612.10105",
+        "https://arxiv.org/html/2612.10105"
+      ],
+      "readScope": "摘要、循环模型的缓存动机和方法前提。",
+      "evidence": "GALA 复用循环语言模型在同一共享块上的多次计算产生的状态。",
+      "limitations": "所需的跨轮循环结构尚未在待比较的表格模型中确认。待给出可对应的实际循环模块，并把首次构建峰值、常驻缓存及重复查询代价分开验证。"
+    }
+  },
+  {
+    "id": "arxiv-2601.17735",
+    "title": "ReFuGe: Feature Generation for Prediction Tasks on Relational Databases with LLM Agents",
+    "url": "https://arxiv.org/abs/2601.17735",
+    "sourceUpdated": "2026-01-25",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-18",
+    "reason": "和已有关系特征搜索相比，尚需在相同生成调用数、评估次数及时间切分下核对独立增量。待取得完整实验配置后复查。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "sources": [
+        "https://arxiv.org/abs/2601.17735",
+        "https://arxiv.org/html/2601.17735"
+      ],
+      "readScope": "§实验设置，表 1–2，RQ3–RQ5。",
+      "evidence": "在 7 个库的 11 项实体分类上比较模式选择、特征生成与反馈。去掉反馈后表 2 的平均 AUROC 降低，多实例生成也改变表现。",
+      "limitations": "和已有关系特征搜索相比，尚需在相同生成调用数、评估次数及时间切分下核对独立增量。待取得完整实验配置后复查。"
+    }
   }
 ]

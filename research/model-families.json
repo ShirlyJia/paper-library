@@ -1954,6 +1954,24 @@
       "sources": [
         "https://arxiv.org/abs/2612.25112"
       ]
+    },
+    {
+      "name": "Rev-gen1",
+      "paperIds": [
+        "arxiv-2612.17970"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.17970"
+      ]
+    },
+    {
+      "name": "RDB-PFN",
+      "paperIds": [
+        "arxiv-2603.03805"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2603.03805"
+      ]
     }
   ]
 }
