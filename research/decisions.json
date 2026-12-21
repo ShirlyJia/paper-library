@@ -24926,5 +24926,482 @@
       "evidence": "在 7 个库的 11 项实体分类上比较模式选择、特征生成与反馈。去掉反馈后表 2 的平均 AUROC 降低，多实例生成也改变表现。",
       "limitations": "和已有关系特征搜索相比，尚需在相同生成调用数、评估次数及时间切分下核对独立增量。待取得完整实验配置后复查。"
     }
+  },
+  {
+    "id": "doi-10.5281-zenodo.25430913",
+    "title": "Metric-Matched Decoding with Concave F-Measure Drift Stopping Lowers Label-Cost Regret for Tabular Foundation Models",
+    "url": "https://zenodo.org/records/25430914",
+    "sourceUpdated": "2026-12-19",
+    "decision": "included",
+    "reviewedAt": "2026-12-21",
+    "reason": "据此确定标注实验的基线。先看只改判类能省多少标签，再判断计算下一批预期收益是否值得。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "优化宏平均 F1 的类别选择和停止时机要分开评估。允许提前看到目标特征时，合用两项改动可以降低分类损失与标注成本之和相对事后最优值的差距。",
+      "contribution": "沿同一批次序列保留输出概率，交叉比较按最大概率判类与按估计宏平均 F1 调整判类，并分别搭配不同的停止规则。",
+      "evidence": "§4–5.5、表 6、补充材料。在 84 个开发阶段未使用的数据集上，每条标签成本记为 0.0002 时，相对事后最优轮次的平均额外损失，TabPFNv2 从 0.06763 降至 0.02592，TabICLv2 从 0.04350 降至 0.02483。固定 F1 判类后，TabICLv2 在三档成本中的两档有显著收益，中档平均标注量由 171.2 降到 134.7，TabPFNv2 三档均无显著差异。同一停止轮次下，单独把最大概率判类改为按宏平均 F1 判类，在中档成本和基于概率差的停止规则下，TabPFNv2 的宏平均 F1 在各表上平均提高 2.71 个百分点。",
+      "limitations": "允许使用尚未标注的目标行特征。目标特征不可见的实验未超过固定 100 条基线。TabPFNv2 只做一次，TabICLv2 做三次，改取三次中位数后停止规则单项优势也不稳。成本是目标函数里的假定权重，不能解释为货币或准确率。",
+      "value": "在少数类重要的分类任务里，复用每轮概率输出，拆开判类和停止时机的贡献，保留固定预算及无法预见新样本的对照。",
+      "reproducibility": "已核对 Zenodo 独立预印本、补充材料和作者的复现实验压缩包入口，未复跑。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://zenodo.org/records/25430914",
+        "https://zenodo.org/records/25430914/files/arxiv_preview_p3.pdf",
+        "https://zenodo.org/records/25430914/files/Online_Resource_1.pdf",
+        "https://zenodo.org/records/25430759",
+        "https://doi.org/10.5281/zenodo.25430913"
+      ],
+      "readScope": "正文 §2.1、§3.2–3.5、§4、§5.4–5.5、§6、表 6 以及 Online Resource 1 中固定解码的配对结果。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2611.07886",
+      "comparison": "TANN 和 EPIC 比较在给定预算内先选谁标注。这篇沿相同的选样顺序，固定判类方式后只换停止规则，又对照了预先看不到目标特征的情况。",
+      "countercheck": "在同样按宏平均 F1 判类时，TabPFNv2 三档成本均无显著差异，TabICLv2 改取重复实验的中位数也不稳。双项收益不能全部归给停止规则。",
+      "reason": "据此确定标注实验的基线。先看只改判类能省多少标签，再判断计算下一批预期收益是否值得。"
+    },
+    "readingValue": "对陆续到达的新样本，应按当时能看到的数据重做对照，避免提前用到未来样本的特征。",
+    "brief": "标注时看不到待预测样本的特征，动态调整标注量就没能比固定标注 100 条更划算。"
+  },
+  {
+    "id": "arxiv-2612.28081",
+    "title": "The Supervision Ladder for Tabular Foundation Models",
+    "url": "https://arxiv.org/abs/2612.28081",
+    "sourceUpdated": "2026-12-17",
+    "decision": "included",
+    "reviewedAt": "2026-12-21",
+    "reason": "决定是否为更精细的标签多花算力之前，先在真实每步行数下比较整表梯度的波动及单步耗时。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "判断软标签能否减少训练噪声，需要测同表多行共同产生的梯度。",
+      "contribution": "区分逐行消去模拟器噪声和整表对同一组随机变量取平均，给出控制梯度方差的条件，并在 nanoTabPFN 上固定权重作成对比较。",
+      "evidence": "图 4c 和附录 E.3。两组权重在训练 48,000 步后固定，对同一批 1,024 张新合成表分别算硬标签和逐行概率标签的梯度。单行方差下降 22.0% 和 21.6%，整表均值方差上升 56.6% 和 60.9%。表 1 在 38 个 TabArena 分类任务上以相同初始化与数据顺序配对，原生模拟器的 AUC 平均增加 0.00127，混合训练的两个区间均跨零。",
+      "limitations": "逐行方案有归一化、分割阈值和保留硬标签的例外，不能把差异归因于单一机制。原生设置的 AUC 评估窗口事后选定。小型离散先验的更新步数不能折算为训练时间。",
+      "value": "做标签消融时可在相同权重、相同表和实际查询行数下，同时记录梯度均值的方差、生成成本和下游效果。",
+      "reproducibility": "附录给出模拟器版本、种子、梯度估计及训练设置。未核实独立代码发布，未复跑。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.28081",
+        "https://arxiv.org/pdf/2612.28081",
+        "https://arxiv.org/html/2612.28081"
+      ],
+      "readScope": "§2–4、§6 的原生模拟器与迁移实验、图 4、表 1、附录 E.3–E.4。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2606.03681",
+      "comparison": "nanoTabPFN 竞速基准比较到达指定精度的时间。这篇沿用同一模拟器和评测集，在同一权重下只替换标签算法，分开看单行与整表的方差。",
+      "countercheck": "在原始模拟器中，整表梯度方差升高时 AUC 仍小幅上升。这里能推翻用单行方差估算降噪效果的做法，无法推出软标签一定损害泛化。",
+      "reason": "决定是否为更精细的标签多花算力之前，先在真实每步行数下比较整表梯度的波动及单步耗时。"
+    },
+    "readingValue": "生成概率标签也要花时间，比较训练效率时应计入这笔开销，再看多久能达到同一精度。",
+    "brief": "在 TabArena 的 38 项分类任务上，用概率标签训练 nanoTabPFN，平均 AUC 仅提高 0.00127。"
+  },
+  {
+    "id": "arxiv-2612.28489",
+    "title": "Multivariate ScoringBench: Benchmarking Multivariate Joint Distributional Regression",
+    "url": "https://arxiv.org/abs/2612.28489",
+    "sourceUpdated": "2026-12-16",
+    "decision": "included",
+    "reviewedAt": "2026-12-21",
+    "reason": "做多目标预测时可以先固定每列模型，量出忽略相关性带来的联合覆盖损失，再决定是否更换建模方案。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "逐列评分看不出相关结构是否准确。联合预测的收益取决于给定输入后各目标还剩多少关联，以及评测关心什么。",
+      "contribution": "把相互独立采样、用训练集折外预测拟合固定的藤 Copula、按随机列序逐个条件采样三种方案放在统一基准上，另用筛选外的任务校验增益。",
+      "evidence": "§5、图 5 和附录表 4、6。在双目标实验中，保持 TabICLv2 的两列边缘分布不变，Copula 相对独立采样在能量分数上的胜率，条件依赖组为 85%（47 个数据集），其余 53 个数据集为 51%。前组按六档名义覆盖率取平均，联合区域绝对覆盖误差的跨数据集中位数分别为 3.24 和 5.20 个百分点。按变差评分比较三种组合方式，链式采样平均排名更好。",
+      "limitations": "用依赖检验及残差相关性筛选数据，每折训练样本不超过 2,400 行。固定 Copula 假设关联结构不随输入变化，链式结果会受列顺序影响。不能把排名差异一概当作显著差异。",
+      "value": "用同一组单目标预测分别构造独立和相关样本，报告逐列误差与联合区域覆盖误差，判断是否需要训练更复杂的联合模型。",
+      "reproducibility": "已查评分仓库的多变量运行入口及数据集仓库，未复跑。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.28489",
+        "https://arxiv.org/pdf/2612.28489",
+        "https://arxiv.org/html/2612.28489",
+        "https://github.com/jonaslandsgesell/ScoringBench",
+        "https://github.com/jonaslandsgesell/multitarget_datasets"
+      ],
+      "readScope": "§3.2、§4–6、附录 C、G、H，重点核对表 4 和表 6 的分组、单位及指标。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2603.29928",
+      "comparison": "ScoringBench 在单目标上评估完整预测分布。新基准固定单列分布，单独改变目标间的关联，并在筛选内外两组数据上比较。",
+      "countercheck": "另 53 个数据集上，TabICLv2 加入关联后，按能量分数只赢 51%。链式采样也未取得最好的二维覆盖排名，不能把任一方法当成默认赢家。",
+      "reason": "做多目标预测时可以先固定每列模型，量出忽略相关性带来的联合覆盖损失，再决定是否更换建模方案。"
+    },
+    "readingValue": "逐列打分看不出这项差异，还要核对两个真值同时落在预测区域内的频率。",
+    "brief": "在 47 个双目标回归任务上，TabICLv2 采样时考虑两列的关联后，联合覆盖误差中位数从 5.20 降至 3.24 个百分点。"
+  },
+  {
+    "id": "arxiv-2612.26212",
+    "title": "Functional Martingale Coherence and Amortized Uncertainty for Frozen Forecasters",
+    "url": "https://arxiv.org/abs/2612.26212",
+    "sourceUpdated": "2026-12-16",
+    "decision": "included",
+    "reviewedAt": "2026-12-21",
+    "reason": "在用模拟补行估计不确定性时，给出一组可以推翻只根据路径稳定性选方法的反例。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "约束模型反复生成数据时对特定统计量的系统性推动，能够减少漂移。是否更接近真实值取决于原本的漂移方向。",
+      "contribution": "保持预测器权重不变，按候选样本对目标统计量的影响重新加权，近似约束下一步改变量的期望。另用离线轨迹学习有限步后的波动。",
+      "evidence": "表 1、附录 F.2。八个二分类任务每次重复生成 100 条各 500 步的轨迹，平均标准化终点漂移从 0.38 降至 0.08。附录表 11 在九个合成任务分半估计原始抽样的偏差方向并交叉评分，原本放大偏差时，标称 95% 的概率区间覆盖率由 53.1% 升到 57.7%，原本纠偏时由 57.8% 降到 52.8%。",
+      "limitations": "真实数据测的是相对初始估计的位移。模拟分组需要真值，不能直接用作上线开关。两种分组离名义覆盖率仍远。表 4 的推理时间不含离线轨迹生成和训练。",
+      "value": "检查重采样校正是否有效时，分别报告相对初始值的漂移和对真实概率的覆盖，在可控数据中同时保留本来就能纠偏的样本。",
+      "reproducibility": "附录列出 OpenML 与 UCI 数据编号、重复路径、模拟及分组协议。未核实独立代码包，未复跑。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.26212",
+        "https://arxiv.org/pdf/2612.26212",
+        "https://arxiv.org/html/2612.26212"
+      ],
+      "readScope": "§3、§4、§5.1–5.4、局限及附录 F.2–F.3、表 11 和计算成本说明。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2510.25154",
+      "comparison": "TabMGP 检验连续补行所得统计量的覆盖与路径。本文固定同一逻辑回归估计量和协变量来源，只改抽样概率，再用有真值的任务分清减少漂移和减少偏差。",
+      "countercheck": "当原过程会修正初始偏差时，修正后的覆盖率和分布评分都更差。可用于诊断漂移，但单凭轨迹更稳定不能证明不确定性更准。",
+      "reason": "在用模拟补行估计不确定性时，给出一组可以推翻只根据路径稳定性选方法的反例。"
+    },
+    "readingValue": "判断估计值的变化是噪声还是纠偏，可以同时画出它到起点和到真值的距离。",
+    "brief": "在一组模拟实验中，TabPFN 补出的新样本本来能修正初始偏差，限制估计值偏离起点后，真实概率的区间覆盖率从 57.8% 降到 52.8%。"
+  },
+  {
+    "id": "arxiv-2612.15110",
+    "title": "JevPTS: Prefill Time Scaling for System-1 Decision Models",
+    "url": "https://arxiv.org/abs/2612.15110",
+    "sourceUpdated": "2026-12-09",
+    "decision": "included",
+    "reviewedAt": "2026-12-21",
+    "reason": "固定输入长度后仍可区分额外位置和完整内容的作用，为决策任务选择复读或单次短输入提供准确率与延迟对照。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在一次前向计算中把决策信息完整呈现两遍，有时能提高固定选项任务的准确率，单靠增加输入长度解释不了全部变化。",
+      "contribution": "模型不改参数，在回答前再读一次任务背景、问题与候选项。按字段或单个词元打乱第二份内容，保持总长度及最终读出位置不变。另有混合重复次数训练与按长度切换的方案。",
+      "evidence": "表 6 配对复测，冻结 Qwen3.5-4B 在 JevBench 原选项顺序下 231 题的准确率，单份 77.92%，完整两份 83.12%，第二份只换字段次序 82.83%，打乱第二份词元 78.35%，等长空格 80.52%。表 3 单张 RTX PRO 6000、BF16、每批 1 题、无缓存复用，平均耗时从 39.18 增至 57.14 毫秒。图 8 比较单独追加背景与追加选项，冻结 Qwen3.5-4B 的八列分数均以前者更高，未对齐两类字段的长度。",
+      "limitations": "输入已分词，计时不含之前的分词和门控选择。附录配对复测中完整两份比主实验少答对 1 题，未混用两个分数。Trutina 原有模板已重复部分信息，完整复读对不同任务有升有降。不能把此结果当作任意决策模型的收益。",
+      "value": "要决定是否把推理预算用在重复输入，可对照等长空格、打乱词元和重排完整字段，单独报告准确率、输入长度与逐题延迟。",
+      "reproducibility": "附录列明模板、替换方式、模型、硬件、计时和随机种子。未核实独立方法仓库，未复跑。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.15110",
+        "https://arxiv.org/pdf/2612.15110",
+        "https://arxiv.org/html/2612.15110"
+      ],
+      "readScope": "§4–5、字段重复实验、表 1、附录表 3、6–8，核查复测与主表相差一题的说明。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2612.17970",
+      "comparison": "前作隔离不同选项的隐藏状态来诊断顺序偏差。JevPTS 固定权重、题目及选项顺序，在相同长度和答题位置下只改第二份输入的内容，检验再读一次是否有用。",
+      "countercheck": "用空格补到同样长也能提高准确率，说明部分提升可能来自位置变化。保留完整字段与打散词元的同长度比较，避免把全部增益归给读懂语义。",
+      "reason": "固定输入长度后仍可区分额外位置和完整内容的作用，为决策任务选择复读或单次短输入提供准确率与延迟对照。"
+    },
+    "readingValue": "延迟预算紧时可以先试只重复背景材料，八组评测中它都比只重复选项得分高。",
+    "brief": "在 JevBench 上让 Qwen3.5-4B 把整道题读两遍，单卡逐题测试的平均耗时从 39 毫秒增至 57 毫秒。"
+  },
+  {
+    "id": "arxiv-2612.27545",
+    "title": "ULoC: A Sparse Foundation Model for the Unified Ladder of Causation",
+    "url": "https://arxiv.org/abs/2612.27545",
+    "sourceUpdated": "2026-12-16",
+    "decision": "included",
+    "reviewedAt": "2026-12-21",
+    "reason": "同一张表用于预测和干预时，先按字段生成时间和因果位置设计可见性消融，避免默认复制整行。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "同一套参数可按查询标记完成不同因果任务。给定处理变量后，继续沿用原记录中的特征并不总能降低干预预测误差。",
+      "contribution": "按变量筛邻居，分别输出结果分布与图结构。查询行标记观测、干预或预测目标，个体反事实查询再指向同一个体的事实记录。",
+      "evidence": "表 1、3。复用 Do-PFN 的回归划分，以训练折结果方差归一化均方误差。在 Amazon Sales 的 365 行上，只给处理与同时给原有协变量两种查询的误差分别为 1.773 和 8.562。在 Law School 的 2,000 行上分别为 0.947 和 0.963。表 2 另示 LaLonde 中追加试验记录从 40 条到 80 条时，偏差并未继续下降。",
+      "limitations": "字段可能包含处理的下游结果，但未单独屏蔽这些列来验证。两组反事实评测都包含处理未改变的样本。与 TabPFN-CFM 的划分和输入不完全可比，不能据此排名。模型先验下的区间不保证因果效应可识别。",
+      "value": "构造三组查询，只给干预变量、补充干预前字段、再加入可能被干预改变的字段，逐组定位误差来源。",
+      "reproducibility": "核对作者在 Hugging Face 发布的检查点、安装与三类查询示例。未复跑。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.27545",
+        "https://arxiv.org/pdf/2612.27545",
+        "https://arxiv.org/html/2612.27545",
+        "https://huggingface.co/liminalplanes/uloc"
+      ],
+      "readScope": "§2.2、§3–6、表 1–3，另核对图恢复与推理测量口径。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2606.26467",
+      "comparison": "TabPFN-CFM 已经支持联合预测结构与结果。ULoC 增加稀疏筛邻居和事实行关联机制，并在相同数据切分上比较是否把事实协变量带入干预查询。",
+      "countercheck": "法学院任务几乎不受影响，Amazon 也未隔离每个变量的作用。保留查询设计与误差对照，不推断新模型更优或所有协变量都应剔除。",
+      "reason": "同一张表用于预测和干预时，先按字段生成时间和因果位置设计可见性消融，避免默认复制整行。"
+    },
+    "readingValue": "同样的做法在法学院数据上影响很小，可以按字段在干预前后是否会变化分组排查。",
+    "brief": "在亚马逊销售数据上，ULoC 预测干预结果时加入原记录中的其他字段，归一化均方误差从 1.77 升至 8.56。"
+  },
+  {
+    "id": "arxiv-2612.27987",
+    "title": "Tabular foundation models for multi-objective Bayesian optimization in materials design",
+    "url": "https://arxiv.org/abs/2612.27987",
+    "sourceUpdated": "2026-12-17",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-21",
+    "reason": "单任务与链式方案可用的辅助观测不同，当前证据不足以在相同信息和实验成本下选择链式预测。待核对同样利用 200 条辅助记录的简单基线，以及表征与早期轮次改变后的稳定性。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "sources": [
+        "https://arxiv.org/abs/2612.27987",
+        "https://arxiv.org/html/2612.27987"
+      ],
+      "readScope": "§2.7、§3.2–3.5、图 4–5、表 6 和结论。",
+      "evidence": "12 个材料数据集上，20 条完整记录外另有 200 条辅助性质数据。固定 ORB 表征时，EpICL 在第 30 轮的超体积遗憾中位差为 2.3 个百分点，结束时为 0.6 个百分点。TabPFN-3.5 在末轮只有 6 项更好。",
+      "limitations": "单任务与链式方案可用的辅助观测不同，当前证据不足以在相同信息和实验成本下选择链式预测。待核对同样利用 200 条辅助记录的简单基线，以及表征与早期轮次改变后的稳定性。"
+    }
+  },
+  {
+    "id": "arxiv-2612.28765",
+    "title": "MosaicPFN: Behavioral Operator Tables for Agent World Modeling",
+    "url": "https://arxiv.org/abs/2612.28765",
+    "sourceUpdated": "2026-12-17",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-21",
+    "reason": "核心证据来自受控环境里的有限状态规则组合。待有与冻结表格预测器匹配输入历史、同一多步预测任务的比较，或可迁移到普通关系表的规则组合检验。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "sources": [
+        "https://arxiv.org/abs/2612.28765",
+        "https://arxiv.org/html/2612.28765"
+      ],
+      "readScope": "表 1–3、规则替换与轨迹对照、§6。",
+      "evidence": "固定轨迹时，置换规则表的行与换掉规则的结果不同。实验把局部行为写成离散转移表，当前实现最多支持六种状态、六种输入符号。",
+      "limitations": "核心证据来自受控环境里的有限状态规则组合。待有与冻结表格预测器匹配输入历史、同一多步预测任务的比较，或可迁移到普通关系表的规则组合检验。"
+    }
+  },
+  {
+    "id": "arxiv-2612.29138",
+    "title": "MirageBench: When Does Lagged Causal Discovery Survive Latent Confounding?",
+    "url": "https://arxiv.org/abs/2612.29138",
+    "sourceUpdated": "2026-12-17",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-21",
+    "reason": "受控发现针对特定谱方法与生成族。待用相同核心图和公开时间序列因果基础模型复核排序、阈值和误发现率，分清可迁移的评测结论与特定估计器的表现。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "sources": [
+        "https://arxiv.org/abs/2612.29138",
+        "https://arxiv.org/html/2612.29138",
+        "https://github.com/yutong-xia/MirageBench"
+      ],
+      "readScope": "§3、§4.1–4.3、图 5、§5，核对作者代码入口。",
+      "evidence": "在强潜在混杂的线性平稳模拟中，谱去混杂随变量数增加和记录变长呈现不同的假发现比例趋势。不同宽度主实验独立生成系统，附录另检查固定 20 个核心变量。",
+      "limitations": "受控发现针对特定谱方法与生成族。待用相同核心图和公开时间序列因果基础模型复核排序、阈值和误发现率，分清可迁移的评测结论与特定估计器的表现。"
+    }
+  },
+  {
+    "id": "arxiv-2612.27291",
+    "title": "Fuzzy Join of Data with Shared Features",
+    "url": "https://arxiv.org/abs/2612.27291",
+    "sourceUpdated": "2026-10-29",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-21",
+    "reason": "尚不能分清额外样本与模糊联接本身的收益。待有真正分源、存在分布差异或错配的两表，以及使用同样辅助数据的简单联接基线。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "sources": [
+        "https://arxiv.org/abs/2612.27291",
+        "https://arxiv.org/html/2612.27291"
+      ],
+      "readScope": "§3、表 1、图 6、§4–5。",
+      "evidence": "从同一数据集随机取 40% 作目标表，其余作辅助表，按列划出共享特征。图 6 与只用目标表比较。",
+      "limitations": "尚不能分清额外样本与模糊联接本身的收益。待有真正分源、存在分布差异或错配的两表，以及使用同样辅助数据的简单联接基线。"
+    }
+  },
+  {
+    "id": "arxiv-2612.28193",
+    "title": "Mechanism or Memorisation? Stress-Testing Relational Generalisation in Drug-Target Interaction Prediction",
+    "url": "https://arxiv.org/abs/2612.28193",
+    "sourceUpdated": "2026-12-17",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-21",
+    "reason": "分组依赖分子与蛋白相似性，观察性差异较小。待有不同时间或实体划分的复核，或在通用关系表上与现有冷启动协议的直接比较。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "sources": [
+        "https://arxiv.org/abs/2612.28193",
+        "https://arxiv.org/html/2612.28193"
+      ],
+      "readScope": "§4、表 1、§6–7。",
+      "evidence": "在 BindingDB 单次划分上，用匹配边际熟悉度的子集分析药物与靶点的关系支持度和平均精度差异。",
+      "limitations": "分组依赖分子与蛋白相似性，观察性差异较小。待有不同时间或实体划分的复核，或在通用关系表上与现有冷启动协议的直接比较。"
+    }
+  },
+  {
+    "id": "arxiv-2612.22028",
+    "title": "No Labels, Some Problems: Continual Adaptation in Data Streams with Label Proportions",
+    "url": "https://arxiv.org/abs/2612.22028",
+    "sourceUpdated": "2026-12-14",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-21",
+    "reason": "关注仅能获得群组标签比例的特殊在线监督。待核真实聚合标注、标签延迟和同等标注量下，区域识别相对常规回放的独立收益。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "sources": [
+        "https://arxiv.org/abs/2612.22028",
+        "https://arxiv.org/html/2612.22028"
+      ],
+      "readScope": "数据流设置、表 1、表 3–4、图 4 和局限。",
+      "evidence": "在电力、林地与彩色手写数字上构造分组标签比例，联合检查蒸馏、回放和主动查询。分组按设定比例生成。",
+      "limitations": "关注仅能获得群组标签比例的特殊在线监督。待核真实聚合标注、标签延迟和同等标注量下，区域识别相对常规回放的独立收益。"
+    }
+  },
+  {
+    "id": "arxiv-2612.28907",
+    "title": "DiffContext: Learning Adaptive Budgets for Risk-Controlled Context Compression",
+    "url": "https://arxiv.org/abs/2612.28907",
+    "sourceUpdated": "2026-12-17",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-21",
+    "reason": "对应表格样本选择时，删除行可能改变类别覆盖。待有按行删除的稳定性对照、分布变化下的校准与含策略开销的净时延，避免把词元节省解释为表格加速。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "sources": [
+        "https://arxiv.org/abs/2612.28907",
+        "https://arxiv.org/html/2612.28907"
+      ],
+      "readScope": "§4、表 1–2、§6。",
+      "evidence": "对冻结的文本压缩器离线拟合每条输入的预算，再用独立校准集控制损失。主要结果按问答任务中的词元节省与伤害率报告。",
+      "limitations": "对应表格样本选择时，删除行可能改变类别覆盖。待有按行删除的稳定性对照、分布变化下的校准与含策略开销的净时延，避免把词元节省解释为表格加速。"
+    }
+  },
+  {
+    "id": "arxiv-2612.28503",
+    "title": "On the Bias of Sparse Attention Prefilling: Where the Question Sits Decides the Score",
+    "url": "https://arxiv.org/abs/2612.28503",
+    "sourceUpdated": "2026-12-17",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-21",
+    "reason": "位置效应与因果掩码、完整尾窗相关。待找到采用相同窗口的表格实现，或在可置换的行注意力中分开检验查询位置与掩码。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "sources": [
+        "https://arxiv.org/abs/2612.28503",
+        "https://arxiv.org/html/2612.28503"
+      ],
+      "readScope": "§IV、§V 和局限。",
+      "evidence": "两种因果语言模型在约 128k 上下文的信息检索实验中，把问题移出提示末尾会改变稀疏预填充与稠密注意力的表现差距。",
+      "limitations": "位置效应与因果掩码、完整尾窗相关。待找到采用相同窗口的表格实现，或在可置换的行注意力中分开检验查询位置与掩码。"
+    }
+  },
+  {
+    "id": "arxiv-2612.26616",
+    "title": "CP-KV Sharding: Breaking the KV Capacity Wall in Context Parallelism for Long-Context LLM Serving",
+    "url": "https://arxiv.org/abs/2612.26616",
+    "sourceUpdated": "2026-12-17",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-21",
+    "reason": "当前推理路径高度依赖上下文并行通信及预填充与解码分离。待有共享训练集缓存的多卡表格实现、同等并发下的显存和吞吐对照。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "sources": [
+        "https://arxiv.org/abs/2612.26616",
+        "https://arxiv.org/html/2612.26616"
+      ],
+      "readScope": "表 1、§5、§7、表 2–3。",
+      "evidence": "在上下文并行的 MoE 和稀疏注意力服务中，把预填充缓存分片并提前聚合，收益需要层计算能覆盖通信，解码侧容量仍可能受限。",
+      "limitations": "当前推理路径高度依赖上下文并行通信及预填充与解码分离。待有共享训练集缓存的多卡表格实现、同等并发下的显存和吞吐对照。"
+    }
+  },
+  {
+    "id": "arxiv-2612.27983",
+    "title": "Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression",
+    "url": "https://arxiv.org/abs/2612.27983",
+    "sourceUpdated": "2026-12-17",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-21",
+    "reason": "表格批量预测时可重用的前缀、运行期资源信号和质量目标与端侧自回归场景不同。待有表格等质量约束下含策略开销的延迟和峰值显存对照。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "sources": [
+        "https://arxiv.org/abs/2612.27983",
+        "https://arxiv.org/html/2612.27983"
+      ],
+      "readScope": "§5 的表 2–3、§8。",
+      "evidence": "在移动端与边缘设备上按资源争用预测不同生成式 KV 压缩策略的质量损失，再选择压缩策略。",
+      "limitations": "表格批量预测时可重用的前缀、运行期资源信号和质量目标与端侧自回归场景不同。待有表格等质量约束下含策略开销的延迟和峰值显存对照。"
+    }
+  },
+  {
+    "id": "arxiv-2612.27505",
+    "title": "Training-Free Label Ranking with Tabular Foundation Models",
+    "url": "https://arxiv.org/abs/2612.27505",
+    "sourceUpdated": "2026-12-16",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-21",
+    "reason": "最有潜力的部分排序场景只测了独立随机缺失，未覆盖只记录前几位的偏好数据。待真实排序或选择性缺失下与排序森林同划分、同成本的比较。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "sources": [
+        "https://arxiv.org/abs/2612.27505",
+        "https://arxiv.org/html/2612.27505",
+        "https://github.com/goreski/training-free-label-ranking"
+      ],
+      "readScope": "§3–7，表 3–5、表 7，以及作者运行说明。",
+      "evidence": "12 个半合成排序数据集随机去掉 60% 的训练标签时，成对比较的 TabPFN-3.5 在排序一致性上高于同样拆分的 LightGBM，但只在 4 项追平或超过已发表最好成绩，部分任务上仍落后于专用排序森林。",
+      "limitations": "最有潜力的部分排序场景只测了独立随机缺失，未覆盖只记录前几位的偏好数据。待真实排序或选择性缺失下与排序森林同划分、同成本的比较。"
+    }
+  },
+  {
+    "id": "arxiv-2611.37474",
+    "title": "JAMS: Optimizing Training-Free Decision Models with Judge-Gated Agentic Middleware Search",
+    "url": "https://arxiv.org/abs/2611.37474",
+    "sourceUpdated": "2026-11-27",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-21",
+    "reason": "相对同批等长复读对照，尚不能拆分标签编码、调用预算和候选筛选的贡献。待同权重、同调用或令牌预算的候选召回与最终准确率对照。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "sources": [
+        "https://arxiv.org/abs/2611.37474",
+        "https://arxiv.org/html/2611.37474"
+      ],
+      "readScope": "§5、表 1–2、附录表 7、9 与流程说明。",
+      "evidence": "在 151 选项任务上，JAMS 先按两种顺序筛选，再重排候选；快速版分块淘汰，同时减少调用。两者还更换了选项编码与搜索模型。",
+      "limitations": "相对同批等长复读对照，尚不能拆分标签编码、调用预算和候选筛选的贡献。待同权重、同调用或令牌预算的候选召回与最终准确率对照。"
+    }
+  },
+  {
+    "id": "arxiv-2611.22432",
+    "title": "Think Once, Act Fast: Cost-Effective Recursive Self-Improvement for Decision Model Harness",
+    "url": "https://arxiv.org/abs/2611.22432",
+    "sourceUpdated": "2026-11-19",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-21",
+    "reason": "证据依赖多轮模拟环境与可更新的执行历史。待有同样外部监督和更新预算下，对固定候选或表格决策可复用的独立效果。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "sources": [
+        "https://arxiv.org/abs/2611.22432",
+        "https://arxiv.org/html/2611.22432"
+      ],
+      "readScope": "§4.1、§4.4、图 5 和结论。",
+      "evidence": "在 ALFWorld、BabyAI 与 TextCraft 中由外部模型更新行动规则、状态记录及环境模型，删除模块会影响任务成功率。",
+      "limitations": "证据依赖多轮模拟环境与可更新的执行历史。待有同样外部监督和更新预算下，对固定候选或表格决策可复用的独立效果。"
+    }
+  },
+  {
+    "id": "arxiv-2612.03252",
+    "title": "Beyond Decodability: Visual-JEV for Auditing Frozen Multimodal Decisions",
+    "url": "https://arxiv.org/abs/2612.03252",
+    "sourceUpdated": "2026-12-02",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-21",
+    "reason": "目前不能区分视觉源特征、接口失真和决策模型使用信息的误差。待独立评测或文本及表格字段的对应迁移对照。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "sources": [
+        "https://arxiv.org/abs/2612.03252",
+        "https://arxiv.org/html/2612.03252"
+      ],
+      "readScope": "§4、表 1、§5。",
+      "evidence": "比较视觉表征接入冻结决策模型后能否被用于决策，完整评测与开发时看过的样本存在重合。",
+      "limitations": "目前不能区分视觉源特征、接口失真和决策模型使用信息的误差。待独立评测或文本及表格字段的对应迁移对照。"
+    }
   }
 ]

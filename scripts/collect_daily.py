@@ -340,15 +340,15 @@ def write_briefing(run_dir, plan, applied, *, papers=None):
             check_reading_value(entry)
     catalogue = json.loads((ROOT / "data/papers.json").read_text())
     recent = (date.fromisoformat(plan["until"]) - timedelta(days=30)).isoformat()
-    fresh = sum(1 for e in included if e["paper"]["date"] >= recent)
     changes = []
     if included:
-        ages = []
-        if fresh:
-            ages.append(f"{fresh} 篇为近一个月首发")
-        if len(included) > fresh:
-            ages.append(f"{len(included) - fresh} 篇为补录")
-        changes.append(f"新收 {len(included)} 篇论文（{'，'.join(ages)}）")
+        total = len(included)
+        older = sum(e["paper"]["date"] < recent for e in included)
+        if older == total:
+            changes.append(f"补录 {total} 篇论文")
+        else:
+            detail = f"（含补录 {older} 篇）" if older else ""
+            changes.append(f"新收 {total} 篇论文{detail}")
     if corrected:
         changes.append(f"更正 {len(corrected)} 篇")
     overview = f"本期{'，'.join(changes)}。"

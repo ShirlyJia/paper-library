@@ -369,7 +369,7 @@ class BriefingTests(unittest.TestCase):
             text = daily.write_briefing(run, plan, applied).read_text()
             cats = json.loads((daily.ROOT / "data/papers.json").read_text())["categories"]
             cat = next(c for c in cats if c["id"] == PAPER["category"])
-            for expected in ["本期新收 1 篇论文（1 篇为近一个月首发）。", "## 今天的看点",
+            for expected in ["本期新收 1 篇论文。", "## 今天的看点",
                              f"### [{cat['name']}]({daily.SITE}?category=1&sort=added)", "一句话"]:
                 self.assertIn(expected, text)
             self.assertLess(text.index("今天的看点"), text.index("按方向浏览"))
@@ -410,12 +410,15 @@ class BriefingTests(unittest.TestCase):
                 text = daily.write_briefing(run, plan, applied).read_text()
                 self.assertNotIn("看点", text)
                 directions, corrections = text.split("## 论文更正")
-                self.assertIn("新收 2 篇论文（1 篇为近一个月首发，1 篇为补录）", directions)
+                self.assertIn("新收 2 篇论文（含补录 1 篇）", directions)
                 self.assertEqual(directions.count(background["paper"]["url"]), 1)
                 self.assertIn("2025-01 首发", directions)
                 self.assertEqual(directions.count(PAPER["url"]), 1)
                 self.assertNotIn(corrected["paper"]["url"], directions)
                 self.assertIn(corrected["paper"]["url"], corrections)
+            backfill = daily.write_briefing(run, plan, {"included": [background]}).read_text()
+            self.assertIn("本期补录 1 篇论文。", backfill)
+            self.assertIn("2025-01 首发", backfill)
             (run / "briefing-highlights.md").write_text(f"## 今日看点\n\n[New]({PAPER['url']}) 的发现。")
             highlights, directions = daily.write_briefing(run, plan, applied).read_text().split("## 按方向浏览")
             self.assertIn(PAPER["url"], highlights)

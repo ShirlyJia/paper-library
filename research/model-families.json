@@ -1972,6 +1972,15 @@
       "sources": [
         "https://arxiv.org/abs/2603.03805"
       ]
+    },
+    {
+      "name": "ULoC",
+      "paperIds": [
+        "arxiv-2612.27545"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.27545"
+      ]
     }
   ]
 }

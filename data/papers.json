@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "结构化数据论文库",
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-21",
   "description": "围绕表格基础模型与结构化决策，按研究领域、子方向和具体议题整理模型、方法及应用证据。",
   "categories": [
     {
@@ -17813,6 +17813,247 @@
         "https://github.com/primaryaesthetics/out-of-time-tfm-credit"
       ],
       "addedAt": "2026-12-18"
+    },
+    {
+      "id": "doi-10.5281-zenodo.25430913",
+      "url": "https://zenodo.org/records/25430914",
+      "pdf": "https://zenodo.org/records/25430914/files/arxiv_preview_p3.pdf",
+      "title": "Metric-Matched Decoding with Concave F-Measure Drift Stopping Lowers Label-Cost Regret for Tabular Foundation Models",
+      "date": "2026-12-19",
+      "updated": "2026-12-19",
+      "category": 5,
+      "section": "context-selection",
+      "topicId": "representative-context",
+      "related": [
+        2
+      ],
+      "topic": "代表性样本选择",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "多买一批标签，能换来多少分类收益？作者用待预测样本的类别概率估计宏平均 F1，先调整每行的类别选择，再按预计收益决定何时停止标注。在 84 个留出的数据集上，两步合用比直接选概率最高的类别、只看最近一轮增益更接近事后最优预算。单独更换停止规则的收益只在 TabICLv2 的部分成本设置下达到统计显著。标注时看不到待预测样本的特征，实验中也没能胜过固定标 100 条。",
+      "code": "https://zenodo.org/records/25430759",
+      "keywords": [
+        "TabICLv2",
+        "TabPFNv2",
+        "主动学习",
+        "标注预算",
+        "停止规则",
+        "宏平均 F1",
+        "类别不平衡",
+        "成本敏感决策"
+      ],
+      "aliases": [
+        "Metric-Matched Decoding",
+        "Concave F-Measure Drift Stopping",
+        "标注停止时机"
+      ],
+      "sources": [
+        "https://zenodo.org/records/25430914",
+        "https://zenodo.org/records/25430914/files/arxiv_preview_p3.pdf",
+        "https://zenodo.org/records/25430914/files/Online_Resource_1.pdf",
+        "https://zenodo.org/records/25430759",
+        "https://doi.org/10.5281/zenodo.25430913"
+      ],
+      "addedAt": "2026-12-21"
+    },
+    {
+      "id": "arxiv-2612.28081",
+      "url": "https://arxiv.org/abs/2612.28081",
+      "pdf": "https://arxiv.org/pdf/2612.28081",
+      "title": "The Supervision Ladder for Tabular Foundation Models",
+      "date": "2026-12-17",
+      "updated": "2026-12-17",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "general-benchmarks",
+      "related": [],
+      "topic": "通用评测与泛化",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "用模拟器给出的类别概率替代抽到的类别，可以减小单行梯度的波动，但多行一起更新时，梯度波动反而可能变大。作者在相同权重和合成表上发现，逐行换成概率标签后，两组模型的单行梯度方差都下降约 22%，整表平均梯度的方差却上升约 57% 和 61%。在 TabArena 的 38 项分类任务上，原生模拟器下的平均 AUC 小幅提高，混合模拟器下未见稳定提升。",
+      "code": null,
+      "keywords": [
+        "nanoTabPFN",
+        "TabArena",
+        "合成数据",
+        "预训练",
+        "软标签",
+        "梯度方差",
+        "监督信号",
+        "模拟器"
+      ],
+      "aliases": [
+        "The Supervision Ladder",
+        "Supervision Ladder",
+        "监督信号阶梯"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.28081",
+        "https://arxiv.org/pdf/2612.28081",
+        "https://arxiv.org/html/2612.28081"
+      ],
+      "addedAt": "2026-12-21"
+    },
+    {
+      "id": "arxiv-2612.28489",
+      "url": "https://arxiv.org/abs/2612.28489",
+      "pdf": "https://arxiv.org/pdf/2612.28489",
+      "title": "Multivariate ScoringBench: Benchmarking Multivariate Joint Distributional Regression",
+      "date": "2026-12-16",
+      "updated": "2026-12-16",
+      "category": 2,
+      "section": "prediction-distributions",
+      "topicId": "predictive-distributions",
+      "related": [
+        1
+      ],
+      "topic": "条件分布与不确定性分解",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "同时预测两个数值时，逐列检查预测区间会漏掉两个目标一起偏高或偏低的风险。作者固定各列的预测分布，只改变生成样本时两列的配对方式。在检测到条件依赖的 47 个数据集上，TabICLv2 的联合预测区域覆盖误差中位数从 5.20 降至 3.24 个百分点。若改用衡量两列差异的变差评分，按顺序逐列预测的平均排名更好。每折训练最多用 2,400 行。",
+      "code": "https://github.com/jonaslandsgesell/ScoringBench",
+      "keywords": [
+        "多目标回归",
+        "联合分布",
+        "预测区域",
+        "条件依赖",
+        "Copula",
+        "TabICLv2",
+        "TabPFN v3",
+        "RealTabPFN v2.5",
+        "变差评分",
+        "ScoringBench"
+      ],
+      "aliases": [
+        "Multivariate ScoringBench",
+        "多目标联合分布评测"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.28489",
+        "https://arxiv.org/pdf/2612.28489",
+        "https://arxiv.org/html/2612.28489",
+        "https://github.com/jonaslandsgesell/ScoringBench",
+        "https://github.com/jonaslandsgesell/multitarget_datasets"
+      ],
+      "addedAt": "2026-12-21"
+    },
+    {
+      "id": "arxiv-2612.26212",
+      "url": "https://arxiv.org/abs/2612.26212",
+      "pdf": "https://arxiv.org/pdf/2612.26212",
+      "title": "Functional Martingale Coherence and Amortized Uncertainty for Frozen Forecasters",
+      "date": "2026-12-16",
+      "updated": "2026-12-16",
+      "category": 2,
+      "section": "prediction-distributions",
+      "topicId": "predictive-distributions",
+      "related": [],
+      "topic": "条件分布与不确定性分解",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "用冻结的 TabPFN 反复补出新样本，估计值可能越走越偏。作者按每条候选记录会把估计推向何处来调整抽样概率。在 8 个二分类数据集上，逻辑回归系数的平均标准化漂移从 0.38 降到 0.08。但在已知真实概率的模拟实验中，如果原来的抽样恰好修正了初始偏差，强行保持原来的中心反而让区间覆盖率下降。",
+      "code": null,
+      "keywords": [
+        "TabPFN",
+        "TabMGP",
+        "鞅后验",
+        "序贯重采样",
+        "概率校准",
+        "条件漂移",
+        "不确定性",
+        "ACE"
+      ],
+      "aliases": [
+        "Functional Martingale Coherence",
+        "Amortized Covariance Estimation",
+        "鞅一致性修正"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.26212",
+        "https://arxiv.org/pdf/2612.26212",
+        "https://arxiv.org/html/2612.26212"
+      ],
+      "addedAt": "2026-12-21"
+    },
+    {
+      "id": "arxiv-2612.15110",
+      "url": "https://arxiv.org/abs/2612.15110",
+      "pdf": "https://arxiv.org/pdf/2612.15110",
+      "title": "JevPTS: Prefill Time Scaling for System-1 Decision Models",
+      "date": "2026-12-09",
+      "updated": "2026-12-09",
+      "category": 2,
+      "section": "prediction-decisions",
+      "topicId": "scores-routing",
+      "related": [
+        1,
+        5
+      ],
+      "topic": "评分、选项与模型路由",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "JevPTS 把背景、问题和选项按原样再放一遍，模型在同一次前向计算结束时作答。在 JevBench 的 231 道题上，冻结的 Qwen3.5-4B 在配对复测中读两遍的准确率为 83.12%。只打乱第二份中三个字段的顺序仍有 82.83%，打散其中的词元则降到 78.35%。单卡逐题计时，完整重复让平均耗时从 39 毫秒增至 57 毫秒。收益随模型和输入格式变化。",
+      "code": null,
+      "keywords": [
+        "JevBench",
+        "决策模型",
+        "预填充",
+        "重复输入",
+        "Qwen3.5-4B",
+        "Eikos",
+        "Trutina",
+        "推理时计算",
+        "选项顺序"
+      ],
+      "aliases": [
+        "JevPTS",
+        "Prefill Time Scaling",
+        "JevPTS-Gating",
+        "JevPTS-Adaptation"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.15110",
+        "https://arxiv.org/pdf/2612.15110",
+        "https://arxiv.org/html/2612.15110"
+      ],
+      "addedAt": "2026-12-21"
+    },
+    {
+      "id": "arxiv-2612.27545",
+      "url": "https://arxiv.org/abs/2612.27545",
+      "pdf": "https://arxiv.org/pdf/2612.27545",
+      "title": "ULoC: A Sparse Foundation Model for the Unified Ladder of Causation",
+      "date": "2026-12-16",
+      "updated": "2026-12-16",
+      "category": 3,
+      "section": "causal-models",
+      "topicId": "causal-unified",
+      "related": [],
+      "topic": "统一因果模型",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "ULoC 先为每个变量筛选一组相邻变量，用同一个模型做观测预测、干预推断、个体反事实估计和因果图恢复。哪些字段能带进干预查询，直接影响结果。在 Amazon Sales 基准上，连同原记录的其他特征一起输入，归一化均方误差从 1.773 升到 8.562。法学院录取数据上的差别很小。部分字段可能受干预影响，论文尚未逐列验证。",
+      "code": "https://huggingface.co/liminalplanes/uloc",
+      "keywords": [
+        "因果基础模型",
+        "因果图发现",
+        "干预预测",
+        "反事实",
+        "稀疏注意力",
+        "因果推断",
+        "TabPFN-CFM"
+      ],
+      "aliases": [
+        "ULoC",
+        "Unified Ladder of Causation"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.27545",
+        "https://arxiv.org/pdf/2612.27545",
+        "https://arxiv.org/html/2612.27545",
+        "https://huggingface.co/liminalplanes/uloc"
+      ],
+      "addedAt": "2026-12-21"
     }
   ],
   "collectionUpdates": [
@@ -18849,6 +19090,18 @@
         "arxiv-2612.17970",
         "arxiv-2612.26375",
         "doi-10.5281-zenodo.22999138"
+      ],
+      "updated": []
+    },
+    {
+      "date": "2026-12-21",
+      "added": [
+        "arxiv-2612.15110",
+        "arxiv-2612.26212",
+        "arxiv-2612.27545",
+        "arxiv-2612.28081",
+        "arxiv-2612.28489",
+        "doi-10.5281-zenodo.25430913"
       ],
       "updated": []
     }
