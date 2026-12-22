@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "结构化数据论文库",
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "description": "围绕表格基础模型与结构化决策，按研究领域、子方向和具体议题整理模型、方法及应用证据。",
   "categories": [
     {
@@ -18054,6 +18054,273 @@
         "https://huggingface.co/liminalplanes/uloc"
       ],
       "addedAt": "2026-12-21"
+    },
+    {
+      "id": "arxiv-2612.30145",
+      "url": "https://arxiv.org/abs/2612.30145",
+      "pdf": "https://arxiv.org/pdf/2612.30145",
+      "title": "NuFormer 2.0: The next generation of finance foundation models",
+      "date": "2026-12-18",
+      "updated": "2026-12-18",
+      "category": 1,
+      "section": "industry-applications",
+      "topicId": "credit-risk",
+      "related": [
+        2,
+        5,
+        6
+      ],
+      "topic": "金融风控与信用评估",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "Nubank 把信用卡违约模型从 28 层压到 6 层，生产环境中序列模型每秒处理的记录从 211 条增至 928 条。在训练结束后的 765 万笔授信决策上，融合表格特征后，小模型的 AUC 比教师模型相对低 0.03%。但按风险高低各分十档，教师模型各档中仍留在原档的比例从 63.6% 到 90.1% 不等。",
+      "code": null,
+      "keywords": [
+        "信用卡违约",
+        "金融事件序列",
+        "知识蒸馏",
+        "风险分层",
+        "后期融合"
+      ],
+      "aliases": [
+        "NuFormer 2.0",
+        "NuFormer 2.1",
+        "NuFormer Mini",
+        "Nubank"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.30145",
+        "https://arxiv.org/pdf/2612.30145",
+        "https://arxiv.org/html/2612.30145"
+      ],
+      "addedAt": "2026-12-22"
+    },
+    {
+      "id": "arxiv-2609.07441",
+      "url": "https://arxiv.org/abs/2609.07441",
+      "pdf": "https://arxiv.org/pdf/2609.07441",
+      "title": "TabBench-Bio: A Living Benchmark for Machine Learning on High-Dimensional Biomedical Tables",
+      "date": "2026-09-07",
+      "updated": "2026-11-18",
+      "category": 1,
+      "section": "industry-applications",
+      "topicId": "biomedical-applications",
+      "related": [
+        5
+      ],
+      "topic": "生命科学与医疗预测",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "同一批高维生物医学表格，换一种处理失败任务的办法，TabICLv2 就从第 19 名升到第 2 名。作者把训练样本和特征数上限分别设为 100 和 1 万。42 项任务中，TabICLv2 只有 11 项跑完全部五折。把失败折按常数预测计分，它排在末位。只看跑完的任务，各模型参与排名的题目已经不同。",
+      "code": "https://github.com/not-a-feature/TabBench-Bio",
+      "keywords": [
+        "高维小样本",
+        "模型评测",
+        "内存限制",
+        "失败折",
+        "TabICLv2",
+        "生物医学表格"
+      ],
+      "aliases": [
+        "TabBench-Bio",
+        "TabBench Bio"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2609.07441",
+        "https://arxiv.org/pdf/2609.07441",
+        "https://arxiv.org/html/2609.07441",
+        "https://github.com/not-a-feature/TabBench-Bio",
+        "https://tabbench-bio.eu/"
+      ],
+      "addedAt": "2026-12-22"
+    },
+    {
+      "id": "doi-10-3390-electronics15245932",
+      "url": "https://www.mdpi.com/2079-9292/15/24/5932",
+      "pdf": "https://www.mdpi.com/2079-9292/15/24/5932/pdf",
+      "title": "Evaluation of Tabular Foundation Models on IoT Intrusion Benchmarks with Mixed Packet Windows",
+      "date": "2026-12-16",
+      "updated": "2026-12-16",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "general-benchmarks",
+      "related": [
+        2
+      ],
+      "topic": "通用评测与泛化",
+      "status": "published",
+      "venue": "Electronics 2026",
+      "summary": "两套物联网入侵检测数据用不同数量的数据包生成记录，部分时间间隔还混入了时钟信息。作者在 CIC-IoMT2024 中只比较相同统计窗口的类别。随机切分、误报率同为 1% 时，限制异常时间值后，XGBoost 的检出率从 85% 降到 71%，TabICLv2 从 76% 降到 75%。按文件顺序分块后，两者的差距不再明确。",
+      "code": "https://zenodo.org/records/24738333",
+      "keywords": [
+        "评测协议",
+        "数据泄漏",
+        "误报率",
+        "TabICLv2",
+        "TabPFN-3.5",
+        "XGBoost"
+      ],
+      "aliases": [
+        "IoT 混合窗口评测",
+        "CIC-IoMT2024",
+        "CICIoT2023"
+      ],
+      "sources": [
+        "https://www.mdpi.com/2079-9292/15/24/5932",
+        "https://www.mdpi.com/2079-9292/15/24/5932/pdf",
+        "https://doi.org/10.3390/electronics15245932",
+        "https://zenodo.org/records/24738333"
+      ],
+      "addedAt": "2026-12-22"
+    },
+    {
+      "id": "arxiv-2612.30503",
+      "url": "https://arxiv.org/abs/2612.30503",
+      "pdf": "https://arxiv.org/pdf/2612.30503",
+      "title": "JevSched: Empowering Pre-trained System One Models to Solve Shop Scheduling Problems",
+      "date": "2026-12-18",
+      "updated": "2026-12-18",
+      "category": 2,
+      "section": "prediction-decisions",
+      "topicId": "scores-routing",
+      "related": [
+        1
+      ],
+      "topic": "评分、选项与模型路由",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "车间里下一道工序先做哪件，Jev-1 负责给候选工序打分，调度器再试排到全部完工。30 个车间调度算例中，固定搜索流程后，模型打分比最好的替代规则只把平均工期差距缩小了 0.31 个百分点。只排一遍时，保留同一份详细提示却撤掉候选筛选，平均差距从 11.99% 扩大到 106.88%。",
+      "code": null,
+      "keywords": [
+        "车间调度",
+        "决策模型",
+        "Jev-1",
+        "候选筛选",
+        "完工时间"
+      ],
+      "aliases": [
+        "JevSched",
+        "Jev-1 车间调度"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.30503",
+        "https://arxiv.org/pdf/2612.30503",
+        "https://arxiv.org/html/2612.30503",
+        "https://github.com/wobudaoa/JevSched-release"
+      ],
+      "addedAt": "2026-12-22"
+    },
+    {
+      "id": "arxiv-2612.31084",
+      "url": "https://arxiv.org/abs/2612.31084",
+      "pdf": "https://arxiv.org/pdf/2612.31084",
+      "title": "One Model, Two Speeds: Self-Distilling Reasoning Marginals into Calibrated Decision Modes",
+      "date": "2026-12-18",
+      "updated": "2026-12-18",
+      "category": 2,
+      "section": "prediction-decisions",
+      "topicId": "scores-routing",
+      "related": [
+        6
+      ],
+      "topic": "评分、选项与模型路由",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "同一个 Qwen3-4B，先对每道题推理 16 次，再训练它不写推理过程、直接给选项打分。保留每个选项的得票比例，比只学票数最多的选项更能校准置信度。在 419 道难题上，校准误差从 0.33 降到 0.13。另一组较简单的题里，按不确定性挑一半交给慢推理，两种训练方式的准确率都为 94%。",
+      "code": null,
+      "keywords": [
+        "决策模型",
+        "软标签",
+        "自蒸馏",
+        "概率校准",
+        "推理路由",
+        "Qwen3"
+      ],
+      "aliases": [
+        "One Model, Two Speeds",
+        "双模式自蒸馏",
+        "Self-Distilling Reasoning Marginals"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.31084",
+        "https://arxiv.org/pdf/2612.31084",
+        "https://arxiv.org/html/2612.31084"
+      ],
+      "addedAt": "2026-12-22"
+    },
+    {
+      "id": "arxiv-2612.30997",
+      "url": "https://arxiv.org/abs/2612.30997",
+      "pdf": "https://arxiv.org/pdf/2612.30997",
+      "title": "iPFN: Prior-Fitted Networks for Individualized and Average Causal Effect Estimation under Network Interference",
+      "date": "2026-12-18",
+      "updated": "2026-12-18",
+      "category": 3,
+      "section": "causal-estimation",
+      "topicId": "treatment-effects",
+      "related": [
+        2
+      ],
+      "topic": "处理效应与干预分布",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "一项干预也会影响身边的人，怎样判断谁受益更多？iPFN 读取全网关系、个人特征和干预分配，用少量已知结果估计每个人的直接效应和邻居带来的影响。在 500 个节点的一般模拟网络上，只观察 50 人的结果，逐人估计其余 450 人的总效应，比统一套用模型的全网均值将均方根误差降低了 13.9%。",
+      "code": null,
+      "keywords": [
+        "网络干扰",
+        "个体处理效应",
+        "同伴效应",
+        "贝叶斯更新",
+        "先验拟合网络"
+      ],
+      "aliases": [
+        "iPFN（网络干扰）",
+        "iPFN under Network Interference"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.30997",
+        "https://arxiv.org/pdf/2612.30997",
+        "https://arxiv.org/html/2612.30997"
+      ],
+      "addedAt": "2026-12-22"
+    },
+    {
+      "id": "arxiv-2602.09489",
+      "url": "https://link.springer.com/chapter/10.1007/978-3-032-45473-7_16",
+      "pdf": "https://link.springer.com/content/pdf/10.1007/978-3-032-45473-7_16.pdf",
+      "title": "Computing Conditional Shapley Values Using Tabular Foundation Models",
+      "date": "2026-02-10",
+      "updated": "2026-11-17",
+      "category": 3,
+      "section": "causal-models",
+      "topicId": "causal-reliability",
+      "related": [
+        2
+      ],
+      "topic": "因果估计去偏与可靠性",
+      "status": "published",
+      "venue": "xAI 2026",
+      "summary": "计算条件 Shapley 值，要估计只知道部分特征时原模型平均会给出什么预测。作者用 TabPFN 估计这个量。在八列的 Abalone 数据上，只遮住待解释行中的列，预测均方误差为 7.127。上下文也只保留相同的可见列，误差降到 1.146。这个指标衡量条件预测，真实数据上没有归因真值。",
+      "code": null,
+      "keywords": [
+        "条件 Shapley 值",
+        "特征归因",
+        "条件期望",
+        "TabPFN",
+        "特征遮蔽"
+      ],
+      "aliases": [
+        "TabPFN 条件 Shapley 值",
+        "Conditional Shapley Values",
+        "条件特征归因"
+      ],
+      "sources": [
+        "https://link.springer.com/chapter/10.1007/978-3-032-45473-7_16",
+        "https://link.springer.com/content/pdf/10.1007/978-3-032-45473-7_16.pdf",
+        "https://arxiv.org/abs/2602.09489",
+        "https://doi.org/10.1007/978-3-032-45473-7_16"
+      ],
+      "addedAt": "2026-12-22"
     }
   ],
   "collectionUpdates": [
@@ -19102,6 +19369,19 @@
         "arxiv-2612.28081",
         "arxiv-2612.28489",
         "doi-10.5281-zenodo.25430913"
+      ],
+      "updated": []
+    },
+    {
+      "date": "2026-12-22",
+      "added": [
+        "arxiv-2602.09489",
+        "arxiv-2609.07441",
+        "arxiv-2612.30145",
+        "arxiv-2612.30503",
+        "arxiv-2612.30997",
+        "arxiv-2612.31084",
+        "doi-10-3390-electronics15245932"
       ],
       "updated": []
     }

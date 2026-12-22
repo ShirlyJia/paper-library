@@ -1981,6 +1981,24 @@
       "sources": [
         "https://arxiv.org/abs/2612.27545"
       ]
+    },
+    {
+      "name": "NuFormer",
+      "paperIds": [
+        "arxiv-2612.30145"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.30145"
+      ]
+    },
+    {
+      "name": "iPFN (network interference)",
+      "paperIds": [
+        "arxiv-2612.30997"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.30997"
+      ]
     }
   ]
 }
