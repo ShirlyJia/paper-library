@@ -163,7 +163,7 @@ Consensus 是独立的论文检索渠道，由 Codex 连接器每周执行一次
 
 暂缓公开的完整原条目和收录／更新历史保存在 [withheld-papers.json](withheld-papers.json)，筛选决定及恢复条件仍以 `decisions.json` 为准。后续修订或补足材料后重新审核，不因来源恢复就自动发布。恢复时按原 ID 和 `addedAt` 放回已核验条目，运行 `npm run record:updates`；工具会识别归档、合并原历史，将恢复记为资料更新，不冒充今日新增。当前站点更新面板统计公开目录，暂缓条目的历史保留在归档中。
 
-历次价值复核见 [2026-11-17](QUALITY_AUDIT_2026-11-17.md) 和 [2026-12-17](QUALITY_AUDIT_2026-12-17.md)。撤下公开条目使用 `review-input.json` 的 `withdrawn`，提供 id、decision（deferred/excluded）、reason、restoreWhen、实际 qualityReview 和 valueAssessment（defer/exclude）。脚本归档原卡片和收录／更正历史，保留此前决定，清理公开目录与更新面板中的引用。已登记家族仍可跟踪归档版本，避免遗失后续改进线索。新修订重开审核，不自动重新入库。纯撤下和规则维护不生成上新小报，已发稿保留当时记录，不重复发送。待发送的小报含已撤下条目时停止补发并核对内容。
+历次价值复核见 [2026-11-17](QUALITY_AUDIT_2026-11-17.md)、[2026-12-17](QUALITY_AUDIT_2026-12-17.md) 和 [2026-12-23](QUALITY_AUDIT_2026-12-23.md)。撤下公开条目使用 `review-input.json` 的 `withdrawn`，提供 id、decision（deferred/excluded）、reason、restoreWhen、实际 qualityReview 和 valueAssessment（defer/exclude）。脚本归档原卡片和收录／更正历史，保留此前决定，清理公开目录与更新面板中的引用。已登记家族仍可跟踪归档版本，避免遗失后续改进线索。新修订重开审核，不自动重新入库。纯撤下和规则维护不生成上新小报，已发稿保留当时记录，不重复发送。待发送的小报含已撤下条目时停止补发并核对内容。
 
 ## 公开条目
 

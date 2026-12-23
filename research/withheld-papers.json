@@ -6041,6 +6041,642 @@
         "countercheck": "均衡取样后，长期医疗险的两种微调方法几乎打平。TALENT 二分类去掉超图只少 0.0004 AUC。保留对照和参数规模信息，不能推断字段分组普遍优于全量微调。",
         "reason": "固定一万行、改成均衡采样后，长期医疗险的 AUC 差距只剩 0.0016，未报告差值不确定性。参数更少没有带来更快推理，缺少跨期验证，暂不据此替换现有适配方法。"
       }
+    },
+    {
+      "paper": {
+        "id": "arxiv-2606.00872",
+        "title": "Images as Tables: In-Context Learning with TabPFN for Low-Data Detection of AI-Generated Images",
+        "date": "2026-05-30",
+        "updated": "2026-05-30",
+        "category": 4,
+        "section": "semantic-fusion",
+        "topicId": "multimodal-schema",
+        "status": "preprint",
+        "venue": "预印本",
+        "url": "https://arxiv.org/abs/2606.00872",
+        "pdf": "https://arxiv.org/pdf/2606.00872",
+        "code": "https://github.com/jpwalter30/Towards-Generalizable-Detection-of-AI-Generated-Images",
+        "aliases": [
+          "Images as Tables"
+        ],
+        "keywords": [
+          "图像嵌入",
+          "少样本分类",
+          "跨生成器迁移"
+        ],
+        "related": [
+          1,
+          5
+        ],
+        "summary": "将冻结DINOv3图像表示经PCA变成表格特征，再交给TabPFN判断图片真假。在GenImage八种生成器中，小样本和部分跨生成器迁移优于所比LATTE；高样本混合评测反而落后。未测压缩等真实扰动，也没有量化部署速度。",
+        "sources": [
+          "https://arxiv.org/abs/2606.00872",
+          "https://arxiv.org/html/2606.00872"
+        ],
+        "addedAt": "2026-11-13"
+      },
+      "withheldAt": "2026-12-23",
+      "reason": "主要增量是哪些图片生成器之间能迁移。PCA 使用的训练图像池超过少样本标注集，难据此确定在相同数据预算下，何时应给结构化任务改用表格模型。",
+      "restoreWhen": "提供固定嵌入、PCA 拟合样本和标签预算下的重复对照，在独立来源或图表联合任务上分离表格预测器的收益。",
+      "collectionHistory": [
+        {
+          "date": "2026-11-13",
+          "kind": "added"
+        }
+      ],
+      "qualityReview": {
+        "reviewStatus": "completed",
+        "claim": "冻结视觉表示接TabPFN可在所测小样本和跨生成器检测中发挥作用，但不在所有数据量下优于专用检测器。",
+        "contribution": "DINOv3 768维经训练特征拟合PCA至500维，用标注上下文替代检测头梯度更新，比较不同视觉/频域表示与MLP。",
+        "evidence": "§3–5与附录A–C：GenImage八生成器，k=25–625每生成器假样本并匹配真样本，每测试集10000；四种多/单生成器训练测试组合。相同split逻辑比较LATTE(只支持k≥150)；k625混合评测LATTE高7.4个百分点，较小共享样本量TabPFN最高高8.2个百分点，k625成对迁移54/64格更好。",
+        "limitations": "八个固定生成器、未测JPEG/缩放/真实流量；未报告多随机种子置信区间或端到端资源/延迟。PCA拟合训练特征池，不能把少量标签等同为仅使用相同数量的未标注图像。DINOv3选择来自开发评测，跨骨干不等于独立验证。作者称Workshop Spotlight/Oral，未取得官方录用页面，公开状态暂保留预印本。",
+        "conclusion": "证据已支持",
+        "reproducibility": "作者代码链接与预处理/MLP结构可见；未本地复现，TabPFN确切checkpoint版本及重复试验信息仍不充分。",
+        "sources": [
+          "https://arxiv.org/abs/2606.00872",
+          "https://arxiv.org/html/2606.00872"
+        ],
+        "reviewedAt": "2026-12-23",
+        "value": "主要增量是哪些图片生成器之间能迁移。PCA 使用的训练图像池超过少样本标注集，难据此确定在相同数据预算下，何时应给结构化任务改用表格模型。",
+        "readScope": "沿用已存的正文审核和作者实验记录。本轮核对第 3–6 节、表 2 和附录 A、C 中的特征池、同骨干 MLP 以及生成器之间的迁移。"
+      },
+      "valueAssessment": {
+        "decision": "defer",
+        "closestId": "arxiv-2611.31049",
+        "priorJudgment": "RoFE 在多组冻结图像和文本嵌入上分开检验 PCA 后的旋转与标准化。Encoder Choice 在图像与表格联合任务中固定图像端，单独替换表格编码器。",
+        "comparison": "Images as Tables 研究用冻结图像特征识别生成图片，另做了同一视觉骨干的 MLP 对照和跨生成器测试。",
+        "countercheck": "在 GenImage 的 64 组训练与测试组合中，有 54 组在 k=625 时胜过 LATTE。混合来源下的高样本结果反向，小样本 MLP 对照未报告重复抽样的不确定性。",
+        "reason": "主要增量是哪些图片生成器之间能迁移。PCA 使用的训练图像池超过少样本标注集，难据此确定在相同数据预算下，何时应给结构化任务改用表格模型。",
+        "transferEvidence": "原任务仅使用图像，目标场景是嵌入与业务字段联合预测。需要分别固定无标签样本量和可用标签数，比较重复划分后的下游误差。"
+      }
+    },
+    {
+      "paper": {
+        "id": "usenix-fast26-solidattention",
+        "title": "SolidAttention: Low-Latency SSD-based Serving on Memory-Constrained PCs",
+        "date": "2026-02",
+        "updated": "2026-02",
+        "category": 5,
+        "section": "inference-efficiency",
+        "topicId": "llm-efficiency-transfer",
+        "topic": "LLM 推理优化与迁移",
+        "status": "published",
+        "venue": "FAST 2026",
+        "url": "https://www.usenix.org/conference/fast26/presentation/zheng",
+        "pdf": "https://www.usenix.org/system/files/fast26-zheng.pdf",
+        "code": null,
+        "aliases": [
+          "SolidAttention"
+        ],
+        "keywords": [
+          "KV缓存",
+          "SSD卸载",
+          "预取",
+          "I/O重叠",
+          "OOM",
+          "LLM迁移"
+        ],
+        "related": [],
+        "summary": "将 KV 存在 SSD，通过合并读写块、根据历史选择预取和重叠计算与 I/O 降低等待。作者在受限内存 PC 上相对 SSD 卸载加稀疏注意力基线，报告长上下文推理最高约3.1倍加速；质量仍有小幅变化。可借鉴卸载与调度，但没有证明解决首次编码激活 OOM，表格查询是否具备连续解码的局部性仍需测量。",
+        "sources": [
+          "https://www.usenix.org/conference/fast26/presentation/zheng",
+          "https://www.usenix.org/system/files/fast26-zheng.pdf"
+        ],
+        "addedAt": "2026-11-12"
+      },
+      "withheldAt": "2026-12-23",
+      "reason": "多次独立查询同一张表时，前一条查询选中的块能否预测下一条还不清楚。扣除已覆盖的连续读写和传输重叠后，缺少选择这种预取策略的依据。",
+      "restoreWhen": "在跨请求或独立查询轨迹上报告相邻访问重合率、误预取字节及延迟，并与只合并读写的策略对照。",
+      "collectionHistory": [
+        {
+          "date": "2026-11-12",
+          "kind": "added"
+        }
+      ],
+      "qualityReview": {
+        "reviewStatus": "completed",
+        "claim": "相对所测SSD卸载稀疏注意力基线，SolidAttention降低受限内存PC的长上下文推理延迟。",
+        "contribution": "共同设计交错KV大块存储、利用连续解码历史的推测预取及细粒度计算/I/O任务调度；预取错误由实际请求补齐。",
+        "evidence": "正文§§3–6、8：RTX4070 8GB与Intel Arc140T两类后端，物理64GB DRAM、性能对照限制16GB、Samsung990Pro SSD；INT4权重、FP16 KV、batch1、最长512输出。Llama3.2-3B/Llama3.1-8B/Qwen2.5-7B在128k上下文相对SSD Offload+Sparse为2.8/3.1/2.4×。预取及同步消融支持各部件收益。",
+        "limitations": "最多62倍KV缓冲缩减不是整机峰值缩减；LongBench如Llama8B46.75→45.35、Qwen45.77→43.75，不能称无损。未证实首次prefill激活OOM改善；性能含SSD/系统配置条件，LLM连续token的局部性不等于表格查询行局部性。官方仅确认出版月份，保留2026-02，不伪造日。",
+        "conclusion": "证据已支持",
+        "reproducibility": "未核实到官方可运行代码；第三方实现不当作作者复现。本次仅审读论文，没有本地运行。",
+        "sources": [
+          "https://www.usenix.org/conference/fast26/presentation/zheng",
+          "https://www.usenix.org/system/files/fast26-zheng.pdf"
+        ],
+        "reviewedAt": "2026-12-23",
+        "value": "多次独立查询同一张表时，前一条查询选中的块能否预测下一条还不清楚。扣除已覆盖的连续读写和传输重叠后，缺少选择这种预取策略的依据。",
+        "readScope": "沿用已存的正文审核和作者实验记录。本轮核对 FAST 论文的推测预取、受限内存配置、分项消融和表 1 的任务质量。"
+      },
+      "valueAssessment": {
+        "decision": "defer",
+        "closestId": "arxiv-2610.38355",
+        "priorJudgment": "FlatCake 测量了不可变上下文缓存如何按层连续读写，以及快慢请求分开调度的效果。",
+        "comparison": "SolidAttention 在内存受限的个人电脑上用此前多个解码步的稀疏访问记录预测下一步应从 SSD 读取哪些块。",
+        "countercheck": "在 128K 上下文的三种语言模型中，相对 SSD 卸载加稀疏注意力有实测加速，作者也分别测试了预取和同步。",
+        "reason": "多次独立查询同一张表时，前一条查询选中的块能否预测下一条还不清楚。扣除已覆盖的连续读写和传输重叠后，缺少选择这种预取策略的依据。",
+        "transferEvidence": "原实验的局部性来自连续解码步。表格缓存卸载需在打乱和保留请求顺序两种条件下，测量跨查询命中率与实际 I/O 等待。"
+      }
+    },
+    {
+      "paper": {
+        "id": "arxiv-2605.24022",
+        "title": "Adaptive KV Cache Reuse for Fast Long-Context LLM Serving",
+        "date": "2026-05-20",
+        "updated": "2026-10-04",
+        "category": 5,
+        "section": "inference-efficiency",
+        "topicId": "llm-efficiency-transfer",
+        "topic": "LLM 推理优化与迁移",
+        "related": [],
+        "status": "preprint",
+        "venue": "预印本",
+        "summary": "CacheTune 离线分析 KV 的频率结构，在线只重算选中的位置，其余缓存从 CPU 或磁盘加载，并按硬件调整重算比例。作者在 3 个 LLM、5 个长文本任务上报告首答加速，平均任务得分保留约95%，并非无损。用于表格缓存修复需重新验证选点准则、掩码与搬运收益；低带宽下仍可能受 I/O 限制。",
+        "url": "https://arxiv.org/abs/2605.24022",
+        "pdf": "https://arxiv.org/pdf/2605.24022",
+        "code": null,
+        "aliases": [
+          "CacheTune"
+        ],
+        "keywords": [
+          "LLM 推理迁移",
+          "KV 缓存",
+          "显存",
+          "推理效率"
+        ],
+        "sources": [
+          "https://arxiv.org/abs/2605.24022",
+          "https://arxiv.org/html/2605.24022"
+        ],
+        "addedAt": "2026-11-09"
+      },
+      "withheldAt": "2026-12-23",
+      "reason": "普通表格换行序就可能改变频谱，原实验无法判断选中的位置是否对应受新样本或标签变化影响的行。带宽与重算的通用取舍已有直接对照。",
+      "restoreWhen": "用行置换或有明确时间顺序的结构化任务验证频域选点，在同一介质和重算量下与随机、分块重算对比预测质量和等待时间。",
+      "collectionHistory": [
+        {
+          "date": "2026-11-09",
+          "kind": "added"
+        }
+      ],
+      "qualityReview": {
+        "reviewStatus": "completed",
+        "claim": "离线频率选点与稀疏搬运、重算重叠可改善受测非前缀文档复用的质量/延迟权衡，而非保持精确全量输出。",
+        "contribution": "相对在线选关键token的CacheBlend/ProphetKV，离线FFT低频重建后给原token位置评分；跨层共享15%重算位置，仅传剩余KV，按校准的计算/传输代价搜索比例并延后RoPE恢复。",
+        "evidence": "阅读v2 §3–5及附录D/F。Mistral7B、Llama3-8B、Qwen2.5-32B；5项QA/摘要任务；2×A100-40GB与2×4090-24GB、PCIe Gen3×16。作者报告任务分数平均保留94.99%，TTFT相对全重算3.72–4.86×。对同为15%重算的CacheBlend/ProphetKV比较；存储实验按相同介质，慢盘校准到36.4%/30.9%。",
+        "limitations": "主比较部分基线缓存驻GPU、CacheTune驻CPU，不是同存储预算；作者另有同介质实验，应分开读。频率截止50%不是重算比例15%；频域索引还原成token位置后评分。质量下界15%是经验选择，不是任务无损保证。首10个SAMSum请求用于延迟校准，不使用参考答案，但未明确与性能统计完全隔离；低带宽或不足重叠仍I/O受限。",
+        "conclusion": "证据已支持",
+        "reproducibility": "未核实完整官方代码，当前保留code=null；正文给出算法和环境，作者实验未独立/本地复现。",
+        "sources": [
+          "https://arxiv.org/abs/2605.24022",
+          "https://arxiv.org/html/2605.24022"
+        ],
+        "reviewedAt": "2026-12-23",
+        "value": "普通表格换行序就可能改变频谱，原实验无法判断选中的位置是否对应受新样本或标签变化影响的行。带宽与重算的通用取舍已有直接对照。",
+        "readScope": "沿用已存的正文审核和作者实验记录。本轮核对 v2 的词元轴变换、重算位置选择、主实验和同存储介质补充对照。"
+      },
+      "valueAssessment": {
+        "decision": "defer",
+        "closestId": "arxiv-2611.09109",
+        "priorJudgment": "DARIC 已给出分块缓存复用时用有限重算修复依赖并与数据搬运重叠的对照。",
+        "comparison": "CacheTune 沿文本的词元顺序做傅里叶变换，用频域信息选择重算位置，结合设备带宽分配预算。",
+        "countercheck": "附录另有相同存储介质的实验，验证了长文本环境下的用途。即便消除存储位置差异，选点依据仍取决于序列排列。",
+        "reason": "普通表格换行序就可能改变频谱，原实验无法判断选中的位置是否对应受新样本或标签变化影响的行。带宽与重算的通用取舍已有直接对照。",
+        "transferEvidence": "目标是修复已有上下文缓存。先检验行序是否有语义，再检验预算相同条件下频域排序能否减少必要的重算。"
+      }
+    },
+    {
+      "paper": {
+        "id": "arxiv-2607.17715",
+        "title": "C2KV: Compressed and Composable KV Cache Reuse for Efficient LLM Inference",
+        "date": "2026-07-20",
+        "updated": "2026-07-20",
+        "category": 5,
+        "section": "inference-efficiency",
+        "topicId": "llm-efficiency-transfer",
+        "topic": "LLM 推理优化与迁移",
+        "related": [
+          6
+        ],
+        "status": "published",
+        "venue": "KDD 2026",
+        "summary": "冻结 LLM，训练额外 QKV 投影和压缩 token，把离线编码的文档压成可重新拼接的 KV。LongBench 与消融显示压缩、拼接训练和位置重对齐有作用，但部分任务精度下降。作者计时排除了离线提取以及系统/查询预填充，不能当作完整首答耗时。代码公开；借鉴表格跨查询缓存前，需适配注意力结构并计入额外训练。",
+        "url": "https://arxiv.org/abs/2607.17715",
+        "pdf": "https://arxiv.org/pdf/2607.17715",
+        "code": "https://github.com/s7a9/C2KV",
+        "aliases": [
+          "C2KV",
+          "C²KV"
+        ],
+        "keywords": [
+          "LLM 推理迁移",
+          "KV 缓存",
+          "显存",
+          "推理效率"
+        ],
+        "sources": [
+          "https://arxiv.org/abs/2607.17715",
+          "https://arxiv.org/html/2607.17715",
+          "https://github.com/s7a9/C2KV",
+          "https://doi.org/10.1145/3770855.3817715",
+          "https://api.crossref.org/works/10.1145/3770855.3817715"
+        ],
+        "addedAt": "2026-11-09"
+      },
+      "withheldAt": "2026-12-23",
+      "reason": "对表格而言，分开编码会改变不同样本及标签之间的交互。现有对照未说明重新对齐位置能恢复哪些跨行信息，计时又排除了离线提取和查询预填充，无法判断何时值得拆表复用。",
+      "restoreWhen": "给出保留跨样本及标签依赖的分块方案，在同一批未见查询上对比完整编码、直接拼接与训练后拼接，报告首次构建和多次查询的总成本。",
+      "collectionHistory": [
+        {
+          "date": "2026-11-09",
+          "kind": "added"
+        }
+      ],
+      "qualityReview": {
+        "reviewStatus": "completed",
+        "claim": "学习型压缩与拼接联合训练能在作者所测文档复用任务中降低在线缓存准备成本，不能宣称任意上下文无损重用。",
+        "contribution": "冻结主模型，仅训练约10%附加参数的每层QKV投影及压缩token；文档独立编码、存储RoPE前Key，复用时重设位置。结构掩码保留原token因果路径，压缩token读取局部块及此前压缩表示。",
+        "evidence": "v1 §3完整机制，§4.1–4.4、4.8、表1/4及附录B/C/E。120k训练样本来自HotpotQA、2WikiMQA、LongMagpie训练集，一轮SFT；LongBench7任务、3种基础模型，比较全重算、直接复用、CacheBlend、EPIC及Block-Attention。Llama3.1-8B表1：4×时MultiNews .2532低于全量.2685；16×时MuSiQue .2746低于.3198。表4支持训练及位置重对齐的贡献。Crossref确认ACM KDD 2026论文集DOI；首发仍取7月20日。",
+        "limitations": "TTFT定义只是文档KV就绪，排除离线提取、系统和查询预填充；不能把最高17×外推为端到端请求加速。QA训练/评测任务家族重叠，虽声明训练split，未独立审计样本去重。正文硬件计时条件不足；官方当前示例2epochs与论文1epoch不同，复现需固定论文配置。结构掩码不证明任意重排与全量重算严格等价；部分摘要任务确有损失。",
+        "conclusion": "证据已支持",
+        "reproducibility": "已核实官方公开代码、训练与评测脚本目录；未运行。实验为作者报告；ACM网页403，发表状态由出版社登记的Crossref论文集元数据与论文DOI交叉核对。",
+        "sources": [
+          "https://arxiv.org/abs/2607.17715",
+          "https://arxiv.org/html/2607.17715",
+          "https://github.com/s7a9/C2KV",
+          "https://doi.org/10.1145/3770855.3817715",
+          "https://api.crossref.org/works/10.1145/3770855.3817715"
+        ],
+        "reviewedAt": "2026-12-23",
+        "value": "对表格而言，分开编码会改变不同样本及标签之间的交互。现有对照未说明重新对齐位置能恢复哪些跨行信息，计时又排除了离线提取和查询预填充，无法判断何时值得拆表复用。",
+        "readScope": "沿用已存的正文审核和作者实验记录。本轮核对第 3 节、表 1 和表 4 的训练与位置对照，以及附录 C 的计时起止点。"
+      },
+      "valueAssessment": {
+        "decision": "defer",
+        "closestId": "arxiv-2602.05649",
+        "priorJudgment": "TACO 已直接比较表格上下文压缩、查询分批和显存开销。QCOC 补充固定上下文在多次查询下的预测质量。",
+        "comparison": "C²KV 通过额外训练压缩与拼接独立文档块，复用时重新对齐位置。",
+        "countercheck": "表 4 的消融和公开实现支持拼接训练与位置重对齐对文档问答的作用。附录 C 的计时只到文档缓存就绪。",
+        "reason": "对表格而言，分开编码会改变不同样本及标签之间的交互。现有对照未说明重新对齐位置能恢复哪些跨行信息，计时又排除了离线提取和查询预填充，无法判断何时值得拆表复用。",
+        "transferEvidence": "原机制面向可独立编码的文本段落。对应的表格操作是把支持集拆成可重复拼接的缓存块，核心前提是组合后仍能利用跨块的样本关系。"
+      }
+    },
+    {
+      "paper": {
+        "id": "arxiv-2610.36950",
+        "title": "DCKV: Learned Transform Coding of the Prompt KV Cache in Hybrid Language Models",
+        "date": "2026-10-27",
+        "updated": "2026-10-27",
+        "category": 5,
+        "section": "inference-efficiency",
+        "topicId": "llm-efficiency-transfer",
+        "topic": "LLM 推理优化与迁移",
+        "related": [
+          6
+        ],
+        "status": "preprint",
+        "venue": "预印本",
+        "summary": "为 Qwen3.5-2B 的提示词 KV 训练变换与熵编码器，减小缓存保存、传输的体积，再于生成前还原完整 BF16 KV。作者在多组长上下文任务中得到较大的存储压缩与有限平均质量下降，但部分检索任务退化明显，运行峰值显存还增加约 182 MiB。适合研究离线缓存，不是直接解决 GPU OOM 或加速解码的方法。",
+        "url": "https://arxiv.org/abs/2610.36950",
+        "pdf": "https://arxiv.org/pdf/2610.36950",
+        "code": null,
+        "aliases": [
+          "DCKV"
+        ],
+        "keywords": [
+          "LLM迁移",
+          "KV缓存存储",
+          "学习压缩",
+          "熵编码",
+          "混合架构",
+          "缓存恢复",
+          "离线缓存"
+        ],
+        "sources": [
+          "https://arxiv.org/abs/2610.36950",
+          "https://arxiv.org/html/2610.36950v1"
+        ],
+        "addedAt": "2026-10-30"
+      },
+      "withheldAt": "2026-12-23",
+      "reason": "压缩倍数的分母只包含被编码的部分。保留的原精度片段、循环状态和解码所需输入会改变完整成本，无法据此选定表格缓存的可独立恢复格式。",
+      "restoreWhen": "在无需原提示或明确计入全部辅助信息的场景下，与普通压缩比较完整缓存字节、恢复耗时、峰值和预测误差，说明去掉相邻词元条件后的变化。",
+      "collectionHistory": [
+        {
+          "date": "2026-10-30",
+          "kind": "added"
+        }
+      ],
+      "qualityReview": {
+        "reviewStatus": "completed",
+        "claim": "模型专用的学习式变换与熵编码可显著缩小所测提示词 KV 的持久化体积，同时保留多数任务平均质量；不支持以压缩比宣称整请求或运行显存同比下降。",
+        "contribution": "将 Qwen3.5-2B 六个全注意力层的 KV 联合变换，以 PCA 初始化线性变换和非线性修正，再量化、使用 token 条件与 checkerboard 熵模型/rANS；prefill 后编码一次，解码生成前还原完整 BF16 KV，循环状态保持原样。",
+        "evidence": "用 1B FineWeb-Edu token 在两张 A100 训练 codec；保持前 4 和末 128 个位置 BF16。压缩部分每 token 约 205–221 字节，对比原始 12,288 字节为约 56–60 倍。RULER 4K 的 13 项任务/1,287 样本、LongBench 18 项任务和 RULER 32K 的 13 项任务/1,297 样本，作者报告主配置平均下降约 0.56/1.75/0.45 分。附录 F 的 A100 单次计时显示恢复已有缓存比重跑 prefill 快，而每输出 token 时间约 45/42ms，与原模型相近。",
+        "limitations": "部分 passage retrieval 约下降 10 分、variable tracking 约下降 4.2 分，均值掩盖尾部退化。混合架构循环状态在 4K–11K 提示下约占完整存储请求的 73–81%，不能把压缩部分的比率当全部请求压缩比。codec 约 176 MiB，峰值 GPU 内存增加约 182 MiB；首次全量构建与完整恢复仍要求 KV 能装入显存。KVTC 对照为适配的非官方 PoC，缺少完整官方变体；部分评测 harness 和任务选择存在作者已说明的差异，计时为共享节点单次结果，不能推导稳定生产收益。",
+        "conclusion": "证据已支持",
+        "reproducibility": "作者给出训练与码流设计和详细消融，但未确认该工作完整官方代码。多 codec 训练成本为数十 GPU 小时量级，且只测单一混合骨干；未本地运行，证据为作者实验，不是独立复现。",
+        "sources": [
+          "https://arxiv.org/html/2610.36950v1",
+          "https://arxiv.org/abs/2610.36950"
+        ],
+        "reviewedAt": "2026-12-23",
+        "value": "压缩倍数的分母只包含被编码的部分。保留的原精度片段、循环状态和解码所需输入会改变完整成本，无法据此选定表格缓存的可独立恢复格式。",
+        "readScope": "沿用已存的正文审核和作者实验记录。本轮核对编码条件消融、保留区间、完整请求存储量和附录 F 的恢复及生成计时。"
+      },
+      "valueAssessment": {
+        "decision": "defer",
+        "closestId": "arxiv-2611.32954",
+        "priorJudgment": "LoomKV 对缓存实际存储字节、恢复正确性和读取代价分别测量，可用于评估上下文保存与加载。",
+        "comparison": "DCKV 在混合语言模型中训练专用编解码器，利用词元嵌入和已解码的邻居压缩部分 KV，生成前再还原。",
+        "countercheck": "消融表明即使移除部分条件信息也能压缩，附录 F 还比较了恢复与重新编码。短提示下循环状态占整份请求的大部分。",
+        "reason": "压缩倍数的分母只包含被编码的部分。保留的原精度片段、循环状态和解码所需输入会改变完整成本，无法据此选定表格缓存的可独立恢复格式。",
+        "transferEvidence": "对重复查询要能从存档恢复所需的全部上下文。表格没有天然的相邻词元条件，需把辅助信息和所保留状态都算入存储和读取。"
+      }
+    },
+    {
+      "paper": {
+        "id": "arxiv-2611.02230",
+        "title": "Who Should Score the Cache? Mid-Depth Layers Are the Best Judges of KV-Cache Eviction",
+        "date": "2026-11-01",
+        "updated": "2026-11-01",
+        "category": 5,
+        "section": "inference-efficiency",
+        "topicId": "llm-efficiency-transfer",
+        "topic": "LLM 推理优化迁移",
+        "related": [],
+        "status": "preprint",
+        "venue": "预印本",
+        "summary": "这项研究把决定哪些 KV 缓存应保留的评分层，与实际使用缓存的层分开。作者在21个语言模型上发现，中间层常能选出更有用的内容；一项 Llama3.1-8B、32K 输入实验将保留缓存从3.96GB压到45MB，解码由81增至113 token/s。不过压缩发生在完整预填充之后，峰值显存不降；评分还依赖当前问题，表格共享上下文效果待验证。",
+        "url": "https://arxiv.org/abs/2611.02230",
+        "pdf": "https://arxiv.org/pdf/2611.02230",
+        "code": null,
+        "aliases": [
+          "Mid-Depth KV Scoring"
+        ],
+        "keywords": [
+          "KV缓存淘汰",
+          "评分层",
+          "缓存压缩",
+          "SnapKV",
+          "预填充峰值",
+          "LLM迁移"
+        ],
+        "sources": [
+          "https://arxiv.org/abs/2611.02230",
+          "https://arxiv.org/html/2611.02230"
+        ],
+        "addedAt": "2026-11-06"
+      },
+      "withheldAt": "2026-12-23",
+      "reason": "收益取决于已知问题及任务，完整预填充的峰值也未下降。仍缺少证据说明如何一次选出可服务多批新样本的共享缓存，或在查询时重新评分能否抵消额外开销。",
+      "restoreWhen": "用独立校准集选层，在同一上下文的未见查询上分别测预先裁剪和逐次重评的误差、峰值与总耗时。",
+      "collectionHistory": [
+        {
+          "date": "2026-11-06",
+          "kind": "added"
+        }
+      ],
+      "qualityReview": {
+        "reviewStatus": "completed",
+        "claim": "KV淘汰中，评分层选择是重要变量，在所测检索任务中共享中间层评分经常优于每层自行打分。",
+        "contribution": "独立选择评分层与缓存所在层；用含答案跨度的独立校准集选择层深，再将同一保留token集合应用于多层多头。",
+        "evidence": "§3–7与附录B。21个LLM（18个逐层、3个Gemma共享），RULER8任务各25共200提示；校准集同任务但数据行不重叠。相同保留预算、4sink与32recent，比kvpress0.5.4 SnapKV。多数以mask模拟，200提示物理删除获得相同准确率。H200、Llama3.1-8B、32K、1%缓存，3.96GB→45MB、81→113token/s；5提示含1预热，其余取中位。",
+        "limitations": "完整prefill峰值未下降。层选择依赖任务和问题已知，不能直接服务问题无关共享上下文。多数任务为合成检索；预算按默认基线退化选取，未做所有模型/层比较的多重校正。大型新模型收益较小；少量计时提示非服务SLO测试。",
+        "conclusion": "证据已支持",
+        "reproducibility": "有任务、层搜索、窗口及kvpress基线版本；仅核实基线仓库，未将其冒充作者方法代码。无独立/本地复现。",
+        "sources": [
+          "https://arxiv.org/html/2611.02230",
+          "https://arxiv.org/abs/2611.02230"
+        ],
+        "reviewedAt": "2026-12-23",
+        "value": "收益取决于已知问题及任务，完整预填充的峰值也未下降。仍缺少证据说明如何一次选出可服务多批新样本的共享缓存，或在查询时重新评分能否抵消额外开销。",
+        "readScope": "沿用已存的正文审核和作者实验记录。本轮核对第 5 节的评分层选择、LongBench 分析、附录 A.9 的 DocFinQA 和附录 B 计时。"
+      },
+      "valueAssessment": {
+        "decision": "defer",
+        "closestId": "arxiv-2610.11784",
+        "priorJudgment": "QCOC 直接评估同一组压缩后的表格上下文能否服务后续未见查询。CISA 另测收到具体查询后如何选择缓存页。",
+        "comparison": "这篇工作让中间层替其他层决定要保留哪些词元，在校准时使用已知答案所在的片段，推理时已看到问题。",
+        "countercheck": "在合成检索上选出的评分层能迁移到 DocFinQA 的数字抽取。LongBench 开卷问答上，没有中间层超过各层自行评分的默认方案。",
+        "reason": "收益取决于已知问题及任务，完整预填充的峰值也未下降。仍缺少证据说明如何一次选出可服务多批新样本的共享缓存，或在查询时重新评分能否抵消额外开销。",
+        "transferEvidence": "语言模型可以在读完具体问题后裁剪缓存。表格批量预测需区分提前压缩整张支持表与查询到达后再筛选，并检验跨查询复用率。"
+      }
+    },
+    {
+      "paper": {
+        "id": "zenodo-24183936",
+        "title": "Razor: Learning What to Forget in the KV Cache with a Description-Length Price",
+        "date": "2026-11-13",
+        "updated": "2026-11-13",
+        "category": 5,
+        "section": "inference-efficiency",
+        "topicId": "llm-efficiency-transfer",
+        "status": "preprint",
+        "venue": "预印本",
+        "summary": "冻结语言模型，训练小型门控决定哪些缓存可删，以输出分布差异约束损失，再配合真正释放缓存的实现和分块编码。作者在 Qwen3-1.7B/4B 上报告显存收益；4k 检索任务删除约 76% 缓存后平均分下降约 2.3 点，重复词统计退化明显。仅单请求、小模型验证，未证明可直接迁移到表格推理。",
+        "url": "https://doi.org/10.5281/zenodo.24183936",
+        "pdf": "https://zenodo.org/api/records/24183936/files/razor_preprint.pdf/content",
+        "code": "https://github.com/Manaslu-AI/razor",
+        "aliases": [
+          "Razor"
+        ],
+        "keywords": [
+          "Razor",
+          "结构化数据"
+        ],
+        "related": [
+          6
+        ],
+        "sources": [
+          "https://doi.org/10.5281/zenodo.24183936",
+          "https://doi.org/10.5281/zenodo.24183935",
+          "https://github.com/Manaslu-AI/razor"
+        ],
+        "addedAt": "2026-11-17"
+      },
+      "withheldAt": "2026-12-23",
+      "reason": "无法在同一设置下分清删除与分块各自节省多少显存，以及为此付出了多少预测误差。单次长输入可以运行，不足以支持选择这套门控。",
+      "restoreWhen": "用同一模型和查询集实测分块但不删、分块加物理删除两种配置，同时报告保留率、质量、峰值和延迟。",
+      "collectionHistory": [
+        {
+          "date": "2026-11-17",
+          "kind": "added"
+        }
+      ],
+      "qualityReview": {
+        "reviewStatus": "completed",
+        "claim": "在Qwen3小模型和单请求参考实现上，学习缓存保留加实际删除可缓解缓存及长上下文编码显存压力，但有任务质量/短上下文速度代价。",
+        "contribution": "沿用KVzap门控结构，改用硬保留决策、输出KL与自动调整的内存价格训练；按KV头存储不同长度缓存，并将删除和分块prefill结合。",
+        "evidence": "正文§2–4/9，1282条≤1024token文档、1.7B门控29M参数、T4训练39分钟。RULER4k共650样本，5门控种子86.6±.6对无压缩88.9，约76%删除；同结构重训KVzap目标对照而非官方检查点。Qwen3-4B单T4 123k passkey可运行，KV2.84GB，未压缩单次prefill31k接近15GB、61k OOM。29k单次decode约2.9倍、8k反而慢7%；InfiniteBench100k每任务12例。",
+        "limitations": "RULER质量用掩码评估，显存/长上下文另用真实删除实现；两者须区分。速度是各长度单样本eager、batch1，未融合kernel或并发服务；无压缩chunked容量仅估计约40k。4B没有压缩方法对照，CWE聚合任务明显下降。阈值只控制平均删除率，每输入71–85%波动，不能作硬容量保证；训练/推理prefill隐状态不完全同分布。未测TFM/LimiX。",
+        "conclusion": "证据已支持",
+        "reproducibility": "已核对作者公开代码入口；实验结果属于作者报告，未在本机运行模型或做独立复现。",
+        "sources": [
+          "https://doi.org/10.5281/zenodo.24183936",
+          "https://doi.org/10.5281/zenodo.24183935",
+          "https://github.com/Manaslu-AI/razor"
+        ],
+        "reviewedAt": "2026-12-23",
+        "value": "无法在同一设置下分清删除与分块各自节省多少显存，以及为此付出了多少预测误差。单次长输入可以运行，不足以支持选择这套门控。",
+        "readScope": "沿用已存的正文审核和作者实验记录。本轮核对正文第 2–4 节、表 1、图 3、表 2 及局限中掩码、真实删除和分块基线的差别。"
+      },
+      "valueAssessment": {
+        "decision": "defer",
+        "closestId": "arxiv-2512.17452",
+        "priorJudgment": "WG-KV 已给出写入时筛选、实际分页存储和延迟的联合对照。",
+        "comparison": "Razor 学习按输出分布代价决定丢弃哪些缓存项，同时使用分块预填充。",
+        "countercheck": "作者确实运行了物理删除实现。4K 的主要质量结果来自掩码，长输入显存来自另一条执行路径，未压缩分块配置的容量上限依赖估算。",
+        "reason": "无法在同一设置下分清删除与分块各自节省多少显存，以及为此付出了多少预测误差。单次长输入可以运行，不足以支持选择这套门控。",
+        "transferEvidence": "表格端对应按行裁剪支持集缓存。要把分块降低的临时激活峰值与删除后减少的常驻字节分开，并在真实删除路径核对质量。"
+      }
+    },
+    {
+      "paper": {
+        "id": "arxiv-2611.20524",
+        "title": "GaugeRoPE: RoPE-Compatible Executable Latent Attention",
+        "date": "2026-11-16",
+        "updated": "2026-11-16",
+        "category": 5,
+        "section": "inference-efficiency",
+        "topicId": "llm-efficiency-transfer",
+        "status": "preprint",
+        "venue": "预印本",
+        "summary": "让压缩后的 KV 直接参与注意力，减少逐次重建历史缓存的计算；方法包含与 RoPE 相容的分量和近似残差。作者在 H100 上的长上下文解码测得收益，但短上下文单请求可变慢。5.85×存储压缩与2.48×解码加速来自不同精度配置，不能合并；LongBench亦有明显掉分。表格模型需先验证位置编码、掩码和预测精度。",
+        "url": "https://arxiv.org/abs/2611.20524",
+        "pdf": "https://arxiv.org/pdf/2611.20524",
+        "code": null,
+        "aliases": [
+          "GaugeRoPE"
+        ],
+        "keywords": [
+          "KV cache",
+          "latent attention",
+          "RoPE",
+          "decode throughput",
+          "LLM迁移"
+        ],
+        "related": [
+          6
+        ],
+        "sources": [
+          "https://arxiv.org/abs/2611.20524",
+          "https://arxiv.org/html/2611.20524v1"
+        ],
+        "addedAt": "2026-11-18"
+      },
+      "withheldAt": "2026-12-23",
+      "reason": "核心近似依赖旋转位置编码的配对结构。当前没有对齐目标表格模型的行列位置机制，也没有同一低精度执行配置下的质量、实际占用与查询时间对照。",
+      "restoreWhen": "明确能对应的表格注意力结构或给出不依赖旋转位置编码的实现，在同一执行配置报告精度、实际峰值及不同批量的查询延迟。",
+      "collectionHistory": [
+        {
+          "date": "2026-11-18",
+          "kind": "added"
+        }
+      ],
+      "qualityReview": {
+        "reviewStatus": "completed",
+        "claim": "在保留RoPE相容子空间并近似残差的前提下，低秩缓存可直接执行历史注意力，在所测长上下文解码下节省重建开销。",
+        "contribution": "相对Palu/ReCalKV的历史K/V重建及RoRoPE的实系数同频混合，刻画复线性相容映射并用独立残差K/V分支执行；不是完全等价、无损的注意力。",
+        "evidence": [
+          "Mistral-7B为主，另Qwen2.5与CodeLlama检查GQA/MHA；WikiText103训练段约200k/100k tokens校准，排除评测数据；RULER13任务×50、LongBench16任务×50同样本。",
+          "8/4bit组合KV压缩5.85×，RULER85.56 vs Full90.84；LongBench35.73 vs Full42.59、KIVI41.77。保留128近期原精度tokens后LongBench38.63，压缩约5.41×。",
+          "加速试验另用BF16缓存50%维度、保留256近期原精度tokens，H100PCIe、batch4、6×128步median，包含forward/argmax/cacheupdate但排除prefill。32K为Full2.18×，64K2.48×；batch1/8K仅Full0.56×，32K1.29×。",
+          "固定容量R1/R2、实/复系数、恢复残差RoPE等对照，揭示容量/位置近似导致质量损失；残差恢复可改善注意力但需重建。"
+        ],
+        "limitations": "均作者报告，未独立或本地复现。不能同时宣称5.85×压缩和2.48×加速，同一配置未做此组合实测。低位宽部分质量采用fakequant，需区分账面packed大小与实际运行内存；预填充和校准成本未计入解码吞吐。总体质量损失明显，迁移表格需检查无RoPE/双向掩码等架构差异。",
+        "conclusion": "证据已支持",
+        "reproducibility": "正文附录有校准/基线/测量细节和Triton执行说明；未核实作者独立代码发布；没有本地GPU结果。",
+        "sources": [
+          "https://arxiv.org/abs/2611.20524",
+          "https://arxiv.org/html/2611.20524v1"
+        ],
+        "reviewedAt": "2026-12-23",
+        "value": "核心近似依赖旋转位置编码的配对结构。当前没有对齐目标表格模型的行列位置机制，也没有同一低精度执行配置下的质量、实际占用与查询时间对照。",
+        "readScope": "沿用已存的正文审核和作者实验记录。本轮核对第 2–5 节的相容条件、表 1–3 以及附录 G 的执行精度、批量和计时范围。"
+      },
+      "valueAssessment": {
+        "decision": "defer",
+        "closestId": "arxiv-2611.09722",
+        "priorJudgment": "FOSCAR 直接测量了怎样把低位缓存的还原运算并入注意力，以及内核收益何时能传递到服务端。",
+        "comparison": "GaugeRoPE 保留与旋转位置编码相容的低维空间，允许在压缩表示上直接计算注意力。",
+        "countercheck": "作者在 H100 的长序列解码中测到了加速，但最高 5.85 倍压缩和 2.48 倍加速来自两种精度设置。短上下文、单请求时还可能更慢。",
+        "reason": "核心近似依赖旋转位置编码的配对结构。当前没有对齐目标表格模型的行列位置机制，也没有同一低精度执行配置下的质量、实际占用与查询时间对照。",
+        "transferEvidence": "目标操作是在读取压缩后的行列缓存时省去重建。应先核对位置编码和查询布局，再测短批量与长上下文下的盈亏点。"
+      }
+    },
+    {
+      "paper": {
+        "id": "arxiv-2611.21216",
+        "title": "MiSTiQ: MicroScaling Trellis Quantization for Extreme KV Cache Compression",
+        "date": "2026-11-16",
+        "updated": "2026-11-16",
+        "category": 5,
+        "section": "inference-efficiency",
+        "topicId": "llm-efficiency-transfer",
+        "status": "preprint",
+        "venue": "预印本",
+        "summary": "把 KV 缓存编码成 trellis 路径，按目标低精度格式重建，减少大码本存储并与 MX 计算衔接。作者在 Llama-3.1-8B、Qwen3-8B 上比较匹配位宽；约 1.25 bit 时优于所测量化基线，但数学任务准确率仍远低于 BF16。未提供端到端加速/峰值显存实测，代码计划录用后发布；用于表格缓存还需验证分布、编码开销和算子。",
+        "url": "https://arxiv.org/abs/2611.21216",
+        "pdf": "https://arxiv.org/pdf/2611.21216",
+        "code": null,
+        "aliases": [
+          "MiSTiQ"
+        ],
+        "keywords": [
+          "KV cache",
+          "trellis quantization",
+          "microscaling",
+          "LLM迁移",
+          "OOM"
+        ],
+        "related": [
+          6
+        ],
+        "sources": [
+          "https://arxiv.org/abs/2611.21216",
+          "https://arxiv.org/html/2611.21216v1"
+        ],
+        "addedAt": "2026-11-18"
+      },
+      "withheldAt": "2026-12-23",
+      "reason": "尚不清楚表格键值分布是否满足编码前提，也无法从位宽和任务得分推断建缓存的时间与临时峰值。缺少选择这种编码而放弃现有实现的依据。",
+      "restoreWhen": "在实测的支持行和查询行分布上检查误差，计入搜索、元数据、读取和还原成本，对比等有效位宽的可执行基线。",
+      "collectionHistory": [
+        {
+          "date": "2026-11-18",
+          "kind": "added"
+        }
+      ],
+      "qualityReview": {
+        "reviewStatus": "completed",
+        "claim": "在近似匹配的有效存储位宽下，MX-aware trellis 量化比所测码本基线更能保留部分LLM任务质量；不据此承诺实测推理加速。",
+        "contribution": "相对 QTIP 权重量化、NSNQuant/VecInfer 的显式码本，新增用于KV的beam-search编码及直接生成MX元素的哈希，并联合搜索块缩放与路径；有保留预处理只替换量化器的实验。",
+        "evidence": [
+          "Llama-3.1-8B-Instruct/Qwen3-8B，WikiText2、7个LongBench任务、GSM8K；H100，一般单卡、GSM8K四卡。有效位宽计入量化元数据，基线也转成同MX格式。",
+          "Table1约1.25bit UE5M3：GSM8K 35.48/52.46，而BF16为76.95/88.63，NSNQuant约1.24bit为23.12/29.04；更优相对排名不等于近乎无损。UE8M0下Llama LongBench35.79仍低于NSNQuant38.23。",
+          "Table2逐步替换trellis、MX-Hash和联合scale搜索；AppendixG.2固定VecInfer预处理，约1.25bit替换编码器改善指标，但该集成的绝对质量仍很低。"
+        ],
+        "limitations": "源自作者评测，未本地/独立复现；beam width128、长度1024、FP32编码搜索额外成本无端到端时间或峰值显存报告。基线被改成MX版本，不能推广为胜过原始最快实现。哈希依赖近高斯分布，表格K/V分布及硬件支持需另验。代码声明录用后发布，未核实录用。",
+        "conclusion": "证据已支持",
+        "reproducibility": "正文/附录给出Triton实现设置、离线哈希校准、码本适配与伪代码；未发布代码，本轮仅做正文审核。",
+        "sources": [
+          "https://arxiv.org/abs/2611.21216",
+          "https://arxiv.org/html/2611.21216v1"
+        ],
+        "reviewedAt": "2026-12-23",
+        "value": "尚不清楚表格键值分布是否满足编码前提，也无法从位宽和任务得分推断建缓存的时间与临时峰值。缺少选择这种编码而放弃现有实现的依据。",
+        "readScope": "沿用已存的正文审核和作者实验记录。本轮核对第 6 节表 1–2 的匹配位宽、附录 A 的编码设置和 G.2 的同预处理替换实验。"
+      },
+      "valueAssessment": {
+        "decision": "defer",
+        "closestId": "arxiv-2609.13031",
+        "priorJudgment": "现有表格注意力量化研究直接评估了支持行与查询行的尺度选择，并比较了长表上不同硬件和输入规模的速度收益。",
+        "comparison": "MiSTiQ 面向近高斯的语言模型缓存，用格形编码（trellis）和路径搜索压到很低的有效位宽，解码到微缩放格式。",
+        "countercheck": "匹配有效位宽后，部分低位设置优于所比量化器。但在约 1.25 位时数学题准确率仍明显低于 BF16。编码还要用宽度 128 的搜索。",
+        "reason": "尚不清楚表格键值分布是否满足编码前提，也无法从位宽和任务得分推断建缓存的时间与临时峰值。缺少选择这种编码而放弃现有实现的依据。",
+        "transferEvidence": "目标是复用多批查询的低位缓存。只有分布适配、后续查询能摊销首次编码开销时，路径搜索才有明确的部署意义。"
+      }
     }
   ]
 }

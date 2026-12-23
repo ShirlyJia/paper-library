@@ -705,7 +705,7 @@
       "id": "arxiv-2610.13724",
       "title": "Amortized Counterfactual Prediction with Graph Neural Networks",
       "date": "2026-10-09",
-      "updated": "2026-10-09",
+      "updated": "2026-11-24",
       "category": 3,
       "section": "causal-models",
       "topicId": "causal-unified",
@@ -714,7 +714,7 @@
       ],
       "status": "preprint",
       "venue": "预印本",
-      "summary": "CFGNP 用观测上下文编码与事实—反事实双图消息传递学习反事实分布，并测试从 10 节点向 30 节点图迁移。合成实验有积极结果，但训练使用基线没有的反事实样本对，优势不能全部归因于架构；观测数据下不可识别的问题仍不可识别。适合作为摊销因果推理的探索路线。",
+      "summary": "如果改变一个条件，同一个人的结果会怎样变化？CFGNP 用两张图分别表示实际情形和假设情形，让对应变量互相传递信息。作者保留输入和输出表示，只把图网络换成 Transformer，6 组合成任务和 1 组半合成贷款任务的平均预测误差都上升了。训练用到了模拟的反事实样本，真实贷款记录本身无法提供这种对照。",
       "url": "https://arxiv.org/abs/2610.13724",
       "pdf": "https://arxiv.org/pdf/2610.13724",
       "code": null,
@@ -729,7 +729,9 @@
       ],
       "sources": [
         "https://arxiv.org/abs/2610.13724",
-        "https://arxiv.org/html/2610.13724"
+        "https://arxiv.org/html/2610.13724",
+        "https://arxiv.org/abs/2610.13724v2",
+        "https://arxiv.org/html/2610.13724v2"
       ],
       "topic": "统一因果模型与路线",
       "addedAt": "2026-10-16"
@@ -6325,7 +6327,7 @@
       "id": "arxiv-2610.24798",
       "title": "Table Serialization Determines Which Relations Language Models Preserve",
       "date": "2026-10-17",
-      "updated": "2026-10-17",
+      "updated": "2026-10-29",
       "category": 5,
       "related": [
         4
@@ -6335,7 +6337,7 @@
       "topicId": "inference-mechanisms",
       "status": "preprint",
       "venue": "预印本",
-      "summary": "同一张表转成文字后，按行写和按列写会影响语言模型找答案的准确率。作者固定表格与问题，让 3 个小型指令模型按条件定位一行，再读取指定单元格：行多列少时按行写更好，行少列多时按列写并在每列旁标明字段名更好。可据此对比表格问答的输入格式；实验仅覆盖人工生成的数字表格和简单查找题，尚未证明对真实业务表格或大型模型同样有效，完整实验代码待公开。",
+      "summary": "作者把同一张数字表逐行写给语言模型，或逐列写并在每列旁标明字段名，让模型按条件查找一个值。64 行 4 列时，三个模型按行读的准确率高出 42.3 至 54 个百分点。换成 4 行 64 列，按列读反而高出 35 至 59 个百分点。按行读更容易找对行却读错列，按列读则相反。实验只涉及合成表格的单元格查找。",
       "url": "https://arxiv.org/abs/2610.24798",
       "pdf": "https://arxiv.org/pdf/2610.24798",
       "code": null,
@@ -6354,7 +6356,9 @@
       ],
       "sources": [
         "https://arxiv.org/abs/2610.24798",
-        "https://arxiv.org/html/2610.24798v1"
+        "https://arxiv.org/html/2610.24798v1",
+        "https://arxiv.org/abs/2610.24798v2",
+        "https://arxiv.org/html/2610.24798v2"
       ],
       "addedAt": "2026-10-20"
     },
@@ -7311,42 +7315,6 @@
       "sources": [
         "https://arxiv.org/abs/2610.38210",
         "https://arxiv.org/html/2610.38210v1"
-      ],
-      "addedAt": "2026-10-30"
-    },
-    {
-      "id": "arxiv-2610.36950",
-      "title": "DCKV: Learned Transform Coding of the Prompt KV Cache in Hybrid Language Models",
-      "date": "2026-10-27",
-      "updated": "2026-10-27",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "topic": "LLM 推理优化与迁移",
-      "related": [
-        6
-      ],
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "为 Qwen3.5-2B 的提示词 KV 训练变换与熵编码器，减小缓存保存、传输的体积，再于生成前还原完整 BF16 KV。作者在多组长上下文任务中得到较大的存储压缩与有限平均质量下降，但部分检索任务退化明显，运行峰值显存还增加约 182 MiB。适合研究离线缓存，不是直接解决 GPU OOM 或加速解码的方法。",
-      "url": "https://arxiv.org/abs/2610.36950",
-      "pdf": "https://arxiv.org/pdf/2610.36950",
-      "code": null,
-      "aliases": [
-        "DCKV"
-      ],
-      "keywords": [
-        "LLM迁移",
-        "KV缓存存储",
-        "学习压缩",
-        "熵编码",
-        "混合架构",
-        "缓存恢复",
-        "离线缓存"
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2610.36950",
-        "https://arxiv.org/html/2610.36950v1"
       ],
       "addedAt": "2026-10-30"
     },
@@ -9180,39 +9148,6 @@
       "addedAt": "2026-11-06"
     },
     {
-      "id": "arxiv-2611.02230",
-      "title": "Who Should Score the Cache? Mid-Depth Layers Are the Best Judges of KV-Cache Eviction",
-      "date": "2026-11-01",
-      "updated": "2026-11-01",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "topic": "LLM 推理优化迁移",
-      "related": [],
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "这项研究把决定哪些 KV 缓存应保留的评分层，与实际使用缓存的层分开。作者在21个语言模型上发现，中间层常能选出更有用的内容；一项 Llama3.1-8B、32K 输入实验将保留缓存从3.96GB压到45MB，解码由81增至113 token/s。不过压缩发生在完整预填充之后，峰值显存不降；评分还依赖当前问题，表格共享上下文效果待验证。",
-      "url": "https://arxiv.org/abs/2611.02230",
-      "pdf": "https://arxiv.org/pdf/2611.02230",
-      "code": null,
-      "aliases": [
-        "Mid-Depth KV Scoring"
-      ],
-      "keywords": [
-        "KV缓存淘汰",
-        "评分层",
-        "缓存压缩",
-        "SnapKV",
-        "预填充峰值",
-        "LLM迁移"
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2611.02230",
-        "https://arxiv.org/html/2611.02230"
-      ],
-      "addedAt": "2026-11-06"
-    },
-    {
       "id": "arxiv-2611.05012",
       "title": "Rethinking GA2Ms: performance and out-of-distribution generalisation",
       "date": "2026-11-03",
@@ -9330,43 +9265,6 @@
       "addedAt": "2026-11-09"
     },
     {
-      "id": "arxiv-2607.17715",
-      "title": "C2KV: Compressed and Composable KV Cache Reuse for Efficient LLM Inference",
-      "date": "2026-07-20",
-      "updated": "2026-07-20",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "topic": "LLM 推理优化与迁移",
-      "related": [
-        6
-      ],
-      "status": "published",
-      "venue": "KDD 2026",
-      "summary": "冻结 LLM，训练额外 QKV 投影和压缩 token，把离线编码的文档压成可重新拼接的 KV。LongBench 与消融显示压缩、拼接训练和位置重对齐有作用，但部分任务精度下降。作者计时排除了离线提取以及系统/查询预填充，不能当作完整首答耗时。代码公开；借鉴表格跨查询缓存前，需适配注意力结构并计入额外训练。",
-      "url": "https://arxiv.org/abs/2607.17715",
-      "pdf": "https://arxiv.org/pdf/2607.17715",
-      "code": "https://github.com/s7a9/C2KV",
-      "aliases": [
-        "C2KV",
-        "C²KV"
-      ],
-      "keywords": [
-        "LLM 推理迁移",
-        "KV 缓存",
-        "显存",
-        "推理效率"
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2607.17715",
-        "https://arxiv.org/html/2607.17715",
-        "https://github.com/s7a9/C2KV",
-        "https://doi.org/10.1145/3770855.3817715",
-        "https://api.crossref.org/works/10.1145/3770855.3817715"
-      ],
-      "addedAt": "2026-11-09"
-    },
-    {
       "id": "arxiv-2606.02964",
       "title": "Multi-Segment Attention: Enabling Efficient KV-Cache Management for Faster Large Language Model Serving",
       "date": "2026-06-01",
@@ -9395,37 +9293,6 @@
       "sources": [
         "https://arxiv.org/abs/2606.02964",
         "https://arxiv.org/html/2606.02964"
-      ],
-      "addedAt": "2026-11-09"
-    },
-    {
-      "id": "arxiv-2605.24022",
-      "title": "Adaptive KV Cache Reuse for Fast Long-Context LLM Serving",
-      "date": "2026-05-20",
-      "updated": "2026-10-04",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "topic": "LLM 推理优化与迁移",
-      "related": [],
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "CacheTune 离线分析 KV 的频率结构，在线只重算选中的位置，其余缓存从 CPU 或磁盘加载，并按硬件调整重算比例。作者在 3 个 LLM、5 个长文本任务上报告首答加速，平均任务得分保留约95%，并非无损。用于表格缓存修复需重新验证选点准则、掩码与搬运收益；低带宽下仍可能受 I/O 限制。",
-      "url": "https://arxiv.org/abs/2605.24022",
-      "pdf": "https://arxiv.org/pdf/2605.24022",
-      "code": null,
-      "aliases": [
-        "CacheTune"
-      ],
-      "keywords": [
-        "LLM 推理迁移",
-        "KV 缓存",
-        "显存",
-        "推理效率"
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2605.24022",
-        "https://arxiv.org/html/2605.24022"
       ],
       "addedAt": "2026-11-09"
     },
@@ -10202,39 +10069,6 @@
       "addedAt": "2026-11-12"
     },
     {
-      "id": "usenix-fast26-solidattention",
-      "title": "SolidAttention: Low-Latency SSD-based Serving on Memory-Constrained PCs",
-      "date": "2026-02",
-      "updated": "2026-02",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "topic": "LLM 推理优化与迁移",
-      "status": "published",
-      "venue": "FAST 2026",
-      "url": "https://www.usenix.org/conference/fast26/presentation/zheng",
-      "pdf": "https://www.usenix.org/system/files/fast26-zheng.pdf",
-      "code": null,
-      "aliases": [
-        "SolidAttention"
-      ],
-      "keywords": [
-        "KV缓存",
-        "SSD卸载",
-        "预取",
-        "I/O重叠",
-        "OOM",
-        "LLM迁移"
-      ],
-      "related": [],
-      "summary": "将 KV 存在 SSD，通过合并读写块、根据历史选择预取和重叠计算与 I/O 降低等待。作者在受限内存 PC 上相对 SSD 卸载加稀疏注意力基线，报告长上下文推理最高约3.1倍加速；质量仍有小幅变化。可借鉴卸载与调度，但没有证明解决首次编码激活 OOM，表格查询是否具备连续解码的局部性仍需测量。",
-      "sources": [
-        "https://www.usenix.org/conference/fast26/presentation/zheng",
-        "https://www.usenix.org/system/files/fast26-zheng.pdf"
-      ],
-      "addedAt": "2026-11-12"
-    },
-    {
       "id": "doi-10.5281-zenodo.24115801",
       "title": "Ranking Commits by Size Beats Tabular Foundation Models Given Twenty Labels in Just-in-Time Defect Prediction",
       "date": "2026-11-10",
@@ -10511,38 +10345,6 @@
         "https://arxiv.org/abs/2606.03347",
         "https://arxiv.org/html/2606.03347",
         "https://proceedings.mlr.press/v306/kim26bh.html"
-      ],
-      "addedAt": "2026-11-13"
-    },
-    {
-      "id": "arxiv-2606.00872",
-      "title": "Images as Tables: In-Context Learning with TabPFN for Low-Data Detection of AI-Generated Images",
-      "date": "2026-05-30",
-      "updated": "2026-05-30",
-      "category": 4,
-      "section": "semantic-fusion",
-      "topicId": "multimodal-schema",
-      "status": "preprint",
-      "venue": "预印本",
-      "url": "https://arxiv.org/abs/2606.00872",
-      "pdf": "https://arxiv.org/pdf/2606.00872",
-      "code": "https://github.com/jpwalter30/Towards-Generalizable-Detection-of-AI-Generated-Images",
-      "aliases": [
-        "Images as Tables"
-      ],
-      "keywords": [
-        "图像嵌入",
-        "少样本分类",
-        "跨生成器迁移"
-      ],
-      "related": [
-        1,
-        5
-      ],
-      "summary": "将冻结DINOv3图像表示经PCA变成表格特征，再交给TabPFN判断图片真假。在GenImage八种生成器中，小样本和部分跨生成器迁移优于所比LATTE；高样本混合评测反而落后。未测压缩等真实扰动，也没有量化部署速度。",
-      "sources": [
-        "https://arxiv.org/abs/2606.00872",
-        "https://arxiv.org/html/2606.00872"
       ],
       "addedAt": "2026-11-13"
     },
@@ -11546,37 +11348,6 @@
       "addedAt": "2026-11-17"
     },
     {
-      "id": "zenodo-24183936",
-      "title": "Razor: Learning What to Forget in the KV Cache with a Description-Length Price",
-      "date": "2026-11-13",
-      "updated": "2026-11-13",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "冻结语言模型，训练小型门控决定哪些缓存可删，以输出分布差异约束损失，再配合真正释放缓存的实现和分块编码。作者在 Qwen3-1.7B/4B 上报告显存收益；4k 检索任务删除约 76% 缓存后平均分下降约 2.3 点，重复词统计退化明显。仅单请求、小模型验证，未证明可直接迁移到表格推理。",
-      "url": "https://doi.org/10.5281/zenodo.24183936",
-      "pdf": "https://zenodo.org/api/records/24183936/files/razor_preprint.pdf/content",
-      "code": "https://github.com/Manaslu-AI/razor",
-      "aliases": [
-        "Razor"
-      ],
-      "keywords": [
-        "Razor",
-        "结构化数据"
-      ],
-      "related": [
-        6
-      ],
-      "sources": [
-        "https://doi.org/10.5281/zenodo.24183936",
-        "https://doi.org/10.5281/zenodo.24183935",
-        "https://github.com/Manaslu-AI/razor"
-      ],
-      "addedAt": "2026-11-17"
-    },
-    {
       "id": "rs-11112632-v1",
       "title": "Estimand-Relative Validity and Context-Driven Instability of Shapley Explanations for Tabular Foundation Models",
       "date": "2026-11-12",
@@ -11774,72 +11545,6 @@
       "sources": [
         "https://arxiv.org/abs/2609.32167",
         "https://arxiv.org/html/2609.32167v1"
-      ],
-      "addedAt": "2026-11-18"
-    },
-    {
-      "id": "arxiv-2611.21216",
-      "title": "MiSTiQ: MicroScaling Trellis Quantization for Extreme KV Cache Compression",
-      "date": "2026-11-16",
-      "updated": "2026-11-16",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "把 KV 缓存编码成 trellis 路径，按目标低精度格式重建，减少大码本存储并与 MX 计算衔接。作者在 Llama-3.1-8B、Qwen3-8B 上比较匹配位宽；约 1.25 bit 时优于所测量化基线，但数学任务准确率仍远低于 BF16。未提供端到端加速/峰值显存实测，代码计划录用后发布；用于表格缓存还需验证分布、编码开销和算子。",
-      "url": "https://arxiv.org/abs/2611.21216",
-      "pdf": "https://arxiv.org/pdf/2611.21216",
-      "code": null,
-      "aliases": [
-        "MiSTiQ"
-      ],
-      "keywords": [
-        "KV cache",
-        "trellis quantization",
-        "microscaling",
-        "LLM迁移",
-        "OOM"
-      ],
-      "related": [
-        6
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2611.21216",
-        "https://arxiv.org/html/2611.21216v1"
-      ],
-      "addedAt": "2026-11-18"
-    },
-    {
-      "id": "arxiv-2611.20524",
-      "title": "GaugeRoPE: RoPE-Compatible Executable Latent Attention",
-      "date": "2026-11-16",
-      "updated": "2026-11-16",
-      "category": 5,
-      "section": "inference-efficiency",
-      "topicId": "llm-efficiency-transfer",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "让压缩后的 KV 直接参与注意力，减少逐次重建历史缓存的计算；方法包含与 RoPE 相容的分量和近似残差。作者在 H100 上的长上下文解码测得收益，但短上下文单请求可变慢。5.85×存储压缩与2.48×解码加速来自不同精度配置，不能合并；LongBench亦有明显掉分。表格模型需先验证位置编码、掩码和预测精度。",
-      "url": "https://arxiv.org/abs/2611.20524",
-      "pdf": "https://arxiv.org/pdf/2611.20524",
-      "code": null,
-      "aliases": [
-        "GaugeRoPE"
-      ],
-      "keywords": [
-        "KV cache",
-        "latent attention",
-        "RoPE",
-        "decode throughput",
-        "LLM迁移"
-      ],
-      "related": [
-        6
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2611.20524",
-        "https://arxiv.org/html/2611.20524v1"
       ],
       "addedAt": "2026-11-18"
     },
@@ -19034,7 +18739,6 @@
       "added": [
         "arxiv-2509.00326",
         "arxiv-2610.35023",
-        "arxiv-2610.36950",
         "arxiv-2610.37001",
         "arxiv-2610.37737",
         "arxiv-2610.38210",
@@ -19120,7 +18824,6 @@
       "added": [
         "arxiv-2611.01022",
         "arxiv-2611.01489",
-        "arxiv-2611.02230",
         "arxiv-2611.03200",
         "arxiv-2611.04137",
         "arxiv-2611.05012",
@@ -19131,10 +18834,8 @@
     {
       "date": "2026-11-09",
       "added": [
-        "arxiv-2605.24022",
         "arxiv-2606.02964",
         "arxiv-2606.06302",
-        "arxiv-2607.17715",
         "arxiv-2611.07542",
         "arxiv-2611.07886"
       ],
@@ -19180,8 +18881,7 @@
         "arxiv-2608.06842",
         "arxiv-2609.11838",
         "doi-10.3390-electronics15194397",
-        "doi-10.5281-zenodo.24115801",
-        "usenix-fast26-solidattention"
+        "doi-10.5281-zenodo.24115801"
       ],
       "updated": [
         "arxiv-2608.02157"
@@ -19194,7 +18894,6 @@
         "arxiv-2605.10896",
         "arxiv-2605.21544",
         "arxiv-2605.22892",
-        "arxiv-2606.00872",
         "arxiv-2606.03347",
         "arxiv-2606.04876",
         "arxiv-2611.09722",
@@ -19240,8 +18939,7 @@
         "arxiv-2611.14697",
         "arxiv-2611.17600",
         "biorxiv-2026.11.03.764067",
-        "rs-11112632-v1",
-        "zenodo-24183936"
+        "rs-11112632-v1"
       ],
       "updated": [
         "arxiv-2602.11139"
@@ -19253,9 +18951,7 @@
         "arxiv-2609.32167",
         "arxiv-2611.18774",
         "arxiv-2611.20174",
-        "arxiv-2611.20468",
-        "arxiv-2611.20524",
-        "arxiv-2611.21216"
+        "arxiv-2611.20468"
       ],
       "updated": [
         "arxiv-2609.17895"
@@ -19639,6 +19335,8 @@
       ],
       "updated": [
         "arxiv-2610.10832",
+        "arxiv-2610.13724",
+        "arxiv-2610.24798",
         "arxiv-2611.01022",
         "arxiv-2612.07148"
       ]
