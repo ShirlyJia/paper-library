@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "结构化数据论文库",
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "description": "围绕表格基础模型与结构化决策，按研究领域、子方向和具体议题整理模型、方法及应用证据。",
   "categories": [
     {
@@ -4708,9 +4708,9 @@
     },
     {
       "id": "arxiv-2610.10832",
-      "title": "MotherTree: Meta-learning on synthetic data improves decision tree training",
+      "title": "MotherTree: Meta-learning on synthetic data improves gradient-based decision tree training",
       "date": "2026-10-07",
-      "updated": "2026-10-07",
+      "updated": "2026-12-18",
       "category": 1,
       "section": "industry-models",
       "topicId": "tabular-releases",
@@ -4721,7 +4721,7 @@
       "topic": "通用表格模型",
       "status": "preprint",
       "venue": "预印本",
-      "summary": "MotherTree 用 Transformer 根据新表格一次生成可独立运行的硬决策树，并可进一步优化生成的树参数。它在合成任务上学习建树方式，无需参考树作为监督；在树大小匹配的两组基准上与传统、可微及蒸馏树比较，优势主要出现在小样本二分类。生成树与把教师模型蒸馏成树是不同路线。",
+      "summary": "MotherTree 根据带标签的表格一次生成一棵决策树，也能用这棵树初始化后续梯度训练。在 TabArena 二分类任务、200 行训练预算下，直接生成树的平均 AUC 为 0.695，从头训练相同结构的 GradTree 为 0.635。多分类时两者次序反转，生成树后继续训练更有用。",
       "url": "https://arxiv.org/abs/2610.10832",
       "pdf": "https://arxiv.org/pdf/2610.10832",
       "code": null,
@@ -4733,7 +4733,8 @@
       ],
       "aliases": [
         "MotherTree",
-        "MotherTree-Tune"
+        "MotherTree-Tune",
+        "MotherTree: Meta-learning on synthetic data improves decision tree training"
       ],
       "sources": [
         "https://arxiv.org/abs/2610.10832",
@@ -9112,7 +9113,7 @@
       "id": "arxiv-2611.01022",
       "title": "Jet-QSparse: Accelerating Agentic LLM Inference with 4-Bit Sparse Attention",
       "date": "2026-10-31",
-      "updated": "2026-10-31",
+      "updated": "2026-12-17",
       "category": 5,
       "section": "inference-efficiency",
       "topicId": "llm-efficiency-transfer",
@@ -17367,7 +17368,7 @@
       "pdf": "https://arxiv.org/pdf/2612.07148",
       "title": "FinJev: A System One Model for Multi-Task Financial Risk Scoring",
       "date": "2026-12-04",
-      "updated": "2026-12-04",
+      "updated": "2026-12-19",
       "category": 1,
       "section": "industry-applications",
       "topicId": "credit-risk",
@@ -18321,6 +18322,344 @@
         "https://doi.org/10.1007/978-3-032-45473-7_16"
       ],
       "addedAt": "2026-12-22"
+    },
+    {
+      "id": "arxiv-2612.34571",
+      "url": "https://arxiv.org/abs/2612.34571",
+      "pdf": "https://arxiv.org/pdf/2612.34571",
+      "title": "XPFN: Learning Zero-Shot Tabular Prediction and Explanation from Prior-Sampled Response Functions",
+      "date": "2026-12-21",
+      "updated": "2026-12-21",
+      "category": 1,
+      "section": "industry-models",
+      "topicId": "tabular-releases",
+      "related": [
+        3,
+        5
+      ],
+      "topic": "通用表格模型",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "XPFN 一次前向计算同时给出回归预测和每列的贡献。作者用已知生成函数检验两件事，解释能否还原模型自身的判断，模型又能否还原真实函数。只给 64 行示例时，前一项相关系数为 0.990，后一项为 0.926。模型可以忠实地解释一个不够准确的预测。",
+      "code": "https://github.com/ruid7181/XPFN",
+      "keywords": [
+        "回归",
+        "特征归因",
+        "干预式 Shapley 值",
+        "解释忠实度",
+        "响应函数",
+        "零样本预测"
+      ],
+      "aliases": [
+        "XPFN"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.34571",
+        "https://arxiv.org/pdf/2612.34571",
+        "https://arxiv.org/html/2612.34571",
+        "https://github.com/ruid7181/XPFN"
+      ],
+      "addedAt": "2026-12-23"
+    },
+    {
+      "id": "arxiv-2612.34534",
+      "url": "https://arxiv.org/abs/2612.34534",
+      "pdf": "https://arxiv.org/pdf/2612.34534",
+      "title": "Tabular Foundation Models for Time Series Segmentation: A Case Study in Subsurface Stratification",
+      "date": "2026-12-21",
+      "updated": "2026-12-21",
+      "category": 1,
+      "section": "industry-applications",
+      "topicId": "engineering-applications",
+      "related": [
+        4,
+        6
+      ],
+      "topic": "工业与工程预测",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "按深度逐点判断土层类别，容易把连续地层切得过碎。作者在 TabPFN-3.5 给出的类别概率上惩罚相邻点频繁换类，留出地区的分段 F1 从 0.049 升到 0.293。随机森林采用同样处理也有明显改善，和表格基模未拉开显著差距。",
+      "code": null,
+      "keywords": [
+        "地层划分",
+        "时序分段",
+        "滑动窗口",
+        "TabPFN-3.5",
+        "条件随机场",
+        "Viterbi"
+      ],
+      "aliases": [
+        "地层剖面分段",
+        "TabPFN 时序分段"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.34534",
+        "https://arxiv.org/pdf/2612.34534",
+        "https://arxiv.org/html/2612.34534"
+      ],
+      "addedAt": "2026-12-23"
+    },
+    {
+      "id": "zenodo-23967812",
+      "url": "https://zenodo.org/records/24116441",
+      "pdf": "https://zenodo.org/records/24116441/files/p5_preprint_v5.pdf",
+      "title": "Why Stratified Few-Label Evaluation Changes the Scores of Tabular Foundation Models: An Exact Bayesian Account",
+      "date": "2026-11-05",
+      "updated": "2026-11-10",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "general-benchmarks",
+      "related": [
+        2,
+        5
+      ],
+      "topic": "通用评测与泛化",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "标注总量相同，保证每类都有样本后，各类标一样多还是随机抽，仍能改变模型排名。50 张真实表上，作者只改抽样方式，按宏平均 F1 比较的六组模型中有四组排位反转。同一批预测改用针对宏平均 F1 的分类规则，两种抽样下各组分差的变化都不超过 0.014。",
+      "code": null,
+      "keywords": [
+        "少样本学习",
+        "按类抽样",
+        "类别先验",
+        "平衡准确率",
+        "宏平均 F1",
+        "TabICLv2"
+      ],
+      "aliases": [
+        "少样本评测中的类别比例",
+        "An Exact-Bayes Account of the Few-Label Protocol Gap in Tabular Foundation Models",
+        "少样本评测"
+      ],
+      "sources": [
+        "https://zenodo.org/records/24116441",
+        "https://zenodo.org/records/24116441/files/p5_preprint_v5.pdf",
+        "https://zenodo.org/api/records/24116441/versions",
+        "https://zenodo.org/records/23967812"
+      ],
+      "addedAt": "2026-12-23"
+    },
+    {
+      "id": "arxiv-2610.28855",
+      "url": "https://arxiv.org/abs/2610.28855",
+      "pdf": "https://arxiv.org/pdf/2610.28855",
+      "title": "Speedrunning Relational Foundation Model Pretraining",
+      "date": "2026-10-20",
+      "updated": "2026-10-20",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "semantic-relational-benchmarks",
+      "related": [],
+      "topic": "表格表示与多表评测",
+      "status": "workshop",
+      "venue": "NeurIPS 2026 CODEC-FM Workshop",
+      "summary": "关系模型在新数据库上达到目标分数，总共要等多久？在单张 H200 上，作者的最快一次记录耗时约 306 秒，其中验证就花了 183 秒。给注意力加入外键类型后，三次配对实验的平均收益还随优化器和正则化组合变号。更换训练方案时要把验证耗时和评估频率一起记下来。",
+      "code": "https://github.com/kunumi/nanoRT",
+      "keywords": [
+        "关系预训练",
+        "RelBench",
+        "外键类型",
+        "训练耗时",
+        "验证成本",
+        "Muon"
+      ],
+      "aliases": [
+        "modded-nanoRT",
+        "nanoRT"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2610.28855",
+        "https://arxiv.org/pdf/2610.28855",
+        "https://arxiv.org/html/2610.28855",
+        "https://github.com/kunumi/nanoRT"
+      ],
+      "addedAt": "2026-12-23"
+    },
+    {
+      "id": "arxiv-2612.32445",
+      "url": "https://arxiv.org/abs/2612.32445",
+      "pdf": "https://arxiv.org/pdf/2612.32445",
+      "title": "Decision-TabPFN: Ordering Perishables under Unknown Demand Cycles",
+      "date": "2026-12-19",
+      "updated": "2026-12-19",
+      "category": 2,
+      "section": "prediction-decisions",
+      "topicId": "scores-routing",
+      "related": [
+        1,
+        5
+      ],
+      "topic": "评分、选项与模型路由",
+      "status": "published",
+      "venue": "ICLR 2027（作者注明已录用）",
+      "summary": "保质期只有三天，门店该按预测需求备货，还是让模型给每个订货量估算利润？作者用 10 家门店的销售记录模拟订货。缺货即损失、先进先出且无固定费用时，预测需求再加安全库存平均每天多赚 80.31 个利润单位。改为缺货顺延、后进先出并收取固定订货费，直接评分在全部 10 家店占优。三项规则一起改动，无法单独归因。",
+      "code": null,
+      "keywords": [
+        "库存决策",
+        "易腐品订货",
+        "需求周期",
+        "安全库存",
+        "直接动作评分",
+        "TabPFN v2"
+      ],
+      "aliases": [
+        "Decision-TabPFN"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.32445",
+        "https://arxiv.org/pdf/2612.32445"
+      ],
+      "addedAt": "2026-12-23"
+    },
+    {
+      "id": "arxiv-2612.31767",
+      "url": "https://arxiv.org/abs/2612.31767",
+      "pdf": "https://arxiv.org/pdf/2612.31767",
+      "title": "OMEN: An Order-Modular Approach to Meta-Learned Bayesian Causal Discovery",
+      "date": "2026-12-19",
+      "updated": "2026-12-19",
+      "category": 3,
+      "section": "causal-discovery",
+      "topicId": "causal-graphs",
+      "related": [],
+      "topic": "因果图恢复",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "OMEN 先决定变量顺序，再为每个变量生成可能的父节点，输出一组因果图及其不确定性。五变量模拟中能枚举所有候选图，OMEN 比 AVICI 和 BCNP 更接近精确后验。换到 Sachs 真实数据，AVICI 对真实边的排序更准。整张图的概率分配和单条边的排序需要分开检验。",
+      "code": null,
+      "keywords": [
+        "贝叶斯因果发现",
+        "图后验",
+        "拓扑序",
+        "父节点集合",
+        "AVICI",
+        "BCNP"
+      ],
+      "aliases": [
+        "OMEN"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.31767",
+        "https://arxiv.org/pdf/2612.31767",
+        "https://arxiv.org/html/2612.31767"
+      ],
+      "addedAt": "2026-12-23"
+    },
+    {
+      "id": "arxiv-2612.35368",
+      "url": "https://arxiv.org/abs/2612.35368",
+      "pdf": "https://arxiv.org/pdf/2612.35368",
+      "title": "Portable In-Context Sets for Tabular Foundation Models via Derivative-Free Evolutionary Prototype Generation",
+      "date": "2026-12-21",
+      "updated": "2026-12-21",
+      "category": 5,
+      "section": "inference-efficiency",
+      "topicId": "context-compression",
+      "related": [
+        1
+      ],
+      "topic": "输入压缩",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "一批合成样本能否在不同表格模型间共用？PICS 用折外预测和真标签来搜索样本取值。38 个 TabArena 分类任务、9 种跨模型组合下，行数预算为训练集的 1% 时，平均 AUC 比同等行数的类别均衡随机抽样高 0.0423。预算放宽到 8%，平均差距接近零。前期搜索成本要靠同一张表上的反复查询分摊。",
+      "code": "https://github.com/oroelipas/PICS",
+      "keywords": [
+        "合成原型",
+        "上下文压缩",
+        "TabArena",
+        "跨模型迁移",
+        "近邻检索",
+        "差分进化"
+      ],
+      "aliases": [
+        "PICS",
+        "Portable In-Context Sets"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.35368",
+        "https://arxiv.org/pdf/2612.35368",
+        "https://arxiv.org/html/2612.35368",
+        "https://github.com/oroelipas/PICS"
+      ],
+      "addedAt": "2026-12-23"
+    },
+    {
+      "id": "arxiv-2612.31665",
+      "url": "https://arxiv.org/abs/2612.31665",
+      "pdf": "https://arxiv.org/pdf/2612.31665",
+      "title": "When Does Fine-Tuning Help Tabular Foundation Models?",
+      "date": "2026-12-18",
+      "updated": "2026-12-18",
+      "category": 6,
+      "section": "adaptation-target",
+      "topicId": "parameter-finetuning",
+      "related": [
+        1,
+        5
+      ],
+      "topic": "参数微调",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "表格模型值得微调吗？作者在 51 个 TabArena 数据集和 4 个额外任务上比较 8 款模型。按验证集选权重，8 款的平均归一化得分都提高了。直接用第 100 轮的权重，5 款 TabPFN 和 TabICLv2 都回到或低于未微调水平。即使挑了轮次，个别任务仍会退步。",
+      "code": "https://github.com/hujuDev/tfm-finetuning",
+      "keywords": [
+        "监督微调",
+        "验证集",
+        "早停",
+        "TabArena",
+        "TabICLv2",
+        "TabPFN-3.5"
+      ],
+      "aliases": [
+        "表格基模微调对照",
+        "When Does Fine-Tuning Help",
+        "TFM Fine-Tuning",
+        "微调实验"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.31665",
+        "https://arxiv.org/pdf/2612.31665",
+        "https://arxiv.org/html/2612.31665",
+        "https://github.com/hujuDev/tfm-finetuning"
+      ],
+      "addedAt": "2026-12-23"
+    },
+    {
+      "id": "arxiv-2612.34981",
+      "url": "https://arxiv.org/abs/2612.34981",
+      "pdf": "https://arxiv.org/pdf/2612.34981",
+      "title": "CoCoTab: Learning Column Correlations to Fine-Tune Tabular Foundation Models for Insurance Classification",
+      "date": "2026-12-21",
+      "updated": "2026-12-21",
+      "category": 6,
+      "section": "adaptation-target",
+      "topicId": "parameter-finetuning",
+      "related": [
+        1,
+        4
+      ],
+      "topic": "参数微调",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "CoCoTab 冻结表格模型，用可学习的列关系和语言模型反复给出的字段分组适配保险分类。长期医疗险数据上，TabICL v2 读取一万行类别均衡的样本时，全量微调与 CoCoTab 的 AUC 只差 0.0016。改用随机抽样，两者相差 0.0364。复现实验需要同时控制上下文的类别比例和行数。",
+      "code": null,
+      "keywords": [
+        "保险分类",
+        "列相关性",
+        "轻量微调",
+        "超图",
+        "TabArena",
+        "TabICL v2"
+      ],
+      "aliases": [
+        "CoCoTab"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.34981",
+        "https://arxiv.org/pdf/2612.34981",
+        "https://arxiv.org/html/2612.34981"
+      ],
+      "addedAt": "2026-12-23"
     }
   ],
   "collectionUpdates": [
@@ -19384,6 +19723,25 @@
         "doi-10-3390-electronics15245932"
       ],
       "updated": []
+    },
+    {
+      "date": "2026-12-23",
+      "added": [
+        "arxiv-2610.28855",
+        "arxiv-2612.31665",
+        "arxiv-2612.31767",
+        "arxiv-2612.32445",
+        "arxiv-2612.34534",
+        "arxiv-2612.34571",
+        "arxiv-2612.34981",
+        "arxiv-2612.35368",
+        "zenodo-23967812"
+      ],
+      "updated": [
+        "arxiv-2610.10832",
+        "arxiv-2611.01022",
+        "arxiv-2612.07148"
+      ]
     }
   ]
 }

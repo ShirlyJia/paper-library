@@ -1999,6 +1999,24 @@
       "sources": [
         "https://arxiv.org/abs/2612.30997"
       ]
+    },
+    {
+      "name": "XPFN",
+      "paperIds": [
+        "arxiv-2612.34571"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.34571"
+      ]
+    },
+    {
+      "name": "OMEN",
+      "paperIds": [
+        "arxiv-2612.31767"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.31767"
+      ]
     }
   ]
 }
