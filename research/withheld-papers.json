@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-23",
   "description": "暂缓或按用户选择移出公开目录的原始条目；保留稳定 ID、原收录日期和完整历史，满足各条目恢复条件后可恢复。",
   "papers": [
     {
@@ -5758,6 +5758,288 @@
         "closestId": "arxiv-2607.24688",
         "comparison": "Beyond Scale and Generation 比较固定模型家族的记录匹配方式。CIPEL 关注网页表格中单元格与知识库实体的链接。",
         "reason": "按邻格文字多少分组时，样本难度也可能改变。不能据此判断给同一条待匹配记录增加文字是否值得。"
+      }
+    },
+    {
+      "paper": {
+        "id": "arxiv-2612.34534",
+        "url": "https://arxiv.org/abs/2612.34534",
+        "pdf": "https://arxiv.org/pdf/2612.34534",
+        "title": "Tabular Foundation Models for Time Series Segmentation: A Case Study in Subsurface Stratification",
+        "date": "2026-12-21",
+        "updated": "2026-12-21",
+        "category": 1,
+        "section": "industry-applications",
+        "topicId": "engineering-applications",
+        "related": [
+          4,
+          6
+        ],
+        "topic": "工业与工程预测",
+        "status": "preprint",
+        "venue": "预印本",
+        "summary": "按深度逐点判断土层类别，容易把连续地层切得过碎。作者在 TabPFN-3.5 给出的类别概率上惩罚相邻点频繁换类，留出地区的分段 F1 从 0.049 升到 0.293。随机森林采用同样处理也有明显改善，和表格基模未拉开显著差距。",
+        "code": null,
+        "keywords": [
+          "地层划分",
+          "时序分段",
+          "滑动窗口",
+          "TabPFN-3.5",
+          "条件随机场",
+          "Viterbi"
+        ],
+        "aliases": [
+          "地层剖面分段",
+          "TabPFN 时序分段"
+        ],
+        "sources": [
+          "https://arxiv.org/abs/2612.34534",
+          "https://arxiv.org/pdf/2612.34534",
+          "https://arxiv.org/html/2612.34534"
+        ],
+        "addedAt": "2026-12-23"
+      },
+      "withheldAt": "2026-12-23",
+      "reason": "跨地区地层分段的增益集中在序列解码，树模型加相同约束后没有显著差距。单一勘探任务尚不能支持更换表格基模或推广分段方法。",
+      "restoreWhen": "在第二类序列任务上固定解码和特征窗口，检验基模的额外贡献，或补充在线可用信息下的独立对照。",
+      "collectionHistory": [
+        {
+          "date": "2026-12-23",
+          "kind": "added"
+        }
+      ],
+      "qualityReview": {
+        "reviewStatus": "completed",
+        "claim": "对地层剖面做离线分段时，限制相邻点的类别切换能改善窗口分类器的分段质量，收益并非某个基模独有。",
+        "contribution": "将每个深度的测量和局部窗口统计量转成一行，对全剖面用线性链条件随机场和 Viterbi 求解，在多个分类器上独立打开或关闭这一步。",
+        "evidence": "§3–4、表 1–2。真实数据按地区留出 123 条剖面，294 条训练、73 条验证。每种模型在验证集选切换代价。4,000 行上下文、101 点居中窗口，三种子均值，在 IoU 阈值 0.5 下，TabPFN-3.5 的分段 F1 为 0.049→0.293，使用相同 4,000 行的随机森林为 0.034→0.266，XGBoost 为 0.024→0.260。",
+        "limitations": "真实实验只有一种勘探任务。按 51 个地点汇总后，树模型加相同解码流程与表格基模没有显著差距。居中窗口和全序列解码要访问后续测量值，不支持在线因果预测。",
+        "value": "跨地区地层分段的增益集中在序列解码，树模型加相同约束后没有显著差距。单一勘探任务尚不能支持更换表格基模或推广分段方法。",
+        "reproducibility": "文章说明真实数据出处、区域留出方式和参数搜索，未独立复现。",
+        "conclusion": "证据已支持",
+        "sources": [
+          "https://arxiv.org/abs/2612.34534",
+          "https://arxiv.org/pdf/2612.34534",
+          "https://arxiv.org/html/2612.34534"
+        ],
+        "readScope": "§3.1–3.2、§4.1–4.2 表 1–2、§6。"
+      },
+      "valueAssessment": {
+        "decision": "defer",
+        "closestId": "arxiv-2608.04174",
+        "comparison": "TS2TabPFN 为整段序列给一个标签。此处每个位置都要预测，跨区域测试把窗口特征、分类器和分段约束的贡献拆开。",
+        "countercheck": "在相同的序列约束下树模型没有显著落后。最直接的证据是同一分类器打开和关闭解码的差异，不能归为更强的基模。",
+        "reason": "跨地区地层分段的增益集中在序列解码，树模型加相同约束后没有显著差距。单一勘探任务尚不能支持更换表格基模或推广分段方法。"
+      }
+    },
+    {
+      "paper": {
+        "id": "arxiv-2610.28855",
+        "url": "https://arxiv.org/abs/2610.28855",
+        "pdf": "https://arxiv.org/pdf/2610.28855",
+        "title": "Speedrunning Relational Foundation Model Pretraining",
+        "date": "2026-10-20",
+        "updated": "2026-10-20",
+        "category": 1,
+        "section": "industry-benchmarks",
+        "topicId": "semantic-relational-benchmarks",
+        "related": [],
+        "topic": "表格表示与多表评测",
+        "status": "workshop",
+        "venue": "NeurIPS 2026 CODEC-FM Workshop",
+        "summary": "关系模型在新数据库上达到目标分数，总共要等多久？在单张 H200 上，作者的最快一次记录耗时约 306 秒，其中验证就花了 183 秒。给注意力加入外键类型后，三次配对实验的平均收益还随优化器和正则化组合变号。更换训练方案时要把验证耗时和评估频率一起记下来。",
+        "code": "https://github.com/kunumi/nanoRT",
+        "keywords": [
+          "关系预训练",
+          "RelBench",
+          "外键类型",
+          "训练耗时",
+          "验证成本",
+          "Muon"
+        ],
+        "aliases": [
+          "modded-nanoRT",
+          "nanoRT"
+        ],
+        "sources": [
+          "https://arxiv.org/abs/2610.28855",
+          "https://arxiv.org/pdf/2610.28855",
+          "https://arxiv.org/html/2610.28855",
+          "https://github.com/kunumi/nanoRT"
+        ],
+        "addedAt": "2026-12-23"
+      },
+      "withheldAt": "2026-12-23",
+      "reason": "首次验分间隔不一致，多项设置同时更改。一个开发用数据库中验证占时的比例无法支持选择新的训练配置。",
+      "restoreWhen": "对齐首次验证与后续间隔，在未参与开发的数据库上以相同预算重复单因素对照。",
+      "collectionHistory": [
+        {
+          "date": "2026-12-23",
+          "kind": "added"
+        }
+      ],
+      "qualityReview": {
+        "reviewStatus": "completed",
+        "claim": "在指定数据库和验证频率下，首次确认达标的总耗时里，验证开销已超过模型更新。",
+        "contribution": "用固定 RelBench 验证数据、硬件和目标 AUROC 衡量训练流程，从运行记录与配对实验分别考察总时长和各组件对质量的影响。",
+        "evidence": "§3–5 表 1–3、图 2。在其余数据库上训练，按 rel-Avito 两任务合并 AUROC 0.81621 验收。单张 H200，100 次更新后首次验证得到 0.871392，训练 122.67 秒、验证 182.96 秒。三种子配对下，加外键类型的注意力在 AdamW 上平均少 1.21 个 AUROC 百分点，在 Muon 和 SIGReg 下平均多 3.56 个点。",
+        "limitations": "两方案分别每 100 与 500 步首次验证，达标时间是上界。基准开发使用 rel-Avito，合并 AUROC 受跨任务尺度影响，三种子估计波动大，不能将整套方案的加速归于单个组件。",
+        "value": "首次验分间隔不一致，多项设置同时更改。一个开发用数据库中验证占时的比例无法支持选择新的训练配置。",
+        "reproducibility": "作者公开 nanoRT 仓库，已核对入口，未在本地复跑。Workshop 来源为作者 arXiv 注记。",
+        "conclusion": "证据已支持",
+        "sources": [
+          "https://arxiv.org/abs/2610.28855",
+          "https://arxiv.org/pdf/2610.28855",
+          "https://arxiv.org/html/2610.28855",
+          "https://github.com/kunumi/nanoRT"
+        ],
+        "readScope": "§3 协议与划分、§4.1 注意力、§5.1–5.3、§6、作者仓库。"
+      },
+      "valueAssessment": {
+        "decision": "defer",
+        "closestId": "arxiv-2407.20060",
+        "comparison": "RelBench 提供关系预测任务，RT-J 着重上下文效率。本篇在数据库留出和单卡条件下拆分训练、验证的达标时间，另以配对实验观察外键表示和优化器组合。",
+        "countercheck": "正文的累计纪录同时改变多项设置，验证间隔也不一致。只保留同一记录中验证占 59.9% 的直接计时和受控配置的方向差异。",
+        "reason": "首次验分间隔不一致，多项设置同时更改。一个开发用数据库中验证占时的比例无法支持选择新的训练配置。"
+      }
+    },
+    {
+      "paper": {
+        "id": "arxiv-2612.31767",
+        "url": "https://arxiv.org/abs/2612.31767",
+        "pdf": "https://arxiv.org/pdf/2612.31767",
+        "title": "OMEN: An Order-Modular Approach to Meta-Learned Bayesian Causal Discovery",
+        "date": "2026-12-19",
+        "updated": "2026-12-19",
+        "category": 3,
+        "section": "causal-discovery",
+        "topicId": "causal-graphs",
+        "related": [],
+        "topic": "因果图恢复",
+        "status": "preprint",
+        "venue": "预印本",
+        "summary": "OMEN 先决定变量顺序，再为每个变量生成可能的父节点，输出一组因果图及其不确定性。五变量模拟中能枚举所有候选图，OMEN 比 AVICI 和 BCNP 更接近精确后验。换到 Sachs 真实数据，AVICI 对真实边的排序更准。整张图的概率分配和单条边的排序需要分开检验。",
+        "code": null,
+        "keywords": [
+          "贝叶斯因果发现",
+          "图后验",
+          "拓扑序",
+          "父节点集合",
+          "AVICI",
+          "BCNP"
+        ],
+        "aliases": [
+          "OMEN"
+        ],
+        "sources": [
+          "https://arxiv.org/abs/2612.31767",
+          "https://arxiv.org/pdf/2612.31767",
+          "https://arxiv.org/html/2612.31767"
+        ],
+        "addedAt": "2026-12-23"
+      },
+      "withheldAt": "2026-12-23",
+      "reason": "整图后验优势只在可枚举的五变量实验得到验证。真实数据的边排序没有改善，也没检验用图分布做干预决策是否更准。",
+      "restoreWhen": "给出更大规模图的校准验证，或补充相同数据条件下对下游干预估计的受控比较。",
+      "collectionHistory": [
+        {
+          "date": "2026-12-23",
+          "kind": "added"
+        }
+      ],
+      "qualityReview": {
+        "reviewStatus": "completed",
+        "claim": "在可枚举的线性高斯任务中，OMEN 比相同训练数据下的两个直接对照更接近精确图后验。",
+        "contribution": "联合学习拓扑序和父节点集合的概率，利用次序和图的联合似然训练，允许同一子节点的候选父边相互依赖。",
+        "evidence": "§3.2、§4.1–4.2 图 3。五个变量、29,281 张有向无环图，每档 50 个测试集，每集两万次采样。100 条观测时整图总变差距离 OMEN 0.336、BCNP 0.568、AVICI 0.606，精确采样参考为 0.044。将损失改成 BCNP 的训练方式，距离变为 0.87。",
+        "limitations": "可精确核对的规模只有五个变量。真实 Sachs 八个划分上的边 AUROC 为 0.639，低于 AVICI 的 0.719；观测数据的因果方向仍受可识别性限制。",
+        "value": "整图后验优势只在可枚举的五变量实验得到验证。真实数据的边排序没有改善，也没检验用图分布做干预决策是否更准。",
+        "reproducibility": "正文及附录说明模拟器与评估协议，结果来自作者，未自行训练或枚举。",
+        "conclusion": "证据已支持",
+        "sources": [
+          "https://arxiv.org/abs/2612.31767",
+          "https://arxiv.org/pdf/2612.31767",
+          "https://arxiv.org/html/2612.31767"
+        ],
+        "readScope": "§3.2、§4.1–4.6 图 3 与表 3、附录 G 局限。"
+      },
+      "valueAssessment": {
+        "decision": "defer",
+        "closestId": "arxiv-2205.12934",
+        "comparison": "与 AVICI 同训练数据，直接在可枚举图空间对完整概率分布作检验。同期分组有向图研究关注条件独立结构，未解决这项分布检验。",
+        "countercheck": "精确采样对照仍好得多，真实 Sachs 的边排序也未超过 AVICI。结论限于可枚举环境下对图分布的逼近。",
+        "reason": "整图后验优势只在可枚举的五变量实验得到验证。真实数据的边排序没有改善，也没检验用图分布做干预决策是否更准。"
+      }
+    },
+    {
+      "paper": {
+        "id": "arxiv-2612.34981",
+        "url": "https://arxiv.org/abs/2612.34981",
+        "pdf": "https://arxiv.org/pdf/2612.34981",
+        "title": "CoCoTab: Learning Column Correlations to Fine-Tune Tabular Foundation Models for Insurance Classification",
+        "date": "2026-12-21",
+        "updated": "2026-12-21",
+        "category": 6,
+        "section": "adaptation-target",
+        "topicId": "parameter-finetuning",
+        "related": [
+          1,
+          4
+        ],
+        "topic": "参数微调",
+        "status": "preprint",
+        "venue": "预印本",
+        "summary": "CoCoTab 冻结表格模型，用可学习的列关系和语言模型反复给出的字段分组适配保险分类。长期医疗险数据上，TabICL v2 读取一万行类别均衡的样本时，全量微调与 CoCoTab 的 AUC 只差 0.0016。改用随机抽样，两者相差 0.0364。复现实验需要同时控制上下文的类别比例和行数。",
+        "code": null,
+        "keywords": [
+          "保险分类",
+          "列相关性",
+          "轻量微调",
+          "超图",
+          "TabArena",
+          "TabICL v2"
+        ],
+        "aliases": [
+          "CoCoTab"
+        ],
+        "sources": [
+          "https://arxiv.org/abs/2612.34981",
+          "https://arxiv.org/pdf/2612.34981",
+          "https://arxiv.org/html/2612.34981"
+        ],
+        "addedAt": "2026-12-23"
+      },
+      "withheldAt": "2026-12-23",
+      "reason": "固定一万行、改成均衡采样后，长期医疗险的 AUC 差距只剩 0.0016，未报告差值不确定性。参数更少没有带来更快推理，缺少跨期验证，暂不据此替换现有适配方法。",
+      "restoreWhen": "在相同采样和训练预算下做跨期或独立保单验证，隔离字段关系建模的收益，并报告差值区间或实际资源节省。",
+      "collectionHistory": [
+        {
+          "date": "2026-12-23",
+          "kind": "added"
+        }
+      ],
+      "qualityReview": {
+        "reviewStatus": "completed",
+        "claim": "在长期医疗险数据上，同样的一万行上下文预算下，列关系微调相对全量微调的 AUC 差距随采样方式有所变化。",
+        "contribution": "学习列对的关系，并汇总语言模型多次给出的列分组，引入超图卷积和结构损失。在固定基模下交叉比较上下文抽样和适配方法。",
+        "evidence": "§4–5、表 1、2、5–7。337 万行、632 列，正类占 2.11%，分层 7:2:1，验证早停、三种子。TabICL v2 下，随机一万行时冻结、全量和 CoCoTab 的 AUC 为 0.5686、0.5347、0.5711，类别平衡后为 0.5758、0.5951、0.5967。表 7 报可训练参数 62,074 对 27,552,258，推理耗时 28.0 对 21.7 秒。TabArena 二分类也给出结果。",
+        "limitations": "私有数据无跨期验证，分层切分不能验证未来保单。未给表 5 各差值的不确定性，不能主张显著领先；推理也未随可训练参数减少而加快。",
+        "value": "固定一万行、改成均衡采样后，长期医疗险的 AUC 差距只剩 0.0016，未报告差值不确定性。参数更少没有带来更快推理，缺少跨期验证，暂不据此替换现有适配方法。",
+        "reproducibility": "公开基准可对照。保险原表未取得，资源数字限于作者环境，未复现。",
+        "conclusion": "证据已支持",
+        "sources": [
+          "https://arxiv.org/abs/2612.34981",
+          "https://arxiv.org/pdf/2612.34981",
+          "https://arxiv.org/html/2612.34981"
+        ],
+        "readScope": "§4 自适应图与共识分组、§5.1–5.6 表 1–7、§6 局限。"
+      },
+      "valueAssessment": {
+        "decision": "defer",
+        "closestId": "arxiv-2506.08982",
+        "comparison": "前作比较全量、LoRA 与输入微调，本批八模型对照研究选轮次。此处固定基模和上下文行数，给出不平衡保险表上随机与均衡取样的交叉对照。",
+        "countercheck": "均衡取样后，长期医疗险的两种微调方法几乎打平。TALENT 二分类去掉超图只少 0.0004 AUC。保留对照和参数规模信息，不能推断字段分组普遍优于全量微调。",
+        "reason": "固定一万行、改成均衡采样后，长期医疗险的 AUC 差距只剩 0.0016，未报告差值不确定性。参数更少没有带来更快推理，缺少跨期验证，暂不据此替换现有适配方法。"
       }
     }
   ]

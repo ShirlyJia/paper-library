@@ -176,10 +176,12 @@
     {
       "name": "RefineICL",
       "paperIds": [
-        "arxiv-2609.27679"
+        "arxiv-2609.27679",
+        "report-refineicl-2"
       ],
       "sources": [
-        "https://arxiv.org/abs/2609.27679"
+        "https://arxiv.org/abs/2609.27679",
+        "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/blob/main/refineicl-2-technical-report.pdf"
       ]
     },
     {

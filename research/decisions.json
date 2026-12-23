@@ -26457,5 +26457,174 @@
       "evidence": "同一基准上比较多种分布微调目标和评分，目标与最佳评测分数不总一致。",
       "limitations": "与已收 ScoringBench 共用评测基础，§4 未隔离训练预算、容量和优化设置。作为早期补录，待同算力、独立划分上的损失选择效应或可复核的新结论。"
     }
+  },
+  {
+    "id": "report-refineicl-2",
+    "title": "RefineICL-2: Thinking in Two Spaces — Error-Driven Feature Generation for Tabular Foundation Models",
+    "url": "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/blob/main/refineicl-2-technical-report.pdf",
+    "sourceUpdated": "2026-12-22",
+    "decision": "included",
+    "reviewedAt": "2026-12-23",
+    "reason": "决定大集成是否需要对每个成员逐一适配时，有了只适配一小组输入、测量变化方向的直接对照。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "把同一组输入适配前后的预测变化用于修正原有大集成，作者观察到 38 个 TabArena 分类数据集中的 26 个得到改善。",
+      "contribution": "在预测空间与表示空间分别利用训练表内部留出的误差选取特征，分类时将八组匹配输入的适配前后变化有界地转移给四十八组预测的集成。",
+      "evidence": "§4.3 图 9、§5–6 与附录 I.1 表 7。二分类在对数几率上取变化量的一半并截断。沿用报告的对手集合，48 组预测为 1991.3 Elo，配对修正为 2013.0。594 个划分中 303 胜、107 平、184 负。完整系统相对 8 组原生模型提升 57.0 Elo，涉及多项改动。",
+      "limitations": "基准比较用于开发。增加计算量和改变集成规模都影响结果，不能将完整系统的收益都归给配对迁移。报告与模型卡的参考池及候选版本不同，回归使用另一套策略。",
+      "value": "可用同样的留出划分比较直接平均、只增加输入组合、转移适配变化三种策略，并测量每项推理成本。",
+      "reproducibility": "已核对 PDF 和公开仓库的实现、参考池与评测说明。结果为作者报告，未独立复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/blob/main/refineicl-2-technical-report.pdf",
+        "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/resolve/main/refineicl-2-technical-report.pdf",
+        "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2",
+        "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/commit/9ce2e6201e2059beee1569a474489ba33c76a17e",
+        "https://labindex.ai/outputs/ant-group/refineicl-2/"
+      ],
+      "readScope": "§1–2、§4.3、§5–6、附录 I.1–I.3 表 7–9 及作者 README。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2609.27679",
+      "comparison": "初代研究支持集标签如何在前向中更新表示。二代研究冻结模型时如何用留出误差生成特征，并把小集成的适配增量转给大集成。",
+      "countercheck": "单纯增加独立预测也有收益。固定已有 48 组预测再增加配对修正后，仍有 26/38 个数据集改善，但 184 个划分退步。",
+      "reason": "决定大集成是否需要对每个成员逐一适配时，有了只适配一小组输入、测量变化方向的直接对照。"
+    },
+    "readingValue": "评估自适应集成时，可以分别关掉这两步，逐个任务看收益来自哪里。",
+    "brief": "在 38 个 TabArena 分类任务中，13 个只在调整预测组合时改善，5 个只在调整样本表示时改善，14 个两种方法都有效。"
+  },
+  {
+    "id": "arxiv-2612.34534",
+    "title": "Tabular Foundation Models for Time Series Segmentation: A Case Study in Subsurface Stratification",
+    "url": "https://arxiv.org/abs/2612.34534",
+    "sourceUpdated": "2026-12-21",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-23",
+    "reason": "跨地区地层分段的增益集中在序列解码，树模型加相同约束后没有显著差距。单一勘探任务尚不能支持更换表格基模或推广分段方法。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "对地层剖面做离线分段时，限制相邻点的类别切换能改善窗口分类器的分段质量，收益并非某个基模独有。",
+      "contribution": "将每个深度的测量和局部窗口统计量转成一行，对全剖面用线性链条件随机场和 Viterbi 求解，在多个分类器上独立打开或关闭这一步。",
+      "evidence": "§3–4、表 1–2。真实数据按地区留出 123 条剖面，294 条训练、73 条验证。每种模型在验证集选切换代价。4,000 行上下文、101 点居中窗口，三种子均值，在 IoU 阈值 0.5 下，TabPFN-3.5 的分段 F1 为 0.049→0.293，使用相同 4,000 行的随机森林为 0.034→0.266，XGBoost 为 0.024→0.260。",
+      "limitations": "真实实验只有一种勘探任务。按 51 个地点汇总后，树模型加相同解码流程与表格基模没有显著差距。居中窗口和全序列解码要访问后续测量值，不支持在线因果预测。",
+      "value": "跨地区地层分段的增益集中在序列解码，树模型加相同约束后没有显著差距。单一勘探任务尚不能支持更换表格基模或推广分段方法。",
+      "reproducibility": "文章说明真实数据出处、区域留出方式和参数搜索，未独立复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.34534",
+        "https://arxiv.org/pdf/2612.34534",
+        "https://arxiv.org/html/2612.34534"
+      ],
+      "readScope": "§3.1–3.2、§4.1–4.2 表 1–2、§6。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2608.04174",
+      "comparison": "TS2TabPFN 为整段序列给一个标签。此处每个位置都要预测，跨区域测试把窗口特征、分类器和分段约束的贡献拆开。",
+      "countercheck": "在相同的序列约束下树模型没有显著落后。最直接的证据是同一分类器打开和关闭解码的差异，不能归为更强的基模。",
+      "reason": "跨地区地层分段的增益集中在序列解码，树模型加相同约束后没有显著差距。单一勘探任务尚不能支持更换表格基模或推广分段方法。"
+    },
+    "restoreWhen": "在第二类序列任务上固定解码和特征窗口，检验基模的额外贡献，或补充在线可用信息下的独立对照。"
+  },
+  {
+    "id": "arxiv-2610.28855",
+    "title": "Speedrunning Relational Foundation Model Pretraining",
+    "url": "https://arxiv.org/abs/2610.28855",
+    "sourceUpdated": "2026-10-20",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-23",
+    "reason": "首次验分间隔不一致，多项设置同时更改。一个开发用数据库中验证占时的比例无法支持选择新的训练配置。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在指定数据库和验证频率下，首次确认达标的总耗时里，验证开销已超过模型更新。",
+      "contribution": "用固定 RelBench 验证数据、硬件和目标 AUROC 衡量训练流程，从运行记录与配对实验分别考察总时长和各组件对质量的影响。",
+      "evidence": "§3–5 表 1–3、图 2。在其余数据库上训练，按 rel-Avito 两任务合并 AUROC 0.81621 验收。单张 H200，100 次更新后首次验证得到 0.871392，训练 122.67 秒、验证 182.96 秒。三种子配对下，加外键类型的注意力在 AdamW 上平均少 1.21 个 AUROC 百分点，在 Muon 和 SIGReg 下平均多 3.56 个点。",
+      "limitations": "两方案分别每 100 与 500 步首次验证，达标时间是上界。基准开发使用 rel-Avito，合并 AUROC 受跨任务尺度影响，三种子估计波动大，不能将整套方案的加速归于单个组件。",
+      "value": "首次验分间隔不一致，多项设置同时更改。一个开发用数据库中验证占时的比例无法支持选择新的训练配置。",
+      "reproducibility": "作者公开 nanoRT 仓库，已核对入口，未在本地复跑。Workshop 来源为作者 arXiv 注记。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2610.28855",
+        "https://arxiv.org/pdf/2610.28855",
+        "https://arxiv.org/html/2610.28855",
+        "https://github.com/kunumi/nanoRT"
+      ],
+      "readScope": "§3 协议与划分、§4.1 注意力、§5.1–5.3、§6、作者仓库。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2407.20060",
+      "comparison": "RelBench 提供关系预测任务，RT-J 着重上下文效率。本篇在数据库留出和单卡条件下拆分训练、验证的达标时间，另以配对实验观察外键表示和优化器组合。",
+      "countercheck": "正文的累计纪录同时改变多项设置，验证间隔也不一致。只保留同一记录中验证占 59.9% 的直接计时和受控配置的方向差异。",
+      "reason": "首次验分间隔不一致，多项设置同时更改。一个开发用数据库中验证占时的比例无法支持选择新的训练配置。"
+    },
+    "restoreWhen": "对齐首次验证与后续间隔，在未参与开发的数据库上以相同预算重复单因素对照。"
+  },
+  {
+    "id": "arxiv-2612.31767",
+    "title": "OMEN: An Order-Modular Approach to Meta-Learned Bayesian Causal Discovery",
+    "url": "https://arxiv.org/abs/2612.31767",
+    "sourceUpdated": "2026-12-19",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-23",
+    "reason": "整图后验优势只在可枚举的五变量实验得到验证。真实数据的边排序没有改善，也没检验用图分布做干预决策是否更准。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在可枚举的线性高斯任务中，OMEN 比相同训练数据下的两个直接对照更接近精确图后验。",
+      "contribution": "联合学习拓扑序和父节点集合的概率，利用次序和图的联合似然训练，允许同一子节点的候选父边相互依赖。",
+      "evidence": "§3.2、§4.1–4.2 图 3。五个变量、29,281 张有向无环图，每档 50 个测试集，每集两万次采样。100 条观测时整图总变差距离 OMEN 0.336、BCNP 0.568、AVICI 0.606，精确采样参考为 0.044。将损失改成 BCNP 的训练方式，距离变为 0.87。",
+      "limitations": "可精确核对的规模只有五个变量。真实 Sachs 八个划分上的边 AUROC 为 0.639，低于 AVICI 的 0.719；观测数据的因果方向仍受可识别性限制。",
+      "value": "整图后验优势只在可枚举的五变量实验得到验证。真实数据的边排序没有改善，也没检验用图分布做干预决策是否更准。",
+      "reproducibility": "正文及附录说明模拟器与评估协议，结果来自作者，未自行训练或枚举。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.31767",
+        "https://arxiv.org/pdf/2612.31767",
+        "https://arxiv.org/html/2612.31767"
+      ],
+      "readScope": "§3.2、§4.1–4.6 图 3 与表 3、附录 G 局限。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2205.12934",
+      "comparison": "与 AVICI 同训练数据，直接在可枚举图空间对完整概率分布作检验。同期分组有向图研究关注条件独立结构，未解决这项分布检验。",
+      "countercheck": "精确采样对照仍好得多，真实 Sachs 的边排序也未超过 AVICI。结论限于可枚举环境下对图分布的逼近。",
+      "reason": "整图后验优势只在可枚举的五变量实验得到验证。真实数据的边排序没有改善，也没检验用图分布做干预决策是否更准。"
+    },
+    "restoreWhen": "给出更大规模图的校准验证，或补充相同数据条件下对下游干预估计的受控比较。"
+  },
+  {
+    "id": "arxiv-2612.34981",
+    "title": "CoCoTab: Learning Column Correlations to Fine-Tune Tabular Foundation Models for Insurance Classification",
+    "url": "https://arxiv.org/abs/2612.34981",
+    "sourceUpdated": "2026-12-21",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-23",
+    "reason": "固定一万行、改成均衡采样后，长期医疗险的 AUC 差距只剩 0.0016，未报告差值不确定性。参数更少没有带来更快推理，缺少跨期验证，暂不据此替换现有适配方法。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在长期医疗险数据上，同样的一万行上下文预算下，列关系微调相对全量微调的 AUC 差距随采样方式有所变化。",
+      "contribution": "学习列对的关系，并汇总语言模型多次给出的列分组，引入超图卷积和结构损失。在固定基模下交叉比较上下文抽样和适配方法。",
+      "evidence": "§4–5、表 1、2、5–7。337 万行、632 列，正类占 2.11%，分层 7:2:1，验证早停、三种子。TabICL v2 下，随机一万行时冻结、全量和 CoCoTab 的 AUC 为 0.5686、0.5347、0.5711，类别平衡后为 0.5758、0.5951、0.5967。表 7 报可训练参数 62,074 对 27,552,258，推理耗时 28.0 对 21.7 秒。TabArena 二分类也给出结果。",
+      "limitations": "私有数据无跨期验证，分层切分不能验证未来保单。未给表 5 各差值的不确定性，不能主张显著领先；推理也未随可训练参数减少而加快。",
+      "value": "固定一万行、改成均衡采样后，长期医疗险的 AUC 差距只剩 0.0016，未报告差值不确定性。参数更少没有带来更快推理，缺少跨期验证，暂不据此替换现有适配方法。",
+      "reproducibility": "公开基准可对照。保险原表未取得，资源数字限于作者环境，未复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.34981",
+        "https://arxiv.org/pdf/2612.34981",
+        "https://arxiv.org/html/2612.34981"
+      ],
+      "readScope": "§4 自适应图与共识分组、§5.1–5.6 表 1–7、§6 局限。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2506.08982",
+      "comparison": "前作比较全量、LoRA 与输入微调，本批八模型对照研究选轮次。此处固定基模和上下文行数，给出不平衡保险表上随机与均衡取样的交叉对照。",
+      "countercheck": "均衡取样后，长期医疗险的两种微调方法几乎打平。TALENT 二分类去掉超图只少 0.0004 AUC。保留对照和参数规模信息，不能推断字段分组普遍优于全量微调。",
+      "reason": "固定一万行、改成均衡采样后，长期医疗险的 AUC 差距只剩 0.0016，未报告差值不确定性。参数更少没有带来更快推理，缺少跨期验证，暂不据此替换现有适配方法。"
+    },
+    "restoreWhen": "在相同采样和训练预算下做跨期或独立保单验证，隔离字段关系建模的收益，并报告差值区间或实际资源节省。"
   }
 ]
