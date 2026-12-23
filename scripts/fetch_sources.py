@@ -83,14 +83,23 @@ def fetch(job, out, keep_raw):
         return {**job, "status": "failed", "error": str(error)}
 
 
-def family_jobs():
-    """One official (non-arXiv) source per family, falling back to its latest arXiv abstract."""
+def family_jobs(families=None):
+    """Watch release surfaces separately. An individual paper only checks that version."""
     jobs = []
-    for index, family in enumerate(json.loads((ROOT / "research/model-families.json").read_text())["families"]):
-        official = [u for u in family["sources"] if "arxiv.org" not in u] or [u for u in family["sources"] if "/abs/" in u]
-        if official:
-            jobs.append({"name": f"{index:02d}-{re.sub(r'[^A-Za-z0-9]+', '-', family['name']).strip('-')}",
-                         "family": family["name"], "url": official[-1].removesuffix(".git")})
+    if families is None:
+        families = json.loads((ROOT / "research/model-families.json").read_text())["families"]
+    for index, family in enumerate(families):
+        sources = family["sources"]
+        pages = list(family.get("releasePages", []))
+        for source in sources:
+            if match := re.match(r"^(https://(?:github\.com|huggingface\.co)/(?!blog/|spaces/|datasets/)[\w.-]+/[\w.-]+)", source):
+                pages.append(match[1].removesuffix(".git"))
+        official = [u for u in sources if "arxiv.org" not in u] or [u for u in sources if "/abs/" in u]
+        urls = list(dict.fromkeys(pages)) or official[-1:]
+        for number, url in enumerate(urls):
+            suffix = f"-{number + 1}" if number else ""
+            jobs.append({"name": f"{index:02d}-{re.sub(r'[^A-Za-z0-9]+', '-', family['name']).strip('-')}{suffix}",
+                         "family": family["name"], "url": url, "scope": "release-page" if pages else "known-paper-only"})
     return jobs
 
 
@@ -122,7 +131,8 @@ def main():
     failed = [r for r in results if r["status"] != "fetched"]
     if args.families:
         # Same run format as collector reports, so collect:finish can advance the weekly families checkpoint.
-        runs = [{"source": r["url"], "channel": "families", "status": "complete" if r["status"] == "fetched" else "failed",
+        runs = [{"source": r["url"], "channel": "families", "scope": r["scope"], "family": r["family"],
+                 "status": "complete" if r["status"] == "fetched" else "failed",
                  **({"error": r["error"]} if "error" in r else {})} for r in results]
         (args.out.parent / "families-report.json").write_text(json.dumps({"runs": runs}, ensure_ascii=False, indent=2) + "\n")
     for result in failed:

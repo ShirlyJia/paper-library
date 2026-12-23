@@ -252,6 +252,9 @@ def review_packet(items, limit=20, backlog=5, *, follow_up=False):
     fields = ("id", "title", "url", "otherUrls", "date", "updated", "firstSeen", "score", "discoveredVia", "reviewState")
     changes = ("id", "existingIds", "title", "url", "updated", "venue", "officialDecision")
     return {"openTotal": open_total, "pendingFulltext": len(pending),
+            "reportLeads": [{k: i[k] for k in ("id", "title", "url", "sources", "retrievalEvidence", "discoveredVia",
+                                               "reviewState", "screen") if k in i}
+                            for i in (pending if follow_up else fresh) if i.get("reportLead")],
             "updateTotal": len(updates), "updateChecks": [
                 {k: item[k] for k in changes if item.get(k)} for item in updates[:limit + backlog]],
             "selected": len(head + older), "items": [
@@ -330,6 +333,8 @@ def main():
                                                            public_urls={p["url"] for p in current})
         write(args.output, packet)
         kind = "待补正文" if args.follow_up else "初筛"
+        if packet["reportLeads"]:
+            print(f"另核对 reportLeads 中 {len(packet['reportLeads'])} 条报告线索，与排序项可能重合。")
         print(f"本包{kind} {packet['selected']} 条。队列中共 {packet['pendingFulltext']} 条待补正文、"
               f"{packet['updateTotal']} 条更新核对。{args.output}")
     else:

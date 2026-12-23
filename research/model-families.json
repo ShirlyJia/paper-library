@@ -4,6 +4,7 @@
   "families": [
     {
       "name": "TabPFN",
+      "releasePages": ["https://priorlabs.ai/technical-reports"],
       "paperIds": [
         "arxiv-2207.01848",
         "paper-612809da03",
@@ -175,6 +176,7 @@
     },
     {
       "name": "RefineICL",
+      "releasePages": ["https://huggingface.co/inclusionAI/models?search=RefineICL"],
       "paperIds": [
         "arxiv-2609.27679",
         "report-refineicl-2"
@@ -612,6 +614,7 @@
     },
     {
       "name": "LightPFN",
+      "releasePages": ["https://huggingface.co/ueuegio/LightPFN"],
       "paperIds": [
         "lead-5a5cc8230b8c",
         "lightpfn-1-5-technical-report"

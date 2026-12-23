@@ -215,7 +215,7 @@ def main():
     cli.add_argument("--output", type=Path, default=ROOT / "work/collection/latest.json")
     cli.add_argument("--max-pages", type=int, default=10)
     cli.add_argument("--refresh", action="store_true", help="Ignore the one-day HTTP cache")
-    cli.add_argument("--channels", default="arxiv,formal,fulltext,semantic,citations,references",
+    cli.add_argument("--channels", default="arxiv,formal,fulltext,semantic,citations,references,reports",
                      help="Comma-separated discovery channels; default runs all")
     cli.add_argument("--resume", type=Path, help="Continue OpenAlex cursors and preserve candidates from a previous report")
     args = cli.parse_args()
@@ -225,7 +225,7 @@ def main():
     if args.since > args.until or args.max_pages < 1:
         cli.error("Invalid date range or page limit")
     channels = set(args.channels.split(","))
-    if not channels or channels - {"arxiv", "formal", "fulltext", "semantic", "citations", "references"}:
+    if not channels or channels - {"arxiv", "formal", "fulltext", "semantic", "citations", "references", "reports"}:
         cli.error("Unknown discovery channel")
     config = json.loads((ROOT / "research/sources.json").read_text())
     config["_resumeRuns"] = previous.get("runs", [])
@@ -333,6 +333,11 @@ def main():
             runs.append({"source": source["url"], "channel": "references", "status": "failed", "error": str(error)})
         print(json.dumps(runs[-1], ensure_ascii=False), flush=True)
 
+    if "reports" in channels:
+        from model_reports import discover_reports
+        leads, checks = discover_reports(config["modelReports"], families, args.since, args.until, args.max_pages)
+        records.extend(leads)
+        runs.extend(checks)
     candidates = merge_candidates(records, papers)
     if previous:
         # Keep failures from channels that were not retried. A narrow resume must

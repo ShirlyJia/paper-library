@@ -5,7 +5,7 @@ Input (JSON), each list optional:
    "included":  [{"paper": {...}, "qualityReview": {...},
                   "valueAssessment": {"decision": "include", "closestId": "库内对照 ID，无对照时改填 coverageGap",
                     "comparison": "比已有证据多回答什么", "countercheck": "最强反证及缩小后仍成立的结论",
-                    "reason": "哪项选择因此改变"},
+                    "priorJudgment": "只用已有证据能作出什么判断", "reason": "哪项选择因此改变及依据"},
                   "brief": "主要发现及适用条件", "readingValue": "这项证据能帮助读者判断什么",
                   "whyNow": "进入看点才填，本期为什么值得展开", "name": "简称（可选）", "family": "Name"}],
    "corrected": [{"paper": {...}, "qualityReview": {...}, "brief": "一句话：改了什么", "reason": "..."}],
@@ -62,7 +62,7 @@ def check_increment(entry, retained_ids, *, restoring=False):
         raise ValueError(f"{key} 请在 closestId 和 coverageGap 中选填一项")
     if "closestId" in value and (not isinstance(ref, str) or ref == key or ref not in retained_ids):
         raise ValueError(f"{key} 的 closestId 须指向本轮后仍公开的库内前作")
-    fields = ["comparison", "reason", "countercheck"]
+    fields = ["comparison", "reason", "countercheck", "priorJudgment"]
     if "coverageGap" in value:
         fields.append("coverageGap")
     if paper["topicId"] == "llm-efficiency-transfer" or "transferEvidence" in value:
@@ -73,7 +73,7 @@ def check_increment(entry, retained_ids, *, restoring=False):
         if not isinstance(value.get(field), str) or not value[field].strip():
             raise ValueError(f"{key} 价值筛选缺少 {field}")
     if len({value[field].strip() for field in fields}) != len(fields):
-        raise ValueError(f"{key} 对照、反证、研究用途及补充依据不能重复")
+        raise ValueError(f"{key} 原有判断、对照、反证、研究用途及补充依据不能重复")
     # A failed replication and a measured counterexample can both be supported findings.
     if entry["qualityReview"]["conclusion"] != "证据已支持":
         raise ValueError(f"{key} 请限定到证据已支持的独立发现，仍缺关键证据则暂缓")

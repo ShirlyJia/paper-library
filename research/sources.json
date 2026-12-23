@@ -1,4 +1,25 @@
 {
+  "modelReports": {
+    "tasks": ["tabular-classification", "tabular-regression", "tabular-foundation-model", "tabular"],
+    "search": ["tabular", "TabPFN", "TabICL", "LimiX", "RefineICL", "TabArena", "TabFM", "TabLDM", "TabDPT", "KumoRFM"],
+    "authors": ["inclusionAI", "Prior-Labs", "stable-ai", "LG-AI-Research", "ai-for-data", "tababax-ai", "ant-intl", "autogluon", "ueuegio"],
+    "mirrors": {
+      "https://huggingface.co/LG-AI-Research/EXAONE-Tabular/blob/main/EXAONE_Tabular_v1.0_Technical_Report.pdf": "https://arxiv.org/abs/2608.25774",
+      "https://huggingface.co/ant-intl/Shield-Jev-1.0-9B/blob/main/Shield_Jev_1_0_Technical_Report.pdf": "https://arxiv.org/abs/2612.21442",
+      "https://huggingface.co/ant-intl/Shield-Jev-1.0-9B/blob/19f0a58debe8e652976e1647a85f54715d5ef3e4/Shield_Jev_1_0_Technical_Report.pdf": "https://arxiv.org/abs/2612.21442",
+      "https://huggingface.co/autogluon/mitra-finetune/blob/main/Mitra_v2_Technical_Report.pdf": "https://arxiv.org/abs/2609.04540",
+      "https://huggingface.co/rezapop/MARICL/blob/main/paper/MARICL_paper.pdf": "https://arxiv.org/abs/2605.22897",
+      "https://github.com/limix-ldm/LimiX/blob/main/LimiX_Technical_Report.pdf": "https://arxiv.org/abs/2509.03505",
+      "https://github.com/limix-ldm-ai/LimiX/blob/main/LimiX_2_Technical_Report.pdf": "https://arxiv.org/abs/2609.17488",
+      "https://huggingface.co/ueuegio/LightPFN/blob/main/LightPFN_report.pdf": "https://github.com/GioOtto/LightPFN/blob/main/paper/LightPFN_report.pdf",
+      "https://huggingface.co/ueuegio/LightPFN/blob/main/LightPFN15_report.pdf": "https://github.com/GioOtto/LightPFN/blob/main/paper/LightPFN15_report.pdf",
+      "https://huggingface.co/ueuegio/LightPFN/blob/main/LightPFN2_paper.pdf": "https://github.com/GioOtto/LightPFN/blob/main/paper/LightPFN2_paper.pdf",
+      "https://priorlabs.ai/technical-reports/tabpfn-3-5": "https://arxiv.org/abs/2609.17895"
+    },
+    "indexes": [
+      {"url": "https://priorlabs.ai/technical-reports", "path": "/technical-reports/"}
+    ]
+  },
   "arxivQueries": [
     {
       "id": "tabular-inference-resources",

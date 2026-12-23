@@ -23,6 +23,7 @@ apply_review = load("apply_review")
 REVIEW = {"reviewStatus": "completed", "claim": "c", "contribution": "c", "evidence": "e", "limitations": "l",
           "value": "v", "reproducibility": "r", "conclusion": "证据已支持", "sources": ["https://a"], "readScope": "方法与实验"}
 VALUE = {"decision": "include", "closestId": "old", "comparison": "相对直接前作增加受控评测",
+         "priorJudgment": "前作只比较固定阈值，两个模型的复核量并不相等。",
          "countercheck": "调参后优势缩小，固定样本量后仍可比较两种阈值。", "reason": "在固定复核量下比较召回率。"}
 PAPER = {"id": "arxiv-2610.00001", "title": "New", "date": "2026-10-10", "updated": "2026-10-10", "category": 1,
          "section": "industry-models", "topicId": "tabular-releases", "status": "preprint", "venue": "预印本", "summary": "s",
@@ -215,7 +216,9 @@ class ApplyReviewTests(unittest.TestCase):
         gap = {k: v for k, v in VALUE.items() if k != "closestId"}
         for update in (gap, {**gap, "coverageGap": " "}, {**VALUE, "coverageGap": "重复"},
                        {**VALUE, "closestId": "missing"}, {**VALUE, "closestId": PAPER["id"]},
-                       {**VALUE, "countercheck": ""}, {**VALUE, "countercheck": VALUE["reason"]}):
+                       {**VALUE, "countercheck": ""}, {**VALUE, "countercheck": VALUE["reason"]},
+                       {k: v for k, v in VALUE.items() if k != "priorJudgment"},
+                       {**VALUE, "priorJudgment": VALUE["reason"]}):
             with self.subTest(update=update), self.assertRaises(ValueError):
                 self.run_apply({"date": "2026-12-17", "included": [{**entry, "valueAssessment": update}]})
         with self.assertRaisesRegex(ValueError, "closestId"):

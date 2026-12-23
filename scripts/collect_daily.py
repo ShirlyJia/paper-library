@@ -24,6 +24,7 @@ TIMEZONE = ZoneInfo("Asia/Shanghai")
 CHANNELS = {
     "arxiv": (1, "incremental"),
     "fulltext": (1, "incremental"),
+    "reports": (1, "incremental"),
     "semantic": (7, "six-months"),
     "citations": (7, "six-months"),
     "formal": (7, "six-months"),
@@ -80,7 +81,7 @@ def plan_window(today, state, only=None):
             continue
         if not last:
             since = six_months_before(today)
-        elif name == "fulltext" and (today - date.fromisoformat(state.get("backfills", {}).get(name, last.isoformat()))).days >= 7:
+        elif name in ("fulltext", "reports") and (today - date.fromisoformat(state.get("backfills", {}).get(name, last.isoformat()))).days >= 7:
             since = min(six_months_before(today), last - timedelta(days=3))
         elif window == "incremental":
             since = min(today - timedelta(days=7), last - timedelta(days=3))
@@ -96,7 +97,7 @@ def plan_window(today, state, only=None):
         "skipped": skipped,
         "previousCheckpoint": state,
         "backfillChannels": [name for since, names in groups.items() for name in names
-                             if name == "fulltext" and since <= six_months_before(today)],
+                             if name in ("fulltext", "reports") and since <= six_months_before(today)],
     }
 
 
@@ -108,7 +109,20 @@ def channel_status(plan, reports):
     for name in sorted(planned):
         own = [run for run in runs if run.get("channel") == name]
         failures = [{k: run.get(k) for k in ("source", "status", "error") if run.get(k)} for run in own if run.get("status") != "complete"]
+        if name == "reports":
+            since = next(group["since"] for group in plan["groups"] if name in group["channels"])
+            windows = [r for r in reports if any(u.get("source") == "hub-window" for u in r.get("runs", []))]
+            summary = next((r for r in own if r.get("source") == "hub-window"), None)
+            if not summary or not any(r.get("pages") for r in own):
+                failures.append({"source": "hub-window", "status": "incomplete", "error": "缺少模型列表检索或完成记录"})
+            elif name in plan.get("backfillChannels", []) and not summary.get("backfill"):
+                failures.append({"source": "hub-window", "status": "incomplete", "error": "半年回查未完成"})
+            elif not any(r.get("since") == since and r.get("until") == plan["until"] for r in windows):
+                failures.append({"source": "hub-window", "status": "incomplete", "error": "报告窗口与本次计划不符"})
         result[name] = {"status": "complete" if own and not failures else "incomplete", "runs": len(own), "failures": failures}
+        if name == "families":
+            result[name]["scopeCounts"] = {scope: sum(r.get("scope", "unknown") == scope for r in own)
+                                           for scope in ("release-page", "known-paper-only", "unknown")}
     for item in plan.get("skipped", []):
         result[item["channel"]] = {"status": item.get("status", "not-due"), "nextDue": item["nextDue"]}
     return result
@@ -214,7 +228,7 @@ def validate_review(review):
     return review
 
 
-CHANNEL_NAMES = {"arxiv": "arXiv", "fulltext": "OpenAlex 全文", "semantic": "语义近邻", "citations": "引用网络",
+CHANNEL_NAMES = {"arxiv": "arXiv", "fulltext": "OpenAlex 全文", "reports": "模型技术报告", "semantic": "语义近邻", "citations": "引用网络",
                  "formal": "正式会议", "references": "参考文献", "consensus": "Consensus", "families": "模型家族", "web": "每日网页补查"}
 
 
@@ -430,10 +444,10 @@ def finish(run_dir, review_input, published, notes):
     })
     (run_dir / "review.json").write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n")
     state.setdefault("channels", {}).update({name: plan["until"] for name in advanced})
-    # Seed the weekly clock before the daily fulltext checkpoint moves forward.
+    # Seed each weekly clock before advancing its daily checkpoint.
     previous = plan.get("previousCheckpoint", {})
-    if "fulltext" in advanced:
-        state.setdefault("backfills", {}).setdefault("fulltext", previous.get("channels", {}).get("fulltext", plan["until"]))
+    for name in set(advanced) & {"fulltext", "reports"}:
+        state.setdefault("backfills", {}).setdefault(name, previous.get("channels", {}).get(name, plan["until"]))
     for name in set(advanced) & set(plan.get("backfillChannels", [])):
         state.setdefault("backfills", {})[name] = plan["until"]
     temporary = STATE_PATH.with_suffix(".tmp")

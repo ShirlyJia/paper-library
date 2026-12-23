@@ -13,6 +13,7 @@
 | 渠道 | 频率 | 时间窗口 | 执行方式 |
 | --- | --- | --- | --- |
 | arXiv（主题检索式 + 已登记家族） | 每个工作日 | 最近 7 天，并与上次完成日期重叠 3 天 | 自动 |
+| 模型技术报告（`reports`） | 每个工作日，首次及每 7 天扩大回查 | Hugging Face 最近 7 天并补齐缺口，回查近 6 个月。指定报告目录和 GitHub 文件树每次核对 | 自动，独立检查点 |
 | OpenAlex 全文 | 每个工作日；每 7 天到期后的首个工作日扩大回查 | 日常最近 7 天并补齐缺口；回查近 6 个月 | 自动，独立于 arXiv |
 | 网页九项完整补查 | 每 7 天到期后的首个工作日；其他日按候选定向查 | 最近 7 天及检查点缺口，未审候选继续处理 | Codex 网页工具，必须保存证据 |
 | OpenAlex 语义近邻、引用网络 | 每 7 天到期后的首个工作日 | 近 6 个月（按发表日期过滤，索引有延迟） | 自动 |
@@ -33,9 +34,9 @@
    **计划中 web 到期时执行九项完整补查。** 按 `research/web-sources.json` 用网页搜索与打开工具检查六个方向、正式会议、TabArena 和相关工作；访问官方仓库、作者发布页和会议正文，使用不同术语和摘要／正文中的模型简称，不只查题名。周一检索范围包含周末与周一，并补齐各渠道缺口。将实际检索式、证据链接、已有／待审／无相关结果及失败原因写入本轮 `web-report.json`，候选用 `npm run queue -- add 本次目录/web-report.json` 合并。收尾检查九项记录，缺项不能推进网页检查点。完成清单只代表本轮有限补查，不代表穷尽全网。未到期日按 EFFICIENCY.md 定向补查，保存 web-targeted.json 并导入队列，不推进完整网页检查点。
 
    **失败不终止当天工作。** 自动渠道逐个独立执行；进程崩溃或队列导入失败也保存报告并继续其余渠道。非零退出表示部分缺口，随后仍执行网页补查、待审队列、质量审核与必要发布。OpenAlex 全文、语义和引用共用同一供应商，不算三个独立备用来源。API 失败不代表论文网页不可读；正文可找会议／出版社版本、作者主页和官方仓库，不绕过权限限制。
-3. **初筛。** `npm run queue -- packet --output 本次目录/review-packet.json`。先读 `items` 中能回答当前研究问题的候选及可能改变原有认识的发现。用 `updateChecks` 单独核对已入库论文的新修订或录用记录。每周补查还要扫过低排序、语义检索和引用追踪的线索。按[紧凑初筛](EFFICIENCY.md#2-紧凑初筛)批量记录结论并跟进待补正文。排序只安排阅读顺序。
+3. **初筛。** `npm run queue -- packet --output 本次目录/review-packet.json`。逐条核对 `reportLeads` 里的报告原文线索，确认题名、版本和前作。未进入排序前列的报告同样要有初筛去向。再读 `items` 中能回答当前研究问题的候选及可能改变原有认识的发现。用 `updateChecks` 单独核对已入库论文的新修订或录用记录。每周补查还要扫过低排序、语义检索和引用追踪的线索。按[紧凑初筛](EFFICIENCY.md#2-紧凑初筛)批量记录结论并跟进待补正文。排序只安排阅读顺序。
 4. **审核。** 拟收录或涉及方法／实验结论的更正，用 `npm run fetch:sources -- jobs.json --out 本次目录/primary` 取得正文文本（arXiv 优先用 HTML 版），按规则的"质量与价值审核"阅读并判断；仅摘要不能完成审核。从新论文的相关工作、基线表和参考文献追踪未知家族；TabArena 作为专项线索。
-5. **写入。** 按研究问题比较整批候选，先剔除只有场景重合、不能隔离关键差异或已被更强证据覆盖的工作。把新增、更正、暂缓、排除写进 `本次目录/review-input.json`。新增和恢复逐项按[价值门槛](COLLECTION.md#新增价值门槛)填写 `valueAssessment`，含 `closestId` 或 `coverageGap`、`comparison`、`countercheck`、`reason` 和 `decision`。跨域迁移与恢复另补对应证据。用 `npm run apply:review -- 本次目录/review-input.json --dry-run` 预检，去掉 `--dry-run` 正式写入。撤下使用 withdrawn 并保留恢复条件。纯清理不发上新小报，也不推进检索检查点。不要为这些步骤另写一次性脚本。
+5. **写入。** 按研究问题比较整批候选，先剔除只有场景重合、不能隔离关键差异或已被更强证据覆盖的工作。把新增、更正、暂缓、排除写进 `本次目录/review-input.json`。新增和恢复逐项按[价值门槛](COLLECTION.md#新增价值门槛)填写 `valueAssessment`，含 `closestId` 或 `coverageGap`、`priorJudgment`、`comparison`、`countercheck`、`reason` 和 `decision`。跨域迁移与恢复另补对应证据。用 `npm run apply:review -- 本次目录/review-input.json --dry-run` 预检，去掉 `--dry-run` 正式写入。撤下使用 withdrawn 并保留恢复条件。纯清理不发上新小报，也不推进检索检查点。不要为这些步骤另写一次性脚本。
 6. **检查并发布。** `npm run record:updates && npm run check`，再在站内按目录、年份和简称搜索新条目。只提交本次相关修改，推送 `origin/main`（先用 `git remote get-url origin` 确认），等待 Pages 发布后核对线上 JSON 与页面；截图核对只在本次确有发布时做。推送冲突、测试或部署失败时保留现场并报告，不重置远端、不强推。没有内容变化时不修改 `updatedAt`，不制造空发布。
 7. **收尾。** 有新增时，对照初筛包的 `recentHighlights` 和本期入库证据，按[看点规则](BRIEFING_PROMPT.md)选出值得展开的问题。有看点才写 `本次目录/briefing-highlights.md`。再运行 `npm run collect:finish -- 本次目录 --review-input 本次目录/review-input.json [--published] [--note 缺口说明]`。脚本生成 `review.json`、小报 `briefing.md` 和运行记录 `run-notes.md`，只推进本次完整完成的渠道检查点。未审候选保留在队列。发布或核对未完成时不加 `--published`。
 8. **群内发布。** 本机已配置飞书发送时，`collect:finish` 自动调用 `lark-cli`，将已上线的小报和站点链接发布到获授权的话题群，并回读核验；同时重试启用日期以来尚未送达的小报。周一的周末合并收集只生成一次本期小报，不按周末逐日补造小报。通知失败保留回执，收录检查点不回退。补发可在允许的工作日独立运行 `npm run briefing:send`，无需重跑检索；周末不补发。
@@ -94,7 +95,8 @@ npm run collect:finish -- 本次目录 --review-input 本次目录/review-input.
 - 会议完整目录、OpenAlex 半年回查、Consensus 与全量家族核对按每 7 天计算到期，在到期后的首个工作日执行；工作日增量和按需网页补查独立执行。
 - 明确配额重置时使用 `npm run collect:daily -- --defer-channel consensus --retry-after YYYY-MM-DD --reason 供应商提示`；只记录冷却，不推进检索检查点，到期后的首个工作日补查。普通 429 不自动视为月度额度耗尽，不伪造恢复日期。
 - `daily-state.json` 的 `backfills.fulltext` 独立记录半年回查日期，避免每日成功把周回查无限推迟；`cooldowns` 保留暂不可用来源及恢复日期。
-- 半年回查分页未完时，下个工作日自动续接最近的 `candidates-fulltext.json`，保留原日期窗口与游标。当天增量另存为 `candidates-fulltext-incremental.json`，完成后统一并入队列；两部分均完整完成才推进全文渠道和半年回查检查点。
+- 模型技术报告的检索记录包含模型列表、文件、可读公开页及报告目录。访问失败、缺失列表或分页截断时保留缺口，下次重新拉取该窗口。家族核对的 `scopeCounts` 单列已知论文和发布页。只访问旧论文无法证明没有新版本。
+- OpenAlex 全文半年回查分页未完时，下个工作日自动续接最近的 `candidates-fulltext.json`，保留原日期窗口与游标。当天增量另存为 `candidates-fulltext-incremental.json`，完成后统一并入队列；两部分均完整完成才推进全文渠道和半年回查检查点。
 - 正文抓取只保存文本和 SHA-256，需要原件时加 `--keep-raw`。
 
 ## 日期与发布边界

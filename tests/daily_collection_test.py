@@ -42,7 +42,8 @@ class DailyWindowTests(unittest.TestCase):
                               "citations": "2026-10-10", "references": "2026-10-10", "consensus": "2026-10-10",
                               "families": "2026-10-10"}}
         plan = daily.plan_window(date(2026, 10, 13), state)
-        self.assertEqual(groups(plan), {"arxiv": "2026-10-06", "fulltext": "2026-04-13", "web": "2026-04-13"})
+        self.assertEqual(groups(plan), {"arxiv": "2026-10-06", "fulltext": "2026-04-13", "web": "2026-04-13",
+                                        "reports": "2026-04-13"})
         self.assertEqual({s["channel"] for s in plan["skipped"]}, {"formal", "semantic", "citations", "consensus", "families", "references"})
         self.assertEqual([x["channel"] for x in plan["manual"]], ["web"])
 
@@ -74,7 +75,7 @@ class DailyWindowTests(unittest.TestCase):
     def test_daily_alternatives_and_weekly_backfill_are_independent(self):
         state = {"channels": {n: "2026-10-20" for n in daily.CHANNELS}, "backfills": {"fulltext": "2026-10-15"}}
         first = daily.plan_window(date(2026, 10, 21), state)
-        self.assertEqual(set(groups(first)), {"arxiv", "fulltext"})
+        self.assertEqual(set(groups(first)), {"arxiv", "fulltext", "reports"})
         self.assertEqual(groups(first)["fulltext"], "2026-10-14")
         state["channels"]["fulltext"] = "2026-10-21"
         second = daily.plan_window(date(2026, 10, 22), state)
