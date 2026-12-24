@@ -268,30 +268,6 @@ class BriefingDeliveryTests(unittest.TestCase):
         self.assertEqual(self.deliver()["status"], "no-changes")
         self.assertEqual(self.sends(), 1)
 
-    def test_family_only_issue_checks_official_link_and_saves_a_distinct_receipt(self):
-        card = {**self.paper, "status": "report", "venue": "官方模型说明", "url": "https://example.org/v2"}
-        key = card["id"]
-        sender.save_json(self.root / "data/papers.json", {"papers": [card]})
-        self.review["publication"].update(coverage="all-papers", briefingPaperIds=[], familyReleaseIds=[key])
-        sender.save_json(self.run / "review.json", self.review)
-        report = self.run / "briefing.md"
-        with self.assertRaisesRegex(ValueError, "已审核"):
-            sender.prepare(self.run, self.root)
-        with patch("apply_review.day_family_releases", return_value={key: card}):
-            row = f"- **ExampleFM**　第二代支持本地推理。可在内网复测。 [官方发布]({card['url']})"
-            heading = "# 结构化数据研究小报｜2026-10-19\n\n"
-            report.write_text(heading + "## 按方向浏览\n" + row)
-            with self.assertRaisesRegex(ValueError, "模型家族动态"):
-                sender.prepare(self.run, self.root)
-            report.write_text(heading + "## 模型家族动态\n" + row)
-            self.body = sender.prepare(self.run, self.root)["body"]
-            self.assertEqual(self.deliver()["status"], "sent-and-verified")
-        self.assertEqual(self.deliver()["status"], "already-sent")
-        receipt = sender.read_json(self.run / "feishu-delivery.json")
-        self.assertEqual(receipt["paperIds"], [])
-        self.assertEqual(receipt["familyReleaseIds"], [key])
-        self.assertEqual(self.sends(), 1)
-
     def archive_paper(self):
         sender.save_json(self.root / "research/withheld-papers.json", {"papers": [{"paper": self.paper}]})
         sender.save_json(self.root / "data/papers.json", {"papers": []})

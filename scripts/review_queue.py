@@ -232,15 +232,6 @@ def distinct_reads(items):
     return result
 
 
-def family_release_leads(run_dir):
-    """A repository may link an old paper or no paper. Surface matches separately for verification."""
-    report = read(run_dir / "candidates-reports.json", {})
-    leads = [{"url": r["source"], "families": r["families"], "repoModified": r["repoModified"]}
-             for r in report.get("runs", []) if r.get("channel") == "reports" and r.get("status") == "complete"
-             and r.get("families") and r.get("repoModified")]
-    return sorted(leads, key=lambda r: r["repoModified"], reverse=True)
-
-
 def review_packet(items, limit=20, backlog=5, *, follow_up=False):
     """Keep first reads, unresolved full texts and changes to existing papers separate."""
     fresh, pending, updates = [], [], []
@@ -338,15 +329,12 @@ def main():
                                follow_up=args.follow_up)
         if not args.follow_up:
             current = read(ROOT / "data/papers.json", {})["papers"]
-            packet["familyReleaseLeads"] = family_release_leads(args.output.parent)
             packet["recentHighlights"] = recent_highlights(QUEUE.parent / "daily",
                                                            public_urls={p["url"] for p in current})
         write(args.output, packet)
         kind = "待补正文" if args.follow_up else "初筛"
         if packet["reportLeads"]:
             print(f"另核对 reportLeads 中 {len(packet['reportLeads'])} 条报告线索，与排序项可能重合。")
-        if packet.get("familyReleaseLeads"):
-            print(f"familyReleaseLeads 有 {len(packet['familyReleaseLeads'])} 个仓库匹配家族名，需核实发布方及版本。")
         print(f"本包{kind} {packet['selected']} 条。队列中共 {packet['pendingFulltext']} 条待补正文、"
               f"{packet['updateTotal']} 条更新核对。{args.output}")
     else:

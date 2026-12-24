@@ -13,10 +13,9 @@ Input (JSON), each list optional:
    "excluded":  [{"id", "title", "url", "sourceUpdated", "reason"}],
    "withdrawn": [{"id", "decision": "deferred|excluded", "reason", "restoreWhen", "qualityReview": {...}, "valueAssessment": {...}}]}
 
-Important family releases without a paper use familyRelease=true and family on included/corrected
-entries. See research/COLLECTION.md for the evidence, transfer and restoration rules.
-Use --dry-run to compare findings with prior evidence before applying. Run `npm run record:updates`
-only for catalogue changes, then `npm run check`. `npm run collect:finish` uses the same review file.
+See research/COLLECTION.md for transferEvidence and restorationEvidence.
+Afterwards run `npm run record:updates` and `npm run check`. `npm run collect:finish` later builds the
+run briefing from the same file.
 """
 import argparse
 import copy
@@ -36,8 +35,7 @@ def check_review(review, paper_id):
     """New inclusions and method/result corrections need a completed full-text review (COLLECTION.md)."""
     if (review or {}).get("reviewStatus") != "completed":
         raise ValueError(f"{paper_id} 缺少 reviewStatus=completed 的质量审核；只读摘要请改为 deferred")
-    missing = [field for field in REVIEW_FIELDS if not review.get(field)
-               or (isinstance(review[field], str) and not review[field].strip())]
+    missing = [field for field in REVIEW_FIELDS if not review.get(field)]
     if missing:
         raise ValueError(f"{paper_id} 质量审核缺少字段：{', '.join(missing)}")
     if review["conclusion"] not in CONCLUSIONS:
@@ -53,7 +51,7 @@ def check_value(assessment, paper_id, expected):
             raise ValueError(f"{paper_id} 价值筛选缺少 {field}")
 
 
-def check_increment(entry, retained_ids, *, restoring=False, revising_release=False):
+def check_increment(entry, retained_ids, *, restoring=False):
     """Check the reviewer's evidence trail. Never rank papers by metadata or a numeric score."""
     paper = entry["paper"]
     key = paper["id"]
@@ -62,7 +60,7 @@ def check_increment(entry, retained_ids, *, restoring=False, revising_release=Fa
     ref = value.get("closestId")
     if ("closestId" in value) == ("coverageGap" in value):
         raise ValueError(f"{key} 请在 closestId 和 coverageGap 中选填一项")
-    if "closestId" in value and (not isinstance(ref, str) or ref not in retained_ids or (ref == key and not revising_release)):
+    if "closestId" in value and (not isinstance(ref, str) or ref == key or ref not in retained_ids):
         raise ValueError(f"{key} 的 closestId 须指向本轮后仍公开的库内前作")
     fields = ["comparison", "reason", "countercheck", "priorJudgment"]
     if "coverageGap" in value:
@@ -87,22 +85,6 @@ def check_reading_value(entry):
         raise ValueError(f"{entry['paper']['id']} 缺少独立的 readingValue，请写明具体研究用途或选择依据")
 
 
-def check_family_release(entry):
-    """Only an explicitly reviewed release can use the non-paper section."""
-    paper = entry["paper"]
-    key, family = paper["id"], entry.get("family")
-    if entry.get("familyRelease") is not True or not isinstance(family, str) or not family.strip() or family != family.strip():
-        raise ValueError(f"{key} 家族动态须明确填写 family 和 familyRelease=true")
-    if paper["status"] != "report" or is_briefing_paper(paper):
-        raise ValueError(f"{key} 有研究正文的版本按论文收录，不重复列入模型家族动态")
-    if any(word in paper["venue"].casefold() for word in ("榜单", "leaderboard")):
-        raise ValueError(f"{key} 榜单更新不能作为模型家族发布")
-    sources = entry["qualityReview"]["sources"]
-    if not isinstance(sources, list) or paper["url"] not in sources:
-        raise ValueError(f"{key} 请在审核来源中列入官方发布链接")
-    check_reading_value(entry)
-
-
 def decision(entry, kind, date, reason):
     paper = entry.get("paper", entry)
     record = {"id": paper["id"], "title": paper["title"], "url": paper["url"],
@@ -116,9 +98,7 @@ def decision(entry, kind, date, reason):
         record["valueAssessment"] = entry["valueAssessment"]
     if entry.get("readingValue"):
         record["readingValue"] = entry["readingValue"].strip()
-    if entry.get("familyRelease") and kind in ("included", "existing"):
-        record.update(family=entry["family"], familyRelease=True)
-    if (kind == "included" or record.get("familyRelease")) and entry.get("brief"):
+    if kind == "included" and entry.get("brief"):
         record["brief"] = entry["brief"].strip()
     if entry.get("restoreWhen"):
         record["restoreWhen"] = entry["restoreWhen"]
@@ -143,18 +123,11 @@ def apply(bundle, catalogue, decisions, registry, archive=None):
             if missing:
                 raise ValueError(f"{paper.get('id')} 缺少论文字段：{', '.join(missing)}")
             check_review(entry.get("qualityReview"), paper["id"])
-            revising_release = kind == "corrected" and entry.get("familyRelease")
-            if entry.get("familyRelease"):
-                check_family_release(entry)
-                previous = papers.get(paper["id"])
-                if revising_release and previous and is_briefing_paper(previous):
-                    raise ValueError(f"{paper['id']} 不能用模型家族动态覆盖已有论文")
-            if kind == "included" or entry.get("familyRelease"):
-                check_increment(entry, retained_ids, restoring=kind == "included" and paper["id"] in archived_ids,
-                                revising_release=revising_release)
+            if kind == "included":
+                check_increment(entry, retained_ids, restoring=paper["id"] in archived_ids)
                 if is_briefing_paper(paper):
                     check_reading_value(entry)
-            if not 0 < len((entry.get("brief") or "").strip()) <= 80:
+            if not 0 < len(entry.get("brief") or "") <= 80:
                 raise ValueError(f"{paper['id']} 需要 brief：一句话（不超过 80 字）说明它是什么；更正写明改了什么")
             if kind == "included" and paper["id"] in papers:
                 raise ValueError(f"{paper['id']} 已在目录中；请放入 corrected")
@@ -229,7 +202,7 @@ def is_briefing_paper(paper):
     if paper["status"] != "report":
         return paper["status"] in {"preprint", "workshop", "published"}
     venue = paper["venue"].casefold()
-    if any(label in venue for label in ("模型说明", "模型卡", "项目文档", "架构说明", "官方文档", "模型权重", "榜单", "版本说明", "发布说明",
+    if any(label in venue for label in ("模型说明", "模型卡", "项目文档", "架构说明", "官方文档", "模型权重", "榜单",
                                         "model card", "model weights", "leaderboard", "readme", "release notes")):
         return False
     # A research report can be published in HTML without a separate PDF.
@@ -242,33 +215,6 @@ def day_additions(catalogue, day):
                 for key in update["added"]}
     return {p["id"]: p for p in catalogue["papers"]
             if (p.get("addedAt") == day or p["id"] in recorded) and is_briefing_paper(p)}
-
-
-def day_family_releases(root, catalogue, day):
-    """Use approved release decisions, never a name match or a repository modification date."""
-    path = root / "research/decisions.json"
-    if not path.exists():
-        return {}
-    selected = {row["id"]: row for row in json.loads(path.read_text())
-                if row.get("reviewedAt") == day and row.get("decision") in ("included", "existing")
-                and row.get("familyRelease") is True}
-    if not selected:
-        return {}
-    registry = json.loads((root / "research/model-families.json").read_text())
-    families = {f["name"]: f for f in registry["families"]}
-    releases = {}
-    for paper in catalogue["papers"]:
-        key = paper["id"]
-        row = selected.get(key)
-        if not row or is_briefing_paper(paper):
-            continue  # A subsequent paper takes precedence over its model card.
-        family = families.get(row["family"], {})
-        if key not in family.get("paperIds", []) or row["url"] != paper["url"] or row["url"] not in family.get("sources", []):
-            raise ValueError(f"{key} 模型家族、版本或官方发布链接与登记表不符")
-        entry = {**row, "paper": paper}
-        check_family_release(entry)
-        releases[key] = entry
-    return releases
 
 
 def direction_digest(bundle, catalogue, site, overview, recent=None):
@@ -309,60 +255,29 @@ def direction_digest(bundle, catalogue, site, overview, recent=None):
         if not directions:
             lines.extend([overview, ""])
         lines.extend(corrections)
-    if bundle.get("releases"):
-        if corrections:
-            lines.append("")
-        lines.extend(["## 模型家族动态", ""])
-        for entry in bundle["releases"]:
-            lines.append(f"- **{entry['family']}**　{entry['brief']} {entry['readingValue']} [官方发布]({entry['paper']['url']})")
     return "\n".join(lines).rstrip()
-
-
-def preview_inclusions(entries):
-    """Let the reviewer compare claims and decisions. Validation cannot establish novelty."""
-    for entry in entries:
-        paper, value = entry["paper"], entry["valueAssessment"]
-        comparator = value.get("closestId") or value["coverageGap"]
-        print(f"\n{paper['title']}（{paper['id']}）")
-        print(f"  原有判断（{comparator}） {value['priorJudgment']}")
-        print(f"  独立贡献  {value['comparison']}")
-        print(f"  原文发现  {entry['qualityReview']['claim']}")
-        print(f"  关键依据  {entry['qualityReview']['evidence']}")
-        print(f"  最强反证与适用范围  {value['countercheck']}")
-        print(f"  对研究判断的影响  {value['reason']}")
-    if entries:
-        print("\n若缺少独立贡献，或拿掉这篇也不影响研究判断，请改为 deferred 后重新预检。")
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument("input", type=Path)
-    cli.add_argument("--dry-run", action="store_true", help="预览每篇候选的新增证据和研究价值，不写入文件")
+    cli.add_argument("--dry-run", action="store_true")
     args = cli.parse_args()
     paths = {name: ROOT / path for name, path in [("catalogue", "data/papers.json"), ("decisions", "research/decisions.json"),
                                                   ("registry", "research/model-families.json"),
                                                   ("archive", "research/withheld-papers.json")]}
-    original = {name: json.loads(path.read_text()) for name, path in paths.items()}
-    data = copy.deepcopy(original)
+    data = {name: json.loads(path.read_text()) for name, path in paths.items()}
     bundle = json.loads(args.input.read_text())
     try:
         records = apply(bundle, data["catalogue"], data["decisions"], data["registry"], data["archive"])
     except (KeyError, ValueError) as error:
         print(f"未写入任何文件：{error}", file=sys.stderr)
         return 1
-    changed = [name for name in paths if data[name] != original[name]]
-    if args.dry_run:
-        preview_inclusions(bundle.get("included", []) + [e for e in bundle.get("corrected", []) if e.get("familyRelease")])
-    else:
-        for name in changed:
-            paths[name].write_text(json.dumps(data[name], ensure_ascii=False, indent=2) + "\n")
+    if not args.dry_run:
+        for name, path in paths.items():
+            path.write_text(json.dumps(data[name], ensure_ascii=False, indent=2) + "\n")
     counts = {k: len(bundle.get(k, [])) for k in ("included", "corrected", "deferred", "excluded", "withdrawn")}
-    status = "格式预检通过" if args.dry_run else ("已写入" if changed else "无变化")
-    print(f"{status} {counts}，决定记录 {len(records)} 条。")
-    if "catalogue" not in changed:
-        print("本批公开目录无变化，无需记录上新。")
-    elif not args.dry_run:
-        print("请运行 npm run record:updates && npm run check")
+    print(f"{'预检通过' if args.dry_run else '已写入'}：{counts}，决定记录 {len(records)} 条。下一步：npm run record:updates && npm run check")
     return 0
 
 
