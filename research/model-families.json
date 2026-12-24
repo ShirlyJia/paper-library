@@ -617,11 +617,13 @@
       "releasePages": ["https://huggingface.co/ueuegio/LightPFN"],
       "paperIds": [
         "lead-5a5cc8230b8c",
-        "lightpfn-1-5-technical-report"
+        "lightpfn-1-5-technical-report",
+        "lightpfn-2-technical-report"
       ],
       "sources": [
         "https://github.com/GioOtto/LightPFN/blob/main/paper/LightPFN_report.pdf",
-        "https://github.com/GioOtto/LightPFN/blob/main/paper/LightPFN15_report.pdf"
+        "https://github.com/GioOtto/LightPFN/blob/main/paper/LightPFN15_report.pdf",
+        "https://github.com/GioOtto/LightPFN/blob/main/paper/LightPFN2_paper.pdf"
       ]
     },
     {
@@ -2021,6 +2023,33 @@
       ],
       "sources": [
         "https://arxiv.org/abs/2612.31767"
+      ]
+    },
+    {
+      "name": "Relational Transformer",
+      "paperIds": [
+        "arxiv-2510.06377"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2510.06377"
+      ]
+    },
+    {
+      "name": "Certo",
+      "paperIds": [
+        "arxiv-2609.37832"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2609.37832"
+      ]
+    },
+    {
+      "name": "CR-PFN",
+      "paperIds": [
+        "arxiv-2612.36398"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.36398"
       ]
     }
   ]

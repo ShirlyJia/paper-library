@@ -27004,5 +27004,329 @@
       "transferEvidence": "目标是复用多批查询的低位缓存。只有分布适配、后续查询能摊销首次编码开销时，路径搜索才有明确的部署意义。"
     },
     "restoreWhen": "在实测的支持行和查询行分布上检查误差，计入搜索、元数据、读取和还原成本，对比等有效位宽的可执行基线。"
+  },
+  {
+    "id": "arxiv-2610.33936",
+    "title": "Bridging Search Intent and Tabular Data in Dataset Search",
+    "url": "https://arxiv.org/abs/2610.33936",
+    "sourceUpdated": "2026-10-28",
+    "decision": "existing",
+    "reviewedAt": "2026-12-24",
+    "reason": "第二版更新了 KaggleDS 地址、致谢和披露，方法与实验结果未变。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "核实作者公开版本的修订日期。",
+      "contribution": "保留原有论文判断。",
+      "evidence": "2026-10-28，arXiv 提交历史及 v1、v2 全文文本差异。第二版更新了 KaggleDS 地址、致谢和披露，方法与实验结果未变。",
+      "limitations": "仅核对版本和变更范围，沿用上一轮原文审核。",
+      "value": "保持首发、修订和收录日期独立。",
+      "reproducibility": "可在 arXiv 历史中对照两个版本。",
+      "sources": [
+        "https://arxiv.org/abs/2610.33936",
+        "https://arxiv.org/pdf/2610.33936v1",
+        "https://arxiv.org/pdf/2610.33936v2"
+      ],
+      "readScope": "提交记录和两版 PDF 文本差异，未重做实验审核。",
+      "conclusion": "证据已支持"
+    }
+  },
+  {
+    "id": "arxiv-2611.04382",
+    "title": "Beyond Compression Ratio: High-Throughput KV Compression for Disaggregated LLM Serving",
+    "url": "https://arxiv.org/abs/2611.04382",
+    "sourceUpdated": "2026-11-04",
+    "decision": "existing",
+    "reviewedAt": "2026-12-24",
+    "reason": "第二版正文与首版一致，仅同步论文修订日期。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "核实作者公开版本的修订日期。",
+      "contribution": "保留原有论文判断。",
+      "evidence": "2026-11-04，arXiv 提交历史及 v1、v2 全文文本差异。第二版正文与首版一致，仅同步论文修订日期。",
+      "limitations": "仅核对版本和变更范围，沿用上一轮原文审核。",
+      "value": "保持首发、修订和收录日期独立。",
+      "reproducibility": "可在 arXiv 历史中对照两个版本。",
+      "sources": [
+        "https://arxiv.org/abs/2611.04382",
+        "https://arxiv.org/pdf/2611.04382v1",
+        "https://arxiv.org/pdf/2611.04382v2"
+      ],
+      "readScope": "提交记录和两版 PDF 文本差异，未重做实验审核。",
+      "conclusion": "证据已支持"
+    }
+  },
+  {
+    "id": "lightpfn-2-technical-report",
+    "title": "LightPFN 2: Hub-and-Spoke In-Context Learning for Tables with Millions of Rows",
+    "url": "https://github.com/GioOtto/LightPFN/blob/main/paper/LightPFN2_paper.pdf",
+    "sourceUpdated": "2026-12-08",
+    "decision": "included",
+    "reviewedAt": "2026-12-24",
+    "reason": "在同一张卡上逐档增加行数，分别记录内存策略切换前后的耗时、显存峰值和预测质量。选择大表推理方案时按资源上限附近的实测结果决策。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "作者测得全量上下文的运行时间在显存紧张时大幅增加，与 FirePFN 的速度排名在千万行和两千万行间发生反转。",
+      "contribution": "十个注意力块轮换使用分层选出的行和可学习标记汇聚全表，再用一个线性注意力块补充全局信息。",
+      "evidence": "图 1、§6.1–6.3。单张 RTX PRO 6000 96 GB，合成二分类、20 列、单成员、移除行数上限，计时含拟合和 1,000 行预测。LightPFN 2 与 FirePFN 在一千万行分别为 25、280 秒，两千万行分别为 706、614 秒。后者规模下 AUC 分别为 0.894 与 0.887。两档的显存峰值增量分别为 82 和 73 GiB。表 3 在约 500 万参数的对照中，只用轮换样本时，长上下文回归的平均 CRPS 比稠密注意力高 14.7%，加入一个中间全局层后只高 1.4%。",
+      "limitations": "此处每点只计时一次，LightPFN 2 权重预加载，硬件、列数、上下文上限会改变切换位置。5M 参数的机制消融只用一个随机种子，55 个 OpenML 分类任务相对稠密注意力的差异区间包含零，无法断言普遍的精度优势。",
+      "value": "大表吞吐评测可隔离是否切换到省显存的实现，避免按较小规模的实测斜率外推。",
+      "reproducibility": "已核实作者发布的论文和仓库，测量结果来自论文，未独立复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://github.com/GioOtto/LightPFN/blob/main/paper/LightPFN2_paper.pdf",
+        "https://huggingface.co/ueuegio/LightPFN/blob/main/LightPFN2_paper.pdf",
+        "https://github.com/GioOtto/LightPFN/commit/83a31a37c1ed3cc1e4fac84bdbcfbfe9dda029d0",
+        "https://huggingface.co/ueuegio/LightPFN/commit/df62f44ae80842f0c12699e4ddbe6f228f64236a",
+        "https://raw.githubusercontent.com/GioOtto/LightPFN/main/paper/LightPFN2_paper.pdf"
+      ],
+      "readScope": "作者 PDF 第 6.1–6.3、6.6 节、图 1、表 3，核对 GitHub 与 Hugging Face 的版本记录、计时边界和峰值显存增量。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2612.05628",
+      "priorJudgment": "FirePFN 已展示大表上下文推理，LightPFN 1.5 给出小模型缓存和宽表适配结果。两篇各自的硬件与行数不足以判断用相同显存预算处理更长的表时，两种实现谁更快。",
+      "comparison": "在同一张 96 GB 显卡上让两个模型读取整张训练表并预测相同数量的样本。作者在 LightPFN 2 切换计算方式前后同时报告了速度排序和显存变化。",
+      "countercheck": "在较小行数上 1.5.1 更快，两千万行时 FirePFN 反超。公开主张限定到这套条件下的速度交叉，不能据此判断线上默认配置、所有行数或总体精度。",
+      "reason": "在同一张卡上逐档增加行数，分别记录内存策略切换前后的耗时、显存峰值和预测质量。选择大表推理方案时按资源上限附近的实测结果决策。"
+    },
+    "readingValue": "在网络中间加一层全局线性注意力后，差距缩到 1.4%，这层的作用在短表分类上很难看出来。",
+    "brief": "在 15 个长表回归任务上，只让少数行读取全表，概率预测误差（CRPS）比稠密注意力高 14.7%。"
+  },
+  {
+    "id": "arxiv-2510.06377",
+    "title": "Relational Transformer: Toward Zero-Shot Foundation Models for Relational Data",
+    "url": "https://arxiv.org/abs/2510.06377",
+    "sourceUpdated": "2026-03-02",
+    "decision": "included",
+    "reviewedAt": "2026-12-24",
+    "reason": "把未见过的数据库和没有历史的新实体拆成两组测试，检查跨库效果有多少取决于可查的历史结果。",
+    "qualityReview": {
+      "claim": "在同一批 RelBench 任务的上下文消融中，移除目标实体自己的历史任务记录对冻结模型的影响明显大于移除其他实体的记录。",
+      "contribution": "把带标签的历史任务行追加到数据库，按单元格编码，分别沿列、同行及两种外键方向做注意力，再比较上下文组成与模型更新方式。",
+      "evidence": "v3 第 3 节、第 4.1 节、第 5.1 节表 4 和附录 G 表 11。按时间切分，预训练留出目标数据库，按目标任务验证集选检查点。10 项分类中，冻结权重时完整、去自身历史、去他人历史的平均 AUROC 分别为 0.701、0.538、0.706。微调后的前两项为 0.772、0.771。8 项回归中，去自身历史的平均 R² 从 0.228 降至 −0.055，微调后从 0.332 降至 0.267。",
+      "limitations": "仅用表 4 与附录同一消融内部的比较。预测时可访问过去的任务行，且检查点经过验证集选择。删去历史行并不等同于实测一批全新实体，不能直接给出冷启动精度。原实验跳过 rel-event，未覆盖链接预测。",
+      "value": "区分跨数据库泛化、同一实体历史和微调的作用，按是否有历史结果分组评估。",
+      "reproducibility": "已核对 ICLR 2026 正式页面、模型卡和作者仓库原版 rt-v1 标签。作者实验，未独立运行。",
+      "readScope": "原始论文第 2.3、3、4.1、4.3 和 5 节、表 1、4、5、附录 G 及局限。核对 RT-J 第 7.2 节检索对照和原版代码入口。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2510.06377",
+        "https://arxiv.org/pdf/2510.06377",
+        "https://proceedings.iclr.cc/paper_files/paper/2026/hash/7107d4d2e837bde2171c6b71b5bde954-Abstract-Conference.html",
+        "https://huggingface.co/stanford-star/rt-v1",
+        "https://raw.githubusercontent.com/stanford-star/relational-transformer/rt-v1/README.md",
+        "https://github.com/stanford-star/relational-transformer/tree/rt-v1"
+      ]
+    },
+    "valueAssessment": {
+      "closestId": "arxiv-2610.17867",
+      "priorJudgment": "RT-J 比较了不同检索方式下有限上下文的利用率。只看示例数无法判断，模型需要相似实体的例子还是当前实体自己的历史。",
+      "comparison": "补录 RT-J 的原始架构论文。它固定权重，分别去掉自己和其他实体的历史记录，同时给出微调后的对照。本批支持集泄漏研究考察的是预测时拿不到的字段。",
+      "countercheck": "充分微调后分类差距缩小到 0.001，回归仍有差距。没有证据说明所有关系模型都必须有同一实体的标签。",
+      "reason": "把未见过的数据库和没有历史的新实体拆成两组测试，检查跨库效果有多少取决于可查的历史结果。",
+      "decision": "include"
+    },
+    "readingValue": "微调没能同样弥补回归任务中的损失，8 项任务的平均 R² 仍从 0.332 降至 0.267。",
+    "brief": "模型微调后，删去预测对象自己的历史标签，10 项分类的平均 AUROC 只从 0.772 降到 0.771。"
+  },
+  {
+    "id": "arxiv-2609.36417",
+    "title": "Support-Set Target Leakage in Relational Foundation Models during In-Context Learning: Model Dependence and Evaluation Reliability",
+    "url": "https://arxiv.org/abs/2609.36417",
+    "sourceUpdated": "2026-09-29",
+    "decision": "included",
+    "reviewedAt": "2026-12-24",
+    "reason": "在同一批查询上按字段可用时点重建支持集，并检查重建前后的模型排名。删列应对照完全没有注入的结果，避免把找到泄漏列等同于修复成功。",
+    "qualityReview": {
+      "claim": "只把目标衍生字段加入带标签的历史示例，会在所测的多表预测配置中改变模型排序。排除微小分差后仍能观察到反转。",
+      "contribution": "固定查询和预测任务，改变历史示例能看到的字段。在不同关系距离、编码器和预测头下检查排名，并检验自动筛列能否恢复原结果。",
+      "evidence": "第 3–4 节、图 2 和附录 F 表 12。13 项 RelBench 二分类任务、5 种配置，训练和验证样本组成支持集，测试样本作为查询。作者统计各变体与基线跨条件的 32 次严格排名反转，当两边差距均大于宏 F1 的 0.01 时剩 20 次，大于 0.02 时剩 12 次。附录 G 表 13，4 项 rel-salt 任务加入额外目标字段及自动删列后相对参考的宏 F1 平均变化为 −0.069 和 −0.068。",
+      "limitations": "反转次数跨任务、配置与注入方案，不能视为独立任务数或发生概率。主要实验为合成压力测试并固定抽样。rel-salt 的自然字段未必都构成真实泄漏，且只测一个配置，均值主要受一项任务影响。",
+      "value": "选择多表模型前先把历史特征还原到当时可用的状态，再用同一批查询重排基线。用删列后的任务结果检验修复，不能只看列检测率。",
+      "reproducibility": "原文附录给出配置、字段构造与敏感性表。未确认独立实现，数据来自作者报告，未复现。",
+      "readScope": "原文第 3–5 节、图 1 和 2、附录配置及 F–H，另核对同团队 2609.36384 的实验设置、表 1 和结论。",
+      "sources": [
+        "https://arxiv.org/abs/2609.36417",
+        "https://arxiv.org/html/2609.36417",
+        "https://arxiv.org/pdf/2609.36384"
+      ],
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持"
+    },
+    "valueAssessment": {
+      "closestId": "arxiv-2609.01292",
+      "priorJudgment": "RTGL 揭示按未来事件挑选预测对象会造成泄漏。即使样本按时间切分，历史示例与当前查询还可能拿到不同的信息。",
+      "comparison": "同组五任务论文主要检查字段注入和检测。扩展研究增加多模型排序、最小分差检验和自然字段对照，补上是否会选错模型的直接证据。",
+      "countercheck": "要求两次比较均相差超过 0.01 后仍保留 20 次反转。自然字段案例的平均下降集中在个别任务，不能据此预测实际业务中的泄漏比例。",
+      "reason": "在同一批查询上按字段可用时点重建支持集，并检查重建前后的模型排名。删列应对照完全没有注入的结果，避免把找到泄漏列等同于修复成功。",
+      "decision": "include"
+    },
+    "readingValue": "大部分差距来自一项任务，验收删列方法时要逐项检查预测结果能否恢复。",
+    "brief": "在 rel-salt 的四个任务中，加入其他任务的目标字段后，平均宏 F1 比原来低 0.069，自动删除可疑列后仍低 0.068。"
+  },
+  {
+    "id": "arxiv-2609.37832",
+    "title": "Can a Cacheable Decision Model Follow Rules?",
+    "url": "https://arxiv.org/abs/2609.37832",
+    "sourceUpdated": "2026-09-29",
+    "decision": "included",
+    "reviewedAt": "2026-12-24",
+    "reason": "评估跨请求复用时需要保留联合打分基线，并在相同候选量下测准确率和等待时间。候选被截掉的样本单列，防止错误归因。",
+    "qualityReview": {
+      "claim": "在所测的固定候选路由中，预计算单向量能缩短已有缓存时的请求延迟，但损失首选命中率。独立规则测试中，截断会掩盖联合打分在短题上的优势。",
+      "contribution": "同一个 Qwen3-4B 底座分别训练联合打分、独立候选向量和多向量方案。另用规则成对变化的样本继续训练，再按候选项是否完整可见拆开真实规则问答。",
+      "evidence": "第 2–3 节表 1、图 3，匹配训练样本数和步数。77 项路由，联合打分与单向量热缓存的单卡单请求中位延迟为 242 与 46 毫秒，Recall@1 为 0.652 与 0.422。第 5 节表 3，36 道完整短题中联合打分与经合成规则适配的缓存模型分别答对 31 和 18 道。67 道长难题中 38 道发生截断，另 29 道的差异区间包含零。",
+      "limitations": "未对齐总词元与训练计算量，缓存计时不含首次编码。路由与规则问答属于不同实验，不能用前者的加速比估算后者。长题按是否放得下分组，没有在同一批长题上扩大窗口复测。",
+      "value": "测试规则路由时先核查输入中候选项是否保留，再按候选数量同时记录首次编码成本、缓存命中延迟和正确率。",
+      "reproducibility": "作者公开实验脚本、逐题结果和部分模型适配器。内部题库与所有训练权重的可得性未逐项核验，未本地复现。",
+      "readScope": "正文第 2–7 节，表 1–4、图 3 与 5、作者仓库实验说明。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2609.37832",
+        "https://arxiv.org/html/2609.37832",
+        "https://github.com/AltSlate-Labs/certo-rules-or-reuse"
+      ]
+    },
+    "valueAssessment": {
+      "closestId": "arxiv-2612.17970",
+      "priorJudgment": "Rev 的实验检验选项能否相互干扰。把一个选项与其他选项隔开时，仍然可以让它读取当前规则。",
+      "comparison": "Certo 进一步把选项与当前请求分开，以便跨请求复用。同批 System X 只在同一请求内复用前缀，无法回答把候选表示提前算好对命中率有何代价。",
+      "countercheck": "单向量在合成规则上经额外训练可以改善，真实长题中未截断子集的差距又不能排除抽样波动。保留可直接比较的路由计时和完整短题对照。",
+      "reason": "评估跨请求复用时需要保留联合打分基线，并在相同候选量下测准确率和等待时间。候选被截掉的样本单列，防止错误归因。",
+      "decision": "include"
+    },
+    "readingValue": "46 毫秒只算缓存命中的请求，菜单经常变动时还要计入重新编码选项的时间。",
+    "brief": "从 77 个意图里选一个，预先算好每个选项的向量，单次请求的中位耗时从 242 毫秒降至 46 毫秒，首选命中率也从 65.2% 降至 42.2%。"
+  },
+  {
+    "id": "arxiv-2612.36398",
+    "title": "CR-PFN: In-Context Prediction of Cumulative Incidence under Competing Risks",
+    "url": "https://arxiv.org/abs/2612.36398",
+    "sourceUpdated": "2026-12-22",
+    "decision": "included",
+    "reviewedAt": "2026-12-24",
+    "reason": "对互斥结果，先用相同历史样本比较专用模型和正确合并后的逐因模型。训练样本超过上下文上限时，另外保留全量 Cox，避免把战胜单事件模型看成胜过传统方法。",
+    "qualityReview": {
+      "claim": "在 12 个留出的竞争风险数据集上，给定相同的上下文样本，CR-PFN 的综合 Brier 分数均低于逐因运行再合并的 SurvivalPFN。对全量 Cox 的优势集中在小样本。",
+      "contribution": "用合成任务训练模型，同时预测最先发生的事件类型和时间区间，保留末时点尚无事件的概率。与把其他原因视为删失再合并各原因风险的模型比较。",
+      "evidence": "第 3.1、3.4 和 4 节，表 2、3，图 1 和附录 B、D。用 22 个开发集选定方案，主测试 12 个留出集，按结局分层五折，每折评 41 个时点。2 至 6 种风险，共用相同上下文，逐因 SurvivalPFN 的预测已按原因风险重新合并。两者平均 IBS 为 0.0766 与 0.0796，12 个数据集均有改善。去掉校准和多次抽样后，12 个仍都胜出。用全量训练折的 Cox 为 0.0791，CR-PFN 胜 10 个。",
+      "limitations": "每份上下文最多 1,600 行、40 列，大表默认抽四份取平均。16 个新队列中一个过宽，三个极窄另报。对 Cox 的均值差异配对 t 检验 p=0.068，符号秩检验 p=0.005，三个小集贡献主要差距。SurvivalPFN 选权重时用过三个重合队列。两套模型的先验、架构和训练量不同，无法单独归因于联合输出。",
+      "value": "验证互斥事件的风险预测时，保留正确合并过的逐因基线，同时按训练规模比较全量 Cox。",
+      "reproducibility": "附录列出队列、推理和训练设定。尚未核实公开权重，未独立复跑。",
+      "readScope": "第 3–5 节、表 2–4、图 1 及附录 A、B、D、F.3，核对 Survival FM 的竞争风险设置和表 6。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.36398",
+        "https://arxiv.org/pdf/2612.36398"
+      ]
+    },
+    "valueAssessment": {
+      "closestId": "arxiv-2609.04901",
+      "priorJudgment": "Survival FM 在四个竞争风险数据集上比较训练生存预测头的方式，FHT-CRPS 主要衡量单一终点。已有证据还不能回答能否直接反复调用现成的单事件模型。",
+      "comparison": "同批只有这项工作比较多种互斥事件。对照已经把逐因预测正确换算成累计发生率，并固定上下文样本，仍在 12 个主测试集上观察到同方向的误差差距。",
+      "countercheck": "不加额外推理步骤时，逐因模型仍在 12 个数据集上落后。全数据 Cox 在大表上接近，且没有控制两种 PFN 的架构和预训练，结论只用于选择整套方案的比较基线。",
+      "reason": "对互斥结果，先用相同历史样本比较专用模型和正确合并后的逐因模型。训练样本超过上下文上限时，另外保留全量 Cox，避免把战胜单事件模型看成胜过传统方法。",
+      "decision": "include"
+    },
+    "readingValue": "和用足训练样本的 Cox 回归相比，误差降幅主要来自三个小数据集，大样本任务仍要保留这条基线。",
+    "brief": "预测哪种事件会最先发生时，CR-PFN 在 12 个留出集上的综合 Brier 分数都低于逐种预测再合并的 SurvivalPFN。"
+  },
+  {
+    "id": "arxiv-2612.33819",
+    "title": "Is a Decision Model a Less Biased Judge Than Its Backbone?",
+    "url": "https://arxiv.org/abs/2612.33819",
+    "sourceUpdated": "2026-12-21",
+    "decision": "included",
+    "reviewedAt": "2026-12-24",
+    "reason": "测试决策模型是否更抗位置偏差时，对照底座一次作答和先给出理由后作答两种设置，并单列额外生成的成本。",
+    "qualityReview": {
+      "claim": "比较 Clef 系列与各自的基座模型，是否允许基座先给出理由，会改变换序改判率的高低排序。",
+      "contribution": "让每对候选答案按两种顺序送入相同的评审任务。分别读取决策模型选项概率、底座首词元 A/B 概率和底座给出理由后的选择。干扰测试另取两者原先都答对的样本。",
+      "evidence": "第 3 节表 1、4.5–4.7 节表 7–9。五项基准共 3,646 对，无额外提示时 Clef-flash、Qwen3.5-9B 首词元、先给理由的换序改判率为 21.4%、29.9%、12.0%，后者相对前者差值的 95% 区间为 −11.1 至 −7.6 个百分点。另在 1,396 对均有有效答案的样本上，27B 组依次为 13.6%、23.4%、5.6%。在原来都选对的 4,873 个样本与顺序组合上，错误多数提示导致 9B 解释版或 Clef-flash 至少一个改错的有 614 个，共同改错的只有 44 个。",
+      "limitations": "换读法同时改变指令、生成长度和算力。只测同一厂商两组模型，大多单次运行。27B 组推理版抽样且按任务平衡，不能与全量比例混用。未据此推断等时延优势或线上错误率。",
+      "value": "评估快速决策模型时，应分别列出一次前向和允许生成理由的基座结果，避免把读出方式造成的差别算成后训练收益。",
+      "reproducibility": "作者提供逐次判断日志和评分代码，未独立复跑。",
+      "readScope": "第 3 节、4.1、4.3–4.7 节，表 1、3、5、7–9，讨论、局限与附录 D、E 的数据和记录说明。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.33819",
+        "https://arxiv.org/pdf/2612.33819",
+        "https://github.com/Ms3314/judge-decision-models"
+      ]
+    },
+    "valueAssessment": {
+      "closestId": "arxiv-2612.17970",
+      "priorJudgment": "Rev 在固定权重的条件下隔离候选项间的状态传递，证明了这种结构会引发换序改判。它没有回答决策模型与底座的差距有多少取决于问法。",
+      "comparison": "本批 Certo 主要比较候选缓存和联合评分。这里固定答案对，比较决策模型与各自底座的两种回答方式，另有一组大模型样本验证改判率的相对顺序。",
+      "countercheck": "两组的排序都随底座问法反转。额外生成会增加成本，且在 9B 组的无关句干扰下反而更易出错，因此结果仅支持评测时区分作答协议。",
+      "reason": "测试决策模型是否更抗位置偏差时，对照底座一次作答和先给出理由后作答两种设置，并单列额外生成的成本。",
+      "decision": "include"
+    },
+    "readingValue": "交换顺序时更稳定的模型，遇到多余文字反而更容易出错，两种干扰需要分开测。",
+    "brief": "给正确答案添一句无关的话，在原本都答对的样本中，先解释再选的 Qwen3.5-9B 有 19.4% 改错，Clef-flash 有 13.2% 改错。"
+  },
+  {
+    "id": "arxiv-2605.22897",
+    "title": "From Residuals to Reasons: LLM-Guided Mechanism Inference from Tabular Data",
+    "url": "https://arxiv.org/abs/2605.22897",
+    "sourceUpdated": "2026-11-06",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-24",
+    "reason": "MARICL 用公式拟合残差。第 4–5 节及附表的八个任务中，经多重比较校正后，均不能确认胜过最强替代方法。字段名扰动对机制解释的影响只在单个数据集核实，尚不能据此把预测改进归为找到了正确机制。",
+    "restoreWhen": "独立留出公式筛选数据，在多项有机制真值的任务上复验列名对照，区分预测误差改善和机制识别。"
+  },
+  {
+    "id": "arxiv-2609.36384",
+    "title": "Support-Set Target Leakage in Relational Foundation Models during In-Context Learning: Impact, Detection, and Mitigation",
+    "url": "https://arxiv.org/abs/2609.36384",
+    "sourceUpdated": "2026-09-28",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-24",
+    "reason": "五任务实验已展示历史示例里混入目标字段的风险。相邻研究 2609.36417 扩到多配置，额外检查排名反转和自动删列误伤。这里的单配置结果不足以再支持一项独立选型。",
+    "restoreWhen": "若新增跨配置、真实字段审计或修复后能恢复模型排序的独立实验，再审。"
+  },
+  {
+    "id": "arxiv-2610.25456",
+    "title": "System X: An LLM Decision Model That Replies from Its Own KV Cache",
+    "url": "https://arxiv.org/abs/2610.25456",
+    "sourceUpdated": "2026-10-18",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-24",
+    "reason": "System X 的缓存复用局限于同一请求。表 3 的回复长度固定为 32 个词元，跨版本又改变底座和训练数据，缺少真实请求下把决策、回复分开计时的强对照。",
+    "restoreWhen": "在同一底座、训练和实际回复长度分布下，对齐命中率和服务负载，测端到端耗时。"
+  },
+  {
+    "id": "arxiv-2610.07716",
+    "title": "JevCascade: Readout Stability and Inference-Time Compute Allocation for Prefill-Only Decision Models",
+    "url": "https://arxiv.org/abs/2610.07716",
+    "sourceUpdated": "2026-10-10",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-24",
+    "reason": "JevCascade 的早退规则与估计准确率所需的信息有别。第 3.2 节的正确性量仍用真值，第 5.2 节用计算单位计费。真实候选召回和同等时延下的损失尚不清楚。",
+    "restoreWhen": "用线上可得的候选和无标签早退信号，核对实际延迟与决策损失，报告候选缺失时的失败率。"
+  },
+  {
+    "id": "arxiv-2611.31245",
+    "title": "Local subspace encoding for spectral prediction: from TabPFN to operator-adaptive calibration",
+    "url": "https://arxiv.org/abs/2611.31245",
+    "sourceUpdated": "2026-10-02",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-24",
+    "reason": "局部子空间表示和预处理同时改变。61 个任务的事后分组不足以决定在新光谱任务上何时用该表示替代原始输入及现有校准方案。",
+    "restoreWhen": "预先固定选择规则，在留出的新任务上对齐标准化和训练预算，分离表示选择本身的增量。"
+  },
+  {
+    "id": "arxiv-2608.15332",
+    "title": "GFCM: A Tail-Sensitive Mixed-Type Conditional Independence Test for Causal Discovery",
+    "url": "https://arxiv.org/abs/2608.15332",
+    "sourceUpdated": "2026-12-21",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-24",
+    "reason": "表 7 中把光源对传感器的影响改成只改变波动幅度，均值检验确实会漏边。但在原始光路数据上，GFCM 的召回与 RCoT 相同。表 9 的骨架改进也未稳定转化为方向判断的改善，尚不能据此替换现有分位数因果发现基线。",
+    "restoreWhen": "在自然异方差且有参考图的任务上，和分位数残差方法对齐条件集大小，分别核对误连、漏边与定向。"
   }
 ]

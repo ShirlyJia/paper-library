@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "结构化数据论文库",
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "description": "围绕表格基础模型与结构化决策，按研究领域、子方向和具体议题整理模型、方法及应用证据。",
   "categories": [
     {
@@ -7025,7 +7025,7 @@
       "id": "arxiv-2610.33936",
       "title": "Bridging Search Intent and Tabular Data in Dataset Search",
       "date": "2026-10-24",
-      "updated": "2026-10-24",
+      "updated": "2026-10-28",
       "category": 4,
       "section": "semantic-integration",
       "topicId": "data-integration",
@@ -7052,6 +7052,7 @@
       ],
       "sources": [
         "https://arxiv.org/abs/2610.33936",
+        "https://arxiv.org/pdf/2610.33936v2",
         "https://arxiv.org/html/2610.33936v1",
         "https://huggingface.co/datasets/trl-lab/KaggleDS"
       ],
@@ -8936,7 +8937,7 @@
       "id": "arxiv-2611.04382",
       "title": "Beyond Compression Ratio: High-Throughput KV Compression for Disaggregated LLM Serving",
       "date": "2026-11-03",
-      "updated": "2026-11-03",
+      "updated": "2026-11-04",
       "category": 5,
       "section": "inference-efficiency",
       "topicId": "llm-efficiency-transfer",
@@ -8960,6 +8961,7 @@
       ],
       "sources": [
         "https://arxiv.org/abs/2611.04382",
+        "https://arxiv.org/pdf/2611.04382v2",
         "https://arxiv.org/html/2611.04382"
       ],
       "dateNote": "11 月 3 日 arXiv 首发，作者在元数据中注明 NPC 2026 录用。",
@@ -18268,6 +18270,234 @@
         "https://labindex.ai/outputs/ant-group/refineicl-2/"
       ],
       "addedAt": "2026-12-23"
+    },
+    {
+      "id": "lightpfn-2-technical-report",
+      "title": "LightPFN 2: Hub-and-Spoke In-Context Learning for Tables with Millions of Rows",
+      "date": "2026-12-08",
+      "updated": "2026-12-08",
+      "category": 1,
+      "section": "industry-models",
+      "topicId": "tabular-releases",
+      "topic": "通用表格模型",
+      "related": [
+        5
+      ],
+      "status": "report",
+      "venue": "技术报告",
+      "url": "https://github.com/GioOtto/LightPFN/blob/main/paper/LightPFN2_paper.pdf",
+      "pdf": "https://huggingface.co/ueuegio/LightPFN/resolve/main/LightPFN2_paper.pdf",
+      "code": "https://github.com/GioOtto/LightPFN",
+      "aliases": [
+        "LightPFN 2",
+        "LightPFN-2",
+        "LightPFN2",
+        "LightPFN 2.0"
+      ],
+      "summary": "LightPFN 2 每层轮换一小组能读全表的样本，其他行只读这组样本。作者在一张 96 GB 显卡上测了 20 列合成二分类数据。训练表从 1,000 万行增至 2,000 万行后，模型切换到省显存的实现，拟合并预测 1,000 行的耗时从 25 秒升至 706 秒，超过 FirePFN 的 614 秒。每档只测了一次。",
+      "keywords": [
+        "表格基础模型",
+        "上下文学习",
+        "大表推理",
+        "分层抽样",
+        "稀疏注意力",
+        "显存"
+      ],
+      "sources": [
+        "https://github.com/GioOtto/LightPFN/blob/main/paper/LightPFN2_paper.pdf",
+        "https://huggingface.co/ueuegio/LightPFN/blob/main/LightPFN2_paper.pdf",
+        "https://github.com/GioOtto/LightPFN/commit/83a31a37c1ed3cc1e4fac84bdbcfbfe9dda029d0",
+        "https://huggingface.co/ueuegio/LightPFN/commit/df62f44ae80842f0c12699e4ddbe6f228f64236a",
+        "https://raw.githubusercontent.com/GioOtto/LightPFN/main/paper/LightPFN2_paper.pdf"
+      ],
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "arxiv-2510.06377",
+      "title": "Relational Transformer: Toward Zero-Shot Foundation Models for Relational Data",
+      "date": "2025-10-07",
+      "updated": "2026-03-02",
+      "category": 1,
+      "section": "industry-models",
+      "topicId": "relational-releases",
+      "topic": "多表关系模型",
+      "status": "published",
+      "venue": "ICLR 2026",
+      "summary": "Relational Transformer 把历史预测任务写成一张表，让单元格沿列、行和外键交换信息。作者冻结权重后，在 10 个分类任务中移除待预测对象自己的历史标签，平均 AUROC 从 0.701 降到 0.538。只移除其他对象的标签时为 0.706。跨库使用时，需要区分老客户和没有历史记录的新客户。",
+      "url": "https://arxiv.org/abs/2510.06377",
+      "pdf": "https://arxiv.org/pdf/2510.06377",
+      "code": "https://github.com/stanford-star/relational-transformer/tree/rt-v1",
+      "aliases": [
+        "Relational Transformer",
+        "RT-v1",
+        "Stanford RT"
+      ],
+      "keywords": [
+        "RelBench",
+        "关系数据库",
+        "多表预测",
+        "历史标签",
+        "零样本迁移"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2510.06377",
+        "https://arxiv.org/pdf/2510.06377",
+        "https://proceedings.iclr.cc/paper_files/paper/2026/hash/7107d4d2e837bde2171c6b71b5bde954-Abstract-Conference.html",
+        "https://huggingface.co/stanford-star/rt-v1",
+        "https://raw.githubusercontent.com/stanford-star/relational-transformer/rt-v1/README.md",
+        "https://github.com/stanford-star/relational-transformer/tree/rt-v1"
+      ],
+      "related": [
+        4,
+        5
+      ],
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "arxiv-2609.36417",
+      "title": "Support-Set Target Leakage in Relational Foundation Models during In-Context Learning: Model Dependence and Evaluation Reliability",
+      "date": "2026-09-29",
+      "updated": "2026-09-29",
+      "category": 1,
+      "section": "industry-benchmarks",
+      "topicId": "semantic-relational-benchmarks",
+      "topic": "表格表示与多表评测",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "用多表模型做预测时，历史示例里可能含有从结果反推的字段，新样本却没有。作者在 13 个 RelBench 任务上人为构造这种差异，比较 5 种配置。模型相对基线出现 32 次排名反转，要求变化前后宏平均 F1 的差距都超过 0.01，仍有 20 次。自动删列也可能误删有用信息。",
+      "url": "https://arxiv.org/abs/2609.36417",
+      "pdf": "https://arxiv.org/pdf/2609.36417",
+      "code": null,
+      "aliases": [
+        "Support-Set Target Leakage",
+        "支持集目标泄漏"
+      ],
+      "keywords": [
+        "关系模型",
+        "支持集目标泄漏",
+        "RelBench",
+        "SALT",
+        "模型评测"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2609.36417",
+        "https://arxiv.org/html/2609.36417"
+      ],
+      "related": [
+        4,
+        5
+      ],
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "arxiv-2609.37832",
+      "title": "Can a Cacheable Decision Model Follow Rules?",
+      "date": "2026-09-29",
+      "updated": "2026-09-29",
+      "category": 2,
+      "section": "prediction-decisions",
+      "topicId": "scores-routing",
+      "topic": "评分、选项与模型路由",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "决策模型可以把每个选项预先编码，等新请求到来时直接打分。作者用同一底座训练两种打分器。在 77 个候选意图中选一个，复用单向量把单次请求的中位耗时从 242 毫秒降到 46 毫秒，首选命中率也从 65.2% 降到 42.2%。遇到带规则的长文档，还需要核对输入截断是否删掉了候选项。",
+      "url": "https://arxiv.org/abs/2609.37832",
+      "pdf": "https://arxiv.org/pdf/2609.37832",
+      "code": "https://github.com/AltSlate-Labs/certo-rules-or-reuse",
+      "aliases": [
+        "Certo",
+        "Certo Rules or Reuse"
+      ],
+      "keywords": [
+        "决策模型",
+        "候选缓存",
+        "意图路由",
+        "JevBench",
+        "规则遵循",
+        "输入截断"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2609.37832",
+        "https://arxiv.org/html/2609.37832",
+        "https://github.com/AltSlate-Labs/certo-rules-or-reuse"
+      ],
+      "related": [
+        5
+      ],
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "arxiv-2612.36398",
+      "title": "CR-PFN: In-Context Prediction of Cumulative Incidence under Competing Risks",
+      "date": "2026-12-22",
+      "updated": "2026-12-22",
+      "category": 1,
+      "section": "industry-applications",
+      "topicId": "biomedical-applications",
+      "topic": "生命科学与医疗预测",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "多种结局中只会有一种最先发生。CR-PFN 把事件类型和发生时间放进同一张概率表，也给观察期内没有事件留出概率。给两种模型相同的历史样本，作者在 12 个留出数据集上测得的综合 Brier 分数都低于逐种预测再合并的 SurvivalPFN。和用足训练数据的 Cox 回归相比，平均优势主要来自三个小数据集。",
+      "url": "https://arxiv.org/abs/2612.36398",
+      "pdf": "https://arxiv.org/pdf/2612.36398",
+      "code": null,
+      "aliases": [
+        "CR-PFN",
+        "CRPFN"
+      ],
+      "keywords": [
+        "竞争风险",
+        "累计发生率",
+        "删失",
+        "生存分析",
+        "表格基础模型",
+        "SurvivalPFN"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.36398",
+        "https://arxiv.org/pdf/2612.36398"
+      ],
+      "related": [
+        2,
+        5
+      ],
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "arxiv-2612.33819",
+      "title": "Is a Decision Model a Less Biased Judge Than Its Backbone?",
+      "date": "2026-12-21",
+      "updated": "2026-12-21",
+      "category": 2,
+      "section": "prediction-decisions",
+      "topicId": "scores-routing",
+      "topic": "评分、选项与模型路由",
+      "status": "preprint",
+      "venue": "预印本",
+      "summary": "让模型从两份答案里选出更好的一份，换个顺序后它会改选吗？作者在五个评测集上交换答案顺序。Clef-flash 的改选率为 21.4%。对它的底座 Qwen3.5-9B，直接读首个词元的选项概率时为 29.9%，让模型先解释再选时降至 12.0%。两种问法的提示和输出长度也不同，无法单独归因于推理。",
+      "url": "https://arxiv.org/abs/2612.33819",
+      "pdf": "https://arxiv.org/pdf/2612.33819",
+      "code": "https://github.com/Ms3314/judge-decision-models",
+      "aliases": [
+        "Clef 评审实验",
+        "Clef-flash",
+        "Clef"
+      ],
+      "keywords": [
+        "决策模型",
+        "评审偏差",
+        "位置偏差",
+        "选项顺序",
+        "Clef",
+        "Qwen3.5",
+        "模型评测"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.33819",
+        "https://arxiv.org/pdf/2612.33819",
+        "https://github.com/Ms3314/judge-decision-models"
+      ],
+      "addedAt": "2026-12-24"
     }
   ],
   "collectionUpdates": [
@@ -19339,6 +19569,21 @@
         "arxiv-2610.24798",
         "arxiv-2611.01022",
         "arxiv-2612.07148"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "added": [
+        "arxiv-2510.06377",
+        "arxiv-2609.36417",
+        "arxiv-2609.37832",
+        "arxiv-2612.33819",
+        "arxiv-2612.36398",
+        "lightpfn-2-technical-report"
+      ],
+      "updated": [
+        "arxiv-2610.33936",
+        "arxiv-2611.04382"
       ]
     }
   ]
