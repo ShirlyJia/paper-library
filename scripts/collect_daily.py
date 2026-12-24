@@ -233,10 +233,17 @@ CHANNEL_NAMES = {"arxiv": "arXiv", "fulltext": "OpenAlex 全文", "reports": "�
 
 
 def briefing_entries(applied):
-    """The catalogue also tracks model releases. Only research publications go in the briefing."""
-    from apply_review import is_briefing_paper
-    return {kind: [entry for entry in applied.get(kind, []) if is_briefing_paper(entry["paper"])]
-            for kind in ("included", "corrected")}
+    """Count only publications as papers. A family tag alone never promotes a model card."""
+    from apply_review import check_family_release, is_briefing_paper
+    result = {"included": [], "corrected": []}
+    for kind in ("included", "corrected"):
+        for entry in applied.get(kind, []):
+            if is_briefing_paper(entry["paper"]):
+                result[kind].append(entry)
+            elif entry.get("familyRelease"):
+                check_family_release(entry)
+                result.setdefault("releases", []).append(entry)
+    return result
 
 
 def classify_restorations(applied, catalogue, day):
@@ -254,14 +261,19 @@ def classify_restorations(applied, catalogue, day):
 
 def complete_day_entries(papers, catalogue, day, day_dir):
     """Use approved entries from other runs; a manual addition has its public catalogue summary."""
-    from apply_review import day_additions
+    from apply_review import day_additions, day_family_releases
     additions = day_additions(catalogue, day)
-    if not any(papers.values()) and additions:
+    releases = day_family_releases(ROOT, catalogue, day)
+    if any(e["paper"]["id"] not in releases for e in papers.get("releases", [])):
+        raise ValueError("模型家族动态缺少当日已写入的审核记录或公开版本")
+    if not any(papers.values()) and (additions or releases):
         receipts = (json.loads(path.read_text()) for path in day_dir.glob("*/feishu-delivery.json"))
         delivered = {key for receipt in receipts if receipt.get("date") == day and receipt.get("status") == "verified"
-                     for key in receipt.get("paperIds", [])}
-        if additions.keys() <= delivered:
+                     for key in receipt.get("paperIds", []) + receipt.get("familyReleaseIds", [])}
+        if (additions.keys() | releases.keys()) <= delivered:
             return papers
+    if releases:
+        papers = {**papers, "releases": list(releases.values())}
     current = {entry["paper"]["id"] for entry in papers["included"]}
     missing = additions.keys() - current
     if not missing:
@@ -280,8 +292,8 @@ def complete_day_entries(papers, catalogue, day, day_dir):
             row = previous.get(key, {})
             brief = row.get("brief") or re.split(r"(?<=[。！？])", paper["summary"], maxsplit=1)[0]
             included.append({**row, "paper": paper, "brief": brief})
-    return {"included": included, "corrected": [entry for entry in papers["corrected"]
-                                                if entry["paper"]["id"] not in additions]}
+    return {**papers, "included": included, "corrected": [entry for entry in papers["corrected"]
+                                                         if entry["paper"]["id"] not in additions]}
 
 
 def check_highlight_blocks(text, entries, links):
@@ -342,10 +354,10 @@ def read_highlights(path, entries, *, require_reason=False):
 
 
 def write_briefing(run_dir, plan, applied, *, papers=None):
-    """Render a paper-only edition from a review bundle using the current catalogue hierarchy."""
+    """Render a complete paper index and a separate section for material family releases."""
     papers = briefing_entries(applied) if papers is None else papers
     included, corrected = papers["included"], papers["corrected"]
-    if not included and not corrected:
+    if not included and not corrected and not papers.get("releases"):
         return None
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from apply_review import check_reading_value, direction_digest
@@ -428,8 +440,10 @@ def finish(run_dir, review_input, published, notes):
     if any(edition.values()) or not applied.get("withdrawn"):
         edition = complete_day_entries(edition, catalogue, plan["until"], run_dir.parent)
     briefing = write_briefing(run_dir, plan, applied, papers=edition)
-    briefing_ids = [e["paper"]["id"] for entries in edition.values() for e in entries]
+    briefing_ids = [e["paper"]["id"] for kind in ("included", "corrected") for e in edition[kind]]
     publication = {"published": published, "coverage": "all-papers", "briefingPaperIds": briefing_ids}
+    if edition.get("releases"):
+        publication["familyReleaseIds"] = [e["paper"]["id"] for e in edition["releases"]]
     if briefing:
         publication["briefingSha256"] = hashlib.sha256(briefing.read_bytes()).hexdigest()
     write_run_notes(run_dir, plan, channels, applied, queue, published, notes)

@@ -43,11 +43,18 @@ class ReportTest(unittest.TestCase):
         self.assertEqual(collect.merge_candidates(docs, [{"id": "old", "url": FAMILY["sources"][0]}])[0]["existingIds"], [])
 
     def test_weight_release_and_task_pdf_do_not_become_papers(self):
+        import tempfile
         docs, runs = scan([model(REPO, ["model.safetensors", "README.md"]),
                            model("demo/weather", ["weather_report.pdf"], tags=["tabular-regression"])],
                           pages={ROOT_URL + "/raw/main/README.md": "[model](./weights) Report forthcoming"})
         self.assertEqual(docs, [])
         self.assertTrue(any(r.get("scope") == "task-file-lead" for r in runs))
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "candidates-reports.json").write_text(json.dumps({"runs": runs}))
+            leads = review_queue.family_release_leads(root)
+            self.assertEqual([(r["families"], r["url"]) for r in leads], [(["RefineICL"], ROOT_URL)])
+            self.assertNotIn("date", leads[0])
 
     def test_no_card_and_unregistered_family_can_be_found(self):
         docs, _ = scan([model("other/new", ["tabular-technical-report.pdf"]),

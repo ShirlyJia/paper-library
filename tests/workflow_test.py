@@ -253,6 +253,76 @@ class ApplyReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "claim"):
             apply_review.check_review({**REVIEW, "claim": "  "}, PAPER["id"])
 
+    def family_release(self):
+        card = {**PAPER, "id": "model", "status": "report", "venue": "官方模型说明",
+                "url": "https://example.org/model/v2"}
+        return {"paper": card, "family": "ExampleFM", "familyRelease": True, "valueAssessment": VALUE,
+                "qualityReview": {**REVIEW, "sources": [card["url"]]},
+                "brief": "第二代首次开放本地推理权重。", "readingValue": "现在能在内网数据上复测现有基线。"}
+
+    def test_release_needs_explicit_approval_official_source_and_independent_value(self):
+        entry = self.family_release()
+        for update in ({"family": ""}, {"qualityReview": REVIEW}, {"readingValue": " "},
+                       {"paper": PAPER}, {"paper": {**entry["paper"], "venue": "模型榜单"}},
+                       {"valueAssessment": {**VALUE, "decision": "defer"}}):
+            with self.subTest(update=update), self.assertRaises(ValueError):
+                self.run_apply({"date": "2026-10-16", "included": [{**entry, **update}]})
+        unselected = {**entry, "familyRelease": False}
+        self.run_apply({"date": "2026-10-16", "included": [unselected]})
+        self.assertNotIn("familyRelease", self.decisions[0])
+        self.assertIsNone(daily.write_briefing(None, {}, {"included": [unselected]}))
+
+    def test_family_release_only_and_mixed_issues_keep_separate_counts_and_links(self):
+        import send_briefing as sender
+        from unittest.mock import patch
+        day, release = "2026-10-16", self.family_release()
+        paper = {"paper": PAPER, "family": "OtherFM", "brief": "模型比较。", "readingValue": "应固定复核量。",
+                 "qualityReview": REVIEW, "valueAssessment": VALUE}
+        for entries in ([release], [release, paper]):
+            with self.subTest(size=len(entries)):
+                root, _, _ = self.run_review_cli({"date": day, "included": entries})
+                run = root / "daily" / day / "run"
+                run.mkdir(parents=True)
+                (run / "plan.json").write_text(json.dumps({"until": day, "groups": [], "requireReadingValue": True}))
+                with patch.object(daily, "ROOT", root), patch.object(daily, "STATE_PATH", root / "state.json"), \
+                        patch.object(sender, "CONFIG", root / "no-delivery"):
+                    daily.finish(run, root / "review-input.json", True, [])
+                    # A later batch can recover the approved release from today's decision log.
+                    catalogue = json.loads((root / "data/papers.json").read_text())
+                    later = daily.complete_day_entries({"included": [], "corrected": []}, catalogue, day, run.parent)
+                    self.assertEqual([e["paper"]["id"] for e in later["releases"]], ["model"])
+                prepared = sender.prepare(run, root)
+                self.assertEqual(prepared["familyReleaseIds"], ["model"])
+                self.assertEqual(prepared["paperIds"], [PAPER["id"]] if paper in entries else [])
+                body = prepared["body"]
+                before, releases = body.split("## 模型家族动态")
+                self.assertNotIn(release["paper"]["url"], before)
+                for field in ("family", "brief", "readingValue"):
+                    self.assertIn(release[field], releases)
+                self.assertEqual(releases.count(release["paper"]["url"]), 1)
+                if paper in entries:
+                    self.assertIn("本期新收 1 篇论文。", before)
+                    self.assertIn(PAPER["url"], before)
+                else:
+                    self.assertNotIn("篇论文", body)
+                    self.assertNotIn("按方向浏览", body)
+                (root / "research/model-families.json").write_text('{"families":[]}')
+                with self.assertRaisesRegex(ValueError, "登记表"):
+                    sender.prepare(run, root)
+
+    def test_updated_model_card_can_compare_its_previous_version_without_overwriting_a_paper(self):
+        release = self.family_release()
+        release["paper"]["id"] = "old"
+        update = {"date": "2026-10-16", "corrected": [release]}
+        with self.assertRaisesRegex(ValueError, "覆盖已有论文"):
+            self.run_apply(update)
+        self.catalogue["papers"][0].update(status="report", venue="模型卡")
+        self.run_apply(update)
+        self.assertEqual(self.decisions[0]["brief"], release["brief"])
+        self.assertTrue(self.decisions[0]["familyRelease"])
+        self.assertEqual(daily.briefing_entries(update)["corrected"], [])
+        self.assertEqual(self.catalogue["papers"][0]["addedAt"], "2026-10-01")
+
     def test_inclusion_updates_catalogue_decisions_and_family(self):
         self.run_apply({"date": "2026-10-16", "included": [{"paper": PAPER, "qualityReview": REVIEW, "valueAssessment": VALUE, "brief": "b", "readingValue": "提供同预算的比较基线。", "family": "NewFM"}],
                         "deferred": [{"id": "d", "title": "D", "url": "https://d", "sourceUpdated": "2026-10-01", "reason": "需全文"}]})

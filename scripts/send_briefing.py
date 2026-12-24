@@ -103,25 +103,26 @@ def resolve_chat(config, config_path, request):
 
 
 def check_index(body, groups):
-    """Each eligible paper needs its own linked row in the appropriate index section."""
-    headings = {"## 按方向浏览": "included", "## 论文更正": "corrected"}
-    rows = {kind: [] for kind in groups}
+    """Require one linked row in the right section for each paper or family release."""
+    headings = {"## 按方向浏览": "included", "## 论文更正": "corrected", "## 模型家族动态": "releases"}
+    rows = {kind: [] for kind in headings.values()}
     section = None
     for line in body.splitlines():
         if line.startswith("## "):
             section = headings.get(line.strip())
         elif section and line.startswith("- "):
             rows[section].append(line)
-    for kind, papers in groups.items():
+    for kind, lines in rows.items():
+        papers = groups.get(kind, [])
         links = {f"]({p['url']})" for p in papers}
         seen = []
-        for row in rows[kind]:
+        for row in lines:
             matches = [link for link in links if link in row]
             if len(matches) != 1:
-                raise ValueError("方向清单或更正须逐篇链接各自原文")
+                raise ValueError("方向清单、更正和模型家族动态须逐项链接各自原文")
             seen.extend(matches)
         if len(seen) != len(papers) or set(seen) != links:
-            raise ValueError("方向清单或更正与本期实际收录不一致")
+            raise ValueError("方向清单、更正或模型家族动态与本期实际收录不一致")
 
 
 def with_site_link(body):
@@ -135,8 +136,13 @@ def prepare(run_dir, root=ROOT):
     review = read_json(run_dir / "review.json")
     reviewed = set(review["decisions"]["included"] + review["decisions"]["corrected"])
     # Legacy receipts used the entire review. Freeze each new edition's selection at generation time.
-    changed = sorted(set(review.get("publication", {}).get("briefingPaperIds", reviewed)))
-    full_index = review.get("publication", {}).get("coverage") == "all-papers"
+    publication = review.get("publication", {})
+    paper_ids = set(publication.get("briefingPaperIds", reviewed))
+    release_ids = set(publication.get("familyReleaseIds", []))
+    changed = sorted(paper_ids | release_ids)
+    full_index = publication.get("coverage") == "all-papers"
+    if release_ids and (not full_index or release_ids & paper_ids):
+        raise ValueError("模型家族动态须单独核验，不得重复计为论文")
     if not full_index and not set(changed) <= reviewed:
         raise ValueError("小报论文超出本期已审核的新增与更正范围")
     if not changed and (not full_index or not reviewed):
@@ -147,23 +153,29 @@ def prepare(run_dir, root=ROOT):
     archived = {e["paper"]["id"]: e["paper"] for e in read_json(archive_path)["papers"]} if archive_path.exists() else {}
     known = {**archived, **papers}
     if full_index:
-        from apply_review import day_additions, is_briefing_paper
+        from apply_review import day_additions, day_family_releases, is_briefing_paper
         if (reviewed | set(changed)) - known.keys():
             raise ValueError("本期审核记录含有无法核对的论文 ID")
         added = {i for i in review["decisions"]["included"] if is_briefing_paper(known[i])}
         receipt_path = run_dir / "feishu-delivery.json"
         receipt = read_json(receipt_path) if receipt_path.is_file() else {}
         today = day_additions(catalogue, review["date"])
-        if receipt.get("status") == "verified" and set(receipt.get("paperIds", [])) == set(changed):
+        delivered = (receipt.get("status") == "verified" and set(receipt.get("paperIds", [])) == paper_ids
+                     and set(receipt.get("familyReleaseIds", [])) == release_ids)
+        if delivered:
             # A delivered edition keeps its snapshot if a later run adds more papers that day.
-            added.update(i for i in changed if i not in review["decisions"]["corrected"] or i in today
+            added.update(i for i in paper_ids if i not in review["decisions"]["corrected"] or i in today
                          or known[i].get("addedAt") == review["date"])
         else:
             added.update(today)
         corrected = {i for i in review["decisions"]["corrected"] if i not in added and is_briefing_paper(known[i])}
         groups = {"included": [known[i] for i in added], "corrected": [known[i] for i in corrected]}
-        if set(changed) != added | corrected:
+        if paper_ids != added | corrected:
             raise ValueError("投递清单未与本期全部论文对齐")
+        if release_ids:
+            if not delivered and release_ids != day_family_releases(root, catalogue, review["date"]).keys():
+                raise ValueError("模型家族动态与当日已审核的发布记录不一致")
+            groups["releases"] = [known[i] for i in release_ids]
     if not changed:
         return None
     if review.get("publication", {}).get("published") is not True:
@@ -191,6 +203,7 @@ def prepare(run_dir, root=ROOT):
     if len(body.encode()) > 28000:
         raise ValueError("小报超过单条消息预算，请缩短文字后重试")
     return {"date": review["date"], "title": title, "body": body, "ids": changed,
+            "paperIds": sorted(paper_ids), "familyReleaseIds": sorted(release_ids),
             "papers": {key: known[key] for key in changed}, "withdrawnIds": withdrawn}
 
 
@@ -275,7 +288,9 @@ def deliver(run_dir, config, config_path=CONFIG, root=ROOT, dry_run=False):
     verify_live(prepared)
     if not is_workday():
         return {"status": "weekend-skipped"}
-    receipt.update(runDirectory=str(run_dir.relative_to(root)), date=prepared["date"], paperIds=prepared["ids"], chatId=chat_id)
+    receipt.update(runDirectory=str(run_dir.relative_to(root)), date=prepared["date"], paperIds=prepared["paperIds"], chatId=chat_id)
+    if prepared["familyReleaseIds"]:
+        receipt["familyReleaseIds"] = prepared["familyReleaseIds"]
     if receipt["status"] in {"sending", "uncertain"} and not receipt.get("messageId"):
         found = recover_uncertain(receipt, prepared, config, request)
         if found:
