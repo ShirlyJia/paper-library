@@ -4,7 +4,9 @@
 
 周六、周日不采集、不入库、不推送站点，也不发送或补发飞书小报。周一合并补查周六、周日、周一及各渠道自上次成功运行以来的缺口，统一发布一次站点更新和小报。启动、发布和发送前均核对北京时间；跨入周末的未完成任务保留现场，周一继续。周末不生成空运行、不推进检查点；每 7 天到期的任务顺延至首个工作日执行。
 
-执行预算及减少重复工作的规则见 [增量检索与审核预算](EFFICIENCY.md)。结果优先，已有证据确实覆盖的重叠环节可以省略；批量和参考时间不限制有价值的收录。本规则取代旧的每日九项全覆盖要求。
+执行预算及减少重复工作的规则见 [增量检索与审核预算](EFFICIENCY.md)。已有证据确实覆盖的重叠环节可以省略。批量和参考时间不限制有价值的收录。本规则取代旧的每日九项全覆盖要求。
+
+**零篇也算完成。** 每批都从空清单开始。预检时对照[新增价值门槛](COLLECTION.md#新增价值门槛)，逐篇核对新发现和它带来的具体判断。只剩通用建议的移回候选，再做预检。没有合格新增时不找旧作补位。若当天也没有实质更正，保留审核记录并运行 `collect:finish`，只推进完整完成的渠道，不生成或发送新小报。既有小报补发、成员同步和失败处理照常进行。
 
 ## 检索节奏
 
@@ -44,14 +46,18 @@
 ```sh
 npm run collect:daily
 npm run queue -- packet --output 本次目录/review-packet.json
+npm run apply:review -- 本次目录/review-input.json --dry-run
 npm run apply:review -- 本次目录/review-input.json
+# 公开目录有变动时，先检查，再发布并核对线上结果。
 npm run record:updates && npm run check
 npm run collect:finish -- 本次目录 --review-input 本次目录/review-input.json --published
 ```
 
+公开目录没有变化时，跳过上新记录和站点发布。按需检查审核记录，直接运行 `npm run collect:finish -- 本次目录 --review-input 本次目录/review-input.json` 收尾。
+
 ## 更新小报与运行记录
 
-`collect:finish` 每次生成两份文件，结论和过程分开：
+`collect:finish` 每次保存运行记录，有论文新增或实质更正时才生成小报。
 
 | 文件 | 何时生成 | 内容 |
 | --- | --- | --- |

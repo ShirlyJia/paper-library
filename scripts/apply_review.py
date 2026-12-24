@@ -14,8 +14,8 @@ Input (JSON), each list optional:
    "withdrawn": [{"id", "decision": "deferred|excluded", "reason", "restoreWhen", "qualityReview": {...}, "valueAssessment": {...}}]}
 
 See research/COLLECTION.md for transferEvidence and restorationEvidence.
-Afterwards run `npm run record:updates` and `npm run check`. `npm run collect:finish` later builds the
-run briefing from the same file.
+Use --dry-run to compare findings with prior evidence before applying. Run `npm run record:updates`
+only for catalogue changes, then `npm run check`. `npm run collect:finish` uses the same review file.
 """
 import argparse
 import copy
@@ -35,7 +35,8 @@ def check_review(review, paper_id):
     """New inclusions and method/result corrections need a completed full-text review (COLLECTION.md)."""
     if (review or {}).get("reviewStatus") != "completed":
         raise ValueError(f"{paper_id} 缺少 reviewStatus=completed 的质量审核；只读摘要请改为 deferred")
-    missing = [field for field in REVIEW_FIELDS if not review.get(field)]
+    missing = [field for field in REVIEW_FIELDS if not review.get(field)
+               or (isinstance(review[field], str) and not review[field].strip())]
     if missing:
         raise ValueError(f"{paper_id} 质量审核缺少字段：{', '.join(missing)}")
     if review["conclusion"] not in CONCLUSIONS:
@@ -258,26 +259,51 @@ def direction_digest(bundle, catalogue, site, overview, recent=None):
     return "\n".join(lines).rstrip()
 
 
+def preview_inclusions(entries):
+    """Let the reviewer compare claims and decisions. Validation cannot establish novelty."""
+    for entry in entries:
+        paper, value = entry["paper"], entry["valueAssessment"]
+        comparator = value.get("closestId") or value["coverageGap"]
+        print(f"\n{paper['title']}（{paper['id']}）")
+        print(f"  原有判断（{comparator}） {value['priorJudgment']}")
+        print(f"  独立贡献  {value['comparison']}")
+        print(f"  原文发现  {entry['qualityReview']['claim']}")
+        print(f"  关键依据  {entry['qualityReview']['evidence']}")
+        print(f"  最强反证与适用范围  {value['countercheck']}")
+        print(f"  对研究判断的影响  {value['reason']}")
+    if entries:
+        print("\n若缺少独立贡献，或拿掉这篇也不影响研究判断，请改为 deferred 后重新预检。")
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument("input", type=Path)
-    cli.add_argument("--dry-run", action="store_true")
+    cli.add_argument("--dry-run", action="store_true", help="预览每篇候选的新增证据和研究价值，不写入文件")
     args = cli.parse_args()
     paths = {name: ROOT / path for name, path in [("catalogue", "data/papers.json"), ("decisions", "research/decisions.json"),
                                                   ("registry", "research/model-families.json"),
                                                   ("archive", "research/withheld-papers.json")]}
-    data = {name: json.loads(path.read_text()) for name, path in paths.items()}
+    original = {name: json.loads(path.read_text()) for name, path in paths.items()}
+    data = copy.deepcopy(original)
     bundle = json.loads(args.input.read_text())
     try:
         records = apply(bundle, data["catalogue"], data["decisions"], data["registry"], data["archive"])
     except (KeyError, ValueError) as error:
         print(f"未写入任何文件：{error}", file=sys.stderr)
         return 1
-    if not args.dry_run:
-        for name, path in paths.items():
-            path.write_text(json.dumps(data[name], ensure_ascii=False, indent=2) + "\n")
+    changed = [name for name in paths if data[name] != original[name]]
+    if args.dry_run:
+        preview_inclusions(bundle.get("included", []))
+    else:
+        for name in changed:
+            paths[name].write_text(json.dumps(data[name], ensure_ascii=False, indent=2) + "\n")
     counts = {k: len(bundle.get(k, [])) for k in ("included", "corrected", "deferred", "excluded", "withdrawn")}
-    print(f"{'预检通过' if args.dry_run else '已写入'}：{counts}，决定记录 {len(records)} 条。下一步：npm run record:updates && npm run check")
+    status = "格式预检通过" if args.dry_run else ("已写入" if changed else "无变化")
+    print(f"{status} {counts}，决定记录 {len(records)} 条。")
+    if "catalogue" not in changed:
+        print("本批公开目录无变化，无需记录上新。")
+    elif not args.dry_run:
+        print("请运行 npm run record:updates && npm run check")
     return 0
 
 

@@ -196,6 +196,63 @@ class ApplyReviewTests(unittest.TestCase):
     def run_apply(self, bundle):
         return apply_review.apply(bundle, self.catalogue, self.decisions, self.registry)
 
+    def run_review_cli(self, bundle, *options):
+        import io
+        import tempfile
+        from contextlib import redirect_stdout
+        from unittest.mock import patch
+
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        root = Path(directory.name)
+        files = {"data/papers.json": self.catalogue, "research/decisions.json": self.decisions,
+                 "research/model-families.json": self.registry, "research/withheld-papers.json": {"papers": []}}
+        before = {}
+        for name, content in files.items():
+            path = root / name
+            path.parent.mkdir(exist_ok=True)
+            # A needless rewrite of a compact source is observable even when the JSON is equivalent.
+            path.write_text(json.dumps(content))
+            before[name] = path.read_bytes()
+        source = root / "review-input.json"
+        source.write_text(json.dumps(bundle))
+        output = io.StringIO()
+        args = ["apply_review.py", str(source), *options]
+        with patch.object(apply_review, "ROOT", root), patch.object(sys, "argv", args), redirect_stdout(output):
+            self.assertEqual(apply_review.main(), 0)
+        changed = {name for name in files if (root / name).read_bytes() != before[name]}
+        return root, changed, output.getvalue()
+
+    def test_zero_admissions_only_records_decisions_and_makes_no_briefing(self):
+        day = "2026-12-24"
+        deferred = {"id": "d", "title": "D", "url": "https://d", "reason": "与前作结论相同，待独立对照。"}
+        for entries in ([], [deferred]):
+            with self.subTest(entries=entries):
+                bundle = {"date": day, "deferred": entries}
+                root, changed, output = self.run_review_cli(bundle)
+                self.assertEqual(changed, {"research/decisions.json"} if entries else set())
+                records = json.loads((root / "research/decisions.json").read_text())
+                self.assertEqual([record["decision"] for record in records], ["deferred"] * len(entries))
+                self.assertNotIn("record:updates", output)
+                self.assertIsNone(daily.write_briefing(root, {"until": day}, bundle))
+                self.assertFalse((root / "briefing.md").exists())
+
+    def test_preflight_exposes_the_research_decision_without_writing(self):
+        review = {**REVIEW, "claim": "固定复核量后两个模型的召回率顺序改变。", "evidence": "同一测试集上的两种阈值对照"}
+        entry = {"paper": PAPER, "qualityReview": review, "valueAssessment": VALUE,
+                 "brief": "固定复核量会改变排名。", "readingValue": "选择同预算下的拦截模型。"}
+        _, changed, output = self.run_review_cli({"date": "2026-12-24", "included": [entry]}, "--dry-run")
+        self.assertEqual(changed, set())
+        for key in ("closestId", "priorJudgment", "comparison", "countercheck", "reason"):
+            self.assertIn(VALUE[key], output)
+        self.assertIn(review["claim"], output)
+        self.assertIn(review["evidence"], output)
+        self.assertIn("改为 deferred", output)
+
+    def test_whitespace_does_not_count_as_a_finding(self):
+        with self.assertRaisesRegex(ValueError, "claim"):
+            apply_review.check_review({**REVIEW, "claim": "  "}, PAPER["id"])
+
     def test_inclusion_updates_catalogue_decisions_and_family(self):
         self.run_apply({"date": "2026-10-16", "included": [{"paper": PAPER, "qualityReview": REVIEW, "valueAssessment": VALUE, "brief": "b", "readingValue": "提供同预算的比较基线。", "family": "NewFM"}],
                         "deferred": [{"id": "d", "title": "D", "url": "https://d", "sourceUpdated": "2026-10-01", "reason": "需全文"}]})
