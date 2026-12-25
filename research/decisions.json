@@ -27328,5 +27328,337 @@
     "reviewedAt": "2026-12-24",
     "reason": "表 7 中把光源对传感器的影响改成只改变波动幅度，均值检验确实会漏边。但在原始光路数据上，GFCM 的召回与 RCoT 相同。表 9 的骨架改进也未稳定转化为方向判断的改善，尚不能据此替换现有分位数因果发现基线。",
     "restoreWhen": "在自然异方差且有参考图的任务上，和分位数残差方法对齐条件集大小，分别核对误连、漏边与定向。"
+  },
+  {
+    "id": "arxiv-2612.33819",
+    "title": "Is a Decision Model a Less Biased Judge Than Its Backbone?",
+    "url": "https://arxiv.org/abs/2612.33819",
+    "sourceUpdated": "2026-12-21",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-25",
+    "reason": "先给理由能使底座的改选率低于 Clef，但提示、输出格式和推理成本同时变化，无法据此选定同预算的表格决策方案。",
+    "qualityReview": {
+      "claim": "比较 Clef 系列与各自的基座模型，是否允许基座先给出理由，会改变换序改判率的高低排序。",
+      "contribution": "让每对候选答案按两种顺序送入相同的评审任务。分别读取决策模型选项概率、底座首词元 A/B 概率和底座给出理由后的选择。干扰测试另取两者原先都答对的样本。",
+      "evidence": "第 3 节表 1、4.5–4.7 节表 7–9。五项基准共 3,646 对，无额外提示时 Clef-flash、Qwen3.5-9B 首词元、先给理由的换序改判率为 21.4%、29.9%、12.0%，后者相对前者差值的 95% 区间为 −11.1 至 −7.6 个百分点。另在 1,396 对均有有效答案的样本上，27B 组依次为 13.6%、23.4%、5.6%。在原来都选对的 4,873 个样本与顺序组合上，错误多数提示导致 9B 解释版或 Clef-flash 至少一个改错的有 614 个，共同改错的只有 44 个。",
+      "limitations": "换读法同时改变指令、生成长度和算力。只测同一厂商两组模型，大多单次运行。27B 组推理版抽样且按任务平衡，不能与全量比例混用。未据此推断等时延优势或线上错误率。",
+      "value": "先给理由能使底座的改选率低于 Clef，但提示、输出格式和推理成本同时变化，无法据此选定同预算的表格决策方案。",
+      "reproducibility": "作者提供逐次判断日志和评分代码，未独立复跑。",
+      "readScope": "第 3 节、4.1、4.3–4.7 节，表 1、3、5、7–9，讨论、局限与附录 D、E 的数据和记录说明。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.33819",
+        "https://arxiv.org/pdf/2612.33819",
+        "https://github.com/Ms3314/judge-decision-models"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2612.17970",
+      "comparison": "Rev 已定位选项间状态传递造成的改判，Typed Decision Models 直接检查表格输入改写。Clef 主要增加文本评审提示的对照。",
+      "reason": "先给理由能使底座的改选率低于 Clef，但提示、输出格式和推理成本同时变化，无法据此选定同预算的表格决策方案。"
+    },
+    "restoreWhen": "补充相同预算的表格决策比较，分开控制提示和输出方式，并测量实际误判。"
+  },
+  {
+    "id": "doi-10-3390-electronics15245932",
+    "title": "Evaluation of Tabular Foundation Models on IoT Intrusion Benchmarks with Mixed Packet Windows",
+    "url": "https://www.mdpi.com/2079-9292/15/24/5932",
+    "sourceUpdated": "2026-12-16",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-25",
+    "reason": "两套基准来自同一机构，共用特征，无法从原始包重建统一窗口。窗口和时间字段的影响尚不足以改变通用评测选择。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "控制统计窗口与误报率后，一个时间字段的处理足以反转随机切分中的模型排名。该优势没有稳定延伸到分块测试。",
+      "contribution": "核查记录的聚合窗口和包间隔时钟残留，在相同标签、校准数据和测试记录上分别改变字段处理与样本划分，并区分校准阈值和等误报率的离线比较。",
+      "evidence": "§3.2–3.4、§4.2–4.4，表 2–4、A2。每轮 2,000 条标注、3,000 条校准记录，10 个种子配对。CIC-IoMT2024 同窗口类别固定测试误报率 1%，随机切分限制时间异常值前后，XGBoost 0.85→0.71、TabICLv2 0.76→0.75，配对差从 −0.09 变为 +0.04。分块后处理该字段的配对差约 0，区间含零。",
+      "limitations": "分块只在一套数据可做，主要是同一采集文件的不同区段。用测试集良性记录对齐误报率只用于比较，不代表生产阈值。更大标注量的树模型仍具优势。",
+      "value": "两套基准来自同一机构，共用特征，无法从原始包重建统一窗口。窗口和时间字段的影响尚不足以改变通用评测选择。",
+      "reproducibility": "已读正式论文 PDF，核对其数据声明链接的 Zenodo 代码和结果包入口。未独立复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://www.mdpi.com/2079-9292/15/24/5932",
+        "https://www.mdpi.com/2079-9292/15/24/5932/pdf",
+        "https://doi.org/10.3390/electronics15245932",
+        "https://zenodo.org/records/24738333"
+      ],
+      "readScope": "正式版第 3–5 节、表 2–4、附录 A 与数据声明。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2609.11838",
+      "comparison": "已有字段泄漏审计和支持集泄漏实验，额外证据集中在两套物联网基准的采集痕迹。",
+      "reason": "两套基准来自同一机构，共用特征，无法从原始包重建统一窗口。窗口和时间字段的影响尚不足以改变通用评测选择。"
+    },
+    "restoreWhen": "出现独立采集环境下统一窗口的验证，或团队实际使用这两套物联网基准。"
+  },
+  {
+    "id": "arxiv-2612.30503",
+    "title": "JevSched: Empowering Pre-trained System One Models to Solve Shop Scheduling Problems",
+    "url": "https://arxiv.org/abs/2612.30503",
+    "sourceUpdated": "2026-12-18",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-25",
+    "reason": "同一搜索流程下普通车间排程的工期差距只缩小 0.31 个百分点。单轮提示效果随预筛而变，尚无等端到端成本或跨场景的选型证据。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在 Lawrence 车间调度算例上，固定搜索时决策模型的平均增益有限，单轮排程时预筛选会显著改变详细提示的效果。",
+      "contribution": "把机器占用、剩余工时和工序依赖写成状态，由冻结的决策模型给可行操作分配概率。对靠前操作用剩余工作量规则补全排程，后续轮次再回到分支点改进工期。",
+      "evidence": "§4、§5.1–5.3 图 4 和表 5。30 个 Lawrence JSP 算例以各自已知最好工期为分母。搜索流程不变，Jev-1 平均差距 8.17%，比最佳替代偏好低 0.31 个百分点。单轮 S5/S7 有 GT 筛选，详细/基本提示为 11.99%/27.47%。S6/S8 无 GT 时分别为 106.88%/32.86%。",
+      "limitations": "单轮提示实验与完整迭代搜索预算不同，不能相减作为模型贡献。未证明同一端到端时间下优于专用求解器，个别实例上规则也能胜出。",
+      "value": "同一搜索流程下普通车间排程的工期差距只缩小 0.31 个百分点。单轮提示效果随预筛而变，尚无等端到端成本或跨场景的选型证据。",
+      "reproducibility": "文中列出公开调度实例、过程和消融，作者仓库标注代码待发布，未独立复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.30503",
+        "https://arxiv.org/pdf/2612.30503",
+        "https://arxiv.org/html/2612.30503",
+        "https://github.com/wobudaoa/JevSched-release"
+      ],
+      "readScope": "第 3–5 节，图 4、表 1 和 4–6，核对作者仓库发布状态。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2612.21758",
+      "comparison": "TFM as Policy 已覆盖表格模型充当选择策略。JevSched 补充车间排程中提示与候选预筛的交互。",
+      "reason": "同一搜索流程下普通车间排程的工期差距只缩小 0.31 个百分点。单轮提示效果随预筛而变，尚无等端到端成本或跨场景的选型证据。"
+    },
+    "restoreWhen": "在相同总预算下分离预筛和提示的贡献，或在其他结构化决策任务复现交互效果。"
+  },
+  {
+    "id": "arxiv-2612.31084",
+    "title": "One Model, Two Speeds: Self-Distilling Reasoning Marginals into Calibrated Decision Modes",
+    "url": "https://arxiv.org/abs/2612.31084",
+    "sourceUpdated": "2026-12-18",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-25",
+    "reason": "难题上校准改善，但较易题同样转交一半时两种标签的准确率都是 94%。现有证据不足以指导结构化决策的复核策略。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "同一批推理样本下，学习选项频率比只学多数票更能校准难题的单次作答概率。概率更准不保证按不确定性排序转交的收益更大。",
+      "contribution": "同一个冻结底座开启推理后产生选项直方图，关闭推理时用 LoRA 拟合答案字母上的分布。按分布熵排序，挑出若干题交给原模型推理一次。",
+      "evidence": "§4–5 表 2、4、6。Qwen3-4B 每题 16 条推理轨迹，困难集 1,681 道训练、419 道测试。硬标签、平滑硬标签、频率软标签的 15 箱 ECE 为 0.33、0.22、0.13，准确率为 43%、46%、49%。较易套题上转交一半做一次推理，硬软两种准确率均为 94%。附录 C 表 11 在另外的 typed-decisions 上比较少量监督。",
+      "limitations": "难题校准与转交实验来自不同题集。转交按排序设比例，未测固定概率门槛下的实际延迟。typed-decisions 的参考来自模型采样，不能当作人工业务真值。",
+      "value": "难题上校准改善，但较易题同样转交一半时两种标签的准确率都是 94%。现有证据不足以指导结构化决策的复核策略。",
+      "reproducibility": "技术报告说明 Qwen3 规模、采样与 LoRA 训练细节。文中 NanoJev 链接指向参考工作，未确认本文配套实现，未独立复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.31084",
+        "https://arxiv.org/pdf/2612.31084",
+        "https://arxiv.org/html/2612.31084"
+      ],
+      "readScope": "第 3–5 节，表 1–7、附录训练和路由设置、附录 C 表 11。"
+    },
+    "valueAssessment": {
+      "decision": "defer",
+      "closestId": "arxiv-2610.19536",
+      "comparison": "Typed Decision Models 直接检验结构化决策。这里的独立对照是问答蒸馏中软标签对校准和转交慢推理的作用。",
+      "reason": "难题上校准改善，但较易题同样转交一半时两种标签的准确率都是 94%。现有证据不足以指导结构化决策的复核策略。"
+    },
+    "restoreWhen": "提供固定复核成本下结构化任务的准确率或决策损失对照，能区分校准改善与路由收益。"
+  },
+  {
+    "id": "arxiv-2612.36398",
+    "title": "CR-PFN: In-Context Prediction of Cumulative Incidence under Competing Risks",
+    "url": "https://arxiv.org/abs/2612.36398",
+    "sourceUpdated": "2026-12-23",
+    "decision": "existing",
+    "reviewedAt": "2026-12-25",
+    "reason": "arXiv v2 于 12 月 23 日更新署名，并删去关于先验形式对照的部分文字。与本站所引表格和数字无差异，保留 12 月 22 日首发日和原入库日。",
+    "qualityReview": {
+      "claim": "在 12 个留出的竞争风险数据集上，给定相同的上下文样本，CR-PFN 的综合 Brier 分数均低于逐因运行再合并的 SurvivalPFN。对全量 Cox 的优势集中在小样本。",
+      "contribution": "用合成任务训练模型，同时预测最先发生的事件类型和时间区间，保留末时点尚无事件的概率。与把其他原因视为删失再合并各原因风险的模型比较。",
+      "evidence": "第 3.1、3.4 和 4 节，表 2、3，图 1 和附录 B、D。用 22 个开发集选定方案，主测试 12 个留出集，按结局分层五折，每折评 41 个时点。2 至 6 种风险，共用相同上下文，逐因 SurvivalPFN 的预测已按原因风险重新合并。两者平均 IBS 为 0.0766 与 0.0796，12 个数据集均有改善。去掉校准和多次抽样后，12 个仍都胜出。用全量训练折的 Cox 为 0.0791，CR-PFN 胜 10 个。",
+      "limitations": "每份上下文最多 1,600 行、40 列，大表默认抽四份取平均。16 个新队列中一个过宽，三个极窄另报。对 Cox 的均值差异配对 t 检验 p=0.068，符号秩检验 p=0.005，三个小集贡献主要差距。SurvivalPFN 选权重时用过三个重合队列。两套模型的先验、架构和训练量不同，无法单独归因于联合输出。",
+      "value": "验证互斥事件的风险预测时，保留正确合并过的逐因基线，同时按训练规模比较全量 Cox。",
+      "reproducibility": "附录列出队列、推理和训练设定。尚未核实公开权重，未独立复跑。",
+      "readScope": "沿用 12 月 24 日对 v1 的正文审核（第 3–5 节、表 2–4、图 1 及附录 A、B、D、F.3，核对 Survival FM 的竞争风险设置和表 6）。本次只核 arXiv 版本史并逐段比较 v1 与 v2，署名和对先验设计局限的行文变化不影响公开卡片所列结果。",
+      "reviewStatus": "completed",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.36398",
+        "https://arxiv.org/pdf/2612.36398",
+        "https://arxiv.org/pdf/2612.36398v1",
+        "https://arxiv.org/pdf/2612.36398v2"
+      ]
+    }
+  },
+  {
+    "id": "report-tabsil-1-5",
+    "title": "TabSil 1.5: Reproducing a Tabular Foundation Model from Published Methods",
+    "url": "https://github.com/Aiden-Jeon/tabsil/blob/main/docs/tabsil-1-5-report.pdf",
+    "sourceUpdated": "2026-12-10",
+    "decision": "included",
+    "reviewedAt": "2026-12-25",
+    "reason": "公开从头训练配方，并用固定输入的对照分离长表回归中的缩放外推与增加样本两种效应。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在发布的同一套权重上，长表回归的误差会随注意力缩放采用的长度变化，即使实际读到的数据完全相同。",
+      "contribution": "复用 TabICLv2 的图先验和前两阶段训练方法，组合 TabPFN-3.5 与 Kumo-Tabular 的公开设计。作者把注意力打分中的长度因子和实际上下文行数拆成两个变量。",
+      "evidence": "第 3–6 节、图 1 和表 4 交代合成表训练及 TabArena 维护者的 816 个切分。第 7.1 节和图 3 固定 5 万行，把缩放采用的行数设为 20 万，五个回归集的 RMSE 都上升，几何平均比为 1.182。表 6 只有四个数据集同时容纳两种长度，固定较小缩放时增加行数，误差比为 0.992，区间跨 1。附录 D.4 在最多 20 万行的上下文上同时限制行与列两处缩放用的长度至 8,293，九个大表回归集均改善，几何平均比 0.936。",
+      "limitations": "固定行数的五个任务部分按敏感性选择，只有一个随机种子。其余四个任务限制缩放的收益较小。第 7.2 节中六个大表分类集未见明确改善，另 11 个受影响的 TabArena 分类集均变差。TabArena 参与检查点选择。仅比较这套组合，不能把收益归给某一来源架构。",
+      "value": "把长度缩放单独列入长表失效诊断，先在相同行集上同时检查行注意力和列汇总，再判断是否需要减少示例。",
+      "reproducibility": "作者公开推理和训练代码、权重及实验细节。已核对报告首次提交、模型卡和 TabArena 合并记录。长度实验来自报告，未在本地复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://github.com/Aiden-Jeon/tabsil/blob/main/docs/tabsil-1-5-report.pdf",
+        "https://raw.githubusercontent.com/Aiden-Jeon/tabsil/main/docs/tabsil-1-5-report.pdf",
+        "https://github.com/Aiden-Jeon/tabsil",
+        "https://huggingface.co/aiden-jeon/tabsil-1-5",
+        "https://github.com/autogluon/tabarena/pull/770",
+        "https://github.com/Aiden-Jeon/tabsil/commit/9779b1625a0e39ed1260bbe75931228e210c0357"
+      ],
+      "readScope": "技术报告图 1、第 3–7 节、表 4 和 6、图 3–4、第 9 节、附录 D.2–D.4，仓库 README、文件提交历史、作者模型卡和 TabArena PR 770。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2602.11139",
+      "priorJudgment": "TabICLv2 说明如何随长度调整注意力，Kumo-Tabular 和 LightPFN 2 分别讨论缓存和稀疏交互。只比较长短表时无法区分换样本和换缩放带来的误差。",
+      "comparison": "报告在同一批行上单独改变缩放系数，还把长度上限分别加到行注意力、列汇总和两处。与本批只给出权重压缩或语言模型缓存数据的工作相比，这里直接测了长表回归误差。",
+      "countercheck": "五个首轮任务有选择偏差。另四个任务的联合上限误差比为 0.977，改善较小。只限一处有时更差，分类也未重复这一收益。保留能隔离变量的回归实验，不推广为统一截断策略。",
+      "reason": "长表误差上升时可先对原输入固定样本，只改缩放所用行数。这能检查误差中有多少与缩放外推有关，避免过早丢掉可用的上下文。"
+    },
+    "readingValue": "如果只限制行注意力，Rossmann 销售预测的误差反而上升了 53%。这两处缩放需要一起检查。",
+    "brief": "在 9 个大表回归任务上，输入行数不变，同时限制行注意力和列汇总的缩放幅度，误差都下降了。"
+  },
+  {
+    "id": "arxiv-2612.40043",
+    "title": "Mixing Beats Cross-Fitting: Multiview Ensembles for Multimodal Tabular Learning",
+    "url": "https://arxiv.org/abs/2612.40043",
+    "sourceUpdated": "2026-12-23",
+    "decision": "included",
+    "reviewedAt": "2026-12-25",
+    "reason": "提供对折外向量能否直接拼接的实测，并比较固定表格集成下如何分配冻结与微调的图文特征。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在含文本或图像列的表格上，按视图分配冻结及微调表示，比把不同编码器产生的折外向量直接拼进同一张表更可靠。",
+      "contribution": "对同一行的文本或图像提供八组表示，利用表格模型已有的集成分别接收。用分组识别实验检查跨折表示是否一致，并用编码器见过和未见过的行分开测量记忆效应。",
+      "evidence": "第 3–5 节和表 2 用 40 个核心和 40 个扩展数据集、每集 6 次随机切分。固定八组表示，四组微调加四组冻结，在三种表格模型和两种编码器规模的六种组合中，相比八组全部微调各胜 62 至 70 个数据集，中位相对误差低 0.8% 至 1.4%。第 6.2 节表 3 仅用小编码器的第一个切分。逻辑回归识别训练行所属半区，中位 AUC 从共享编码器的 0.504 变成两折交叉拟合的 0.919。与交叉拟合比，混合方案在 Kumo-Tabular、TabPFN-3.5、TabICLv2 上各赢 64、59、64 个数据集。",
+      "limitations": "交叉拟合组用一套半样本训练的编码器处理测试行，混合方案和它的微调样本量也有差异。折号可识别不能单独解释全部误差。只微调主模态、只做随机切分，未检验时间或群组迁移。",
+      "value": "当表格集成使用图文向量时，可以用折号识别检查是否混合了不一致的坐标系，再选择按成员分配表示或按行拼接。",
+      "reproducibility": "核对论文与附录。作者列出的仓库本次访问返回 404，暂不标作可用代码。结果为作者报告，未本地复现。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.40043",
+        "https://arxiv.org/pdf/2612.40043",
+        "https://arxiv.org/html/2612.40043v1"
+      ],
+      "readScope": "第 3.1–3.2 节和图 4、评测设置、表 1–3、第 6.2 节的分组预测实验、第 7 节与附录 A 的编码及成员分配细节。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2611.17600",
+      "priorJudgment": "LightTAR 和 RoFE 研究怎样把冻结表示接入表格，MulTaBench 比较冻结与微调。它们没有检查分折微调后生成的向量能否按行合并。",
+      "comparison": "同一组表格模型内固定表示数并改变冻结与微调的比例。另用分组预测和半样本对照检查交叉拟合。与本批的单项多模态诊断相比，覆盖 80 份表和三种基础模型。",
+      "countercheck": "用共同编码器的对照与两折交叉拟合差距很小。不能把所有增益解释成去掉折间差异。表 2 保持表示数和模型不变，混合方案仍在六种组合中分别赢过单用冻结或微调的多数任务。",
+      "reason": "原本可以把交叉拟合用于折外预测值。改成图文向量时，需检查生成它们的特征空间是否一致。按集成成员分配整套表示已有直接对照。"
+    },
+    "readingValue": "表格模型已有多个集成成员时，可以让其中一部分保留原始表示，减轻编码器记住训练标签的影响。",
+    "brief": "搭配小型图文编码器时，TabICLv2 用四组冻结特征和四组微调特征，在 80 个数据集中的 70 个上比全部微调误差更低。"
+  },
+  {
+    "id": "arxiv-2612.37870",
+    "title": "Order or Not: TabPFN in Mixed-Variable Bayesian Optimization for Engineering Design",
+    "url": "https://arxiv.org/abs/2612.37870",
+    "sourceUpdated": "2026-12-22",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-25",
+    "reason": "共用初始方案和 200 次评估，8 道有序工程题里普通搜索时 TabPFN 达标 43/80，高斯过程 25/80。换成 HEBO 后，按最终目标值比较的优势不确定。有序和无序组的问题也不同，无法区分顺序性与问题差异。库内 2611.12491 已揭示采集规则影响选择。待有同题改变编码且核验可行解的试验。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "第 3.2–4.3 节、表 2、局限和附录 C.5–6。",
+      "sources": [
+        "https://arxiv.org/abs/2612.37870",
+        "https://arxiv.org/pdf/2612.37870"
+      ]
+    }
+  },
+  {
+    "id": "arxiv-2612.39027",
+    "title": "SimGuard: Context-Aware Anomaly Filtering via Similarity-Guided Error Detection",
+    "url": "https://arxiv.org/abs/2612.39027",
+    "sourceUpdated": "2026-12-23",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-25",
+    "reason": "企业告警在相同削减比例下比较了不同训练策略，但缺少与直接调整上游阈值在同样复核量下的完整比较。公开的 IEEE Fraud 上加权过滤和 TabPFN 的 F1 都是 0.38。待有跨供应商的同预算强对照。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "表 3–4、局限、附录 C.1–2、D.1。",
+      "sources": [
+        "https://arxiv.org/abs/2612.39027",
+        "https://arxiv.org/pdf/2612.39027"
+      ]
+    }
+  },
+  {
+    "id": "arxiv-2612.36042",
+    "title": "Large Decision Model and JEV as Recommender System: A Diagnostic Perspective",
+    "url": "https://arxiv.org/abs/2612.36042",
+    "sourceUpdated": "2026-12-23",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-25",
+    "reason": "ML-1M 中同时给出整表选项时有首位偏差，逐项打分时接近随机位置分布。结论依赖英语电影题材、已知片名和抽样候选，已有 Rev 覆盖位置机制。待补真实候选池和去除名称记忆后的泛化对照。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "第 2–4 节，图 2、表 1 和局限。",
+      "sources": [
+        "https://arxiv.org/abs/2612.36042",
+        "https://arxiv.org/pdf/2612.36042"
+      ]
+    }
+  },
+  {
+    "id": "arxiv-2612.37559",
+    "title": "When Do System One Models Pay Off? Diagnosing and Adapting Typed Decision Models for Code-Mixed Classification",
+    "url": "https://arxiv.org/abs/2612.37559",
+    "sourceUpdated": "2026-12-22",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-25",
+    "reason": "主要证据来自混合语言消息翻译与少量标签校准。翻译质量和验证集选型影响结果，暂不能从文本分类推及结构化选项。待补相同标注预算下的结构化决策对照。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "实验模型、基线和局限部分。",
+      "sources": [
+        "https://arxiv.org/abs/2612.37559",
+        "https://arxiv.org/pdf/2612.37559"
+      ]
+    }
+  },
+  {
+    "id": "arxiv-2604.20255",
+    "title": "uLEAD-TabPFN: Uncertainty-aware Dependency-based Anomaly Detection with TabPFN",
+    "url": "https://arxiv.org/abs/2604.20255",
+    "sourceUpdated": "2026-04-22",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-25",
+    "reason": "不确定性归一化相对自身删减版提高平均 PR-AUC，但在 57 组任务上整体 PR-AUC 排第六。高维组的 ROC-AUC 优势对多个强基线不显著。待有污染程度和上下文条件相同的比较，确认在哪些任务上优于现有异常检测方案。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "第 3–5 节、表 1、2、6。",
+      "sources": [
+        "https://arxiv.org/abs/2604.20255",
+        "https://arxiv.org/pdf/2604.20255"
+      ]
+    }
+  },
+  {
+    "id": "arxiv-2601.22816",
+    "title": "Cascaded Flow Matching for Heterogeneous Tabular Data with Mixed-Type Features",
+    "url": "https://proceedings.mlr.press/v306/mueller26a.html",
+    "sourceUpdated": "2026-05-13",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-25",
+    "reason": "表 1、2 显示两阶段生成与流匹配改善了 12 份表上的多项保真度和平均下游指标。尚未查到它能否保留 StruggleTab 指出的精细依赖，或对表格基模训练有独立收益。作为较早的生成方法保留索引，待有对应关系或基模用途对照再补录。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "ICML 2026 正式版，第 5 节、表 1–2、附录 A。",
+      "sources": [
+        "https://arxiv.org/abs/2601.22816",
+        "https://proceedings.mlr.press/v306/mueller26a.html",
+        "https://raw.githubusercontent.com/mlresearch/v306/main/assets/mueller26a/mueller26a.pdf"
+      ]
+    }
   }
 ]

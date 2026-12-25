@@ -2051,6 +2051,15 @@
       "sources": [
         "https://arxiv.org/abs/2612.36398"
       ]
+    },
+    {
+      "name": "TabSil",
+      "paperIds": [
+        "report-tabsil-1-5"
+      ],
+      "sources": [
+        "https://github.com/Aiden-Jeon/tabsil/blob/main/docs/tabsil-1-5-report.pdf"
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "结构化数据论文库",
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "description": "围绕表格基础模型与结构化决策，按研究领域、子方向和具体议题整理模型、方法及应用证据。",
   "categories": [
     {
@@ -17843,120 +17843,6 @@
       "addedAt": "2026-12-22"
     },
     {
-      "id": "doi-10-3390-electronics15245932",
-      "url": "https://www.mdpi.com/2079-9292/15/24/5932",
-      "pdf": "https://www.mdpi.com/2079-9292/15/24/5932/pdf",
-      "title": "Evaluation of Tabular Foundation Models on IoT Intrusion Benchmarks with Mixed Packet Windows",
-      "date": "2026-12-16",
-      "updated": "2026-12-16",
-      "category": 1,
-      "section": "industry-benchmarks",
-      "topicId": "general-benchmarks",
-      "related": [
-        2
-      ],
-      "topic": "通用评测与泛化",
-      "status": "published",
-      "venue": "Electronics 2026",
-      "summary": "两套物联网入侵检测数据用不同数量的数据包生成记录，部分时间间隔还混入了时钟信息。作者在 CIC-IoMT2024 中只比较相同统计窗口的类别。随机切分、误报率同为 1% 时，限制异常时间值后，XGBoost 的检出率从 85% 降到 71%，TabICLv2 从 76% 降到 75%。按文件顺序分块后，两者的差距不再明确。",
-      "code": "https://zenodo.org/records/24738333",
-      "keywords": [
-        "评测协议",
-        "数据泄漏",
-        "误报率",
-        "TabICLv2",
-        "TabPFN-3.5",
-        "XGBoost"
-      ],
-      "aliases": [
-        "IoT 混合窗口评测",
-        "CIC-IoMT2024",
-        "CICIoT2023"
-      ],
-      "sources": [
-        "https://www.mdpi.com/2079-9292/15/24/5932",
-        "https://www.mdpi.com/2079-9292/15/24/5932/pdf",
-        "https://doi.org/10.3390/electronics15245932",
-        "https://zenodo.org/records/24738333"
-      ],
-      "addedAt": "2026-12-22"
-    },
-    {
-      "id": "arxiv-2612.30503",
-      "url": "https://arxiv.org/abs/2612.30503",
-      "pdf": "https://arxiv.org/pdf/2612.30503",
-      "title": "JevSched: Empowering Pre-trained System One Models to Solve Shop Scheduling Problems",
-      "date": "2026-12-18",
-      "updated": "2026-12-18",
-      "category": 2,
-      "section": "prediction-decisions",
-      "topicId": "scores-routing",
-      "related": [
-        1
-      ],
-      "topic": "评分、选项与模型路由",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "车间里下一道工序先做哪件，Jev-1 负责给候选工序打分，调度器再试排到全部完工。30 个车间调度算例中，固定搜索流程后，模型打分比最好的替代规则只把平均工期差距缩小了 0.31 个百分点。只排一遍时，保留同一份详细提示却撤掉候选筛选，平均差距从 11.99% 扩大到 106.88%。",
-      "code": null,
-      "keywords": [
-        "车间调度",
-        "决策模型",
-        "Jev-1",
-        "候选筛选",
-        "完工时间"
-      ],
-      "aliases": [
-        "JevSched",
-        "Jev-1 车间调度"
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2612.30503",
-        "https://arxiv.org/pdf/2612.30503",
-        "https://arxiv.org/html/2612.30503",
-        "https://github.com/wobudaoa/JevSched-release"
-      ],
-      "addedAt": "2026-12-22"
-    },
-    {
-      "id": "arxiv-2612.31084",
-      "url": "https://arxiv.org/abs/2612.31084",
-      "pdf": "https://arxiv.org/pdf/2612.31084",
-      "title": "One Model, Two Speeds: Self-Distilling Reasoning Marginals into Calibrated Decision Modes",
-      "date": "2026-12-18",
-      "updated": "2026-12-18",
-      "category": 2,
-      "section": "prediction-decisions",
-      "topicId": "scores-routing",
-      "related": [
-        6
-      ],
-      "topic": "评分、选项与模型路由",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "同一个 Qwen3-4B，先对每道题推理 16 次，再训练它不写推理过程、直接给选项打分。保留每个选项的得票比例，比只学票数最多的选项更能校准置信度。在 419 道难题上，校准误差从 0.33 降到 0.13。另一组较简单的题里，按不确定性挑一半交给慢推理，两种训练方式的准确率都为 94%。",
-      "code": null,
-      "keywords": [
-        "决策模型",
-        "软标签",
-        "自蒸馏",
-        "概率校准",
-        "推理路由",
-        "Qwen3"
-      ],
-      "aliases": [
-        "One Model, Two Speeds",
-        "双模式自蒸馏",
-        "Self-Distilling Reasoning Marginals"
-      ],
-      "sources": [
-        "https://arxiv.org/abs/2612.31084",
-        "https://arxiv.org/pdf/2612.31084",
-        "https://arxiv.org/html/2612.31084"
-      ],
-      "addedAt": "2026-12-22"
-    },
-    {
       "id": "arxiv-2612.30997",
       "url": "https://arxiv.org/abs/2612.30997",
       "pdf": "https://arxiv.org/pdf/2612.30997",
@@ -18430,7 +18316,7 @@
       "id": "arxiv-2612.36398",
       "title": "CR-PFN: In-Context Prediction of Cumulative Incidence under Competing Risks",
       "date": "2026-12-22",
-      "updated": "2026-12-22",
+      "updated": "2026-12-23",
       "category": 1,
       "section": "industry-applications",
       "topicId": "biomedical-applications",
@@ -18464,40 +18350,92 @@
       "addedAt": "2026-12-24"
     },
     {
-      "id": "arxiv-2612.33819",
-      "title": "Is a Decision Model a Less Biased Judge Than Its Backbone?",
-      "date": "2026-12-21",
-      "updated": "2026-12-21",
-      "category": 2,
-      "section": "prediction-decisions",
-      "topicId": "scores-routing",
-      "topic": "评分、选项与模型路由",
-      "status": "preprint",
-      "venue": "预印本",
-      "summary": "让模型从两份答案里选出更好的一份，换个顺序后它会改选吗？作者在五个评测集上交换答案顺序。Clef-flash 的改选率为 21.4%。对它的底座 Qwen3.5-9B，直接读首个词元的选项概率时为 29.9%，让模型先解释再选时降至 12.0%。两种问法的提示和输出长度也不同，无法单独归因于推理。",
-      "url": "https://arxiv.org/abs/2612.33819",
-      "pdf": "https://arxiv.org/pdf/2612.33819",
-      "code": "https://github.com/Ms3314/judge-decision-models",
-      "aliases": [
-        "Clef 评审实验",
-        "Clef-flash",
-        "Clef"
+      "id": "report-tabsil-1-5",
+      "title": "TabSil 1.5: Reproducing a Tabular Foundation Model from Published Methods",
+      "date": "2026-12-10",
+      "updated": "2026-12-10",
+      "dateNote": "技术报告标注 2026 年 12 月。作者仓库于 12 月 10 日首次提交这份 PDF，早先的权重与榜单记录另计。",
+      "category": 1,
+      "section": "industry-models",
+      "topicId": "tabular-releases",
+      "topic": "通用表格模型",
+      "related": [
+        5
       ],
+      "status": "report",
+      "venue": "技术报告",
+      "url": "https://github.com/Aiden-Jeon/tabsil/blob/main/docs/tabsil-1-5-report.pdf",
+      "pdf": "https://raw.githubusercontent.com/Aiden-Jeon/tabsil/main/docs/tabsil-1-5-report.pdf",
+      "code": "https://github.com/Aiden-Jeon/tabsil",
+      "aliases": [
+        "TabSil 1.5",
+        "TabSil",
+        "TabSil-1.5"
+      ],
+      "summary": "TabSil 1.5 用公开的架构和合成数据配方从头训练，分类和回归共用主干。TabArena 维护者用发布的权重完成了 816 次数据切分评测。作者另在 BeyondArena 上发现，读入的行数不变，仅限制行注意力和列汇总计算缩放系数时采用的长度，9 个大表回归任务的均方根误差均下降。6 个大表分类任务没有表现出同样的收益。",
       "keywords": [
-        "决策模型",
-        "评审偏差",
-        "位置偏差",
-        "选项顺序",
-        "Clef",
-        "Qwen3.5",
-        "模型评测"
+        "长上下文",
+        "注意力缩放",
+        "合成数据",
+        "上下文长度",
+        "表格回归",
+        "TabArena",
+        "BeyondArena",
+        "TabICLv2",
+        "Kumo-Tabular",
+        "TabPFN-3.5"
       ],
       "sources": [
-        "https://arxiv.org/abs/2612.33819",
-        "https://arxiv.org/pdf/2612.33819",
-        "https://github.com/Ms3314/judge-decision-models"
+        "https://github.com/Aiden-Jeon/tabsil/blob/main/docs/tabsil-1-5-report.pdf",
+        "https://raw.githubusercontent.com/Aiden-Jeon/tabsil/main/docs/tabsil-1-5-report.pdf",
+        "https://github.com/Aiden-Jeon/tabsil",
+        "https://huggingface.co/aiden-jeon/tabsil-1-5",
+        "https://github.com/autogluon/tabarena/pull/770",
+        "https://github.com/Aiden-Jeon/tabsil/commit/9779b1625a0e39ed1260bbe75931228e210c0357"
       ],
-      "addedAt": "2026-12-24"
+      "addedAt": "2026-12-25"
+    },
+    {
+      "id": "arxiv-2612.40043",
+      "title": "Mixing Beats Cross-Fitting: Multiview Ensembles for Multimodal Tabular Learning",
+      "date": "2026-12-23",
+      "updated": "2026-12-23",
+      "category": 4,
+      "section": "semantic-fusion",
+      "topicId": "multimodal-schema",
+      "topic": "表结构迁移与多模态融合",
+      "related": [
+        1,
+        6
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "url": "https://arxiv.org/abs/2612.40043",
+      "pdf": "https://arxiv.org/pdf/2612.40043",
+      "code": null,
+      "aliases": [
+        "MMView",
+        "Mixing Beats Cross-Fitting"
+      ],
+      "summary": "用两折交叉拟合提取图文特征，再把各折的向量拼回一张表，向量本身就能暴露样本来自哪一折。MMView 让不同的表格集成成员分别读取冻结和微调编码器生成的特征，每个成员始终使用同一套表示。在 MulTaBench 的 80 个数据集上，三种表格模型搭配两种编码器规模，混合方案各有 62 至 70 个数据集的误差低于全部使用微调特征的方案。实验只做了随机切分。",
+      "keywords": [
+        "图文特征",
+        "交叉拟合",
+        "折外特征",
+        "表示对齐",
+        "表格集成",
+        "MulTaBench",
+        "TabICLv2",
+        "TabPFN-3.5",
+        "Kumo-Tabular",
+        "LoRA"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.40043",
+        "https://arxiv.org/pdf/2612.40043",
+        "https://arxiv.org/html/2612.40043v1"
+      ],
+      "addedAt": "2026-12-25"
     }
   ],
   "collectionUpdates": [
@@ -19546,10 +19484,7 @@
         "arxiv-2602.09489",
         "arxiv-2609.07441",
         "arxiv-2612.30145",
-        "arxiv-2612.30503",
-        "arxiv-2612.30997",
-        "arxiv-2612.31084",
-        "doi-10-3390-electronics15245932"
+        "arxiv-2612.30997"
       ],
       "updated": []
     },
@@ -19577,13 +19512,22 @@
         "arxiv-2510.06377",
         "arxiv-2609.36417",
         "arxiv-2609.37832",
-        "arxiv-2612.33819",
         "arxiv-2612.36398",
         "lightpfn-2-technical-report"
       ],
       "updated": [
         "arxiv-2610.33936",
         "arxiv-2611.04382"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "added": [
+        "arxiv-2612.40043",
+        "report-tabsil-1-5"
+      ],
+      "updated": [
+        "arxiv-2612.36398"
       ]
     }
   ]

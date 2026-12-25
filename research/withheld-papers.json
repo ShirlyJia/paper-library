@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-25",
   "description": "暂缓或按用户选择移出公开目录的原始条目；保留稳定 ID、原收录日期和完整历史，满足各条目恢复条件后可恢复。",
   "papers": [
     {
@@ -6676,6 +6676,290 @@
         "countercheck": "匹配有效位宽后，部分低位设置优于所比量化器。但在约 1.25 位时数学题准确率仍明显低于 BF16。编码还要用宽度 128 的搜索。",
         "reason": "尚不清楚表格键值分布是否满足编码前提，也无法从位宽和任务得分推断建缓存的时间与临时峰值。缺少选择这种编码而放弃现有实现的依据。",
         "transferEvidence": "目标是复用多批查询的低位缓存。只有分布适配、后续查询能摊销首次编码开销时，路径搜索才有明确的部署意义。"
+      }
+    },
+    {
+      "paper": {
+        "id": "arxiv-2612.33819",
+        "title": "Is a Decision Model a Less Biased Judge Than Its Backbone?",
+        "date": "2026-12-21",
+        "updated": "2026-12-21",
+        "category": 2,
+        "section": "prediction-decisions",
+        "topicId": "scores-routing",
+        "topic": "评分、选项与模型路由",
+        "status": "preprint",
+        "venue": "预印本",
+        "summary": "让模型从两份答案里选出更好的一份，换个顺序后它会改选吗？作者在五个评测集上交换答案顺序。Clef-flash 的改选率为 21.4%。对它的底座 Qwen3.5-9B，直接读首个词元的选项概率时为 29.9%，让模型先解释再选时降至 12.0%。两种问法的提示和输出长度也不同，无法单独归因于推理。",
+        "url": "https://arxiv.org/abs/2612.33819",
+        "pdf": "https://arxiv.org/pdf/2612.33819",
+        "code": "https://github.com/Ms3314/judge-decision-models",
+        "aliases": [
+          "Clef 评审实验",
+          "Clef-flash",
+          "Clef"
+        ],
+        "keywords": [
+          "决策模型",
+          "评审偏差",
+          "位置偏差",
+          "选项顺序",
+          "Clef",
+          "Qwen3.5",
+          "模型评测"
+        ],
+        "sources": [
+          "https://arxiv.org/abs/2612.33819",
+          "https://arxiv.org/pdf/2612.33819",
+          "https://github.com/Ms3314/judge-decision-models"
+        ],
+        "addedAt": "2026-12-24"
+      },
+      "withheldAt": "2026-12-25",
+      "reason": "先给理由能使底座的改选率低于 Clef，但提示、输出格式和推理成本同时变化，无法据此选定同预算的表格决策方案。",
+      "restoreWhen": "补充相同预算的表格决策比较，分开控制提示和输出方式，并测量实际误判。",
+      "collectionHistory": [
+        {
+          "date": "2026-12-24",
+          "kind": "added"
+        }
+      ],
+      "qualityReview": {
+        "claim": "比较 Clef 系列与各自的基座模型，是否允许基座先给出理由，会改变换序改判率的高低排序。",
+        "contribution": "让每对候选答案按两种顺序送入相同的评审任务。分别读取决策模型选项概率、底座首词元 A/B 概率和底座给出理由后的选择。干扰测试另取两者原先都答对的样本。",
+        "evidence": "第 3 节表 1、4.5–4.7 节表 7–9。五项基准共 3,646 对，无额外提示时 Clef-flash、Qwen3.5-9B 首词元、先给理由的换序改判率为 21.4%、29.9%、12.0%，后者相对前者差值的 95% 区间为 −11.1 至 −7.6 个百分点。另在 1,396 对均有有效答案的样本上，27B 组依次为 13.6%、23.4%、5.6%。在原来都选对的 4,873 个样本与顺序组合上，错误多数提示导致 9B 解释版或 Clef-flash 至少一个改错的有 614 个，共同改错的只有 44 个。",
+        "limitations": "换读法同时改变指令、生成长度和算力。只测同一厂商两组模型，大多单次运行。27B 组推理版抽样且按任务平衡，不能与全量比例混用。未据此推断等时延优势或线上错误率。",
+        "value": "先给理由能使底座的改选率低于 Clef，但提示、输出格式和推理成本同时变化，无法据此选定同预算的表格决策方案。",
+        "reproducibility": "作者提供逐次判断日志和评分代码，未独立复跑。",
+        "readScope": "第 3 节、4.1、4.3–4.7 节，表 1、3、5、7–9，讨论、局限与附录 D、E 的数据和记录说明。",
+        "reviewStatus": "completed",
+        "conclusion": "证据已支持",
+        "sources": [
+          "https://arxiv.org/abs/2612.33819",
+          "https://arxiv.org/pdf/2612.33819",
+          "https://github.com/Ms3314/judge-decision-models"
+        ]
+      },
+      "valueAssessment": {
+        "decision": "defer",
+        "closestId": "arxiv-2612.17970",
+        "comparison": "Rev 已定位选项间状态传递造成的改判，Typed Decision Models 直接检查表格输入改写。Clef 主要增加文本评审提示的对照。",
+        "reason": "先给理由能使底座的改选率低于 Clef，但提示、输出格式和推理成本同时变化，无法据此选定同预算的表格决策方案。"
+      }
+    },
+    {
+      "paper": {
+        "id": "doi-10-3390-electronics15245932",
+        "url": "https://www.mdpi.com/2079-9292/15/24/5932",
+        "pdf": "https://www.mdpi.com/2079-9292/15/24/5932/pdf",
+        "title": "Evaluation of Tabular Foundation Models on IoT Intrusion Benchmarks with Mixed Packet Windows",
+        "date": "2026-12-16",
+        "updated": "2026-12-16",
+        "category": 1,
+        "section": "industry-benchmarks",
+        "topicId": "general-benchmarks",
+        "related": [
+          2
+        ],
+        "topic": "通用评测与泛化",
+        "status": "published",
+        "venue": "Electronics 2026",
+        "summary": "两套物联网入侵检测数据用不同数量的数据包生成记录，部分时间间隔还混入了时钟信息。作者在 CIC-IoMT2024 中只比较相同统计窗口的类别。随机切分、误报率同为 1% 时，限制异常时间值后，XGBoost 的检出率从 85% 降到 71%，TabICLv2 从 76% 降到 75%。按文件顺序分块后，两者的差距不再明确。",
+        "code": "https://zenodo.org/records/24738333",
+        "keywords": [
+          "评测协议",
+          "数据泄漏",
+          "误报率",
+          "TabICLv2",
+          "TabPFN-3.5",
+          "XGBoost"
+        ],
+        "aliases": [
+          "IoT 混合窗口评测",
+          "CIC-IoMT2024",
+          "CICIoT2023"
+        ],
+        "sources": [
+          "https://www.mdpi.com/2079-9292/15/24/5932",
+          "https://www.mdpi.com/2079-9292/15/24/5932/pdf",
+          "https://doi.org/10.3390/electronics15245932",
+          "https://zenodo.org/records/24738333"
+        ],
+        "addedAt": "2026-12-22"
+      },
+      "withheldAt": "2026-12-25",
+      "reason": "两套基准来自同一机构，共用特征，无法从原始包重建统一窗口。窗口和时间字段的影响尚不足以改变通用评测选择。",
+      "restoreWhen": "出现独立采集环境下统一窗口的验证，或团队实际使用这两套物联网基准。",
+      "collectionHistory": [
+        {
+          "date": "2026-12-22",
+          "kind": "added"
+        }
+      ],
+      "qualityReview": {
+        "reviewStatus": "completed",
+        "claim": "控制统计窗口与误报率后，一个时间字段的处理足以反转随机切分中的模型排名。该优势没有稳定延伸到分块测试。",
+        "contribution": "核查记录的聚合窗口和包间隔时钟残留，在相同标签、校准数据和测试记录上分别改变字段处理与样本划分，并区分校准阈值和等误报率的离线比较。",
+        "evidence": "§3.2–3.4、§4.2–4.4，表 2–4、A2。每轮 2,000 条标注、3,000 条校准记录，10 个种子配对。CIC-IoMT2024 同窗口类别固定测试误报率 1%，随机切分限制时间异常值前后，XGBoost 0.85→0.71、TabICLv2 0.76→0.75，配对差从 −0.09 变为 +0.04。分块后处理该字段的配对差约 0，区间含零。",
+        "limitations": "分块只在一套数据可做，主要是同一采集文件的不同区段。用测试集良性记录对齐误报率只用于比较，不代表生产阈值。更大标注量的树模型仍具优势。",
+        "value": "两套基准来自同一机构，共用特征，无法从原始包重建统一窗口。窗口和时间字段的影响尚不足以改变通用评测选择。",
+        "reproducibility": "已读正式论文 PDF，核对其数据声明链接的 Zenodo 代码和结果包入口。未独立复现。",
+        "conclusion": "证据已支持",
+        "sources": [
+          "https://www.mdpi.com/2079-9292/15/24/5932",
+          "https://www.mdpi.com/2079-9292/15/24/5932/pdf",
+          "https://doi.org/10.3390/electronics15245932",
+          "https://zenodo.org/records/24738333"
+        ],
+        "readScope": "正式版第 3–5 节、表 2–4、附录 A 与数据声明。"
+      },
+      "valueAssessment": {
+        "decision": "defer",
+        "closestId": "arxiv-2609.11838",
+        "comparison": "已有字段泄漏审计和支持集泄漏实验，额外证据集中在两套物联网基准的采集痕迹。",
+        "reason": "两套基准来自同一机构，共用特征，无法从原始包重建统一窗口。窗口和时间字段的影响尚不足以改变通用评测选择。"
+      }
+    },
+    {
+      "paper": {
+        "id": "arxiv-2612.30503",
+        "url": "https://arxiv.org/abs/2612.30503",
+        "pdf": "https://arxiv.org/pdf/2612.30503",
+        "title": "JevSched: Empowering Pre-trained System One Models to Solve Shop Scheduling Problems",
+        "date": "2026-12-18",
+        "updated": "2026-12-18",
+        "category": 2,
+        "section": "prediction-decisions",
+        "topicId": "scores-routing",
+        "related": [
+          1
+        ],
+        "topic": "评分、选项与模型路由",
+        "status": "preprint",
+        "venue": "预印本",
+        "summary": "车间里下一道工序先做哪件，Jev-1 负责给候选工序打分，调度器再试排到全部完工。30 个车间调度算例中，固定搜索流程后，模型打分比最好的替代规则只把平均工期差距缩小了 0.31 个百分点。只排一遍时，保留同一份详细提示却撤掉候选筛选，平均差距从 11.99% 扩大到 106.88%。",
+        "code": null,
+        "keywords": [
+          "车间调度",
+          "决策模型",
+          "Jev-1",
+          "候选筛选",
+          "完工时间"
+        ],
+        "aliases": [
+          "JevSched",
+          "Jev-1 车间调度"
+        ],
+        "sources": [
+          "https://arxiv.org/abs/2612.30503",
+          "https://arxiv.org/pdf/2612.30503",
+          "https://arxiv.org/html/2612.30503",
+          "https://github.com/wobudaoa/JevSched-release"
+        ],
+        "addedAt": "2026-12-22"
+      },
+      "withheldAt": "2026-12-25",
+      "reason": "同一搜索流程下普通车间排程的工期差距只缩小 0.31 个百分点。单轮提示效果随预筛而变，尚无等端到端成本或跨场景的选型证据。",
+      "restoreWhen": "在相同总预算下分离预筛和提示的贡献，或在其他结构化决策任务复现交互效果。",
+      "collectionHistory": [
+        {
+          "date": "2026-12-22",
+          "kind": "added"
+        }
+      ],
+      "qualityReview": {
+        "reviewStatus": "completed",
+        "claim": "在 Lawrence 车间调度算例上，固定搜索时决策模型的平均增益有限，单轮排程时预筛选会显著改变详细提示的效果。",
+        "contribution": "把机器占用、剩余工时和工序依赖写成状态，由冻结的决策模型给可行操作分配概率。对靠前操作用剩余工作量规则补全排程，后续轮次再回到分支点改进工期。",
+        "evidence": "§4、§5.1–5.3 图 4 和表 5。30 个 Lawrence JSP 算例以各自已知最好工期为分母。搜索流程不变，Jev-1 平均差距 8.17%，比最佳替代偏好低 0.31 个百分点。单轮 S5/S7 有 GT 筛选，详细/基本提示为 11.99%/27.47%。S6/S8 无 GT 时分别为 106.88%/32.86%。",
+        "limitations": "单轮提示实验与完整迭代搜索预算不同，不能相减作为模型贡献。未证明同一端到端时间下优于专用求解器，个别实例上规则也能胜出。",
+        "value": "同一搜索流程下普通车间排程的工期差距只缩小 0.31 个百分点。单轮提示效果随预筛而变，尚无等端到端成本或跨场景的选型证据。",
+        "reproducibility": "文中列出公开调度实例、过程和消融，作者仓库标注代码待发布，未独立复现。",
+        "conclusion": "证据已支持",
+        "sources": [
+          "https://arxiv.org/abs/2612.30503",
+          "https://arxiv.org/pdf/2612.30503",
+          "https://arxiv.org/html/2612.30503",
+          "https://github.com/wobudaoa/JevSched-release"
+        ],
+        "readScope": "第 3–5 节，图 4、表 1 和 4–6，核对作者仓库发布状态。"
+      },
+      "valueAssessment": {
+        "decision": "defer",
+        "closestId": "arxiv-2612.21758",
+        "comparison": "TFM as Policy 已覆盖表格模型充当选择策略。JevSched 补充车间排程中提示与候选预筛的交互。",
+        "reason": "同一搜索流程下普通车间排程的工期差距只缩小 0.31 个百分点。单轮提示效果随预筛而变，尚无等端到端成本或跨场景的选型证据。"
+      }
+    },
+    {
+      "paper": {
+        "id": "arxiv-2612.31084",
+        "url": "https://arxiv.org/abs/2612.31084",
+        "pdf": "https://arxiv.org/pdf/2612.31084",
+        "title": "One Model, Two Speeds: Self-Distilling Reasoning Marginals into Calibrated Decision Modes",
+        "date": "2026-12-18",
+        "updated": "2026-12-18",
+        "category": 2,
+        "section": "prediction-decisions",
+        "topicId": "scores-routing",
+        "related": [
+          6
+        ],
+        "topic": "评分、选项与模型路由",
+        "status": "preprint",
+        "venue": "预印本",
+        "summary": "同一个 Qwen3-4B，先对每道题推理 16 次，再训练它不写推理过程、直接给选项打分。保留每个选项的得票比例，比只学票数最多的选项更能校准置信度。在 419 道难题上，校准误差从 0.33 降到 0.13。另一组较简单的题里，按不确定性挑一半交给慢推理，两种训练方式的准确率都为 94%。",
+        "code": null,
+        "keywords": [
+          "决策模型",
+          "软标签",
+          "自蒸馏",
+          "概率校准",
+          "推理路由",
+          "Qwen3"
+        ],
+        "aliases": [
+          "One Model, Two Speeds",
+          "双模式自蒸馏",
+          "Self-Distilling Reasoning Marginals"
+        ],
+        "sources": [
+          "https://arxiv.org/abs/2612.31084",
+          "https://arxiv.org/pdf/2612.31084",
+          "https://arxiv.org/html/2612.31084"
+        ],
+        "addedAt": "2026-12-22"
+      },
+      "withheldAt": "2026-12-25",
+      "reason": "难题上校准改善，但较易题同样转交一半时两种标签的准确率都是 94%。现有证据不足以指导结构化决策的复核策略。",
+      "restoreWhen": "提供固定复核成本下结构化任务的准确率或决策损失对照，能区分校准改善与路由收益。",
+      "collectionHistory": [
+        {
+          "date": "2026-12-22",
+          "kind": "added"
+        }
+      ],
+      "qualityReview": {
+        "reviewStatus": "completed",
+        "claim": "同一批推理样本下，学习选项频率比只学多数票更能校准难题的单次作答概率。概率更准不保证按不确定性排序转交的收益更大。",
+        "contribution": "同一个冻结底座开启推理后产生选项直方图，关闭推理时用 LoRA 拟合答案字母上的分布。按分布熵排序，挑出若干题交给原模型推理一次。",
+        "evidence": "§4–5 表 2、4、6。Qwen3-4B 每题 16 条推理轨迹，困难集 1,681 道训练、419 道测试。硬标签、平滑硬标签、频率软标签的 15 箱 ECE 为 0.33、0.22、0.13，准确率为 43%、46%、49%。较易套题上转交一半做一次推理，硬软两种准确率均为 94%。附录 C 表 11 在另外的 typed-decisions 上比较少量监督。",
+        "limitations": "难题校准与转交实验来自不同题集。转交按排序设比例，未测固定概率门槛下的实际延迟。typed-decisions 的参考来自模型采样，不能当作人工业务真值。",
+        "value": "难题上校准改善，但较易题同样转交一半时两种标签的准确率都是 94%。现有证据不足以指导结构化决策的复核策略。",
+        "reproducibility": "技术报告说明 Qwen3 规模、采样与 LoRA 训练细节。文中 NanoJev 链接指向参考工作，未确认本文配套实现，未独立复现。",
+        "conclusion": "证据已支持",
+        "sources": [
+          "https://arxiv.org/abs/2612.31084",
+          "https://arxiv.org/pdf/2612.31084",
+          "https://arxiv.org/html/2612.31084"
+        ],
+        "readScope": "第 3–5 节，表 1–7、附录训练和路由设置、附录 C 表 11。"
+      },
+      "valueAssessment": {
+        "decision": "defer",
+        "closestId": "arxiv-2610.19536",
+        "comparison": "Typed Decision Models 直接检验结构化决策。这里的独立对照是问答蒸馏中软标签对校准和转交慢推理的作用。",
+        "reason": "难题上校准改善，但较易题同样转交一半时两种标签的准确率都是 94%。现有证据不足以指导结构化决策的复核策略。"
       }
     }
   ]
