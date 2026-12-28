@@ -27660,5 +27660,307 @@
         "https://raw.githubusercontent.com/mlresearch/v306/main/assets/mueller26a/mueller26a.pdf"
       ]
     }
+  },
+  {
+    "id": "report-neu-preview",
+    "title": "Neu: Bringing Tabular Foundation Models to the Edge",
+    "url": "https://huggingface.co/Hazuk1/Neu/blob/main/report/Neu-Technical-Report.pdf",
+    "sourceUpdated": "2026-12-26",
+    "decision": "included",
+    "reviewedAt": "2026-12-28",
+    "reason": "评估循环表格模型能否驻留在设备上时，应按实际保留的轮数和视图数计算上下文缓存，再选择可承受的深度。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "Neu 用同一份权重改变推理深度。如果为后续查询保留每轮的上下文键值，缓存容量会随轮数线性增加。",
+      "contribution": "一张表每个视图只编码一次。三个 ICL 块跨轮复用，每行从固定的初始状态和本轮六个中间状态计算反馈。分类和分位数回归分别提供可运行的检查点。",
+      "evidence": "第 2 节、表 1 和实现 LoopedICL._run_loops、extend_cache 表明查询按轮次和层读取 KV。第 4.2 节给出单视图 1,024 行、宽度 256、三层、FP32 的容量计算，每轮 2×1,024×256×3×4 字节。表 2、图 5 和表 3 在每个成员八轮、共八个成员的设置下报告了 TabArena 816 和 BeyondArena 2,000 个切分的结果。作者重算的两张总榜上，Neu 分别排第 22、17，Kumo Tabular-S 排第 10、8。",
+      "limitations": "缓存数字为容量推算，未计表编码缓存、中间状态和临时缓冲。榜单为作者重算，预处理与公开估计器不同。报告没有同训练量的反馈消融、逐轮精度曲线或端侧运行测量。",
+      "value": "端侧部署可以分别为模型文件、每轮上下文缓存和临时内存分配预算。代码允许按需追加尚未运行的上下文轮次。",
+      "reproducibility": "核对了报告和作者发布的代码、权重入口，GitHub 与 Hugging Face 的报告内容相同。未独立跑榜或实测设备。",
+      "readScope": "初版报告第 2–4 节、表 1–3、图 3–5，作者仓库 src/model/icl.py、cache.py、attention.py，模型卡和报告发布记录。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://huggingface.co/Hazuk1/Neu/blob/main/report/Neu-Technical-Report.pdf",
+        "https://huggingface.co/Hazuk1/Neu/resolve/main/report/Neu-Technical-Report.pdf",
+        "https://github.com/MiyagiHazuki/Neu",
+        "https://huggingface.co/Hazuk1/Neu",
+        "https://huggingface.co/Hazuk1/Neu/commits/main/report/Neu-Technical-Report.pdf",
+        "https://github.com/MiyagiHazuki/Neu/blob/ba2d89292aaaf10df032684737110ab996a532a6/src/model/icl.py",
+        "https://raw.githubusercontent.com/MiyagiHazuki/Neu/main/report/Neu-Technical-Report.pdf"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2609.36108",
+      "priorJudgment": "LoopICL 已验证循环层能减少参数，但仅凭层数和参数量，无法判断部署时复用上下文所需的内存。",
+      "comparison": "LoopICL 关注单块循环与提前退出。Neu 将三块的每轮状态分开缓存，代码展示了如何补建更深的缓存。本批的循环语言模型实验研究跨轮复用的误差，无法替代这里的表格实现。",
+      "countercheck": "Kumo Tabular-S 在作者重算的两张榜单上都领先。八轮需要执行 24 次 ICL 块计算，较小的权重文件不能证明端侧更快。缓存按轮分配的结论可由实现和字节数独立核对。",
+      "reason": "评估循环表格模型能否驻留在设备上时，应按实际保留的轮数和视图数计算上下文缓存，再选择可承受的深度。"
+    },
+    "readingValue": "TabArena 上的成绩来自每个成员都跑满八轮的集成，设备只够跑一两轮时，得另测这一档的精度。",
+    "brief": "Neu 的分类器有 378 万个参数，推理时可把同一组三个模块循环执行一到八轮。"
+  },
+  {
+    "id": "doi-10.3390-ai0004725876",
+    "title": "In-Context Learning for Source-Aware Screening of Shear Resistance Overprediction in FRP-Strengthened RC Beams",
+    "url": "https://www.mdpi.com/2673-2688/8/1/5",
+    "sourceUpdated": "2026-12-23",
+    "decision": "included",
+    "reviewedAt": "2026-12-28",
+    "reason": "给回归模型加人工复核时，用固定预算下命中的超限错误数选筛查器，同时报告新来源的结果。单凭分箱校准误差会选出漏掉更多错误的方案。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在这批按试验项目分组的验证中，对已有回归预测再做风险排序，固定复核五分之一时，整套 SDRS 比直接按 TabICLv2 下尾概率排序发现了更多严重高估。",
+      "contribution": "每条预测除以 1.2 就是该条判定严重高估的实测值上界。先由 TabICLv2 估计低于该界的概率，再结合工程特征用带符号约束的逻辑回归打分。支持该工况的试验项目少时，分数向训练集的事件率收缩。",
+      "evidence": "第 2.2–2.4 节与表 4–6。480 个试件来自 81 个项目，按项目做五次十折交叉验证，外层训练项目内再分五组生成筛查训练数据。三种回归器产生 15 张清单，每张复核 96 条。在 2,574 次严重高估中，SDRS 命中 1,137 次，Native 命中 935 次。差值为 7.85 个百分点，按项目重采样的 95% 区间为 1.86 至 13.80 个百分点。表 6 中再做 sigmoid 校准，ECE 从 0.03024 降至 0.02738，命中次数从 1,137 降至 1,112。各折分别校准保留折内顺序，合并后排序可能改变。",
+      "limitations": "重复划分和不同回归器会反复统计同一试件。对 XGBoost 单独比较时差异区间跨零，收缩步骤本身的增量也不确定。外部 35 个试件的九次严重高估仅来自四个试件，两种误差基线各命中八次，超过 SDRS 的六次。不能据此替代工程复核或保证外部安全性。",
+      "value": "能在相同复核量下比较直接用下尾概率、直接预测残差和二次风险排序，并检查概率校准改善时进入复核名单的错误有没有增加。",
+      "reproducibility": "公开了数据、已存预测和条件分位数，以及筛查脚本。已核对脚本和汇总口径，未复跑基础模型。",
+      "readScope": "论文第 2.2–2.4、3.2–3.4 节，表 4–6、附录 A 及外部结果，代码库 README 和 sdrs.py。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://www.mdpi.com/2673-2688/8/1/5",
+        "https://www.mdpi.com/2673-2688/8/1/5/pdf",
+        "https://doi.org/10.3390/ai0004725876",
+        "https://github.com/13y37ith/SDRS-Shear",
+        "https://github.com/13y37ith/SDRS-Shear/blob/main/sdrs.py"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2605.30188",
+      "priorJudgment": "CalArena 已表明概率校准的不同指标可能给出不同排序。它没有回答固定复核名额能多找出多少单侧预测错误。",
+      "comparison": "本批保险赔付工作比较回归拟合。SDRS 固定同一批预测和每张清单的复核名额，将尾部概率、直接误差模型及分组校准放在同一流程内比较。",
+      "countercheck": "外部六组试验中，误差回归命中更多。限定在内部按项目留出时，整套方法对直接尾概率的优势仍有配对区间支持。额外校准改善了分箱误差，却没有增加命中数。",
+      "reason": "给回归模型加人工复核时，用固定预算下命中的超限错误数选筛查器，同时报告新来源的结果。单凭分箱校准误差会选出漏掉更多错误的方案。"
+    },
+    "readingValue": "在六个外部项目上，直接预测误差的两种方法各多查出两次高估，换到新来源时要保留这组对照。",
+    "brief": "在按项目分组的梁抗剪试验中，每五条预测复核一条，结合试验来源和梁的参数重新排序，严重高估的检出率从 36.32% 升至 44.17%。"
+  },
+  {
+    "id": "arxiv-2612.40766",
+    "title": "Loop or Ask? Where Decision Models Should Spend Extra Compute",
+    "url": "https://arxiv.org/abs/2612.40766",
+    "sourceUpdated": "2026-12-22",
+    "decision": "included",
+    "reviewedAt": "2026-12-28",
+    "reason": "在固定优先级的流程中，可以把第一条匹配规则交给程序执行，用模型预算逐项识别条件。若每一步都依赖上一问的输出，仍须同预算比较整题推断。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "优先级已知且每项条件能独立核对时，在相近的估算计算量下，让循环决策模型只判定条件、由程序执行次序，比增加模型直接决策的循环轮数更准确。",
+      "contribution": "用同一个模型比较直接选动作、把核对结果写回输入和程序组合答案。另提供正确事实，区分读错事实与读对后执行错规则。",
+      "evidence": "第 3 节、表 2、附录 R 表 13 及 T.5。三组种子共 600 道合成优先级题，八条事实、四条按顺序生效的规则和默认动作。SanSi-1.4B 直接循环四轮为 70.0%，逐项判断时每问两轮为 93.7%，每题估算分别 3.0 和 3.1 TFLOPs。配对结果中只有后者答对 165 题，只有前者答对 23 题。表 9 的 SanSi-2.6B 和 Lev-1.4B 在各自最大深度的方向一致。",
+      "limitations": "分解方式和执行顺序由人预先写好。训练包含相似题型。按最接近的计算量比较，并未对齐调用次数或实测延迟。链式定位在小预算下直接作答更好，不能据此推广到任意规划任务。",
+      "value": "遇到规则执行错时，先让同一模型分别回答每项条件，再比较程序按序执行和让模型自行综合两种结果，能定位需要补强的是事实判断还是规则执行。",
+      "reproducibility": "作者列出检查点、题目生成方法、提示示例和配对检验。已核对原文，未独立重跑。",
+      "readScope": "第 3–5 节、表 1–3、图 3–5，附录 D、G、K、P、R、T.5 的案例、成本与对照。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.40766",
+        "https://arxiv.org/pdf/2612.40766"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2612.15110",
+      "priorJudgment": "JevPTS 展示重复输入有时能改善决策，但无法回答在执行有顺序的规则时，额外计算应花在整题还是分项核对。",
+      "comparison": "本批 SDD 在训练阶段改变监督。这里冻结同一模型，把估算计算量拉近，增加提供正确事实和程序执行规则两组对照，可定位错误发生的环节。",
+      "countercheck": "即使把四项真值直接给八轮模型，准确率也只有 89.0%。查找物品的链式任务则在低预算下更适合直接回答。规则顺序能显式编码、子问题能单独核验是分解有效的条件。",
+      "reason": "在固定优先级的流程中，可以把第一条匹配规则交给程序执行，用模型预算逐项识别条件。若每一步都依赖上一问的输出，仍须同预算比较整题推断。"
+    },
+    "readingValue": "用同一批题分别测模型自己判断条件和已知正确条件时的表现，可以区分读错事实和执行规则出错。",
+    "brief": "在优先级规则题上，即使明确告诉 SanSi-1.4B 每个条件是否成立，模型循环八轮后仍有 11% 的题选错了动作。"
+  },
+  {
+    "id": "doi-10.1145-3805713.3820419",
+    "title": "Prior-Data Fitted Networks as Tabular Foundation Models for Ranking in Low-Data Settings",
+    "url": "https://davidvos.dev/media/papers/PFNs_for_Ranking_ICTIR_2026.pdf",
+    "sourceUpdated": "2026-07-24",
+    "decision": "included",
+    "reviewedAt": "2026-12-28",
+    "reason": "搜索排序的基线可随标注条件调整。标注极少时要保留 BM25，标注增加后应先测相关性期望分，数据充足时保留全量训练的排序树作为对照。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在三个搜索排序基准给定的配对采样及锚点方案下，1 万篇文档的标注预算内，按相关性等级的期望值排序，前十名的平均排序质量高于同一 TabPFN 的成对比较方案。",
+      "contribution": "同一分类模型可按五档标签的期望值逐篇打分，也可按同一查询下的文档对构造示例，推理时与 16 个锚点聚合比较。另从完整训练池按相似查询检索上下文。",
+      "evidence": "第 4–6 节、表 1、3、4。按查询留出测试集，从训练和验证查询中按检索顺序抽文档，查询按 80% 和 20% 分配。基线在验证集上用 Optuna 调参 100 次。五次试验的平均 NDCG@10，1 万篇预算下，逐篇与配对在 MSLR30k 上为 0.4261 与 0.4003，在 Yahoo 为 0.7376 与 0.7214，在 Istella 为 0.6182 与 0.5597。MSLR30k 上从全量训练池中取 32 个近邻查询为 0.4676，随机取 32 个为 0.4041，全量 LambdaMART 为 0.5069。",
+      "limitations": "预算变化时每个查询选取的文档数也变化，配对抽样限制了覆盖。Istella 的 BM25 代理来自训练标签相关性。检索实验对齐查询数，未对齐文档数和运行成本。论文描述用头部 20 篇构造查询中心，公开代码对传入的文档切片取平均，复现时需核对切片。",
+      "value": "有少量搜索标注时，先保留词项匹配基线和逐篇打分。若训练池已远超上下文容量，再将近邻选例与完整训练的排序树同时比较。",
+      "reproducibility": "ACM 元数据和作者主页确认 ICTIR 2026。已读作者公开 PDF、仓库 README、动态检索配置与实现，未重跑榜单。",
+      "readScope": "作者 PDF 第 4–7 节、表 1、3、4，仓库 src/models/pfns/pfn_dynamic.py 及相应配置。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://davidvos.dev/media/papers/PFNs_for_Ranking_ICTIR_2026.pdf",
+        "https://doi.org/10.1145/3805713.3820419",
+        "https://davidvos.dev/",
+        "https://github.com/davidvos/pfns-for-ranking",
+        "https://github.com/davidvos/pfns-for-ranking/blob/main/src/models/pfns/pfn_dynamic.py"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2608.17856",
+      "priorJudgment": "ARASH 已比较单行预测的近邻示例选择。它不能判断一个查询有多篇候选文档时，有限标注该用来学习各自的相关性还是文档间的相对顺序。",
+      "comparison": "本批针对小表的交叉验证研究评估二分类，无法回答前十名排序问题。这篇固定分类模型和标注预算，比较逐篇评分、配对、BM25 及调参排序树，并在大训练池上验证以查询为单位检索。",
+      "countercheck": "MSLR30k 只有 100 篇标注时 BM25 的 0.2872 高于逐篇的 0.2241 和配对的 0.2459。全量数据下强树模型领先。中间预算的逐篇优势只针对论文所用的配对采样与聚合方法。",
+      "reason": "搜索排序的基线可随标注条件调整。标注极少时要保留 BM25，标注增加后应先测相关性期望分，数据充足时保留全量训练的排序树作为对照。"
+    },
+    "readingValue": "在 MSLR30k 上，标注减到 100 篇时，两种方法都落后于无需标注的 BM25，少样本实验应保留这个对照。",
+    "brief": "标注预算为 1 万篇文档时，TabPFN 2.6 逐篇打分在三个搜索数据集上都比成对比较排得更准。"
+  },
+  {
+    "id": "arxiv-2612.41143",
+    "title": "Good Readers Can Be Poor Writers: KV Cache Reuse in Looped Language Models",
+    "url": "https://arxiv.org/abs/2612.41143",
+    "sourceUpdated": "2026-12-24",
+    "decision": "included",
+    "reviewedAt": "2026-12-28",
+    "reason": "若部署时会改变上下文编码过程，不能只在完整缓存上模拟裁剪。应分别测固定缓存与重新建缓存两种条件，区分读取损失和上下文表征已经变化造成的损失。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "循环模型的缓存复用策略会改变后续写入值。只比较同一原始前缀上的读取得分，可能选出在自行构建缓存时表现更差的策略。",
+      "contribution": "把构建前缀的写入策略和最终位置的读取策略交叉替换，再阻断单次改动在后续位置的传播，定位误差从哪一步引入。",
+      "evidence": "第 2–3 节、表 1。冻结的 Ouro-1.4B 在 1,280 道 MMLU-Pro 题上轮换十种答案位置。四轮分别读取第 1、1、3、3 轮缓存的策略，在原始前缀上准确率 34.94%，只改第二轮并阻断跨位置传播为 27.46%，自行建立前缀为 22.52%。读取第 1、2、2、2 轮的策略三者均为 30.56%。Ouro-2.6B 也出现次序反转。",
+      "limitations": "结果来自带因果掩码的语言模型。两种策略都是每个词元保留两轮 BF16 键值，未约束整机峰值。表 1 的四轮 INT8 取整模拟保留了接近完整缓存的精度，实验不支持跨轮复用优于量化的结论。",
+      "value": "压缩策略影响建缓存的计算时，需要让各策略分别从输入开始建立缓存，再在同一批查询上比较，才能看出前序写入对排序的影响。",
+      "reproducibility": "作者提供实验代码和运行说明，核对了论文、代码入口及测试设置，未本地复现。",
+      "readScope": "第 2 节、第 3.1–3.2 节、表 1–2，第 4 节缓存共享条件、表 5、第 7 节及作者仓库说明。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.41143",
+        "https://arxiv.org/html/2612.41143v1",
+        "https://github.com/ElementQi/looped-kv"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2611.04137",
+      "priorJudgment": "LoopKV 已比较循环层的量化和跨轮复用成本，但未回答固定一份原始缓存做策略筛选会不会选错。",
+      "comparison": "本批 Neu 的实现按轮保存上下文，未测试跨轮压缩。本文在同一问题、同一权重和相同存储轮数下交叉更换建缓存与读缓存的方法，直接观察到排名反转。",
+      "countercheck": "完整四轮采用模拟 INT8 保持了更高准确率。收窄到选型实验，固定原缓存和自行建缓存对两种复用方式给出的优劣次序仍相反，在两个 Ouro 规模上都出现。",
+      "reason": "若部署时会改变上下文编码过程，不能只在完整缓存上模拟裁剪。应分别测固定缓存与重新建缓存两种条件，区分读取损失和上下文表征已经变化造成的损失。",
+      "transferEvidence": "原任务在冻结的循环语言模型上节约跨轮 KV 常驻容量。循环表格模型中只有当压缩或复用发生在上下文构建阶段，且被改动的上下文读取会参与后续轮次写入时，才存在相应依赖。可固定训练行、查询行、视图及存储预算，分别对完整缓存事后裁剪和从头按策略构建，检查逐轮 KV 差异、预测误差和峰值显存。只对独立查询改读法不会回写已冻结的上下文，语言模型的数值不能直接套用。"
+    },
+    "readingValue": "要检验表格模型有没有同样的问题，可以固定训练行和查询行，只改变构建缓存时是否跨轮复用键值。",
+    "brief": "在循环语言模型 Ouro 上，两种缓存减半方案的优劣取决于测试方式，在完整缓存上模拟和从头建缓存得出了相反的结论。"
+  },
+  {
+    "id": "arxiv-2612.41022",
+    "title": "Self Decision Distillation: From Token Prediction to Jev-Like Typed Decision Making",
+    "url": "https://arxiv.org/abs/2612.41022",
+    "sourceUpdated": "2026-12-24",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-28",
+    "reason": "在非游戏任务中，加入自生成理由后两类任务的平均准确率从 73.89% 变为 74.00%，再加注意力限制后为 75.18%。缺少只改注意力的对照，还要额外生成训练材料。待补齐非游戏任务单项消融或等预算表格决策结果。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "第 3–4 节，表 3 及附录 A，重点核对 Qwen3-4B 的非游戏对照。",
+      "sources": [
+        "https://arxiv.org/abs/2612.41022",
+        "https://arxiv.org/html/2612.41022v1"
+      ]
+    }
+  },
+  {
+    "id": "arxiv-2612.40210",
+    "title": "FinDecide: Evaluating Decision Models for Korean Financial AI Services",
+    "url": "https://arxiv.org/abs/2612.40210",
+    "sourceUpdated": "2026-12-24",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-28",
+    "reason": "韩国金融任务上，决策模型的校准误差在 16 项对比中有 13 项优于原始语言模型。给对手做温度缩放后只剩 5 项，温度又直接在评估数据上选择。待独立校准集与测试集分开后复核概率质量。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "第 4.3 节、表 14，温度选择及校准误差。",
+      "sources": [
+        "https://arxiv.org/abs/2612.40210",
+        "https://arxiv.org/html/2612.40210v1"
+      ]
+    }
+  },
+  {
+    "id": "arxiv-2612.41429",
+    "title": "Auditing LLM-as-a-Judge Biases in Decision Models",
+    "url": "https://arxiv.org/abs/2612.41429",
+    "sourceUpdated": "2026-12-24",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-28",
+    "reason": "RuleTaker 的冲突选项说明把 18 个模型的平均准确率从 90.7% 降至 88.3%，Jev 的大幅下跌在模型间并不普遍。刻意写反选项含义无法回答真实业务字段怎样命名。待语义一致的字段改写和真实决策任务对照。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "第 3–4 节、表 2、附录 C，选项顺序与标签语义。",
+      "sources": [
+        "https://arxiv.org/abs/2612.41429",
+        "https://arxiv.org/html/2612.41429v1"
+      ]
+    }
+  },
+  {
+    "id": "arxiv-2612.41200",
+    "title": "Text-assisted conformal causal inference for randomized trials with missing outcomes",
+    "url": "https://arxiv.org/abs/2612.41200",
+    "sourceUpdated": "2026-12-24",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-28",
+    "reason": "在 Brighten 上，加入文本使缺失预测的均方误差从 0.252 降至 0.101，但算法一在有应答者上的平均效应区间宽度从 3.08 增至 3.11。真实数据只可核对已观测结果的覆盖。待补相同结果模型下的效应区间收益或真实缺失机制验证。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "第 5.3、6 节，表 1–2，模拟缺失机制和真实数据覆盖。",
+      "sources": [
+        "https://arxiv.org/abs/2612.41200",
+        "https://arxiv.org/html/2612.41200v1"
+      ]
+    }
+  },
+  {
+    "id": "arxiv-2612.40502",
+    "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+    "url": "https://arxiv.org/abs/2612.40502",
+    "sourceUpdated": "2026-12-24",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-28",
+    "reason": "在 L4、32k 上下文中，直接访问压缩缓存相对先解码再做注意力有明显收益。与 FlashDecoding 比较时，单请求完整解码每步从 53.73 降至 49.49 毫秒，还需约 454 MB 编解码参数。待提供表格单次前向或重复查表时能摊回编解码开销的批量与上下文长度。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "第 2–3 节、表 3、图 2 和局限，分别检查注意力算子与完整解码。",
+      "sources": [
+        "https://arxiv.org/abs/2612.40502",
+        "https://arxiv.org/html/2612.40502v1"
+      ]
+    }
+  },
+  {
+    "id": "doi-10.5281-zenodo.25594416",
+    "title": "Prune, Slice, and Augment: Overcoming Column Bottlenecks, Quadratic Retrieval, and Smooth-Feature Blindness in TabICLv2",
+    "url": "https://doi.org/10.5281/zenodo.25594416",
+    "sourceUpdated": "2026-12-24",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-28",
+    "reason": "M2 Pro 上单条查询的第三阶段耗时约 15–16 毫秒，比完整缓存的 21.5 毫秒短，但主要测试来自合成表，真实表只有手写数字。待同等精度下的真实宽表全流程对比，计入选列、选行和缓存构建。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "第 4、6、7 节，图 2、表 5，核对两个集成成员和完整缓存基线。",
+      "sources": [
+        "https://doi.org/10.5281/zenodo.25594416",
+        "https://zenodo.org/records/25594417/files/TabICLv2_Efficiency_Paper.pdf"
+      ]
+    }
+  },
+  {
+    "id": "doi-10.5281-zenodo.25657603",
+    "title": "When Do Common Evaluations Deceive? A Simulation Study and Real-Data Check of Performance Estimation for Logistic Regression, XGBoost and TabPFN on Imbalanced Binary Data",
+    "url": "https://doi.org/10.5281/zenodo.25657603",
+    "sourceUpdated": "2026-12-26",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-28",
+    "reason": "模拟流失数据中，嵌套交叉验证较少选错模型，但只对比都调参的 XGBoost 和逻辑回归时，三种估计方法误选率均约 31%–35%。优势受免调参的 TabPFN 在模拟中通常最优这一条件影响。待多个真实任务和相同调参条件的对照。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "模拟设定、第 3.9 节及结果讨论中 RQ4 的成对比较。",
+      "sources": [
+        "https://doi.org/10.5281/zenodo.25657603",
+        "https://zenodo.org/records/25657604/files/paper.pdf"
+      ]
+    }
   }
 ]

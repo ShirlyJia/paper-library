@@ -2060,6 +2060,18 @@
       "sources": [
         "https://github.com/Aiden-Jeon/tabsil/blob/main/docs/tabsil-1-5-report.pdf"
       ]
+    },
+    {
+      "name": "Neu",
+      "paperIds": [
+        "report-neu-preview"
+      ],
+      "sources": [
+        "https://huggingface.co/Hazuk1/Neu/blob/main/report/Neu-Technical-Report.pdf",
+        "https://github.com/MiyagiHazuki/Neu"
+      ],
+      "needsContext": true,
+      "releasePages": ["https://huggingface.co/Hazuk1/Neu"]
     }
   ]
 }

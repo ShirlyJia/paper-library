@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "结构化数据论文库",
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-28",
   "description": "围绕表格基础模型与结构化决策，按研究领域、子方向和具体议题整理模型、方法及应用证据。",
   "categories": [
     {
@@ -18436,6 +18436,215 @@
         "https://arxiv.org/html/2612.40043v1"
       ],
       "addedAt": "2026-12-25"
+    },
+    {
+      "updated": "2026-12-26",
+      "status": "report",
+      "venue": "技术报告",
+      "code": "https://github.com/MiyagiHazuki/Neu",
+      "id": "report-neu-preview",
+      "title": "Neu: Bringing Tabular Foundation Models to the Edge",
+      "date": "2026-12-26",
+      "dateNote": "作者在 12 月 26 日发布初版技术报告。更早的回归权重和说明页单独发布。",
+      "category": 1,
+      "section": "industry-models",
+      "topicId": "tabular-releases",
+      "topic": "通用表格模型",
+      "related": [
+        5
+      ],
+      "url": "https://huggingface.co/Hazuk1/Neu/blob/main/report/Neu-Technical-Report.pdf",
+      "pdf": "https://huggingface.co/Hazuk1/Neu/resolve/main/report/Neu-Technical-Report.pdf",
+      "aliases": [
+        "Neu",
+        "Neu Preview",
+        "NeuClassifier",
+        "NeuRegressor"
+      ],
+      "keywords": [
+        "循环 Transformer",
+        "共享权重",
+        "Evoke Attention",
+        "上下文缓存",
+        "KV 缓存",
+        "边缘设备",
+        "TabArena",
+        "BeyondArena",
+        "分位数回归"
+      ],
+      "summary": "Neu 的分类器只有 378 万个参数。推理时，模型可以循环执行同一组模块一至八轮。每轮结束时，每一行都会重新读取自己的初始表示和刚刚算出的中间状态。分类权重文件为 15.23 MB。按报告估算，单个视图保留 1,024 行上下文时，FP32 键值缓存从一轮的 6 MiB 增至八轮的 48 MiB。作者只在八轮配置下评估了 TabArena 和 BeyondArena，未报告各档的端侧延迟和峰值内存。",
+      "sources": [
+        "https://huggingface.co/Hazuk1/Neu/blob/main/report/Neu-Technical-Report.pdf",
+        "https://huggingface.co/Hazuk1/Neu/resolve/main/report/Neu-Technical-Report.pdf",
+        "https://github.com/MiyagiHazuki/Neu",
+        "https://huggingface.co/Hazuk1/Neu",
+        "https://huggingface.co/Hazuk1/Neu/commits/main/report/Neu-Technical-Report.pdf",
+        "https://github.com/MiyagiHazuki/Neu/blob/ba2d89292aaaf10df032684737110ab996a532a6/src/model/icl.py",
+        "https://raw.githubusercontent.com/MiyagiHazuki/Neu/main/report/Neu-Technical-Report.pdf"
+      ],
+      "addedAt": "2026-12-28"
+    },
+    {
+      "updated": "2026-12-23",
+      "status": "published",
+      "venue": "AI 2027",
+      "code": "https://github.com/13y37ith/SDRS-Shear",
+      "id": "doi-10.3390-ai0004725876",
+      "title": "In-Context Learning for Source-Aware Screening of Shear Resistance Overprediction in FRP-Strengthened RC Beams",
+      "date": "2026-12-23",
+      "dateNote": "期刊于 2026 年 12 月 23 日在线发表，卷期为 2027 年第 8 卷。",
+      "category": 1,
+      "section": "industry-applications",
+      "topicId": "engineering-applications",
+      "topic": "工业与工程预测",
+      "related": [
+        2
+      ],
+      "url": "https://www.mdpi.com/2673-2688/8/1/5",
+      "pdf": "https://www.mdpi.com/2673-2688/8/1/5/pdf",
+      "aliases": [
+        "SDRS",
+        "Source-Aware Directional Risk Screening"
+      ],
+      "keywords": [
+        "TabICLv2",
+        "复核预算",
+        "单侧误差",
+        "条件分位数",
+        "分组交叉验证",
+        "抗剪承载力",
+        "风险排序"
+      ],
+      "summary": "预测梁的抗剪承载力时，怎样找出比实测值高出 20% 以上的预测？SDRS 结合 TabICLv2 估计的风险、梁的参数以及相似试验的来源数，决定优先复核哪些预测。在 81 个试验项目上做分组交叉验证，每五条复核一条，严重高估的检出率从直接按概率排序的 36.32% 提至 44.17%。在另外六个项目的九次严重高估中，SDRS 找出六次，两种直接预测误差的方法各找到八次。",
+      "sources": [
+        "https://www.mdpi.com/2673-2688/8/1/5",
+        "https://www.mdpi.com/2673-2688/8/1/5/pdf",
+        "https://doi.org/10.3390/ai0004725876",
+        "https://github.com/13y37ith/SDRS-Shear",
+        "https://github.com/13y37ith/SDRS-Shear/blob/main/sdrs.py"
+      ],
+      "addedAt": "2026-12-28"
+    },
+    {
+      "updated": "2026-12-22",
+      "status": "preprint",
+      "venue": "预印本",
+      "code": null,
+      "id": "arxiv-2612.40766",
+      "title": "Loop or Ask? Where Decision Models Should Spend Extra Compute",
+      "date": "2026-12-22",
+      "category": 2,
+      "section": "prediction-decisions",
+      "topicId": "scores-routing",
+      "topic": "评分、选项与模型路由",
+      "related": [
+        5
+      ],
+      "url": "https://arxiv.org/abs/2612.40766",
+      "pdf": "https://arxiv.org/pdf/2612.40766",
+      "aliases": [
+        "Loop or Ask?",
+        "Loop or Ask"
+      ],
+      "keywords": [
+        "决策模型",
+        "SanSi",
+        "Lev",
+        "Ouro",
+        "推理预算",
+        "规则优先级",
+        "任务分解",
+        "事实提取"
+      ],
+      "summary": "要按优先级执行四条规则，可以让模型直接选动作，也可以让它逐条判断条件，再由程序选第一条满足的规则。在 600 道合成题上，作者把每题计算量控制在约 3 万亿次浮点运算。SanSi-1.4B 直接决定的准确率为 70.0%，分开判断再按顺序执行为 93.7%。换成沿线索逐步寻找物品的任务，计算预算紧时直接作答更准。",
+      "sources": [
+        "https://arxiv.org/abs/2612.40766",
+        "https://arxiv.org/pdf/2612.40766"
+      ],
+      "addedAt": "2026-12-28"
+    },
+    {
+      "updated": "2026-07-24",
+      "status": "published",
+      "venue": "ICTIR 2026",
+      "code": "https://github.com/davidvos/pfns-for-ranking",
+      "id": "doi-10.1145-3805713.3820419",
+      "title": "Prior-Data Fitted Networks as Tabular Foundation Models for Ranking in Low-Data Settings",
+      "date": "2026-07-24",
+      "dateNote": "ACM 登记的在线发表日为 2026 年 7 月 24 日。代码仓库创建时间更早，不能据此确定论文首发。",
+      "category": 2,
+      "section": "prediction-decisions",
+      "topicId": "scores-routing",
+      "topic": "评分、选项与模型路由",
+      "related": [
+        5
+      ],
+      "url": "https://davidvos.dev/media/papers/PFNs_for_Ranking_ICTIR_2026.pdf",
+      "pdf": "https://davidvos.dev/media/papers/PFNs_for_Ranking_ICTIR_2026.pdf",
+      "aliases": [
+        "PFNs for Ranking",
+        "PFN Ranking"
+      ],
+      "keywords": [
+        "TabPFN 2.6",
+        "学习排序",
+        "Learning to Rank",
+        "文档相关性",
+        "成对排序",
+        "点式排序",
+        "NDCG@10",
+        "查询级检索",
+        "LambdaMART"
+      ],
+      "summary": "用 TabPFN 2.6 排搜索结果，作者比较了按相关性期望分逐篇排序和让文档与锚点逐对比较。在 MSLR30k 上，标注预算为 100 篇时，两种做法都落后于无需标注的 BM25。预算增至 1 万篇，逐篇打分的 NDCG@10 为 0.4261，成对比较为 0.4003。用全量训练集时，按近邻查询组织上下文能改善随机抽样结果，仍落后于用全量数据训练的 LambdaMART。",
+      "sources": [
+        "https://davidvos.dev/media/papers/PFNs_for_Ranking_ICTIR_2026.pdf",
+        "https://doi.org/10.1145/3805713.3820419",
+        "https://davidvos.dev/",
+        "https://github.com/davidvos/pfns-for-ranking",
+        "https://github.com/davidvos/pfns-for-ranking/blob/main/src/models/pfns/pfn_dynamic.py"
+      ],
+      "addedAt": "2026-12-28"
+    },
+    {
+      "updated": "2026-12-24",
+      "status": "preprint",
+      "venue": "预印本",
+      "code": "https://github.com/ElementQi/looped-kv",
+      "id": "arxiv-2612.41143",
+      "title": "Good Readers Can Be Poor Writers: KV Cache Reuse in Looped Language Models",
+      "date": "2026-12-24",
+      "category": 5,
+      "section": "inference-efficiency",
+      "topicId": "llm-efficiency-transfer",
+      "topic": "LLM 推理方法借鉴",
+      "related": [
+        1
+      ],
+      "url": "https://arxiv.org/abs/2612.41143",
+      "pdf": "https://arxiv.org/pdf/2612.41143",
+      "aliases": [
+        "Good Readers Can Be Poor Writers",
+        "looped-kv"
+      ],
+      "keywords": [
+        "循环 Transformer",
+        "跨轮复用",
+        "键值缓存",
+        "缓存构建",
+        "前缀共享",
+        "Ouro",
+        "ARLoop",
+        "vLLM",
+        "KV cache"
+      ],
+      "summary": "循环语言模型只保存一半键值时，哪两轮值得保留？在 Ouro-1.4B 上，先用原模型建好完整缓存再测试，保留第一、三轮比保留第一、二轮的准确率高 4.38 个百分点。让两种方案各自从头建缓存，结果变为落后 8.04 个百分点。早一轮读到的内容会改变下一轮写入的键值。循环表格模型也可分开检查建缓存和查缓存，效果待验证。",
+      "sources": [
+        "https://arxiv.org/abs/2612.41143",
+        "https://arxiv.org/html/2612.41143v1",
+        "https://github.com/ElementQi/looped-kv"
+      ],
+      "addedAt": "2026-12-28"
     }
   ],
   "collectionUpdates": [
@@ -19529,6 +19738,17 @@
       "updated": [
         "arxiv-2612.36398"
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "added": [
+        "arxiv-2612.40766",
+        "arxiv-2612.41143",
+        "doi-10.1145-3805713.3820419",
+        "doi-10.3390-ai0004725876",
+        "report-neu-preview"
+      ],
+      "updated": []
     }
   ]
 }
