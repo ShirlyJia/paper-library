@@ -27962,5 +27962,334 @@
         "https://zenodo.org/records/25657604/files/paper.pdf"
       ]
     }
+  },
+  {
+    "id": "arxiv-2612.40854",
+    "title": "Handling Numeric Attribute Noise in Tables with a Corruption Prior",
+    "url": "https://arxiv.org/abs/2612.40854",
+    "sourceUpdated": "2026-12-24",
+    "decision": "included",
+    "reviewedAt": "2026-12-29",
+    "reason": "在含 TabArena 的留出表上同时核对了 LimiX 补全残差、同列错填的反例与修复后的预测增益。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "专门学习数值出错模式能在多类人工错误上改进单元格排序，但同列换值是例外。把标出的值修复后，预测收益还取决于下游模型。",
+      "contribution": "在合成表中按不同机制改动数值，用行列注意力同时估计逐格出错概率和修正值分布。另测按补全残差排序、清洁数据误报以及实际修复后的预测表现。",
+      "evidence": "第 III–IV 节分离 20 张开发表和 53 张测试表。每张表切分训练与测试样本，只向训练部分注错，保留至少影响四个筛查模型中两个的配置。表 II、补充材料 S2-C 及 S3-B 在所有数值列都可能出错、注错率 10%、一个随机种子下对比核心组 381 个配置，先逐表汇总再对 52 张表取平均。CellPFN 与 LimiX 16M 补全残差的 nAUPRC 分别为 0.862、0.584。表 III 右侧覆盖各强度与列范围，种子 0 下同列换值时 CellPFN 为 0.476，TabPFN-impute 为 0.542。S3-F 核心组修复相对未修复的得分增量中位数为 TabPFN 0.000、CatBoost 0.002、感知机 0.037，分类用平衡准确率，回归用 R²。",
+      "limitations": "LimiX 在此仅用于补全后排序。作者按行两折、单元格五组遮盖，按稳健尺度归一化绝对残差。CellPFN 汇总五个网络，双方训练目标、可见信息和计算量不完全一致。注错配置按受损程度筛过，不能估计真实错填的发生率或真实清洗收益。未经注错时部分表也有较高标记率。",
+      "value": "清洗实验可同时保留同列错填、干净表误报和修复前后的预测对照。若资源有限，可先在已知错误位置下测修正能带来多少收益，再决定是否投入检测器。",
+      "reproducibility": "核对作者仓库中的模型、实验配置和 rivals.py 的 limix_scores 实现及发布页。结果来自论文与补充表，未独立重跑。",
+      "readScope": "原文第 III–V 节，表 II–IV、VIII–IX，补充材料 S2-C、S3-B、S3-F，官方仓库基线与实验配置。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.40854",
+        "https://arxiv.org/pdf/2612.40854",
+        "https://arxiv.org/html/2612.40854v1",
+        "https://github.com/JLuengo/CellPFN",
+        "https://raw.githubusercontent.com/JLuengo/CellPFN/main/src/anicl/baselines/rivals.py",
+        "https://github.com/JLuengo/CellPFN/releases"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2604.25154",
+      "priorJudgment": "L2C-TFM 考察整套清洗流程，LimiX 原报告提供补全能力，仍不清楚用补全残差筛错时哪些数会漏掉，找到后是否值得改。",
+      "comparison": "本批 ICLAD 与 MacrOData 的判断单位是行。CellPFN 提供同一批表上的逐格定位对照、按错误机制拆分的结果，以及知道错误位置后和实际修正后的预测对照。",
+      "countercheck": "同列换值时 TabPFN-impute 反超。即使直接给出正确位置，改用中位数修补后 TabPFN 核心组增量中位数也只有 0.005。对比不支持把查错分数当作下游增益，也不支持对不同版本 LimiX 排名。",
+      "reason": "把查错排序、误改正常值、修复后重训拆开验收。用同列错填检验跨字段关系，再按预测器评估清洗成本是否值得。"
+    },
+    "readingValue": "单看这一列，抄来的数也可能完全合理，正好用来检验模型能否发现同一行里互相矛盾的字段。",
+    "brief": "数值抄错行时，按 TabPFN 补全值与原值的差距查错，比 CellPFN 更准。"
+  },
+  {
+    "id": "arxiv-2610.37732",
+    "title": "ThinkJev: One Thought, Every Budget for Calibrated Typed Decisions",
+    "url": "https://arxiv.org/abs/2610.37732",
+    "sourceUpdated": "2026-10-27",
+    "decision": "included",
+    "reviewedAt": "2026-12-29",
+    "reason": "离线配对实验同时给出少启动几次推理、少生成多少和少答对多少，能直接检验按请求数估算算力收益的偏差。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在同一模型内按直接答题的置信度分配推理次数，跳过推理的比例高于省下的推理词元比例。四个模型都未达到作者预设的至多一半题需要推理的目标。",
+      "contribution": "直接作答和生成推理共享输入前缀。轮换选项位置、汇总概率并在开发集校准。需要推理时从同一段生成过程的不同位置读取答案，从而比较分流与中途停止。",
+      "evidence": "第 3–5 节图 2、表 2–4 和表 7。测试集有 2,626 道日常决策题、2,487 道公开推理题、3,246 道生成的多步题。用开发集准确率相对每题都推理最多下降 1 个百分点来选阈值。Qwen3.5-27B 在测试集每题都推理时准确率 82.7%，平均 1,856 个推理词元。按置信度分流后，62.4% 进入推理，准确率 81.6%，平均 1,511 个。再在推理中途检查，准确率仍报 81.6%，平均 1,344 个。表 8 在四个模型中的三个上，先问能否直接作答的策略比按置信度分流的归一化准确率与覆盖率曲线下面积更高。",
+      "limitations": "同源有标签开发集定阈值。所有策略都从同批题两种回答的记录离线回放，推理词元不包含轮换评分和中途检查的额外前向成本。固定选项和可生成推理的 Qwen 是实验条件，未评测商业 Jev 或表格模型的端到端表现。",
+      "value": "在决策服务里同时比较分流比例、实际生成量、延迟与答对后又改错的次数，单独评估何时开始推理和何时可以停。",
+      "reproducibility": "已核对作者仓库、发布说明与 v0.1.0 页面。作者说明逐题材料包含输出分数、词元数和计时，不含原题全文。未重跑模型。",
+      "readScope": "方法第 3 节，评估第 4–5 节，表 2–5、7–8，分析与局限第 6 节，作者仓库与发布记录。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2610.37732",
+        "https://arxiv.org/pdf/2610.37732",
+        "https://arxiv.org/html/2610.37732v1",
+        "https://github.com/ding-xiaolu/ThinkJev",
+        "https://github.com/ding-xiaolu/ThinkJev/releases/tag/v0.1.0"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2612.40766",
+      "priorJudgment": "Loop or Ask? 比较在给定计算量下循环和拆分问题，JevPTS 测重复输入。两者都没有回答哪些请求值得启动额外推理、实际能少生成多少。",
+      "comparison": "本批 LLM-as-Jev 改训练数据。ThinkJev 固定权重、题目和每道题的一次推理轨迹，分别回放直接作答、选择性推理和提前停止，可区分启动次数和每次生成长度。",
+      "countercheck": "第 6 节有 1,971 道题从错变对，另有 260 道从对变错。表 8 的直接询问策略在三个模型上排序更好，说明不能默认首次置信度最适合选题。62.4% 的请求仍需推理，不能按跳过的比例估算节省。",
+      "reason": "评估固定选项任务时，增加直接询问能否快速作答的对照，按任务类型分别统计答题改对与改错、生成长度分布和实测耗时。",
+      "transferEvidence": "原实验给混合推理语言模型的固定选项题分配计算量。只有表格决策流程也能在同一候选集上直接评分并调用更慢路径时才可比较。需用本地留出的标注数据重选阈值，测两条路径的实耗，不能向一次前向的表格模型直接外推词元收益。"
+    },
+    "readingValue": "比较两种分流方法，可以让它们各挑同样多的题，再数一数多想一步改对了几题、又改错了几题。",
+    "brief": "挑选需要推理的题时，直接问模型“这题能马上答吗”比看答案置信度更有效，四个 Qwen 模型中有三个如此。"
+  },
+  {
+    "id": "arxiv-2610.02076",
+    "title": "LLM-as-Jev: LLMs Are Already Jev-Style Decision Models -- When and How to Fine-Tune Them",
+    "url": "https://arxiv.org/abs/2610.02076",
+    "sourceUpdated": "2026-10-13",
+    "decision": "included",
+    "reviewedAt": "2026-12-29",
+    "reason": "配对结果揭示意图识别进步时综合决策反而退步，并能沿是非题的答案分布复查。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "对 Qwen3.5-4B 做一轮意图分类全参数微调后，银行客服意图识别更准，但在公开的综合决策题上退步，并更频繁选择肯定答案。",
+      "contribution": "为候选选项编号，在共同输入后对每个合法编号的后缀计算条件概率。用同一评分法比较原始模型、意图微调、混合推理和长文本训练，并考察 KL 约束和 LoRA。",
+      "evidence": "第 3 节、表 3–5 给出训练数据和评分方式。表 7 中 Qwen3.5-4B 关闭思考，只用意图数据微调 100 步、一轮 2,984 步，Banking77 准确率依次为 69.0%、74.6%、76.7%，231 道 JevBench 题上依次为 81.4%、77.5%、74.9%。一轮后相对原模型有 8 道改对、23 道改错，配对符号检验 p=0.01。74 道是非题中 35 道正确答案为是，原模型回答是 36 次，一轮后 49 次。",
+      "limitations": "结论限于这组训练配方和题集。肯定回答增多不解释全部退步。后续混合训练参考了公开 JevBench 的错误，配方之间数据量与训练步数也不同，不能视为独立盲测或证明某种训练材料的单独因果作用。论文评测的是开源底座的固定选项打分。",
+      "value": "为意图专项微调保留异类任务和是非题分布作为回归测试，检查训练损失下降时通用决策有没有恶化。",
+      "reproducibility": "v3 披露编号评分、训练来源、超参数、基准划分与配对结果。未核实作者的同版训练代码，未重训。",
+      "readScope": "v3 第 3–4 节，图 4，表 1、3–5、7–8、11，附录中意图训练步数、长文本和正则化消融。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2610.02076",
+        "https://arxiv.org/pdf/2610.02076",
+        "https://arxiv.org/html/2610.02076v3"
+      ]
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2612.09765",
+      "priorJudgment": "TableJEV 已说明按来源留出时微调增益可能消失，但没有区分同类型任务继续进步时，其他输入格式上是否出现系统性的回答偏向。",
+      "comparison": "本批 ThinkJev 研究推理时的预算，本文固定评分方式和底座，列出训练前、100 步和整轮后三次测试。Banking77 与 JevBench 趋势相反，另有是非题作答次数和逐题得失。",
+      "countercheck": "表 7 的 Reason-9k 在 4B 上回到 81.4%，表 11 的部分 LoRA 配置更高。不能概括成微调普遍有害。首轮意图训练已给出可重查的反例，不依赖后续看过公开题的配方获胜。",
+      "reason": "选择训练检查点时，同时跟踪目标任务、异类固定选项任务和肯定回答比例，避免仅凭单项意图准确率决定上线。",
+      "transferEvidence": "原任务为文本意图与多种固定选项问答。将表格行转成固定选项或是非决策时，可在相同评分接口和冻结题集上验证跨格式退化。需隔离目标数据源及其增强样本，不能直接套用文本任务的准确率变化。"
+    },
+    "readingValue": "细看其中 74 道是非题，模型回答“是”的次数从 36 次增至 49 次，单看客服分类成绩就会漏掉这种偏向。",
+    "brief": "只用意图分类数据微调一轮，Qwen3.5-4B 的银行客服意图分类准确率提高了 7.7 个百分点，在 JevBench 上却下降了 6.5 个百分点。"
+  },
+  {
+    "id": "report-oddrow",
+    "title": "OddRow: find the unusual rows in any table",
+    "url": "https://huggingface.co/BNENGL/oddrow",
+    "sourceUpdated": "2026-12-28",
+    "decision": "included",
+    "reviewedAt": "2026-12-29",
+    "reason": "已核对模型发布资料、实现与同表评测。保留轻量密度基线和评价指标反转的对照，按官方模型说明标注。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "公开权重和实现提供了保留注意力归一化信息的轻量逐行异常检测基线。按作者同批样本的实验，在无标签 OddBench 上以 AUROC 或 AUPRC 选模型会得出不同结论。",
+      "contribution": "训练时隐藏真实表中的一列，抽稀某类样本构造异常任务。行注意力保留 log Z 并计算邻居的加权密度，支持无标签混合数据及干净参考集。",
+      "evidence": "模型配置 1,947,265 参数，8 层、16 头。训练说明列出 2,321 张表构造的 13,523 个任务。源码 DensityAttention._forward 同时输出值聚合、对数归一化项和邻居统计。benchmark.py 将无标签情形的参考行与测试行合并，每表最多 10,000 行，经典方法使用相同样本。模型卡 Results 按三个种子汇总，OddBench 690 个任务上 OddRow 与孤立森林平均 AUROC 分别为 69.2% 和 68.2%。限制段明确报告包括孤立森林在内六种方法的 AUPRC 更高。",
+      "limitations": "作者自测。ADBench 无标签组中 OddRow 仅列 15 个方法中第 7，与 OutFormer 比较用外部发表数值。注意力机制消融只跑一次小网络，且同时移除两项，不能归因于 log Z。内容去重对低基数表有限，两个基准数据源另有不同表示出现在训练数据中。",
+      "value": "可以用相同数据和参考行预算复核行异常排序，比较两类评价指标，并在固定人工预算下报告前若干条的命中率。",
+      "reproducibility": "核对官方 Hugging Face 修订 45d253c、GitHub 提交 9995641 的配置、训练任务、评分及重叠检查、评测脚本与 PyPI 0.1.2。训练表未随包完整再发布。未自行跑分。",
+      "readScope": "官方模型说明 Results、How it works 与限制，HOW_IT_WORKS 第 1–6 节，oddrow/model.py、scoring.py，training/tasks.py、overlap.py 和 benchmark.py。",
+      "sources": [
+        "https://huggingface.co/BNENGL/oddrow",
+        "https://huggingface.co/api/models/BNENGL/oddrow",
+        "https://huggingface.co/BNENGL/oddrow/raw/45d253c0f3bef59013cf595d06f01b569477d851/README.md",
+        "https://github.com/Benedikts-stuff/oddrow",
+        "https://raw.githubusercontent.com/Benedikts-stuff/oddrow/main/docs/HOW_IT_WORKS.md",
+        "https://raw.githubusercontent.com/Benedikts-stuff/oddrow/main/oddrow/model.py",
+        "https://raw.githubusercontent.com/Benedikts-stuff/oddrow/9995641d3eae06b703023862966aa5b4bada4065/training/tasks.py",
+        "https://raw.githubusercontent.com/Benedikts-stuff/oddrow/9995641d3eae06b703023862966aa5b4bada4065/oddrow/scoring.py",
+        "https://raw.githubusercontent.com/Benedikts-stuff/oddrow/main/training/benchmark.py",
+        "https://pypi.org/pypi/oddrow/json",
+        "https://raw.githubusercontent.com/Benedikts-stuff/oddrow/9995641d3eae06b703023862966aa5b4bada4065/training/overlap.py"
+      ],
+      "conclusion": "证据已支持"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2602.03018",
+      "priorJudgment": "OutFormer 展示了合成异常先验在多种异常表上的效果。还需要一个能在小模型上显式利用局部密度、无需标签即可打分的可运行对照。",
+      "comparison": "与 OutFormer 和本批 ICLAD 的合成任务路线不同，OddRow 提供基于真实表隐藏列的训练实例、保留归一化项的实现和约 7.8 MB 权重。与本批 CellPFN 的逐格纠错也能分清用途。",
+      "countercheck": "对孤立森林的优势在 OddBench 上随指标翻转，在 ADBench 无标签组也未稳定胜出。开发集的小网络消融无法说明发布权重的优势来自哪个组件。保留实现与可直接检验的反例，不推断其整体性能领先。",
+      "reason": "给无标签行异常检测试验加入可直接推理的密度基线和孤立森林，按同一抽样及复核预算测 AUPRC 与前列命中，而非仅按 AUROC 排名。"
+    },
+    "brief": "OddRow 提供约 195 万参数的行异常检测模型，保留注意力归一化项来比较局部样本密度。"
+  },
+  {
+    "id": "arxiv-2612.33328",
+    "title": "JevRerank: Typed Decision Models as Reranking Agents in Information Retrieval",
+    "url": "https://arxiv.org/abs/2612.33328",
+    "sourceUpdated": "2026-12-20",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-29",
+    "reason": "23 个文本检索数据集上，从 BM25 出发的逐篇判断与滑窗选择平均 nDCG@10（乘 100）为 38.93、36.70。没有等调用成本的分档评分或成对比较，不能分清是打分形式还是窗口改变了排序。待统一候选、可见文本和计算预算后复核。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "原文方法、表 2、成本与限制，作者仓库。",
+      "sources": [
+        "https://arxiv.org/abs/2612.33328",
+        "https://arxiv.org/html/2612.33328v1",
+        "https://github.com/alirezamirrokni/JevRerank"
+      ]
+    }
+  },
+  {
+    "id": "arxiv-2611.37664",
+    "title": "A Comparative Reproducibility Study of Jev and Leading Reranking Models",
+    "url": "https://arxiv.org/abs/2611.37664",
+    "sourceUpdated": "2026-11-27",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-29",
+    "reason": "Choice 一次放入 100 个候选，超过长度上限时主实验回退到 BM25。逐篇评分与整组选择可见的信息不同，不能拿结果直接判断哪种决策接口更合适。待同一窗口和相同失败处理的对照。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "核对 14 组文本重排实验、候选构造与超长输入的回退消融。",
+      "sources": [
+        "https://arxiv.org/abs/2611.37664",
+        "https://arxiv.org/html/2611.37664v1"
+      ]
+    }
+  },
+  {
+    "id": "arxiv-2612.35702",
+    "title": "Evolution Strategies in Place of Diffusion Generate Tabular Data in CPU Seconds",
+    "url": "https://arxiv.org/abs/2612.35702",
+    "sourceUpdated": "2026-12-14",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-29",
+    "reason": "在 Default 上去掉秩投影，相关性误差从 0.81 升到 7.90，下游效用指标却从 0.766 变成 0.767。多次抽样不能代替多次独立拟合。待核对同预算下反复拟合的波动及独立预测任务中的收益。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "第 6 节主要比较及第 6.7 节表 4 的消融、重复采样口径。",
+      "sources": [
+        "https://arxiv.org/abs/2612.35702",
+        "https://arxiv.org/html/2612.35702v1"
+      ]
+    }
+  },
+  {
+    "id": "arxiv-2603.19497",
+    "title": "ICLAD: In-Context Learning for Unified Tabular Anomaly Detection Across Supervision Regimes",
+    "url": "https://arxiv.org/abs/2603.19497",
+    "sourceUpdated": "2026-03-19",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-29",
+    "reason": "图 7 显示专用训练在干净参考集上仍占优，混合训练在两种设置之间更均衡。切换监督条件也改变了可用样本，难以量化同一批查询受参考集污染的影响。待固定查询集、污染比例和新一代异常模型对照。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "核对预训练任务、ADBench 各监督条件和图 5–7 的消融。",
+      "sources": [
+        "https://arxiv.org/abs/2603.19497",
+        "https://arxiv.org/html/2603.19497v1"
+      ]
+    }
+  },
+  {
+    "id": "arxiv-2602.09329",
+    "title": "MacrOData: New Benchmarks of Thousands of Datasets for Tabular Outlier Detection",
+    "url": "https://arxiv.org/abs/2602.09329",
+    "sourceUpdated": "2026-06-13",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-29",
+    "reason": "已收 OutFormer 覆盖 OddBench 和 OvRBench。附录分表增加了 SynBench 和多种方法的排名，但各组任务来源和构造同时变化，无法单独判定改变异常定义会怎样影响选型。待有配对实验或可独立复核的隐藏测试结果再审。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "核对预印本 v3 的数据构造、附录 D.1 表 14–16 与 KDD 发表元数据。",
+      "sources": [
+        "https://arxiv.org/abs/2602.09329",
+        "https://arxiv.org/html/2602.09329v3",
+        "https://doi.org/10.1145/3770855.3817520"
+      ]
+    }
+  },
+  {
+    "id": "arxiv-2612.39579",
+    "title": "SluiceKV: Coordinating KV Cache I/O and GPU Admission in LLM Serving",
+    "url": "https://arxiv.org/abs/2612.39579",
+    "sourceUpdated": "2026-12-23",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-29",
+    "reason": "两个负载下，中止慢读取与优先调度已就绪请求的优劣互换。前缀长度和到达率同时变化，基线读取放大也未按计划匹配，留出片段上的策略选择收益主要来自单段。待固定可复用上下文和到达率、分别改变丢弃及提前淘汰比例后再评估迁移。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "第 3 节、图 3、表 1 的双因素实验、8 个留出片段及表 6。",
+      "sources": [
+        "https://arxiv.org/abs/2612.39579",
+        "https://arxiv.org/html/2612.39579v1"
+      ]
+    }
+  },
+  {
+    "id": "arxiv-2604.22534",
+    "title": "FeatEHR-LLM: Leveraging Large Language Models for Feature Engineering in Electronic Health Records",
+    "url": "https://arxiv.org/abs/2604.22534",
+    "sourceUpdated": "2026-04-24",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-29",
+    "reason": "方法能直接访问不规则时序，OpenFE、CAAFE 与 FeatLLM 接收汇总统计量。表 4 去除单变量特征时影响较大，但单变量与跨变量生成的候选预算也不同。待相同时间窗、原始输入和生成次数下验证语义搜索的独立作用。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "第 3–5 节算法 1–2、基线接入、表 2 和表 4，项目仓库。",
+      "sources": [
+        "https://arxiv.org/abs/2604.22534",
+        "https://arxiv.org/html/2604.22534v1",
+        "https://github.com/hojjatkarami/FeatEHR-LLM"
+      ]
+    }
+  },
+  {
+    "id": "doi-10.32604-cmc.2026.091078",
+    "title": "LLM-Guided Teacher–Student Feature Selection for Tabular Data: Leveraging Pre-Trained Language Model Embeddings as Teacher Representations",
+    "url": "https://doi.org/10.32604/cmc.2026.091078",
+    "sourceUpdated": "2026-12-24",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-29",
+    "reason": "表 7 的教师消融支持这套网络受益于预训练嵌入，但学生先读入全部字段再逐行生成掩码，不能据此推断可提前少采哪些列。待固定可用字段预算，将所选特征交给同一下游模型并更换数据划分验证。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "出版方在线正文算法 1、表 3、表 5–10 和推理成本与限制。",
+      "sources": [
+        "https://doi.org/10.32604/cmc.2026.091078",
+        "https://www.techscience.com/cmc/online/detail/29611/pdf"
+      ]
+    }
+  },
+  {
+    "id": "doi-10.5281-zenodo.25606462",
+    "title": "What became of 38 design changes to one AutoML search: a retrospective audit",
+    "url": "https://doi.org/10.5281/zenodo.25606462",
+    "sourceUpdated": "2026-12-25",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-29",
+    "reason": "同一预算下，23 个 TabArena 任务合并打开已采纳设置有 15 胜、7 平、1 负。与 FLAML 对比的 25 表实验为 6 胜、7 平、12 负，两个实验都不能归因到某项搜索改动。16 个早期候选缺少原始明细，待独立逐项消融。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "核对 Zenodo 归档指向的第 2 版报告、设计记录、表格来源和第 4 节复验。",
+      "sources": [
+        "https://doi.org/10.5281/zenodo.25606462",
+        "https://doi.org/10.5281/zenodo.25613988",
+        "https://zenodo.org/records/25613988/files/mloop-engine-bench-report.pdf"
+      ]
+    }
+  },
+  {
+    "id": "doi-10.5281-zenodo.25693080",
+    "title": "ReservingPFN: Actuarially Informed Amortized Bayesian Inference for Probabilistic Loss Reserving",
+    "url": "https://doi.org/10.5281/zenodo.25693080",
+    "sourceUpdated": "2026-12-27",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-29",
+    "reason": "作者标注为初步软件发布。使用 135 个有结算结果的真实三角形校准能改善覆盖率，但这些历史结算信息的可得时点会影响部署，且一项预设的方向检验仅 9/30 通过。待核对正式研究稿中按估值日隔离的数据、校准与强基线对照。",
+    "qualityReview": {
+      "reviewStatus": "partial",
+      "readScope": "软件归档、项目主页及 v1.0.0 版本中披露的 CAS 评测、事后比较和失效条件。",
+      "sources": [
+        "https://doi.org/10.5281/zenodo.25693080",
+        "https://github.com/1-xxxx/ReservingPFN",
+        "https://github.com/1-xxxx/ReservingPFN/tree/v1.0.0"
+      ]
+    }
   }
 ]

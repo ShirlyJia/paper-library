@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "结构化数据论文库",
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "description": "围绕表格基础模型与结构化决策，按研究领域、子方向和具体议题整理模型、方法及应用证据。",
   "categories": [
     {
@@ -18645,6 +18645,173 @@
         "https://github.com/ElementQi/looped-kv"
       ],
       "addedAt": "2026-12-28"
+    },
+    {
+      "id": "arxiv-2612.40854",
+      "title": "Handling Numeric Attribute Noise in Tables with a Corruption Prior",
+      "date": "2026-12-24",
+      "updated": "2026-12-24",
+      "category": 2,
+      "section": "prediction-quality",
+      "topicId": "missing-noisy-data",
+      "topic": "缺失补全与去噪",
+      "related": [
+        1
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "url": "https://arxiv.org/abs/2612.40854",
+      "pdf": "https://arxiv.org/pdf/2612.40854",
+      "code": "https://github.com/JLuengo/CellPFN",
+      "aliases": [
+        "CellPFN"
+      ],
+      "keywords": [
+        "数值错误",
+        "单元格异常检测",
+        "表格清洗",
+        "人工注错",
+        "缺失补全",
+        "LimiX",
+        "TabPFN",
+        "TabArena",
+        "OpenML"
+      ],
+      "summary": "CellPFN 在合成表上学习哪些数值可能填错，并给出修正值的分布。在来自 OpenML 和 TabArena 的 52 张表上人工注错后，按 CellPFN 的出错概率查错，平均归一化 AUPRC 为 0.862，按 LimiX 16M 补全值与原值的差距查错为 0.584。换成同列另一行的值时，TabPFN 补全法反而更容易发现错误。修复后，TabPFN 的下游预测得分在核心实验中的增量中位数为 0.000。",
+      "sources": [
+        "https://arxiv.org/abs/2612.40854",
+        "https://arxiv.org/pdf/2612.40854",
+        "https://arxiv.org/html/2612.40854v1",
+        "https://github.com/JLuengo/CellPFN",
+        "https://raw.githubusercontent.com/JLuengo/CellPFN/main/src/anicl/baselines/rivals.py",
+        "https://github.com/JLuengo/CellPFN/releases"
+      ],
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "arxiv-2610.37732",
+      "title": "ThinkJev: One Thought, Every Budget for Calibrated Typed Decisions",
+      "date": "2026-10-27",
+      "updated": "2026-10-27",
+      "category": 2,
+      "section": "prediction-decisions",
+      "topicId": "scores-routing",
+      "topic": "评分、选项与模型路由",
+      "related": [
+        5
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "url": "https://arxiv.org/abs/2610.37732",
+      "pdf": "https://arxiv.org/pdf/2610.37732",
+      "code": "https://github.com/ding-xiaolu/ThinkJev",
+      "aliases": [
+        "ThinkJev"
+      ],
+      "keywords": [
+        "决策模型",
+        "固定选项",
+        "概率校准",
+        "推理预算",
+        "提前停止",
+        "置信度",
+        "Qwen",
+        "Jev"
+      ],
+      "summary": "ThinkJev 让同一个模型先给选项打分，没把握时才展开推理。在 8,359 道固定选项题上，Qwen3.5-27B 有 37.6% 的题跳过推理，平均推理词元只减少约 19%，准确率从每题都推理的 82.7% 降至 81.6%。推理途中再判断能否停下，平均词元用量可降至全量的 72%。这是离线回放，额外评分的耗时另计。",
+      "sources": [
+        "https://arxiv.org/abs/2610.37732",
+        "https://arxiv.org/pdf/2610.37732",
+        "https://arxiv.org/html/2610.37732v1",
+        "https://github.com/ding-xiaolu/ThinkJev",
+        "https://github.com/ding-xiaolu/ThinkJev/releases/tag/v0.1.0"
+      ],
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "arxiv-2610.02076",
+      "title": "LLM-as-Jev: LLMs Are Already Jev-Style Decision Models -- When and How to Fine-Tune Them",
+      "date": "2026-10-01",
+      "updated": "2026-10-13",
+      "category": 2,
+      "section": "prediction-decisions",
+      "topicId": "scores-routing",
+      "topic": "评分、选项与模型路由",
+      "related": [
+        1
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "url": "https://arxiv.org/abs/2610.02076",
+      "pdf": "https://arxiv.org/pdf/2610.02076",
+      "code": null,
+      "aliases": [
+        "LLM-as-Jev"
+      ],
+      "keywords": [
+        "固定选项",
+        "决策模型",
+        "JevBench",
+        "Qwen",
+        "意图分类",
+        "微调",
+        "迁移",
+        "校准"
+      ],
+      "summary": "LLM-as-Jev 让语言模型给候选编号打分，比较直接使用和微调后的决策表现。只用意图分类数据微调一轮，Qwen3.5-4B 在 Banking77 上的准确率从 69.0% 升至 76.7%，在 JevBench 上却从 81.4% 降至 74.9%。其中 74 道是非题里，模型回答“是”的次数从 36 次增至 49 次。后续训练配方参考过公开题的错误，仍需独立验证。",
+      "sources": [
+        "https://arxiv.org/abs/2610.02076",
+        "https://arxiv.org/pdf/2610.02076",
+        "https://arxiv.org/html/2610.02076v3"
+      ],
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "report-oddrow",
+      "title": "OddRow: find the unusual rows in any table",
+      "date": "2026-12-28",
+      "updated": "2026-12-28",
+      "dateNote": "Hugging Face 模型库和 PyPI 首发日期，按来源 UTC 日期记录。",
+      "category": 1,
+      "section": "industry-models",
+      "topicId": "tabular-releases",
+      "topic": "通用表格模型",
+      "related": [
+        2
+      ],
+      "status": "report",
+      "venue": "官方模型说明",
+      "url": "https://huggingface.co/BNENGL/oddrow",
+      "pdf": null,
+      "code": "https://github.com/Benedikts-stuff/oddrow",
+      "aliases": [
+        "OddRow",
+        "BNENGL/oddrow"
+      ],
+      "keywords": [
+        "异常检测",
+        "行异常",
+        "密度估计",
+        "注意力",
+        "ADBench",
+        "OddBench",
+        "OvRBench"
+      ],
+      "summary": "OddRow 是一个约 195 万参数的表格异常检测模型。它保留注意力归一化时的局部密度信息，把一行附近的样本密度和邻居各自的密度作比较。作者在 OddBench 的 690 个无标签任务上报告平均 AUROC 为 0.692，孤立森林为 0.682。改看精确率与召回率曲线下面积，孤立森林等六种方法反而更高。",
+      "sources": [
+        "https://huggingface.co/BNENGL/oddrow",
+        "https://huggingface.co/api/models/BNENGL/oddrow",
+        "https://huggingface.co/BNENGL/oddrow/raw/45d253c0f3bef59013cf595d06f01b569477d851/README.md",
+        "https://github.com/Benedikts-stuff/oddrow",
+        "https://raw.githubusercontent.com/Benedikts-stuff/oddrow/main/docs/HOW_IT_WORKS.md",
+        "https://raw.githubusercontent.com/Benedikts-stuff/oddrow/main/oddrow/model.py",
+        "https://raw.githubusercontent.com/Benedikts-stuff/oddrow/9995641d3eae06b703023862966aa5b4bada4065/training/tasks.py",
+        "https://raw.githubusercontent.com/Benedikts-stuff/oddrow/9995641d3eae06b703023862966aa5b4bada4065/oddrow/scoring.py",
+        "https://raw.githubusercontent.com/Benedikts-stuff/oddrow/main/training/benchmark.py",
+        "https://pypi.org/pypi/oddrow/json",
+        "https://raw.githubusercontent.com/Benedikts-stuff/oddrow/9995641d3eae06b703023862966aa5b4bada4065/training/overlap.py"
+      ],
+      "addedAt": "2026-12-29"
     }
   ],
   "collectionUpdates": [
@@ -19747,6 +19914,16 @@
         "doi-10.1145-3805713.3820419",
         "doi-10.3390-ai0004725876",
         "report-neu-preview"
+      ],
+      "updated": []
+    },
+    {
+      "date": "2026-12-29",
+      "added": [
+        "arxiv-2610.02076",
+        "arxiv-2610.37732",
+        "arxiv-2612.40854",
+        "report-oddrow"
       ],
       "updated": []
     }

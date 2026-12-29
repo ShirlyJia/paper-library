@@ -2072,6 +2072,27 @@
       ],
       "needsContext": true,
       "releasePages": ["https://huggingface.co/Hazuk1/Neu"]
+    },
+    {
+      "name": "CellPFN",
+      "paperIds": [
+        "arxiv-2612.40854"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.40854",
+        "https://github.com/JLuengo/CellPFN"
+      ],
+      "releasePages": ["https://github.com/JLuengo/CellPFN/releases"]
+    },
+    {
+      "name": "OddRow",
+      "paperIds": [
+        "report-oddrow"
+      ],
+      "sources": [
+        "https://huggingface.co/BNENGL/oddrow",
+        "https://github.com/Benedikts-stuff/oddrow"
+      ]
     }
   ]
 }
