@@ -28291,5 +28291,201 @@
         "https://github.com/1-xxxx/ReservingPFN/tree/v1.0.0"
       ]
     }
+  },
+  {
+    "id": "report-kintsugi-7",
+    "title": "Kintsugi 7 Technical Report",
+    "url": "https://github.com/hyperc-ai/kintsugi-7-technical-report/blob/main/Kintsugi-7-Technical-Report.pdf",
+    "sourceUpdated": "2026-12-29",
+    "decision": "included",
+    "reviewedAt": "2026-12-30",
+    "reason": "同一批模拟报价上配对限制采购额，区分模型控制下单规模和筛选报价的贡献。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在报告设定的模拟市场里，提升树按 Kintsugi 7 的实际开支择优下单后，利润得分的差距从 9.8 分缩至 2.6 分。",
+      "contribution": "按历史成交样本为一组新报价同时决定是否成交和订货量。预训练模型自行给出订单，实验另让提升树在每个市场沿用其总开支。",
+      "evidence": "三轮测试覆盖 1,980 个新模拟市场。以同一组报价事后可获的最高利润为 100 分，亏损下限为 −100 分。三轮等权汇总后模型得 13.1 分，提升树按正收益下单得 3.3 分，设 20% 门槛得 8.8 分，按前者开支排序下单得 10.5 分。最后一组配对差为 2.6 分，95% 区间为 2.0 至 3.2。",
+      "limitations": "等额对照借用了另一模型的采购额，树模型并未独立学到该金额。三轮的合并口径事后确定，五类模拟企业与训练期共用市场引擎。历史成交有隐性筛选时模型也可能亏损，真实业务未确认优势。",
+      "value": "订货回测可同时报告总支出、订单排序和利润，区分控制下单规模与识别高回报订单的能力。",
+      "reproducibility": "核对作者报告、代码仓与权重页。模拟器、训练细节和实盘对照不齐，未独立复跑。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://github.com/hyperc-ai/kintsugi-7-technical-report/blob/main/Kintsugi-7-Technical-Report.pdf",
+        "https://github.com/hyperc-ai/kintsugi-7-technical-report",
+        "https://raw.githubusercontent.com/hyperc-ai/kintsugi-7-technical-report/main/Kintsugi-7-Technical-Report.pdf",
+        "https://github.com/hyperc-ai/kintsugi-7",
+        "https://huggingface.co/hyperc/kintsugi-7"
+      ],
+      "readScope": "报告第 1 至 5、7 节和附录 A.1、A.2，重点核对第 5.1 至 5.3 节与第 14 至 15 页分项结果。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2612.32445",
+      "priorJudgment": "以门店销售记录模拟订货时，缺货处理和订货费用会改变利润排名，不能把预测准确率直接当作订货价值。",
+      "comparison": "相较于同时改变库存规则的前作和本批 P34，报告在相同报价和历史信息下固定了每个市场的开支，只让提升树自行挑单。",
+      "countercheck": "加高回报门槛也能让树模型提高得分。若真实选择依据不可见，模型会亏损。仍能测出模拟市场等支出后只剩 2.6 分差距，未把它归为普遍的真实采购优势。",
+      "reason": "为评估决策模型增设同额采购对照。原始 9.8 分差距中有 7.2 分在匹配开支后消失，只看总利润会高估挑单能力。"
+    },
+    "readingValue": "想知道模型挑订单的眼光如何，可以固定每个市场的采购额，再比谁赚得多。",
+    "brief": "在模拟采购中，把下单条件从「预计能赚钱」改为「预计回报率超过 20%」，树模型的利润得分从 3.3 升到 8.8。"
+  },
+  {
+    "id": "arxiv-2612.43553",
+    "title": "Beyond Oracle Headroom: Evaluating Context Selection in Tabular Foundation Models",
+    "url": "https://arxiv.org/abs/2612.43553",
+    "sourceUpdated": "2026-12-27",
+    "decision": "included",
+    "reviewedAt": "2026-12-30",
+    "reason": "同一组候选上对比固定近邻、逐条换规则和预测后的概率平均，检验多出来的选择步骤是否值得。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "在十个留出分类数据集上，给每条记录动态分配选样规则的策略没有稳定胜过固定的分层近邻规则。",
+      "contribution": "把事后知道真值才选得出的最好结果与预测时可用的策略分开测。推理前对照固定规则，推理后复用完全相同的预测比较挑选与平均。",
+      "evidence": "十个留出集上 P2 在 5,080/5,120 条记录上选了分层近邻。相对固定 CBKNN，TabPFN v2 与 TabICL v1 的负对数似然改善为 0.0001 和 −0.0003，两个 95% 区间均跨零。另在 12 个数据集上，预测中心法比每批共享一组样本少 0.011 的损失，比平均 16 组概率只少 0.0004，95% 区间为 −0.0003 至 0.0011。",
+      "limitations": "选择器在 99.80% 的查询上出现评分并列，换规则的结果不能推及所有策略。选取近邻本身仍按查询改变。预测后对照已支付 16 组推理成本，不能据此断言只预测一次也一样。",
+      "value": "分别用固定分层近邻和同批概率平均衡量逐条调选样规则与预测后筛选所带来的额外收益。",
+      "reproducibility": "核对候选构造、数据切分、配对区间和更大样本池的验证，未自行运行模型。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.43553",
+        "https://arxiv.org/pdf/2612.43553",
+        "https://arxiv.org/html/2612.43553v1"
+      ],
+      "readScope": "第 2 至 7 节、第 10 节与附录 A，重点为图 2、图 3、表 1 和更大样本池的对照。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2607.26628",
+      "priorJudgment": "已有小表实验证明增加样本可以稳定预测，聚类和最远点抽样未稳定胜过随机，但未检验是否要给每条查询分配不同规则。",
+      "comparison": "与一次只比较一种抽样法的结果及 ARASH 的自适应检索相比，本研究用固定分层近邻保留查询差异，又在相同 16 份输出上单独比较选取与平均。",
+      "countercheck": "作者比较每批只用一组上下文时确有改善，但多组预测也多花了算力。等预测数后优势极小。某个学习策略的正向结果在另 12 个数据集未重现，不能否定全部检索。",
+      "reason": "做检索消融时优先加入固定分层近邻和等推理次数的概率平均。只与随机分配或每批一次预测比，容易把候选质量与计算量的收益归到选择器。"
+    },
+    "readingValue": "把这 16 组概率的平均值也列为基线，才能分清效果有多少来自多次预测，又有多少来自挑选。",
+    "brief": "用 16 组训练样本分别做预测，挑出最接近其余结果的一组，效果和直接平均 16 组概率相近。"
+  },
+  {
+    "id": "arxiv-2608.02845",
+    "title": "NOMADD: Numerical Optimization of Models Adapting to Data Drift",
+    "url": "https://arxiv.org/abs/2608.02845",
+    "sourceUpdated": "2026-08-03",
+    "decision": "included",
+    "reviewedAt": "2026-12-30",
+    "reason": "补录同一漂移评测上区分真实流和模拟流的反例，揭示按历史趋势修正对不同模型的收益差异。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "同一基模型对照下，趋势外推给 DR-TabPFN 带来的整体改善在真实数据子集上没有保持。",
+      "contribution": "对照各期和汇总训练数据拟合出的模型，以低秩趋势预测下一期的变化。树模型固定结构后外推叶节点值，表格基模冻结权重后外推对数概率。",
+      "evidence": "按 DR-TabPFN 的 18 个数据集、78 次前期训练后期测试切分评估。按表 2 逐数据集与自身关闭外推的版本相减再等权平均，DR-TabPFN、TabPFN 和 XGBoost 的宏平均 ROC-AUC 分别改变约 +0.007、+0.005、+0.028。仅保留 15 个真实集时依次为 −0.006、−0.011、+0.011。",
+      "limitations": "这里比较的是去掉外推的自身版本，表格基模的对照未加入域编号。模拟漂移较规则。作者报告 15 个真实集上 DR-TabPFN 的小幅下降通过符号秩检验（p=0.010），不能推到每个新任务。多分类调参和最终评分指标不同，且部分计算提前到拟合期。",
+      "value": "评估跨期外推时把真实数据、规律变化的模拟流分开汇总，并在同一模型上关闭外推作对照。",
+      "reproducibility": "依据表 2 的逐集结果核算均值，未重新拟合模型或验证速度。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2608.02845",
+        "https://arxiv.org/pdf/2608.02845",
+        "https://arxiv.org/html/2608.02845v1"
+      ],
+      "readScope": "第 3 至 5 节、表 2 至表 4 及第 6.1 节。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "arxiv-2411.10634",
+      "priorJudgment": "已有实验在相同时间输入下比较漂移预训练与普通预训练，仍不清楚预测时再按历史趋势修正能否获益。",
+      "comparison": "本篇在同一数据划分和同一基模型内关闭趋势项，把额外外推与预训练效果分开，再并排看树和表格模型。",
+      "countercheck": "整体均值为正，贡献集中在有规律的模拟漂移。真实集上树的均值仍为正，表格基模小幅为负，不能把均值差当作各任务必然退化。",
+      "reason": "对真实业务的跨期预测，应将树模型与冻结基模各自关闭外推做基线，单列真实时序结果。混报模拟和真实数据会改变是否采用外推的判断。"
+    },
+    "readingValue": "只看其中 15 个真实数据集，修正后 DR-TabPFN 的平均分反而降了 0.006，XGBoost 却提高了 0.011。",
+    "brief": "按过去几期的变化趋势修正 DR-TabPFN 的预测，18 个数据集上的平均 ROC-AUC 提高了 0.007。"
+  },
+  {
+    "id": "model-lattice-1-1",
+    "title": "Lattice 1.1 Small and Tiny",
+    "url": "https://github.com/hachure-ai/Lattice/pull/91",
+    "sourceUpdated": "2026-12-29",
+    "decision": "included",
+    "reviewedAt": "2026-12-30",
+    "reason": "单列官方版本说明，记录影响多类别部署和重复查询测试的切换条件。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "1.1 的 Small 和 Tiny 在超过 10 类时要求分层分类并关闭 KV 缓存。",
+      "contribution": "提供分类与回归的独立权重以及按版本加载的实现。两种尺寸均使用八成员集成，超过十类时用混合进位编码拆成多次预测。",
+      "evidence": "合入的实现会在大于十类且打开缓存时抛出异常。README 说明同一上下文的普通查询可以复用缓存，已保存到 CPU 的训练上下文到首次预测才移入目标设备，回归只支持均值。",
+      "limitations": "只核实接口和执行路径。没有同硬件、同类别数和相同推理预算下的版本对测，不能把 1.0 的速度或精度沿用到 1.1。",
+      "value": "部署回归和多类别分类前确认输出形式与类别数，首个请求和后续请求分开计时。",
+      "reproducibility": "核对官方合并记录、源文件、测试用例与两套权重目录，未运行测试或加载权重。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://github.com/hachure-ai/Lattice/pull/91",
+        "https://huggingface.co/hachure-ai/Lattice/tree/main/v1.1",
+        "https://huggingface.co/hachure-ai/Lattice-tiny/tree/main/v1.1",
+        "https://github.com/hachure-ai/Lattice/commit/2e105b0d5442b0579d9c3ddf2d2d2f83249ef637",
+        "https://github.com/hachure-ai/Lattice"
+      ],
+      "readScope": "官方 PR 91、提交 2e105b0 的 README、src/lattice/v1_1.py、分层分类代码、tests/test_lattice_v11.py 及两个权重目录。"
+    },
+    "valueAssessment": {
+      "decision": "include",
+      "closestId": "report-lattice",
+      "priorJudgment": "此前版本记录单表及多目标任务上的精度与用时，无法判断换权重后哪些任务还可复用训练上下文。",
+      "comparison": "1.1 的分类分支有明确的 10 类上限，影响缓存和每次查询的前向次数，且默认下载的仍是旧权重。",
+      "countercheck": "代码只证明哪些选项可用，不证明新版更快。硬件和数据规模都无法消除超过十类时实现主动拒绝缓存的条件。",
+      "reason": "复测时固定版本和尺寸，把超过十类的任务单列，避免将无法启用缓存的分层预测与常规查询混作同一条延迟曲线。"
+    },
+    "brief": "Lattice 1.1 的两种尺寸在分类超过 10 类时都需关闭 KV 缓存，分层预测会多次运行模型。"
+  },
+  {
+    "id": "report-refineicl-2",
+    "title": "RefineICL-2: Thinking in Two Spaces — Error-Driven Feature Generation for Tabular Foundation Models",
+    "url": "https://arxiv.org/abs/2612.44248",
+    "sourceUpdated": "2026-12-28",
+    "decision": "existing",
+    "reviewedAt": "2026-12-30",
+    "reason": "将作者新增的附录 N 与原报告合并，区分公开版默认设置与按基准分别配置的结果，保留原始首发日与收录日。",
+    "qualityReview": {
+      "reviewStatus": "completed",
+      "claim": "作者发布的跨基准统一策略对应附录 N，不能用第 5 节的分基准实验代表默认启用 Thinking 的效果。",
+      "contribution": "在两套评测中共用分类候选校正方法和回归候选校正方法，每张表按其分组和时间规则在训练部分留出数据来选校正项和权重。",
+      "evidence": "附录 N 表 11 沿用正文参照池，共 2,816 个切分。TabArena、BeyondArena 上统一策略对原始冻结模型的分类 Elo 增量分别为 41.5 和 17.6，回归为 119.7 和 73.1。第 5 节基准专用的分类增量分别为 57.0 和 51.3。",
+      "limitations": "结果来自作者本地评测，同一基准内使用相同参照池，不能跨池比较绝对分数。策略变更涉及多个步骤，不把差距归结为某一个校正项。",
+      "value": "复现公开系统时按附录 N 表 11 对表，并记录所用策略及原生预测器，避免把正文更高的分数当成默认结果。",
+      "reproducibility": "核对 12 月 22 日原报告、12 月 28 日预印本和作者模型页的默认系统及结果。未复跑。",
+      "conclusion": "证据已支持",
+      "sources": [
+        "https://arxiv.org/abs/2612.44248",
+        "https://arxiv.org/html/2612.44248v1",
+        "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/blob/main/refineicl-2-technical-report.pdf",
+        "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2"
+      ],
+      "readScope": "原报告的配对迁移实验、新版第 5 节、附录 N.1、N.2 与表 11，模型仓库的 Results 和复现说明。"
+    }
+  },
+  {
+    "id": "arxiv-2601.15751",
+    "title": "Tabular Incremental Inference",
+    "url": "https://arxiv.org/abs/2601.15751",
+    "sourceUpdated": "2026-01-27",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-30",
+    "reason": "第 3 至 4 节在八个任务手工留列，适配用整批测试特征和伪标签，部分消融只覆盖三个任务。若有真实新增字段按时间到达、相同可见样本与适配预算下的逐批对照，再判断在线增益。"
+  },
+  {
+    "id": "report-hyperc-p34",
+    "title": "P34 and PARML: Learning When Not to Trade",
+    "url": "https://github.com/hyperc-ai/p34-technical-report/blob/main/P34_PARML_Technical_Paper_Discussion_v1.pdf",
+    "sourceUpdated": "2026-06-16",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-30",
+    "reason": "模拟市场的早期报告同时改变挑选报价和总投入。本批 Kintsugi 7 对同一问题增加了逐市场等支出实验。若前作新增独立实盘或相同资金约束的异质结论，再复核。"
+  },
+  {
+    "id": "arxiv-2206.09426",
+    "title": "ADBench: Anomaly Detection Benchmark",
+    "url": "https://arxiv.org/abs/2206.09426",
+    "sourceUpdated": "2022-09-17",
+    "decision": "deferred",
+    "reviewedAt": "2026-12-30",
+    "reason": "v2 第 3 至 4 节按 70/30 分层切分、改变已标异常比例，半监督方法在少标签时整体有优势。库内 arxiv-2612.01629 已直接固定标注数量比较选检测器和训练分类器。先作评测来源，若要对照不同异常类型或污染机制下的排名，再核验对应子集。"
   }
 ]

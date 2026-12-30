@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "结构化数据论文库",
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "description": "围绕表格基础模型与结构化决策，按研究领域、子方向和具体议题整理模型、方法及应用证据。",
   "categories": [
     {
@@ -18113,7 +18113,7 @@
       "id": "report-refineicl-2",
       "title": "RefineICL-2: Thinking in Two Spaces — Error-Driven Feature Generation for Tabular Foundation Models",
       "date": "2026-12-22",
-      "updated": "2026-12-22",
+      "updated": "2026-12-28",
       "category": 1,
       "section": "industry-models",
       "topicId": "tabular-releases",
@@ -18125,8 +18125,8 @@
       ],
       "status": "report",
       "venue": "技术报告",
-      "url": "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/blob/main/refineicl-2-technical-report.pdf",
-      "pdf": "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/resolve/main/refineicl-2-technical-report.pdf",
+      "url": "https://arxiv.org/abs/2612.44248",
+      "pdf": "https://arxiv.org/pdf/2612.44248",
       "code": "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2",
       "aliases": [
         "RefineICL-2",
@@ -18135,7 +18135,7 @@
         "LingSante-Pulse-RefineICL-2",
         "RefineICLV2-Thinking"
       ],
-      "summary": "RefineICL-2 冻结表格基模，用训练集内部留出样本的预测误差生成特征，既调整各组预测的权重，也改变模型读取带标签样本的方式。分类时只在 8 组输入上测量适配前后的变化，再用它修正 48 组预测的集成。作者报告，TabArena 的 38 个分类数据集中有 26 个因此改善。基准参与了方法开发，这一收益仍需在独立任务上验证。",
+      "summary": "RefineICL-2 冻结表格模型，用训练集里留出的样本估计误差，据此调整输入特征和各组预测的权重。把 8 组输入上测到的变化用于 48 组预测时，TabArena 的 38 个分类数据集有 26 个改善。新版附录 N 单列了公开版的结果。两个基准共用一套分类策略时，BeyondArena 上相对原模型提高 17.6 Elo，正文为该基准单独配置时提高 51.3 Elo。",
       "keywords": [
         "自适应集成",
         "误差驱动特征生成",
@@ -18149,6 +18149,9 @@
         "inclusionAI"
       ],
       "sources": [
+        "https://arxiv.org/abs/2612.44248",
+        "https://arxiv.org/pdf/2612.44248",
+        "https://arxiv.org/html/2612.44248v1",
         "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/blob/main/refineicl-2-technical-report.pdf",
         "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/resolve/main/refineicl-2-technical-report.pdf",
         "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2",
@@ -18812,6 +18815,166 @@
         "https://raw.githubusercontent.com/Benedikts-stuff/oddrow/9995641d3eae06b703023862966aa5b4bada4065/training/overlap.py"
       ],
       "addedAt": "2026-12-29"
+    },
+    {
+      "id": "report-kintsugi-7",
+      "title": "Kintsugi 7 Technical Report",
+      "date": "2026-12-29",
+      "updated": "2026-12-29",
+      "category": 2,
+      "section": "prediction-decisions",
+      "topicId": "scores-routing",
+      "topic": "评分、选项与模型路由",
+      "related": [
+        1
+      ],
+      "status": "report",
+      "venue": "技术报告",
+      "url": "https://github.com/hyperc-ai/kintsugi-7-technical-report/blob/main/Kintsugi-7-Technical-Report.pdf",
+      "pdf": "https://raw.githubusercontent.com/hyperc-ai/kintsugi-7-technical-report/main/Kintsugi-7-Technical-Report.pdf",
+      "code": "https://github.com/hyperc-ai/kintsugi-7",
+      "aliases": [
+        "Kintsugi 7",
+        "Kintsugi-7",
+        "HyperC Kintsugi 7"
+      ],
+      "keywords": [
+        "采购决策",
+        "订货量",
+        "选择偏差",
+        "利润",
+        "决策模型",
+        "梯度提升树",
+        "HyperC"
+      ],
+      "summary": "过去只有成交的订单才有盈亏记录。Kintsugi 7 用这些记录决定下一批报价中哪些值得买、各买多少。在 1,980 个模拟市场里，作者把事后能赚到的最高利润记作 100 分。Kintsugi 7 得了 13.1 分，预计能赚钱就下单的提升树得了 3.3 分。给提升树同样的采购额，让它自己挑单，得分就升到了 10.5。真实业务中能否多赚钱仍待验证。",
+      "sources": [
+        "https://github.com/hyperc-ai/kintsugi-7-technical-report/blob/main/Kintsugi-7-Technical-Report.pdf",
+        "https://github.com/hyperc-ai/kintsugi-7-technical-report",
+        "https://raw.githubusercontent.com/hyperc-ai/kintsugi-7-technical-report/main/Kintsugi-7-Technical-Report.pdf",
+        "https://github.com/hyperc-ai/kintsugi-7",
+        "https://huggingface.co/hyperc/kintsugi-7"
+      ],
+      "addedAt": "2026-12-30"
+    },
+    {
+      "id": "arxiv-2612.43553",
+      "title": "Beyond Oracle Headroom: Evaluating Context Selection in Tabular Foundation Models",
+      "date": "2026-12-27",
+      "updated": "2026-12-27",
+      "category": 5,
+      "section": "context-selection",
+      "topicId": "retrieval-shots",
+      "topic": "近邻检索",
+      "related": [
+        2
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "url": "https://arxiv.org/abs/2612.43553",
+      "pdf": "https://arxiv.org/pdf/2612.43553",
+      "code": null,
+      "aliases": [
+        "Beyond Oracle Headroom",
+        "Evaluating Context Selection"
+      ],
+      "keywords": [
+        "上下文选择",
+        "近邻检索",
+        "分类概率",
+        "自适应路由",
+        "集成平均",
+        "TabPFN",
+        "TabICL",
+        "TabArena",
+        "CBKNN",
+        "Predictive Centrality"
+      ],
+      "summary": "给每条待预测记录挑选训练样本时，作者试了 16 种选法。测试中的 5,120 条记录有 5,080 条被分到同一条规则，即分别从各类里找近邻。直接沿用这条规则，TabPFN 和 TabICL 的对数损失几乎没变。若已经用 16 组样本各预测一次，选出与其余结果最接近的一次，也没能稳定胜过直接平均这 16 组概率。",
+      "sources": [
+        "https://arxiv.org/abs/2612.43553",
+        "https://arxiv.org/pdf/2612.43553",
+        "https://arxiv.org/html/2612.43553v1"
+      ],
+      "addedAt": "2026-12-30"
+    },
+    {
+      "id": "arxiv-2608.02845",
+      "title": "NOMADD: Numerical Optimization of Models Adapting to Data Drift",
+      "date": "2026-08-03",
+      "updated": "2026-08-03",
+      "category": 6,
+      "section": "adaptation-distribution",
+      "topicId": "subpopulation-shift",
+      "topic": "子群变化与稳健性",
+      "related": [
+        2
+      ],
+      "status": "preprint",
+      "venue": "预印本",
+      "url": "https://arxiv.org/abs/2608.02845",
+      "pdf": "https://arxiv.org/pdf/2608.02845",
+      "code": null,
+      "aliases": [
+        "NOMADD"
+      ],
+      "keywords": [
+        "分布漂移",
+        "趋势外推",
+        "跨期验证",
+        "DR-TabPFN",
+        "XGBoost",
+        "TabPFN"
+      ],
+      "summary": "NOMADD 估计模型在过去几个时期的变化趋势，据此修正下一期的预测。与同一模型不做趋势修正相比，DR-TabPFN 在 18 个数据集上的平均 ROC-AUC 提高 0.007。去掉 3 个模拟数据集，剩下 15 个真实数据集的平均值反而下降 0.006，同样做趋势修正的 XGBoost 则提高 0.011。",
+      "sources": [
+        "https://arxiv.org/abs/2608.02845",
+        "https://arxiv.org/pdf/2608.02845",
+        "https://arxiv.org/html/2608.02845v1"
+      ],
+      "addedAt": "2026-12-30"
+    },
+    {
+      "id": "model-lattice-1-1",
+      "title": "Lattice 1.1 Small and Tiny",
+      "date": "2026-12-29",
+      "updated": "2026-12-29",
+      "category": 1,
+      "section": "industry-models",
+      "topicId": "tabular-releases",
+      "topic": "通用表格模型",
+      "related": [
+        5
+      ],
+      "status": "report",
+      "venue": "官方模型说明",
+      "url": "https://github.com/hachure-ai/Lattice/pull/91",
+      "pdf": null,
+      "code": "https://github.com/hachure-ai/Lattice",
+      "aliases": [
+        "Lattice 1.1",
+        "Lattice 1.1 Small",
+        "Lattice 1.1 Tiny",
+        "Lattice-tiny 1.1"
+      ],
+      "keywords": [
+        "Hachure AI",
+        "分类",
+        "回归",
+        "分层分类",
+        "重复查询",
+        "KV 缓存",
+        "多类预测"
+      ],
+      "summary": "Lattice 1.1 的 Small 和 Tiny 都能缓存训练样本，供后续多次查询复用。分类超过 10 类时，模型改用分层预测，每个集成成员要多做几轮推理，必须关闭 KV 缓存。回归只返回均值。官方代码默认仍下载 1.0，加载新权重时须指定 1.1。",
+      "sources": [
+        "https://github.com/hachure-ai/Lattice/pull/91",
+        "https://huggingface.co/hachure-ai/Lattice/tree/main/v1.1",
+        "https://huggingface.co/hachure-ai/Lattice-tiny/tree/main/v1.1",
+        "https://github.com/hachure-ai/Lattice/commit/2e105b0d5442b0579d9c3ddf2d2d2f83249ef637",
+        "https://github.com/hachure-ai/Lattice"
+      ],
+      "addedAt": "2026-12-30"
     }
   ],
   "collectionUpdates": [
@@ -19926,6 +20089,18 @@
         "report-oddrow"
       ],
       "updated": []
+    },
+    {
+      "date": "2026-12-30",
+      "added": [
+        "arxiv-2608.02845",
+        "arxiv-2612.43553",
+        "model-lattice-1-1",
+        "report-kintsugi-7"
+      ],
+      "updated": [
+        "report-refineicl-2"
+      ]
     }
   ]
 }

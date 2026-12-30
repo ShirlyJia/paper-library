@@ -183,7 +183,8 @@
       ],
       "sources": [
         "https://arxiv.org/abs/2609.27679",
-        "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/blob/main/refineicl-2-technical-report.pdf"
+        "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/blob/main/refineicl-2-technical-report.pdf",
+        "https://arxiv.org/abs/2612.44248"
       ]
     },
     {
@@ -1524,17 +1525,23 @@
     {
       "name": "Lattice",
       "paperIds": [
-        "report-lattice"
+        "report-lattice",
+        "model-lattice-1-1"
       ],
       "sources": [
         "https://github.com/hachure-ai/Lattice",
-        "https://arxiv.org/abs/2612.02229"
+        "https://arxiv.org/abs/2612.02229",
+        "https://github.com/hachure-ai/Lattice/pull/91"
       ],
       "needsContext": true,
       "searchNames": [
         "Lattice",
         "Lattice-tiny",
         "Lattice-MT"
+      ],
+      "releasePages": [
+        "https://huggingface.co/hachure-ai/Lattice",
+        "https://huggingface.co/hachure-ai/Lattice-tiny"
       ]
     },
     {
@@ -2092,6 +2099,23 @@
       "sources": [
         "https://huggingface.co/BNENGL/oddrow",
         "https://github.com/Benedikts-stuff/oddrow"
+      ]
+    },
+    {
+      "name": "Kintsugi 7",
+      "paperIds": [
+        "report-kintsugi-7"
+      ],
+      "sources": [
+        "https://github.com/hyperc-ai/kintsugi-7-technical-report/blob/main/Kintsugi-7-Technical-Report.pdf"
+      ],
+      "releasePages": [
+        "https://huggingface.co/hyperc/kintsugi-7",
+        "https://github.com/hyperc-ai/kintsugi-7"
+      ],
+      "searchNames": [
+        "Kintsugi 7",
+        "Kintsugi-7"
       ]
     }
   ]

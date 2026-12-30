@@ -14,7 +14,10 @@
       "https://huggingface.co/ueuegio/LightPFN/blob/main/LightPFN_report.pdf": "https://github.com/GioOtto/LightPFN/blob/main/paper/LightPFN_report.pdf",
       "https://huggingface.co/ueuegio/LightPFN/blob/main/LightPFN15_report.pdf": "https://github.com/GioOtto/LightPFN/blob/main/paper/LightPFN15_report.pdf",
       "https://huggingface.co/ueuegio/LightPFN/blob/main/LightPFN2_paper.pdf": "https://github.com/GioOtto/LightPFN/blob/main/paper/LightPFN2_paper.pdf",
-      "https://priorlabs.ai/technical-reports/tabpfn-3-5": "https://arxiv.org/abs/2609.17895"
+      "https://priorlabs.ai/technical-reports/tabpfn-3-5": "https://arxiv.org/abs/2609.17895",
+      "https://huggingface.co/Hazuk1/Neu-Classification/blob/main/report/Neu-Technical-Report.pdf": "https://huggingface.co/Hazuk1/Neu/blob/main/report/Neu-Technical-Report.pdf",
+      "https://huggingface.co/Hazuk1/Neu-Regression/blob/main/report/Neu-Technical-Report.pdf": "https://huggingface.co/Hazuk1/Neu/blob/main/report/Neu-Technical-Report.pdf",
+      "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/blob/main/refineicl-2-technical-report.pdf": "https://arxiv.org/abs/2612.44248"
     },
     "indexes": [
       {"url": "https://priorlabs.ai/technical-reports", "path": "/technical-reports/"}
