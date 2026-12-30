@@ -146,6 +146,7 @@ def prepare(run_dir, root=ROOT):
     archive_path = root / "research/withheld-papers.json"
     archived = {e["paper"]["id"]: e["paper"] for e in read_json(archive_path)["papers"]} if archive_path.exists() else {}
     known = {**archived, **papers}
+    verified_id = None
     if full_index:
         from apply_review import day_additions, is_briefing_paper
         if (reviewed | set(changed)) - known.keys():
@@ -156,6 +157,8 @@ def prepare(run_dir, root=ROOT):
         today = day_additions(catalogue, review["date"])
         if receipt.get("status") == "verified" and set(receipt.get("paperIds", [])) == set(changed):
             # A delivered edition keeps its snapshot if a later run adds more papers that day.
+            if receipt.get("date") == review["date"]:
+                verified_id = receipt.get("messageId")
             added.update(i for i in changed if i not in review["decisions"]["corrected"] or i in today
                          or known[i].get("addedAt") == review["date"])
         else:
@@ -182,15 +185,20 @@ def prepare(run_dir, root=ROOT):
     if re.search(r"file://|/Users/|work/collection/|<at\b|!\[", body):
         raise ValueError("小报含本机路径、提及或图片，须先整理为公开文字和链接")
     withdrawn = [key for key in changed if key not in papers and key in archived]
-    if full_index:
-        check_index(body, groups)
-    for paper_id in changed:
-        if paper_id not in known or known[paper_id]["url"] not in body:
-            raise ValueError(f"小报未覆盖已发布论文：{paper_id}")
-    body = with_site_link(body)
-    if len(body.encode()) > 28000:
+    public_body = with_site_link(body)
+    # Primary links can change after delivery. Only an exact read-back copy is
+    # eligible for receipt lookup without revalidating against today's links.
+    if verified_id and receipt.get("bodySha256") != hashlib.sha256(public_body.encode()).hexdigest():
+        raise ValueError("已回读的小报正文已变化，请核对原消息和回执")
+    if not verified_id:
+        if full_index:
+            check_index(body, groups)
+        for paper_id in changed:
+            if paper_id not in known or known[paper_id]["url"] not in body:
+                raise ValueError(f"小报未覆盖已发布论文：{paper_id}")
+    if len(public_body.encode()) > 28000:
         raise ValueError("小报超过单条消息预算，请缩短文字后重试")
-    return {"date": review["date"], "title": title, "body": body, "ids": changed,
+    return {"date": review["date"], "title": title, "body": public_body, "ids": changed, "verifiedId": verified_id,
             "papers": {key: known[key] for key in changed}, "withdrawnIds": withdrawn}
 
 
@@ -266,6 +274,8 @@ def deliver(run_dir, config, config_path=CONFIG, root=ROOT, dry_run=False):
     }
     if receipt["bodySha256"] != digest:
         raise ValueError("同一日期和论文清单的小报正文已变化，请核对已发消息；不会另发重复话题")
+    if prepared.get("verifiedId") and (receipt["status"] != "verified" or receipt.get("messageId") != prepared["verifiedId"]):
+        raise ValueError("本期已回读消息与投递回执不符，请核对原消息，不会重新发送")
     if receipt["status"] == "verified":
         return {"status": "already-sent", "messageId": receipt["messageId"]}
     if prepared.get("withdrawnIds"):

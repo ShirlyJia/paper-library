@@ -280,6 +280,31 @@ class BriefingDeliveryTests(unittest.TestCase):
         self.assertEqual(len(self.calls), calls)
         self.assertEqual(self.sends(), 1)
 
+    def test_verified_edition_keeps_its_links_after_primary_url_changes(self):
+        paper = {**self.paper, "status": "preprint", "addedAt": self.review["date"]}
+        catalogue = self.root / "data/papers.json"
+        path = self.run / "briefing.md"
+        path.write_text(f"# 结构化数据研究小报｜{self.review['date']}\n\n## 按方向浏览\n- [论文]({paper['url']})\n")
+        self.review["publication"].update(coverage="all-papers", briefingPaperIds=[paper["id"]],
+                                          briefingSha256=sender.hashlib.sha256(path.read_bytes()).hexdigest())
+        sender.save_json(self.run / "review.json", self.review)
+        updated = {**paper, "url": "https://example.org/journal"}
+        sender.save_json(catalogue, {"papers": [updated]})
+        with self.assertRaisesRegex(ValueError, "原文"):
+            self.deliver()
+        self.assertEqual(self.calls, [])
+
+        sender.save_json(catalogue, {"papers": [paper]})
+        self.body = sender.prepare(self.run, self.root)["body"]
+        self.assertEqual(self.deliver()["status"], "sent-and-verified")
+        sender.save_json(catalogue, {"papers": [updated]})
+        calls = len(self.calls)
+        self.assertEqual(self.deliver()["status"], "already-sent")
+        self.receipt().unlink()
+        with self.assertRaisesRegex(ValueError, "回执"):
+            self.deliver()
+        self.assertEqual(len(self.calls), calls)
+
     def test_unsent_briefing_with_withdrawn_paper_is_not_delivered(self):
         self.archive_paper()
         with self.assertRaisesRegex(ValueError, "已撤下"):
