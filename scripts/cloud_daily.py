@@ -79,7 +79,7 @@ def state_push(day):
     return commit(PRIVATE,['state','runs','current.json'], 'Research workflow '+day)
 
 
-def restore():
+def restore(*, refresh=True):
     WORK.mkdir(parents=True,exist_ok=True)
     for f in ['daily-state.json','screening.json']:
         write(WORK/f, read(STORE/f))
@@ -91,7 +91,9 @@ def restore():
     if not shards:
         raise ValueError('缺少历史候选，不能以空队列启动')
     entries=[item for f in shards for item in read(f)]
-    entries=queue.refresh(entries,read(queue.SCREENING))
+    # collect:daily will merge and rank once after downloading all due channels.
+    if refresh:
+        entries=queue.refresh(entries,read(queue.SCREENING))
     queue.write(queue.QUEUE, {'items':entries})
     return {fingerprint(v) for v in entries}
 
@@ -153,9 +155,9 @@ def packet(day, directory, out, known):
 
 
 def collect(day, out):
-    known=restore()
+    known=restore(refresh=False)
     # collect:daily deliberately returns non-zero on incomplete sources. Check each underlying report.
-    run('npm','run','collect:daily',required=False)
+    run('npm','run','collect:daily',required=False,limit=3250)
     plans=sorted((WORK/'daily'/day).glob('*/plan.json'))
     if not plans:
         raise RuntimeError('采集没有生成当日计划')
@@ -163,6 +165,8 @@ def collect(day, out):
     plan=read(plans[-1])
     if any(r['channel']=='families' for r in plan['manual']):
         run('npm','run','fetch:sources','--','--families','--out',str(directory/'families'),required=False)
+    if not any(directory.glob('candidates*.json')):
+        queue.add([])
     if any(directory.glob('*-error.json')):
         for f in directory.glob('*-error.json'):
             if any(v.get('source')=='queue' for v in read(f)['runs']):
@@ -172,7 +176,9 @@ def collect(day, out):
 
 def issue(markdown,day,papers,catalog):
     body=delivery.with_site_link(markdown.strip())
-    if not body.startswith('# 结构化数据研究小报｜'+day+'\n') or re.search(r'!\[|<at\b|@所有人|work/collection/|^\*\*[^*\n]*[?？]',body,re.M):
+    if not body.startswith('# 结构化数据研究小报｜'+day+'\n') or re.search(r'!\[|<at\b|@所有人|work/collection/',body):
+        raise ValueError('标题或公开小报格式不正确')
+    if re.search(r'^(?:\*\*|### )[^\n]*[?？]',body.split('## 按方向浏览')[0],re.M):
         raise ValueError('标题或公开小报格式不正确')
     if len(body.encode())>25000:
         raise ValueError('请缩短小报以保留富文本格式空间')
@@ -270,15 +276,15 @@ def stage(day,out,data):
         recent=read(STORE/'recent.json',{})
         if headlines:=queue.prior_questions(e['body']):
             recent[day]=headlines
-            write(STORE/'recent.json',dict(sorted(recent.items(),reverse=True)[:5]))
+            write(out/'next-recent.json',dict(sorted(recent.items(),reverse=True)[:5]))
         (out/'briefing.md').write_text(e['body']+'\n')
     if rows:
         run('npm','run','check')
         run('node','scripts/cloud_verify.mjs',str(path))
         for name in PUBLIC:
             safe((ROOT/name).read_text())
-    write(STORE/'daily-state.json',read(daily.STATE_PATH))
-    write(STORE/'screening.json',read(queue.SCREENING))
+    write(out/'next-state.json',read(daily.STATE_PATH))
+    write(out/'next-screening.json',read(queue.SCREENING))
     persist(read(queue.QUEUE)['items'],known,day+'-manual')
     write(out/'review.json',review)
     return bool(rows)
@@ -307,6 +313,24 @@ def pages(commit_sha):
     raise RuntimeError('Pages 提交或线上文件尚未核实')
 
 
+def complete(state, out, current):
+    review=read(out/'review.json')
+    review['publication']['published']=state['changed']
+    write(out/'review.json',review)
+    for name, dest in [('state','daily-state'),('screening','screening'),('recent','recent')]:
+        if (path:=out/('next-'+name+'.json')).exists():
+            write(STORE/(dest+'.json'),read(path))
+    state.update(stage='done',checkpoint=review['checkpoint'])
+    state.pop('error',None)
+    state.pop('invalid',None)
+    for day in state.get('reconciled', []):
+        if day in state.get('unfinished',[]) and re.fullmatch(r'\d{4}-\d\d-\d\d',day):
+            write(PRIVATE/'runs'/day/'resolved.json',{'reviewedWith':state['date']})
+    write(out/'done.json',state)
+    write(current,state)
+    state_push(state['date'])
+
+
 def run_day(day, mode):
     out=PRIVATE/'runs'/day
     current=PRIVATE/'current.json'
@@ -316,11 +340,18 @@ def run_day(day, mode):
         pages(run('git','rev-parse','HEAD').stdout.strip())
         return 'verified'
     if state.get('stage')=='publishing' and state.get('date')!=day:
-        raise RuntimeError('前一期已通过审核，请先确认上线状态')
+        old=PRIVATE/'runs'/state['date']
+        if not state['changed'] or not run('git','apply','--reverse','--check',str(old/'catalog.patch'),required=False).returncode:
+            if state['changed']:
+                state['commit']=run('git','rev-parse','HEAD').stdout.strip()
+                pages(state['commit'])
+            complete(state,old,current)
+        # A never-pushed edition is re-reviewed with today's candidates instead of
+        # blocking future runs, editing yesterday's post, or moving checkpoints.
     if state.get('date')!=day:
         if state.get('stage') in ('ready','repair','publishing'):
             write(PRIVATE/'runs'/state['date']/'pending.json',state)
-        old=[p.parent.name for p in (PRIVATE/'runs').glob('*/pending.json') if not (p.parent/'done.json').exists()]
+        old=[p.parent.name for p in (PRIVATE/'runs').glob('*/pending.json') if not (p.parent/'done.json').exists() and not (p.parent/'resolved.json').exists()]
         state=collect(day,out)
         state['unfinished']=sorted(old)
         write(current,state)
@@ -345,16 +376,19 @@ def run_day(day, mode):
             raise ValueError('跨日暂停发布')
         # Persist the post-validation checkpoint separately until Pages readback succeeds.
         # Staged files are kept only in the private repo if an interrupted push needs recovery.
-        state.update(stage='publishing', changed=changed, base=run('git','rev-parse','HEAD').stdout.strip())
+        state.update(stage='publishing', changed=changed, reconciled=data.get('reconciledDates',[]), base=run('git','rev-parse','HEAD').stdout.strip())
         if changed:
             diff=run('git','diff','--',*PUBLIC).stdout
             if not diff:
                 raise ValueError('审核稿未形成实际变更')
+            state['patchSha256']=hashlib.sha256(diff.encode()).hexdigest()
             (out/'catalog.patch').write_text(safe(diff))
         write(current,state)
         state_push(day)
     if state['changed']:
         patch=out/'catalog.patch'
+        if hashlib.sha256(patch.read_bytes()).hexdigest()!=state.get('patchSha256'):
+            raise ValueError('待发布内容已变化，停止自动重试')
         if run('git','diff','--quiet',required=False).returncode==0:
             if run('git','apply','--reverse','--check',str(patch),required=False).returncode:
                 if run('git','rev-parse','HEAD').stdout.strip()!=state['base']:
@@ -364,15 +398,7 @@ def run_day(day, mode):
         sha=commit(ROOT,PUBLIC,'Update reviewed research '+day)
         pages(sha)
         state['commit']=sha
-    review=read(out/'review.json')
-    review['publication']['published']=state['changed']
-    write(out/'review.json',review)
-    state.update(stage='done',checkpoint=review['checkpoint'])
-    state.pop('error',None)
-    state.pop('invalid',None)
-    write(out/'done.json',state)
-    write(current,state)
-    state_push(day)
+    complete(state,out,current)
     return 'verified' if state['changed'] else 'no changes'
 
 
