@@ -1,0 +1,15 @@
+{
+  "issues": [
+    {
+      "date": "2026-12-30",
+      "body": "# 结构化数据研究小报｜2026-12-30\n\n## 今日看点\n\n**模拟订货时，两边花同样多的钱，利润差距就缩小了近四分之三**\n\nHyperC 让预训练模型 [Kintsugi 7](https://github.com/hyperc-ai/kintsugi-7-technical-report/blob/main/Kintsugi-7-Technical-Report.pdf) 和梯度提升树看同一份历史成交记录，再从一批新报价里挑出要买的货，定下各自的订货量。在 1,980 个模拟市场里，作者把每个市场事后能赚到的最高利润记作 100 分。两个模型分别得了 13.1 分和 3.3 分。\n\n树模型只要预计能赚钱就下单，花的钱接近预训练模型的四倍。作者又做了一轮对照，预训练模型在每个市场花了多少钱，就给树模型多少预算，买什么仍由树模型挑。这回它得了 10.5 分，两者的差距从 9.8 分缩到了 2.6 分。\n\n**给每条记录挑选检索规则，5,120 次里有 5,080 次选了同一种**\n\n表格模型做分类时，可以从每个类别里各找几条和当前记录最相似的样本，供模型参考。[Beyond Oracle Headroom](https://arxiv.org/abs/2612.43553) 的作者让程序在 16 种选样规则里逐条挑，结果几乎总是选中这一种。\n\n在 10 个测试数据集上，几种选法常常打成平手，比例高达 99.8%。这时程序按预设的顺序选。直接按类别找近邻，TabPFN 和 TabICL 的对数损失几乎没变。规则相同，每条记录找到的近邻仍然不同。\n\n## 按方向浏览\n\n本期新收 3 篇论文（含补录 1 篇），更正 1 篇。\n\n### [表格预测与决策](https://shirlyjia.github.io/paper-library/?category=2&sort=added)\n\n- **评分、选项与模型路由**　在模拟采购中，把下单条件从「预计能赚钱」改为「预计回报率超过 20%」，树模型的利润得分从 3.3 升到 8.8。 想知道模型挑订单的眼光如何，可以固定每个市场的采购额，再比谁赚得多。 [Kintsugi 7](https://github.com/hyperc-ai/kintsugi-7-technical-report/blob/main/Kintsugi-7-Technical-Report.pdf) · 技术报告\n\n### [上下文学习与推理](https://shirlyjia.github.io/paper-library/?category=5&sort=added)\n\n- **近邻检索**　用 16 组训练样本分别做预测，挑出最接近其余结果的一组，效果和直接平均 16 组概率相近。 把这 16 组概率的平均值也列为基线，才能分清效果有多少来自多次预测，又有多少来自挑选。 [Beyond Oracle Headroom](https://arxiv.org/abs/2612.43553)\n\n### [表格基础模型适配与蒸馏](https://shirlyjia.github.io/paper-library/?category=6&sort=added)\n\n- **子群变化与稳健性**　按过去几期的变化趋势修正 DR-TabPFN 的预测，18 个数据集上的平均 ROC-AUC 提高了 0.007。 只看其中 15 个真实数据集，修正后 DR-TabPFN 的平均分反而降了 0.006，XGBoost 却提高了 0.011。 [NOMADD](https://arxiv.org/abs/2608.02845)（2026-08 首发）\n\n## 论文更正\n\n- [RefineICL-2](https://arxiv.org/abs/2612.44248) 公开版在两个基准上共用一套分类策略，在 BeyondArena 上比原模型高 17.6 Elo。正文为该基准单独配策略时，增幅为 51.3 Elo。\n\n访问站点：https://shirlyjia.github.io/paper-library/",
+      "ids": [
+        "arxiv-2608.02845",
+        "arxiv-2612.43553",
+        "report-kintsugi-7",
+        "report-refineicl-2"
+      ],
+      "sha256": "4ac058a8dc06ad131123a61ec4d707ffd0d03300b71a36f390c1b1cdae661be5"
+    }
+  ]
+}

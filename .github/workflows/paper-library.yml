@@ -1,0 +1,51 @@
+name: Paper library
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [verify, auto]
+        default: verify
+  schedule:
+    # Beijing: prepare before the 09:00 review; check for a completed submission afterwards.
+    - cron: '7 0 * * 1-5'
+    - cron: '23 1,2,3,4,6,9,11 * * 1-5'
+concurrency:
+  group: paper-main
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pages: write
+jobs:
+  daily:
+    if: github.repository == 'ShirlyJia/paper-library' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    env:
+      TZ: Asia/Shanghai
+    steps:
+      - name: Check out current release
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Load private research state
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: ShirlyJia/paper-library-work
+          ref: main
+          path: work/private
+          ssh-key: ${{ secrets.PAPER_WORK_DEPLOY_KEY }}
+          show-progress: false
+      - name: Run collection or verify the reviewed edition
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          MODE: ${{ inputs.mode || 'auto' }}
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 scripts/cloud_daily.py "$MODE"
